@@ -34,17 +34,11 @@ PluginComponent {
     }
 
     function scanDevices() {
-        const defaultOptions = [{ label: root.autoDeviceLabel, value: "all" }];
         root.devicesScanning = true;
-
-        InputDeviceScanner.scanKeyboards("screenkey.scanDevices", (devices) => {
-            var options = defaultOptions.slice();
-            for (var i = 0; i < devices.length; i++) {
-                options.push(devices[i]);
-            }
-            root.deviceOptions = options;
+        InputDeviceScanner.scanKeyboardOptions("screenkey.scanDevices", root.autoDeviceLabel, (res) => {
+            root.deviceOptions = res.options;
             root.devicesScanning = false;
-        });
+        }, root);
     }
 
     Component.onCompleted: {
@@ -84,41 +78,11 @@ PluginComponent {
                     spacing: CcMetrics.detailContentGap
 
                     // ── Warning Banner ───────────────────────────────────────
-                    Rectangle {
-                        width: parent.width
-                        height: warningRow.implicitHeight + Theme.spacingM * 2
-                        radius: Theme.cornerRadius
-                        color: Theme.withAlpha(Theme.warning, 0.12)
-                        border.color: Theme.withAlpha(Theme.warning, 0.3)
-                        border.width: 1
-                        visible: !!(root.daemon && (root.daemon.inputToolMissing || root.daemon.notInInputGroup))
-
-                        Row {
-                            id: warningRow
-                            anchors.left: parent.left
-                            anchors.right: parent.right
-                            anchors.verticalCenter: parent.verticalCenter
-                            anchors.margins: Theme.spacingM
-                            spacing: Theme.spacingM
-
-                            DIcon {
-                                name: "warning"
-                                size: Theme.iconSizeSmall
-                                color: Theme.warning
-                                anchors.verticalCenter: parent.verticalCenter
-                            }
-
-                            StyledText {
-                                width: parent.width - Theme.iconSizeSmall - Theme.spacingM
-                                text: root.daemon?.notInInputGroup
-                                    ? I18n.trFor("screenkey", "User not in 'input' group (run: sudo usermod -aG input $USER)")
-                                    : I18n.trFor("screenkey", "Missing tool: %1").arg(root.daemon?.requiredTool ?? "libinput")
-                                font.pixelSize: Theme.fontSizeSmall
-                                color: Theme.warning
-                                wrapMode: Text.WordWrap
-                                anchors.verticalCenter: parent.verticalCenter
-                            }
-                        }
+                    InputWarningBanner {
+                        active: !!(root.daemon && (root.daemon.inputToolMissing || root.daemon.notInInputGroup))
+                        text: root.daemon?.notInInputGroup
+                            ? I18n.trFor("screenkey", "User not in 'input' group (run: sudo usermod -aG input $USER)")
+                            : I18n.trFor("screenkey", "Missing tool: %1").arg(root.daemon?.requiredTool ?? "libinput")
                     }
 
                     CcGroup {

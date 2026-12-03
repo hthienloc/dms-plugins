@@ -1,3 +1,4 @@
 module dms.common
 InfoTile 1.0 InfoTile.qml
 StatusDisplay 1.0 StatusDisplay.qml
+UsageGuideSection 1.0 UsageGuideSection.qml

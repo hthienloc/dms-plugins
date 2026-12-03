@@ -5,6 +5,8 @@ import qs.Modals.FileBrowser
 import qs.Modules.Plugins
 import qs.Modules.Settings.Widgets
 import qs.Services
+import "./shared"
+import "SoundsCatalog.js" as SoundsCatalog
 
 PluginSettings {
     id: root
@@ -35,32 +37,7 @@ PluginSettings {
         saveValue("customSounds", newSounds);
     }
 
-    readonly property var sounds: [
-        { name: "rain", icon: "water_drop" },
-        { name: "storm", icon: "thunderstorm" },
-        { name: "wind", icon: "air" },
-        { name: "waves", icon: "waves" },
-        { name: "stream", icon: "water" },
-        { name: "birds", icon: "flutter_dash" },
-        { name: "forest", icon: "forest" },
-        { name: "summer-night", icon: "dark_mode" },
-        { name: "fireplace", icon: "local_fire_department" },
-        { name: "coffee-shop", icon: "local_cafe" },
-        { name: "city", icon: "location_city" },
-        { name: "train", icon: "train" },
-        { name: "boat", icon: "sailing" },
-        { name: "guitar", icon: "music_note" },
-        { name: "warm-piano", icon: "piano" },
-        { name: "ambient-music", icon: "library_music" },
-        { name: "lofi-beats", icon: "headphones" },
-        { name: "fan", icon: "mode_fan" },
-        { name: "airplane", icon: "flight" },
-        { name: "laundry-room", icon: "local_laundry_service" },
-        { name: "white-noise", icon: "blur_on" },
-        { name: "pink-noise", icon: "blur_linear" },
-        { name: "brown-noise", icon: "blur_circular" },
-        { name: "green-noise", icon: "lens_blur" }
-    ]
+    readonly property var sounds: SoundsCatalog.BUNDLED_SOUNDS
 
     function autoStartKey(soundName) {
         return "autoStart" + soundName.charAt(0).toUpperCase() + soundName.slice(1).replace("-", "");
@@ -98,8 +75,6 @@ PluginSettings {
         middleClickAction = loadValue("middleClickAction", defaultMiddleClickAction);
         customSounds = loadValue("customSounds", []);
         hiddenSounds = loadValue("hiddenSounds", []);
-        usageSection.expanded = loadValue("usageGuideExpanded", true);
-        creditsSection.expanded = loadValue("creditsExpanded", true);
         updateAutoStartStates();
         updatePresetsList();
     }
@@ -514,122 +489,55 @@ PluginSettings {
         }
     }
 
-    Column {
-        id: usageSection
-        width: parent ? parent.width : 0
-        spacing: 0
-
-        property bool expanded: true
-
-        SettingsSectionLabel {
-            width: parent.width
-            text: I18n.trFor("ambientSound", "How to Use")
-            collapsible: true
-            expanded: usageSection.expanded
-            onToggleRequested: {
-                usageSection.expanded = !usageSection.expanded;
-                if (root.pluginService)
-                    root.saveValue("usageGuideExpanded", usageSection.expanded);
+    UsageGuideSection {
+        settingsRoot: root
+        title: I18n.trFor("ambientSound", "How to Use")
+        items: [
+            {
+                icon: "library_music",
+                title: I18n.trFor("ambientSound", "Left-click"),
+                subtitle: I18n.trFor("ambientSound", "Open the sound selector from the bar pill.")
+            },
+            {
+                icon: "bookmarks",
+                title: I18n.trFor("ambientSound", "Middle-click"),
+                subtitle: I18n.trFor("ambientSound", "Toggle your chosen sound preset.")
+            },
+            {
+                icon: "volume_off",
+                title: I18n.trFor("ambientSound", "Right-click"),
+                subtitle: I18n.trFor("ambientSound", "Mute or unmute all playing sounds.")
+            },
+            {
+                icon: "bedtime",
+                title: I18n.trFor("ambientSound", "Sleep Timer"),
+                subtitle: I18n.trFor("ambientSound", "Set a timer in the popout to stop sounds after a delay.")
             }
-        }
-
-        SettingsGroup {
-            width: parent.width
-            slotColor: SettingsMetrics.controlColor
-            visible: usageSection.expanded
-
-            Repeater {
-                model: [
-                    {
-                        icon: "library_music",
-                        title: I18n.trFor("ambientSound", "Left-click"),
-                        subtitle: I18n.trFor("ambientSound", "Open the sound selector from the bar pill.")
-                    },
-                    {
-                        icon: "bookmarks",
-                        title: I18n.trFor("ambientSound", "Middle-click"),
-                        subtitle: I18n.trFor("ambientSound", "Toggle your chosen sound preset.")
-                    },
-                    {
-                        icon: "volume_off",
-                        title: I18n.trFor("ambientSound", "Right-click"),
-                        subtitle: I18n.trFor("ambientSound", "Mute or unmute all playing sounds.")
-                    },
-                    {
-                        icon: "bedtime",
-                        title: I18n.trFor("ambientSound", "Sleep Timer"),
-                        subtitle: I18n.trFor("ambientSound", "Set a timer in the popout to stop sounds after a delay.")
-                    }
-                ]
-
-                delegate: SettingsRow {
-                    required property var modelData
-                    iconName: modelData.icon
-                    iconBox: true
-                    title: modelData.title
-                    subtitle: modelData.subtitle
-                }
-            }
-        }
+        ]
     }
 
-    Column {
-        id: creditsSection
-        width: parent ? parent.width : 0
-        spacing: 0
-
-        property bool expanded: true
-
-        SettingsSectionLabel {
-            width: parent.width
-            text: I18n.trFor("ambientSound", "Credits")
-            collapsible: true
-            expanded: creditsSection.expanded
-            onToggleRequested: {
-                creditsSection.expanded = !creditsSection.expanded;
-                if (root.pluginService)
-                    root.saveValue("creditsExpanded", creditsSection.expanded);
+    CreditsSection {
+        settingsRoot: root
+        title: I18n.trFor("ambientSound", "Credits")
+        items: [
+            {
+                author: "Zurvan",
+                url: "https://github.com/georgestafilidis",
+                role: I18n.trFor("ambientSound", "UI redesign concept and aesthetics."),
+                icon: "palette"
+            },
+            {
+                author: "Blankie",
+                url: "https://github.com/codybrom/Blankie",
+                role: I18n.trFor("ambientSound", "Sound assets and inspiration."),
+                icon: "library_music"
+            },
+            {
+                author: "Blanket",
+                url: "https://github.com/rafaelmardojai/blanket",
+                role: I18n.trFor("ambientSound", "Sound assets and audio player inspiration."),
+                icon: "library_music"
             }
-        }
-
-        SettingsGroup {
-            width: parent.width
-            slotColor: SettingsMetrics.controlColor
-            visible: creditsSection.expanded
-
-            Repeater {
-                model: [
-                    {
-                        author: "Zurvan",
-                        url: "https://github.com/georgestafilidis",
-                        role: I18n.trFor("ambientSound", "UI redesign concept and aesthetics."),
-                        icon: "palette"
-                    },
-                    {
-                        author: "Blankie",
-                        url: "https://github.com/codybrom/Blankie",
-                        role: I18n.trFor("ambientSound", "Sound assets and inspiration."),
-                        icon: "library_music"
-                    },
-                    {
-                        author: "Blanket",
-                        url: "https://github.com/rafaelmardojai/blanket",
-                        role: I18n.trFor("ambientSound", "Sound assets and audio player inspiration."),
-                        icon: "library_music"
-                    }
-                ]
-
-                delegate: SettingsRow {
-                    required property var modelData
-                    title: modelData.author
-                    subtitle: modelData.role
-                    iconName: modelData.icon
-                    iconBox: true
-                    clickable: true
-                    showChevron: true
-                    onClicked: Qt.openUrlExternally(modelData.url)
-                }
-            }
-        }
+        ]
     }
 }

@@ -5,6 +5,7 @@ import qs.Modules.Plugins
 import qs.Services
 import qs.DCommon.Widgets
 import "../core/Defaults.js" as Defaults
+import "BarRecorderUtils.js" as BarRecorderUtils
 import "../../shared"
 
 PopoutComponent {
@@ -31,40 +32,9 @@ PopoutComponent {
     readonly property real innerR: M3E.innerR
     readonly property real groupGap: M3E.groupGap
 
-    readonly property string recordingTargetIcon: {
-        switch (recorder?.activeRecordingMode) {
-        case "region":
-            return "crop_square";
-        case "portal":
-            return "window";
-        default:
-            return "fullscreen";
-        }
-    }
-
-    readonly property string recordingTargetText: {
-        if (!recorder)
-            return "";
-        if (recorder.activeRecordingMode === "region")
-            return recorder.regionW > 0 ? recorder.regionW + " × " + recorder.regionH : I18n.trFor("quickCapture", "Region");
-        if (recorder.activeRecordingMode === "portal")
-            return I18n.trFor("quickCapture", "Window");
-        const target = Defaults.get(widget.pluginData, "recordingScreenTarget");
-        let scr = Quickshell.screens.find(s => s.name === target) ?? null;
-        if (!scr)
-            scr = CompositorService.getFocusedScreen() ?? Quickshell.screens[0] ?? null;
-        if (!scr)
-            return I18n.trFor("quickCapture", "Fullscreen");
-        return scr.name + " (" + scr.width + " × " + scr.height + ")";
-    }
-
-    readonly property string recordingFormatText: {
-        if (!recorder)
-            return "";
-        const fmt = (recorder.videoFormat || "mp4").toUpperCase();
-        const fps = fmt === "GIF" ? (recorder.gifFramerate || 15) : (recorder.framerate || 60);
-        return fmt + " · " + fps + " FPS";
-    }
+    readonly property string recordingTargetIcon: BarRecorderUtils.recordingTargetIcon(recorder)
+    readonly property string recordingTargetText: BarRecorderUtils.recordingTargetText(recorder, widget.pluginData, Defaults, Quickshell, CompositorService, I18n)
+    readonly property string recordingFormatText: BarRecorderUtils.recordingFormatText(recorder)
 
     width: widget.popoutWidth
     headerText: ""
@@ -177,49 +147,6 @@ PopoutComponent {
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
             onClicked: fBtn.clicked()
-        }
-    }
-
-    component InfoRow: Item {
-        id: infoRow
-        property string icon: ""
-        property string label: ""
-        property string value: ""
-        property bool accent: false
-
-        width: parent.width
-        implicitHeight: 20
-
-        Row {
-            anchors.left: parent.left
-            anchors.verticalCenter: parent.verticalCenter
-            spacing: Theme.spacingXS
-
-            DIcon {
-                name: infoRow.icon
-                size: 14
-                color: infoRow.accent ? Theme.primary : Theme.surfaceVariantText
-                anchors.verticalCenter: parent.verticalCenter
-            }
-
-            StyledText {
-                text: infoRow.label
-                font.pixelSize: Theme.fontSizeSmall
-                color: Theme.surfaceVariantText
-                anchors.verticalCenter: parent.verticalCenter
-            }
-        }
-
-        StyledText {
-            anchors.right: parent.right
-            anchors.verticalCenter: parent.verticalCenter
-            width: Math.min(implicitWidth, parent.width - 100)
-            text: infoRow.value
-            font.pixelSize: Theme.fontSizeSmall
-            font.weight: Font.Medium
-            color: infoRow.accent ? Theme.surfaceText : Theme.surfaceVariantText
-            horizontalAlignment: Text.AlignRight
-            elide: Text.ElideRight
         }
     }
 

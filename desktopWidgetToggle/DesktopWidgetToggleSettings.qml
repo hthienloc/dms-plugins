@@ -55,7 +55,6 @@ PluginSettings {
             return;
         displayMode = loadValue("displayMode", defaultDisplayMode);
         conflictMode = loadValue("conflictMode", defaultConflictMode);
-        usageSection.expanded = loadValue("usageGuideExpanded", true);
         loadCurrentGroupAutoDismiss();
     }
 
@@ -767,52 +766,20 @@ PluginSettings {
         }
     }
 
-    Column {
-        id: usageSection
-        width: parent ? parent.width : 0
-        spacing: 0
-
-        property bool expanded: true
-
-        SettingsSectionLabel {
-            width: parent.width
-            text: I18n.trFor("desktopWidgetToggle", "How to Use")
-            collapsible: true
-            expanded: usageSection.expanded
-            onToggleRequested: {
-                usageSection.expanded = !usageSection.expanded;
-                if (root.pluginService)
-                    root.saveValue("usageGuideExpanded", usageSection.expanded);
+    UsageGuideSection {
+        settingsRoot: root
+        title: I18n.trFor("desktopWidgetToggle", "How to Use")
+        items: [
+            {
+                icon: "layers",
+                title: I18n.trFor("desktopWidgetToggle", "Show Overlay"),
+                subtitle: I18n.trFor("desktopWidgetToggle", "Click a group button on the bar to show its widgets above all windows.")
+            },
+            {
+                icon: "wallpaper",
+                title: I18n.trFor("desktopWidgetToggle", "Restore Layer"),
+                subtitle: I18n.trFor("desktopWidgetToggle", "Click the group button again to return widgets to the desktop background.")
             }
-        }
-
-        SettingsGroup {
-            width: parent.width
-            slotColor: SettingsMetrics.controlColor
-            visible: usageSection.expanded
-
-            Repeater {
-                model: [
-                    {
-                        icon: "layers",
-                        title: I18n.trFor("desktopWidgetToggle", "Show Overlay"),
-                        subtitle: I18n.trFor("desktopWidgetToggle", "Click a group button on the bar to show its widgets above all windows.")
-                    },
-                    {
-                        icon: "wallpaper",
-                        title: I18n.trFor("desktopWidgetToggle", "Restore Layer"),
-                        subtitle: I18n.trFor("desktopWidgetToggle", "Click the group button again to return widgets to the desktop background.")
-                    }
-                ]
-
-                delegate: SettingsRow {
-                    required property var modelData
-                    iconName: modelData.icon
-                    iconBox: true
-                    title: modelData.title
-                    subtitle: modelData.subtitle
-                }
-            }
-        }
+        ]
     }
 }

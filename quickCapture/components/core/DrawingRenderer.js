@@ -12,6 +12,43 @@
  * @param {number} ty - Target Y.
  * @returns {object} Edge point { x, y }.
  */
+function fillRoundedRect(ctx, rx, ry, rw, rh, radius) {
+    if (radius > 0) {
+        ctx.beginPath();
+        ctx.moveTo(rx + radius, ry);
+        ctx.lineTo(rx + rw - radius, ry);
+        ctx.quadraticCurveTo(rx + rw, ry, rx + rw, ry + radius);
+        ctx.lineTo(rx + rw, ry + rh - radius);
+        ctx.quadraticCurveTo(rx + rw, ry + rh, rx + rw - radius, ry + rh);
+        ctx.lineTo(rx + radius, ry + rh);
+        ctx.quadraticCurveTo(rx, ry + rh, rx, ry + rh - radius);
+        ctx.lineTo(rx, ry + radius);
+        ctx.quadraticCurveTo(rx, ry, rx + radius, ry);
+        ctx.closePath();
+        ctx.fill();
+    } else {
+        ctx.fillRect(rx, ry, rw, rh);
+    }
+}
+
+function drawTextLinesAndUnderline(ctx, lines, x, y, lineHeight, color, fontSize, isUnderline, underlineOffsetFactor) {
+    for (let li = 0; li < lines.length; li++) {
+        ctx.fillText(lines[li], x, y + li * lineHeight);
+    }
+    if (isUnderline) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = Math.max(1.5, Math.round(fontSize * 0.08));
+        const offset = fontSize * (underlineOffsetFactor !== undefined ? underlineOffsetFactor : 1.1);
+        for (let li = 0; li < lines.length; li++) {
+            const textWidth = ctx.measureText(lines[li]).width;
+            ctx.beginPath();
+            ctx.moveTo(x, y + li * lineHeight + offset);
+            ctx.lineTo(x + textWidth, y + li * lineHeight + offset);
+            ctx.stroke();
+        }
+    }
+}
+
 function ellipseEdgePoint(cx, cy, rx, ry, tx, ty) {
     const dx = tx - cx;
     const dy = ty - cy;
@@ -1341,22 +1378,7 @@ function drawStroke(ctx, stroke, Helpers, Qt, Theme, config) {
                 ctx.lineWidth = Math.max(1.5, Math.round(stroke.width * 0.05));
                 ctx.stroke();
             } else {
-                if (radius > 0) {
-                    ctx.beginPath();
-                    ctx.moveTo(rx + radius, ry);
-                    ctx.lineTo(rx + rw - radius, ry);
-                    ctx.quadraticCurveTo(rx + rw, ry, rx + rw, ry + radius);
-                    ctx.lineTo(rx + rw, ry + rh - radius);
-                    ctx.quadraticCurveTo(rx + rw, ry + rh, rx + rw - radius, ry + rh);
-                    ctx.lineTo(rx + radius, ry + rh);
-                    ctx.quadraticCurveTo(rx, ry + rh, rx, ry + rh - radius);
-                    ctx.lineTo(rx, ry + radius);
-                    ctx.quadraticCurveTo(rx, ry, rx + radius, ry);
-                    ctx.closePath();
-                    ctx.fill();
-                } else {
-                    ctx.fillRect(rx, ry, rw, rh);
-                }
+                fillRoundedRect(ctx, rx, ry, rw, rh, radius);
             }
             ctx.restore();
 
@@ -1364,21 +1386,7 @@ function drawStroke(ctx, stroke, Helpers, Qt, Theme, config) {
         }
 
         if (!config.skipText) {
-            for (let li = 0; li < lines.length; li++) {
-                ctx.fillText(lines[li], pt.x, pt.y + li * lineHeight);
-            }
-        }
-
-        if (stroke.isUnderline && !config.skipText) {
-            ctx.strokeStyle = stroke.color;
-            ctx.lineWidth = Math.max(1.5, Math.round(stroke.width * 0.08));
-            for (let li = 0; li < lines.length; li++) {
-                const textWidth = ctx.measureText(lines[li]).width;
-                ctx.beginPath();
-                ctx.moveTo(pt.x, pt.y + li * lineHeight + stroke.width * 1.1);
-                ctx.lineTo(pt.x + textWidth, pt.y + li * lineHeight + stroke.width * 1.1);
-                ctx.stroke();
-            }
+            drawTextLinesAndUnderline(ctx, lines, pt.x, pt.y, lineHeight, stroke.color, stroke.width, stroke.isUnderline, 1.1);
         }
         ctx.restore();
 

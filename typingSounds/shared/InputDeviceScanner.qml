@@ -35,24 +35,40 @@ if os.path.exists('/proc/bus/input/devices'):
 print(json.dumps(devs))
 `
 
-    function scanKeyboards(jobId, callback) {
+    function scanKeyboards(jobId, callback, owner) {
         Proc.runCommand(jobId, ["python3", "-c", pythonScanScript], (stdout, exitCode) => {
             if (exitCode !== 0) {
                 console.warn("[InputDeviceScanner] Scan command failed with exit code:", exitCode, stdout);
                 callback([]);
                 return;
             }
+            let devices = [];
             try {
                 const data = JSON.parse(stdout.trim());
-                const devices = [];
                 for (let i = 0; i < data.length; i++) {
                     devices.push({ label: data[i][0], value: data[i][1] });
                 }
-                callback(devices);
             } catch(e) {
                 console.warn("[InputDeviceScanner] Failed to parse devices JSON:", e, stdout);
                 callback([]);
+                return;
             }
-        });
+            callback(devices);
+        }, undefined, undefined, owner);
+    }
+
+    function scanKeyboardOptions(jobId, autoLabel, callback, owner) {
+        scanKeyboards(jobId, (devices) => {
+            const label = autoLabel || "All Keyboards (Auto)";
+            const options = [{ label: label, value: "all" }];
+            const labels = [label];
+            const values = ["all"];
+            for (let i = 0; i < devices.length; i++) {
+                options.push(devices[i]);
+                labels.push(devices[i].label);
+                values.push(devices[i].value);
+            }
+            callback({ options: options, labels: labels, values: values });
+        }, owner);
     }
 }

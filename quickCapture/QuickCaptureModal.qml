@@ -1440,6 +1440,10 @@ Item {
         const uncroppedW = isRotated90 ? rawH : rawW;
         const uncroppedH = isRotated90 ? rawW : rawH;
 
+        drawTransformedImage(ctx, imgSource, x, y, rawW, rawH, uncroppedW, uncroppedH);
+    }
+
+    function drawTransformedImage(ctx, imgSource, x, y, rawW, rawH, uncroppedW, uncroppedH) {
         if (window.hasSelection) {
             ctx.translate(-window.cropRect.x, -window.cropRect.y);
         }
@@ -2167,41 +2171,22 @@ Item {
 
             ctx.fillStyle = Helpers.getContrastingColor(window.currentColor.toString(), Qt);
 
-            if (radius > 0) {
-                ctx.beginPath();
-                ctx.moveTo(rx + radius, ry);
-                ctx.lineTo(rx + rw - radius, ry);
-                ctx.quadraticCurveTo(rx + rw, ry, rx + rw, ry + radius);
-                ctx.lineTo(rx + rw, ry + rh - radius);
-                ctx.quadraticCurveTo(rx + rw, ry + rh, rx + rw - radius, ry + rh);
-                ctx.lineTo(rx + radius, ry + rh);
-                ctx.quadraticCurveTo(rx, ry + rh, rx, ry + rh - radius);
-                ctx.lineTo(rx, ry + radius);
-                ctx.quadraticCurveTo(rx, ry, rx + radius, ry);
-                ctx.closePath();
-                ctx.fill();
-            } else {
-                ctx.fillRect(rx, ry, rw, rh);
-            }
+            DrawingRenderer.fillRoundedRect(ctx, rx, ry, rw, rh, radius);
 
             ctx.fillStyle = window.currentColor;
         }
 
-        for (let li = 0; li < previewLines.length; li++) {
-            ctx.fillText(previewLines[li], window.typingCoords.x, window.typingCoords.y + li * lineH);
-        }
-
-        if (window.textUnderline) {
-            ctx.strokeStyle = window.currentColor;
-            ctx.lineWidth = Math.max(1.5, Math.round(window.textFontSize * 0.08));
-            for (let li = 0; li < previewLines.length; li++) {
-                const textWidth = ctx.measureText(previewLines[li]).width;
-                ctx.beginPath();
-                ctx.moveTo(window.typingCoords.x, window.typingCoords.y + li * lineH + window.textFontSize * 1.05);
-                ctx.lineTo(window.typingCoords.x + textWidth, window.typingCoords.y + li * lineH + window.textFontSize * 1.05);
-                ctx.stroke();
-            }
-        }
+        DrawingRenderer.drawTextLinesAndUnderline(
+            ctx,
+            previewLines,
+            window.typingCoords.x,
+            window.typingCoords.y,
+            lineH,
+            window.currentColor,
+            window.textFontSize,
+            window.textUnderline,
+            1.05
+        );
     }
 
     function drawExportAnnotationLayer(ctx, isBackgroundActive) {
@@ -2293,22 +2278,7 @@ Item {
         const uncroppedW = isRotated90 ? rawH : rawW;
         const uncroppedH = isRotated90 ? rawW : rawH;
 
-        if (window.hasSelection) {
-            ctx.translate(-window.cropRect.x, -window.cropRect.y);
-        }
-
-        ctx.translate(uncroppedW / 2, uncroppedH / 2);
-        if (window.bgRotation !== 0) {
-            ctx.rotate(window.bgRotation * Math.PI / 180);
-        }
-        const sx = window.bgFlipH ? -1 : 1;
-        const sy = window.bgFlipV ? -1 : 1;
-        if (sx !== 1 || sy !== 1) {
-            ctx.scale(sx, sy);
-        }
-
-        ctx.drawImage(imgSource, -rawW / 2, -rawH / 2, rawW, rawH);
-        ctx.restore();
+        drawTransformedImage(ctx, imgSource, 0, 0, rawW, rawH, uncroppedW, uncroppedH);
     }
 
     function renderBakedCanvas(canvas, imgSource) {
@@ -4262,11 +4232,8 @@ Item {
         window.requestPaintAll();
     }
 
-    function saveCurrentBackgroundAsPreset() {
-        const idx = window.customBackgroundPresets.length + 1;
-        const newPreset = {
-            id: `custom_${Date.now()}`,
-            name: `Custom ${idx}`,
+    function buildBackgroundPresetSnapshot() {
+        return {
             mode: window.backgroundMode,
             imagePath: window.backgroundImagePath,
             imageBlur: window.backgroundImageBlur,
@@ -4280,9 +4247,17 @@ Item {
             cornerRadius: window.backgroundCornerRadius,
             shadowStrength: window.backgroundShadowStrength,
             aspectRatio: window.backgroundAspectRatio,
-            customAspectRatio: window.customAspectRatio,
-            isCustomUserCreated: true
+            customAspectRatio: window.customAspectRatio
         };
+    }
+
+    function saveCurrentBackgroundAsPreset() {
+        const idx = window.customBackgroundPresets.length + 1;
+        const newPreset = Object.assign({
+            id: `custom_${Date.now()}`,
+            name: `Custom ${idx}`,
+            isCustomUserCreated: true
+        }, buildBackgroundPresetSnapshot());
         const newList = [...window.customBackgroundPresets, newPreset];
         window.customBackgroundPresets = newList;
         window.savePluginData("user_background_presets", JSON.stringify(newList));
@@ -4302,22 +4277,7 @@ Item {
     function updatePresetWithCurrent(presetId) {
         if (!presetId)
             return;
-        const currentData = {
-            mode: window.backgroundMode,
-            imagePath: window.backgroundImagePath,
-            imageBlur: window.backgroundImageBlur,
-            imageDim: window.backgroundImageDim,
-            imageDimStrength: window.backgroundImageDimStrength,
-            solidColor: window.backgroundSolidColor.toString(),
-            gradientStart: window.backgroundGradientStart.toString(),
-            gradientEnd: window.backgroundGradientEnd.toString(),
-            gradientAngle: window.backgroundGradientAngle,
-            padding: window.backgroundPadding,
-            cornerRadius: window.backgroundCornerRadius,
-            shadowStrength: window.backgroundShadowStrength,
-            aspectRatio: window.backgroundAspectRatio,
-            customAspectRatio: window.customAspectRatio
-        };
+        const currentData = buildBackgroundPresetSnapshot();
 
         const existingIdx = window.customBackgroundPresets.findIndex(p => p.id === presetId);
         let newList;

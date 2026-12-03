@@ -1,10 +1,14 @@
 module dms.common
 ColorSettingPlus 1.0 ColorSettingPlus.qml
 CopyBox 1.0 CopyBox.qml
+CreditsSection 1.0 CreditsSection.qml
 singleton InputDeviceScanner 1.0 InputDeviceScanner.qml
 InputEventListener 1.0 InputEventListener.qml
+InputWarningBanner 1.0 InputWarningBanner.qml
+IpcCommandsSection 1.0 IpcCommandsSection.qml
 KeyIcon 1.0 KeyIcon.qml
 KeycapDelegate 1.0 KeycapDelegate.qml
 KeycapSurface 1.0 KeycapSurface.qml
 singleton M3E 1.0 M3E.qml
 Separator 1.0 Separator.qml
+UsageGuideSection 1.0 UsageGuideSection.qml

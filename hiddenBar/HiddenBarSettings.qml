@@ -92,9 +92,7 @@ PluginSettings {
         excludeClock = loadValue("excludeClock", defaultExcludeClock);
         hideCount = loadValue("hideCount", defaultHideCount);
         widgetList.loadValue();
-
         ipcSection.expanded = loadValue("ipcCommandsExpanded", false);
-        usageSection.expanded = loadValue("usageGuideExpanded", true);
     }
 
     Component.onCompleted: loadSettings()
@@ -836,57 +834,25 @@ PluginSettings {
         }
     }
 
-    Column {
-        id: usageSection
-        width: parent ? parent.width : 0
-        spacing: 0
-
-        property bool expanded: true
-
-        SettingsSectionLabel {
-            width: parent.width
-            text: I18n.trFor("hiddenBar", "How to Use")
-            collapsible: true
-            expanded: usageSection.expanded
-            onToggleRequested: {
-                usageSection.expanded = !usageSection.expanded;
-                if (root.pluginService)
-                    root.saveValue("usageGuideExpanded", usageSection.expanded);
+    UsageGuideSection {
+        settingsRoot: root
+        title: I18n.trFor("hiddenBar", "How to Use")
+        items: [
+            {
+                icon: "unfold_more",
+                title: I18n.trFor("hiddenBar", "Hover"),
+                subtitle: I18n.trFor("hiddenBar", "Temporarily expand the hidden area from the icon or trigger zone.")
+            },
+            {
+                icon: "touch_app",
+                title: I18n.trFor("hiddenBar", "Left-click"),
+                subtitle: I18n.trFor("hiddenBar", "Manually toggle the expanded state of the hidden bar.")
+            },
+            {
+                icon: "push_pin",
+                title: I18n.trFor("hiddenBar", "Right-click"),
+                subtitle: I18n.trFor("hiddenBar", "Pin the expanded area to prevent auto-collapse.")
             }
-        }
-
-        SettingsGroup {
-            width: parent.width
-            slotColor: SettingsMetrics.controlColor
-            visible: usageSection.expanded
-
-            Repeater {
-                model: [
-                    {
-                        icon: "unfold_more",
-                        title: I18n.trFor("hiddenBar", "Hover"),
-                        subtitle: I18n.trFor("hiddenBar", "Temporarily expand the hidden area from the icon or trigger zone.")
-                    },
-                    {
-                        icon: "touch_app",
-                        title: I18n.trFor("hiddenBar", "Left-click"),
-                        subtitle: I18n.trFor("hiddenBar", "Manually toggle the expanded state of the hidden bar.")
-                    },
-                    {
-                        icon: "push_pin",
-                        title: I18n.trFor("hiddenBar", "Right-click"),
-                        subtitle: I18n.trFor("hiddenBar", "Pin the expanded area to prevent auto-collapse.")
-                    }
-                ]
-
-                delegate: SettingsRow {
-                    required property var modelData
-                    iconName: modelData.icon
-                    iconBox: true
-                    title: modelData.title
-                    subtitle: modelData.subtitle
-                }
-            }
-        }
+        ]
     }
 }

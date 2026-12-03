@@ -83,22 +83,13 @@ PluginSettings {
         showNormalKeys = loadValue("showNormalKeys", defaultShowNormalKeys);
         showMouseClicks = loadValue("showMouseClicks", defaultShowMouseClicks);
         selectedDevicePath = loadValue("selectedDevicePath", defaultSelectedDevicePath);
-        ipcSection.expanded = loadValue("ipcCommandsExpanded", true);
-        usageSection.expanded = loadValue("usageGuideExpanded", true);
-        creditsSection.expanded = loadValue("creditsExpanded", true);
     }
 
     function scanDevices() {
-        InputDeviceScanner.scanKeyboards("screenkey.scanDevices", (devices) => {
-            const labels = ["All Keyboards (Auto)"];
-            const values = ["all"];
-            for (let i = 0; i < devices.length; i++) {
-                labels.push(devices[i].label);
-                values.push(devices[i].value);
-            }
-            root.deviceLabels = labels;
-            root.deviceValues = values;
-        });
+        InputDeviceScanner.scanKeyboardOptions("screenkey.scanDevices", "All Keyboards (Auto)", (res) => {
+            root.deviceLabels = res.labels;
+            root.deviceValues = res.values;
+        }, root);
     }
 
     Component.onCompleted: {
@@ -589,146 +580,44 @@ PluginSettings {
         }
     }
 
-    Column {
-        id: ipcSection
-        width: parent ? parent.width : 0
-        spacing: 0
-
-        property bool expanded: true
-
-        SettingsSectionLabel {
-            width: parent.width
-            text: I18n.trFor("screenkey", "IPC Commands")
-            collapsible: true
-            expanded: ipcSection.expanded
-            onToggleRequested: {
-                ipcSection.expanded = !ipcSection.expanded;
-                if (root.pluginService)
-                    root.saveValue("ipcCommandsExpanded", ipcSection.expanded);
-            }
-        }
-
-        SettingsGroup {
-            width: parent.width
-            slotColor: SettingsMetrics.controlColor
-            visible: ipcSection.expanded
-
-            Column {
-                width: parent.width
-                spacing: Theme.spacingS
-
-                Repeater {
-                    model: [
-                        { text: "dms ipc screenkey toggle", label: I18n.trFor("screenkey", "Toggle visualizer") },
-                        { text: "dms ipc screenkey enable", label: I18n.trFor("screenkey", "Enable visualizer") },
-                        { text: "dms ipc screenkey disable", label: I18n.trFor("screenkey", "Disable visualizer") }
-                    ]
-
-                    delegate: CopyBox {
-                        required property var modelData
-                        label: modelData.label
-                        text: modelData.text
-                    }
-                }
-            }
-        }
+    IpcCommandsSection {
+        settingsRoot: root
+        title: I18n.trFor("screenkey", "IPC Commands")
+        items: [
+            { text: "dms ipc screenkey toggle", label: I18n.trFor("screenkey", "Toggle visualizer") },
+            { text: "dms ipc screenkey enable", label: I18n.trFor("screenkey", "Enable visualizer") },
+            { text: "dms ipc screenkey disable", label: I18n.trFor("screenkey", "Disable visualizer") }
+        ]
     }
 
-    Column {
-        id: usageSection
-        width: parent ? parent.width : 0
-        spacing: 0
-
-        property bool expanded: true
-
-        SettingsSectionLabel {
-            width: parent.width
-            text: I18n.trFor("screenkey", "How to Use")
-            collapsible: true
-            expanded: usageSection.expanded
-            onToggleRequested: {
-                usageSection.expanded = !usageSection.expanded;
-                if (root.pluginService)
-                    root.saveValue("usageGuideExpanded", usageSection.expanded);
+    UsageGuideSection {
+        settingsRoot: root
+        title: I18n.trFor("screenkey", "How to Use")
+        items: [
+            {
+                icon: "admin_panel_settings",
+                title: I18n.trFor("screenkey", "Input Group"),
+                subtitle: I18n.trFor("screenkey", "Ensure your user belongs to the input group to read keyboard events without root.")
             }
-        }
-
-        SettingsGroup {
-            width: parent.width
-            slotColor: SettingsMetrics.controlColor
-            visible: usageSection.expanded
-
-            Repeater {
-                model: [
-                    {
-                        icon: "admin_panel_settings",
-                        title: I18n.trFor("screenkey", "Input Group"),
-                        subtitle: I18n.trFor("screenkey", "Ensure your user belongs to the input group to read keyboard events without root.")
-                    }
-                ]
-
-                delegate: SettingsRow {
-                    required property var modelData
-                    iconName: modelData.icon
-                    iconBox: true
-                    title: modelData.title
-                    subtitle: modelData.subtitle
-                }
-            }
-        }
+        ]
     }
 
-    Column {
-        id: creditsSection
-        width: parent ? parent.width : 0
-        spacing: 0
-
-        property bool expanded: true
-
-        SettingsSectionLabel {
-            width: parent.width
-            text: I18n.trFor("screenkey", "Credits")
-            collapsible: true
-            expanded: creditsSection.expanded
-            onToggleRequested: {
-                creditsSection.expanded = !creditsSection.expanded;
-                if (root.pluginService)
-                    root.saveValue("creditsExpanded", creditsSection.expanded);
+    CreditsSection {
+        settingsRoot: root
+        title: I18n.trFor("screenkey", "Credits")
+        items: [
+            {
+                author: "@Tz-slayer",
+                url: "https://github.com/Tz-slayer/keystrokes",
+                role: I18n.trFor("screenkey", "Keycap styles (Laptop, Low Profile, PBT, Minimal) and icon system ported from <b>keystrokes</b>."),
+                icon: "keyboard"
+            },
+            {
+                author: "@mulaRahul",
+                url: "https://github.com/mulaRahul/keyviz",
+                role: I18n.trFor("screenkey", "Original visual design and keycap styling inspired by <b>keyviz</b>."),
+                icon: "palette"
             }
-        }
-
-        SettingsGroup {
-            width: parent.width
-            slotColor: SettingsMetrics.controlColor
-            visible: creditsSection.expanded
-
-            Repeater {
-                model: [
-                    {
-                        author: "@Tz-slayer",
-                        url: "https://github.com/Tz-slayer/keystrokes",
-                        role: I18n.trFor("screenkey", "Keycap styles (Laptop, Low Profile, PBT, Minimal) and icon system ported from <b>keystrokes</b>."),
-                        icon: "keyboard"
-                    },
-                    {
-                        author: "@mulaRahul",
-                        url: "https://github.com/mulaRahul/keyviz",
-                        role: I18n.trFor("screenkey", "Original visual design and keycap styling inspired by <b>keyviz</b>."),
-                        icon: "palette"
-                    }
-                ]
-
-                delegate: SettingsRow {
-                    required property var modelData
-                    title: modelData.author
-                    subtitle: modelData.role
-                    iconName: modelData.icon
-                    iconBox: true
-                    clickable: true
-                    showChevron: true
-                    onClicked: Qt.openUrlExternally(modelData.url)
-                }
-            }
-        }
+        ]
     }
 }

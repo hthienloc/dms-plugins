@@ -3,6 +3,7 @@ import qs.Common
 import qs.DCommon.Widgets
 import qs.Modules.Plugins
 import qs.Modules.Settings.Widgets
+import "./shared"
 
 PluginSettings {
     id: root
@@ -34,7 +35,6 @@ PluginSettings {
         animateWeather = loadValue("animateWeather", defaultAnimateWeather);
         animInterval = loadValue("animInterval", defaultAnimInterval);
         clickAction = loadValue("clickAction", defaultClickAction);
-        creditsSection.expanded = loadValue("creditsExpanded", true);
     }
 
     Component.onCompleted: loadSettings()
@@ -51,7 +51,6 @@ PluginSettings {
 
         SettingsGroup {
             width: parent.width
-            slotColor: SettingsMetrics.controlColor
 
             SettingsDropdownRow {
                 text: I18n.trFor("persona5Calendar", "Theme Palette")
@@ -108,7 +107,6 @@ PluginSettings {
 
         SettingsGroup {
             width: parent.width
-            slotColor: SettingsMetrics.controlColor
 
             SettingsDropdownRow {
                 text: I18n.trFor("persona5Calendar", "Time of Day Logic")
@@ -198,7 +196,6 @@ PluginSettings {
 
         SettingsGroup {
             width: parent.width
-            slotColor: SettingsMetrics.controlColor
 
             SettingsDropdownRow {
                 text: I18n.trFor("persona5Calendar", "Click Action")
@@ -224,69 +221,34 @@ PluginSettings {
         }
     }
 
-    Column {
-        id: creditsSection
-        width: parent ? parent.width : 0
-        spacing: 0
-
-        property bool expanded: true
-
-        SettingsSectionLabel {
-            width: parent.width
-            text: I18n.trFor("persona5Calendar", "Credits")
-            collapsible: true
-            expanded: creditsSection.expanded
-            onToggleRequested: {
-                creditsSection.expanded = !creditsSection.expanded;
-                if (root.pluginService)
-                    root.saveValue("creditsExpanded", creditsSection.expanded);
+    CreditsSection {
+        settingsRoot: root
+        title: I18n.trFor("persona5Calendar", "Credits")
+        items: [
+            {
+                author: "ATLUS / SEGA",
+                url: "https://atlus.com",
+                role: I18n.trFor("persona5Calendar", "Persona 5 & Persona 5 Royal IP, UI design, and visual assets (©ATLUS. ©SEGA.)"),
+                icon: "info"
+            },
+            {
+                author: "Mive82",
+                url: "https://github.com/Mive82/Persona-5-Calendar",
+                role: I18n.trFor("persona5Calendar", "Creator of the original Persona 5 Rainmeter skin"),
+                icon: "code"
+            },
+            {
+                author: "BHDown",
+                url: "https://www.reddit.com/r/Persona5/comments/bjldpg/high_resolution_calendar_assets_and_rainmeter/",
+                role: I18n.trFor("persona5Calendar", "High-resolution calendar vector graphics and assets"),
+                icon: "brush"
+            },
+            {
+                author: "Dartemil",
+                url: "https://www.deviantart.com/dartemil",
+                role: I18n.trFor("persona5Calendar", "Original Persona 5 Calendar skin concept"),
+                icon: "palette"
             }
-        }
-
-        SettingsGroup {
-            width: parent.width
-            slotColor: SettingsMetrics.controlColor
-            visible: creditsSection.expanded
-
-            Repeater {
-                model: [
-                    {
-                        author: "ATLUS / SEGA",
-                        url: "https://atlus.com",
-                        role: I18n.trFor("persona5Calendar", "Persona 5 & Persona 5 Royal IP, UI design, and visual assets (©ATLUS. ©SEGA.)"),
-                        icon: "info"
-                    },
-                    {
-                        author: "Mive82",
-                        url: "https://github.com/Mive82/Persona-5-Calendar",
-                        role: I18n.trFor("persona5Calendar", "Creator of the original Persona 5 Rainmeter skin"),
-                        icon: "code"
-                    },
-                    {
-                        author: "BHDown",
-                        url: "https://www.reddit.com/r/Persona5/comments/bjldpg/high_resolution_calendar_assets_and_rainmeter/",
-                        role: I18n.trFor("persona5Calendar", "High-resolution calendar vector graphics and assets"),
-                        icon: "brush"
-                    },
-                    {
-                        author: "Dartemil",
-                        url: "https://www.deviantart.com/dartemil",
-                        role: I18n.trFor("persona5Calendar", "Original Persona 5 Calendar skin concept"),
-                        icon: "palette"
-                    }
-                ]
-
-                delegate: SettingsRow {
-                    required property var modelData
-                    title: modelData.author
-                    subtitle: modelData.role
-                    iconName: modelData.icon
-                    iconBox: true
-                    clickable: true
-                    showChevron: true
-                    onClicked: Qt.openUrlExternally(modelData.url)
-                }
-            }
-        }
+        ]
     }
 }

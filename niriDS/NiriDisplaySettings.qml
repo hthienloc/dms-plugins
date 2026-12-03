@@ -27,7 +27,6 @@ PluginSettings {
         fallbackDisplay = loadValue("fallbackDisplay", defaultFallbackDisplay);
         bgOpacity = loadValue("bgOpacity", defaultBgOpacity);
         ipcSection.expanded = loadValue("ipcCommandsExpanded", false);
-        usageSection.expanded = loadValue("usageGuideExpanded", true);
     }
 
     Component.onCompleted: loadSettings()
@@ -205,52 +204,20 @@ PluginSettings {
         }
     }
 
-    Column {
-        id: usageSection
-        width: parent ? parent.width : 0
-        spacing: 0
-
-        property bool expanded: true
-
-        SettingsSectionLabel {
-            width: parent.width
-            text: I18n.trFor("niriDS", "How to Use")
-            collapsible: true
-            expanded: usageSection.expanded
-            onToggleRequested: {
-                usageSection.expanded = !usageSection.expanded;
-                if (root.pluginService)
-                    root.saveValue("usageGuideExpanded", usageSection.expanded);
+    UsageGuideSection {
+        settingsRoot: root
+        title: I18n.trFor("niriDS", "How to Use")
+        items: [
+            {
+                icon: "monitor",
+                title: I18n.trFor("niriDS", "Display Selector"),
+                subtitle: I18n.trFor("niriDS", "Open the display selector from the Control Center or configured keybindings.")
+            },
+            {
+                icon: "tune",
+                title: I18n.trFor("niriDS", "Manual Control"),
+                subtitle: I18n.trFor("niriDS", "Manual Control toggles are session-only; use DMS Settings → Displays for persistent settings.")
             }
-        }
-
-        SettingsGroup {
-            width: parent.width
-            slotColor: SettingsMetrics.controlColor
-            visible: usageSection.expanded
-
-            Repeater {
-                model: [
-                    {
-                        icon: "monitor",
-                        title: I18n.trFor("niriDS", "Display Selector"),
-                        subtitle: I18n.trFor("niriDS", "Open the display selector from the Control Center or configured keybindings.")
-                    },
-                    {
-                        icon: "tune",
-                        title: I18n.trFor("niriDS", "Manual Control"),
-                        subtitle: I18n.trFor("niriDS", "Manual Control toggles are session-only; use DMS Settings → Displays for persistent settings.")
-                    }
-                ]
-
-                delegate: SettingsRow {
-                    required property var modelData
-                    iconName: modelData.icon
-                    iconBox: true
-                    title: modelData.title
-                    subtitle: modelData.subtitle
-                }
-            }
-        }
+        ]
     }
 }

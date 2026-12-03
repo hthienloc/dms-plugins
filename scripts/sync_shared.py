@@ -17,9 +17,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SOURCE_SHARED = REPO_ROOT / "shared"
 
-PRESERVE_PLUGIN_COMPONENTS = {
-    "ambientSound": {"ActionTile"},
-}
+PRESERVE_PLUGIN_COMPONENTS = {}
 
 
 def get_available_components(source_dir: Path):
@@ -136,11 +134,6 @@ def sync_plugin(plugin_dir: Path, available_components: dict):
             continue
         src_file = available_components[comp]
         shutil.copy2(src_file, staging / src_file.name)
-
-    # Copy assets if FeedbackCard or NoteCard or any component uses them
-    src_assets = SOURCE_SHARED / "assets"
-    if src_assets.exists() and ("FeedbackCard" in used_components):
-        shutil.copytree(src_assets, staging / "assets", dirs_exist_ok=True)
 
     plugin_assets = target_shared / "assets"
     if plugin_assets.exists():

@@ -27,7 +27,6 @@ PluginSettings {
             autoCopy = root.loadValue("autoCopy", defaultAutoCopy);
             keepResults = root.loadValue("keepResults", defaultKeepResults);
             showPopoutOnRightClick = root.loadValue("showPopoutOnRightClick", defaultShowPopoutOnRightClick);
-            usageSection.expanded = root.loadValue("usageGuideExpanded", true);
         }
         if (val === undefined || val === null) {
             val = root.defaultOcrLanguage;
@@ -243,57 +242,25 @@ PluginSettings {
         }
     }
 
-    Column {
-        id: usageSection
-        width: parent ? parent.width : 0
-        spacing: 0
-
-        property bool expanded: true
-
-        SettingsSectionLabel {
-            width: parent.width
-            text: I18n.trFor("ocrScanner", "How to Use")
-            collapsible: true
-            expanded: usageSection.expanded
-            onToggleRequested: {
-                usageSection.expanded = !usageSection.expanded;
-                if (root.pluginService)
-                    root.saveValue("usageGuideExpanded", usageSection.expanded);
+    UsageGuideSection {
+        settingsRoot: root
+        title: I18n.trFor("ocrScanner", "How to Use")
+        items: [
+            {
+                icon: "crop_free",
+                title: I18n.trFor("ocrScanner", "Left-click"),
+                subtitle: I18n.trFor("ocrScanner", "Start a new screen scan from the pill.")
+            },
+            {
+                icon: "bolt",
+                title: I18n.trFor("ocrScanner", "Right-click"),
+                subtitle: I18n.trFor("ocrScanner", "Perform a quick scan or open recent results.")
+            },
+            {
+                icon: "image",
+                title: I18n.trFor("ocrScanner", "Drop Image"),
+                subtitle: I18n.trFor("ocrScanner", "Drag an image onto the pill to extract its text.")
             }
-        }
-
-        SettingsGroup {
-            width: parent.width
-            slotColor: SettingsMetrics.controlColor
-            visible: usageSection.expanded
-
-            Repeater {
-                model: [
-                    {
-                        icon: "crop_free",
-                        title: I18n.trFor("ocrScanner", "Left-click"),
-                        subtitle: I18n.trFor("ocrScanner", "Start a new screen scan from the pill.")
-                    },
-                    {
-                        icon: "bolt",
-                        title: I18n.trFor("ocrScanner", "Right-click"),
-                        subtitle: I18n.trFor("ocrScanner", "Perform a quick scan or open recent results.")
-                    },
-                    {
-                        icon: "image",
-                        title: I18n.trFor("ocrScanner", "Drop Image"),
-                        subtitle: I18n.trFor("ocrScanner", "Drag an image onto the pill to extract its text.")
-                    }
-                ]
-
-                delegate: SettingsRow {
-                    required property var modelData
-                    iconName: modelData.icon
-                    iconBox: true
-                    title: modelData.title
-                    subtitle: modelData.subtitle
-                }
-            }
-        }
+        ]
     }
 }

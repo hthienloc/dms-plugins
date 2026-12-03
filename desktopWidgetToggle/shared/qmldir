@@ -2,3 +2,4 @@ module dms.common
 CopyBox 1.0 CopyBox.qml
 DankIconPickerPlus 1.0 DankIconPickerPlus.qml
 ElevationShadow 1.0 ElevationShadow.qml
+UsageGuideSection 1.0 UsageGuideSection.qml

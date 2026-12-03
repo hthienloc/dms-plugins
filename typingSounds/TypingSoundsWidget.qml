@@ -10,6 +10,7 @@ import qs.Modules.ControlCenter.Widgets
 import qs.Modules.Plugins
 import qs.Modules.Settings.Widgets
 import "./shared"
+import "SoundpackUtils.js" as SoundpackUtils
 
 PluginComponent {
     id: root
@@ -19,14 +20,7 @@ PluginComponent {
 
     readonly property var daemon: PluginService.pluginInstances["typingSounds"]
 
-    readonly property string pluginDir: {
-        if (root.pluginService && typeof root.pluginService.getPluginPath === "function") {
-            const p = root.pluginService.getPluginPath(root.pluginId);
-            if (p)
-                return p;
-        }
-        return Paths.strip(Paths.config) + "/plugins/" + root.pluginId;
-    }
+    readonly property string pluginDir: SoundpackUtils.resolvePluginDir(root.pluginService, root.pluginId, Paths)
 
     property var packOptions: []
     property var deviceOptions: []
@@ -59,50 +53,21 @@ PluginComponent {
     }
 
     function scanSoundpacks() {
-        const script = `
-import os, json, sys
-res = []
-for p in sys.argv[1:]:
-    if not os.path.exists(p): continue
-    for d in os.listdir(p):
-        dp = os.path.join(p, d)
-        cfg = os.path.join(dp, 'config.json')
-        if os.path.exists(cfg):
-            try:
-                with open(cfg) as f:
-                    name = json.load(f).get('name', d)
-                    res.append((name, dp))
-            except:
-                res.append((d, dp))
-print(json.dumps(res))
-`;
-        const localPath = root.pluginDir + "/soundpacks";
-        const userPath = Paths.expandTilde("~/.config/dms-typing-sounds/soundpacks");
-        Proc.runCommand("typingSounds.scanPacks", ["python3", "-c", script, userPath, localPath], (stdout, exitCode) => {
-            if (exitCode !== 0) return;
-            try {
-                const data = JSON.parse(stdout.trim());
-                var options = [];
-                for (var i = 0; i < data.length; i++) {
-                    options.push({ label: data[i][0], value: data[i][1] });
-                    if (root.daemon)
-                        root.daemon.preSlicePack(data[i][1]);
-                }
-                root.packOptions = options;
-                root._packInit = true;
-            } catch(e) {}
-        });
+        SoundpackUtils.scanSoundpacks(Proc, Paths, root.pluginDir, "typingSounds.scanPacks", (res) => {
+            if (root.daemon) {
+                for (let i = 0; i < res.options.length; i++)
+                    root.daemon.preSlicePack(res.options[i].value);
+            }
+            root.packOptions = res.options;
+            root._packInit = true;
+        }, root);
     }
 
     function scanDevices() {
-        InputDeviceScanner.scanKeyboards("typingSounds.scanDevices", (devices) => {
-            var options = [{ label: I18n.trFor("typingSounds", "All Keyboards (Auto)"), value: "all" }];
-            for (var i = 0; i < devices.length; i++) {
-                options.push(devices[i]);
-            }
-            root.deviceOptions = options;
+        InputDeviceScanner.scanKeyboardOptions("typingSounds.scanDevices", I18n.trFor("typingSounds", "All Keyboards (Auto)"), (res) => {
+            root.deviceOptions = res.options;
             root._devInit = true;
-        });
+        }, root);
     }
 
     Component.onCompleted: {
@@ -144,41 +109,11 @@ print(json.dumps(res))
                     spacing: CcMetrics.detailContentGap
 
                     // ── Warning Banner ───────────────────────────────────────
-                    Rectangle {
-                        width: parent.width
-                        height: warningRow.implicitHeight + Theme.spacingM * 2
-                        radius: Theme.cornerRadius
-                        color: Theme.withAlpha(Theme.warning, 0.12)
-                        border.color: Theme.withAlpha(Theme.warning, 0.3)
-                        border.width: 1
-                        visible: !!(root.daemon && (root.daemon.inputToolMissing || root.daemon.notInInputGroup))
-
-                        Row {
-                            id: warningRow
-                            anchors.left: parent.left
-                            anchors.right: parent.right
-                            anchors.verticalCenter: parent.verticalCenter
-                            anchors.margins: Theme.spacingM
-                            spacing: Theme.spacingM
-
-                            DIcon {
-                                name: "warning"
-                                size: Theme.iconSizeSmall
-                                color: Theme.warning
-                                anchors.verticalCenter: parent.verticalCenter
-                            }
-
-                            StyledText {
-                                width: parent.width - Theme.iconSizeSmall - Theme.spacingM
-                                text: root.daemon?.notInInputGroup
-                                    ? I18n.trFor("typingSounds", "User not in 'input' group (run: sudo usermod -aG input $USER)")
-                                    : I18n.trFor("typingSounds", "Missing tool: %1").arg(root.daemon?.requiredTool ?? "libinput")
-                                font.pixelSize: Theme.fontSizeSmall
-                                color: Theme.warning
-                                wrapMode: Text.WordWrap
-                                anchors.verticalCenter: parent.verticalCenter
-                            }
-                        }
+                    InputWarningBanner {
+                        active: !!(root.daemon && (root.daemon.inputToolMissing || root.daemon.notInInputGroup))
+                        text: root.daemon?.notInInputGroup
+                            ? I18n.trFor("typingSounds", "User not in 'input' group (run: sudo usermod -aG input $USER)")
+                            : I18n.trFor("typingSounds", "Missing tool: %1").arg(root.daemon?.requiredTool ?? "libinput")
                     }
 
                     CcGroup {

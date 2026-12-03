@@ -2,3 +2,4 @@ module dms.common
 ActionTile 1.0 ActionTile.qml
 PluginShortcut 1.0 PluginShortcut.qml
 StatusDisplay 1.0 StatusDisplay.qml
+UsageGuideSection 1.0 UsageGuideSection.qml

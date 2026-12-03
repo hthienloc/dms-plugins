@@ -5,6 +5,7 @@ import qs.Common
 import qs.Services
 import qs.Modules.Plugins
 import "./shared"
+import "SoundpackUtils.js" as SoundpackUtils
 
 PluginComponent {
     id: root
@@ -19,14 +20,7 @@ PluginComponent {
     // whether this plugin should be loaded after a restart.
     readonly property bool soundEnabled: root.pluginData.soundEnabled ?? root.pluginData.enabled ?? true
     readonly property bool mouseEnabled: root.pluginData.mouseEnabled ?? false
-    readonly property string pluginDir: {
-        if (root.pluginService && typeof root.pluginService.getPluginPath === "function") {
-            const p = root.pluginService.getPluginPath(root.pluginId);
-            if (p)
-                return p;
-        }
-        return Paths.strip(Paths.config) + "/plugins/" + root.pluginId;
-    }
+    readonly property string pluginDir: SoundpackUtils.resolvePluginDir(root.pluginService, root.pluginId, Paths)
     readonly property string defaultPackPath: root.pluginDir + "/soundpacks/nk-cream"
     readonly property string selectedPackPath: root.pluginData.selectedPackPath || root.defaultPackPath
     readonly property string selectedDevicePath: root.pluginData.selectedDevicePath ?? "all"

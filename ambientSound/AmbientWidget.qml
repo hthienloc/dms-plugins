@@ -7,6 +7,7 @@ import qs.DCommon.Widgets
 import qs.Modules.Plugins
 import qs.Widgets
 import "./shared"
+import "SoundsCatalog.js" as SoundsCatalog
 
 
 PluginComponent {
@@ -54,40 +55,8 @@ PluginComponent {
     }
 
     // Sound definitions
-    readonly property var bundledSounds: [
-        { name: "rain", icon: "water_drop" },
-        { name: "storm", icon: "thunderstorm" },
-        { name: "wind", icon: "air" },
-        { name: "waves", icon: "waves" },
-        { name: "stream", icon: "water" },
-        { name: "birds", icon: "flutter_dash" },
-        { name: "forest", icon: "forest" },
-        { name: "summer-night", icon: "dark_mode" },
-        { name: "fireplace", icon: "local_fire_department" },
-        { name: "coffee-shop", icon: "local_cafe" },
-        { name: "city", icon: "location_city" },
-        { name: "train", icon: "train" },
-        { name: "boat", icon: "sailing" },
-        { name: "guitar", icon: "music_note" },
-        { name: "warm-piano", icon: "piano" },
-        { name: "ambient-music", icon: "library_music" },
-        { name: "lofi-beats", icon: "headphones" },
-        { name: "fan", icon: "mode_fan" },
-        { name: "airplane", icon: "flight" },
-        { name: "laundry-room", icon: "local_laundry_service" },
-        { name: "white-noise", icon: "blur_on" },
-        { name: "pink-noise", icon: "blur_linear" },
-        { name: "brown-noise", icon: "blur_circular" },
-        { name: "green-noise", icon: "lens_blur" }
-    ]
-
-    readonly property var customSounds: (pluginData.customSounds || []).map(sound => ({
-        id: "custom:" + sound.path,
-        name: sound.name,
-        icon: "audiotrack",
-        path: sound.path,
-        custom: true
-    }))
+    readonly property var bundledSounds: SoundsCatalog.BUNDLED_SOUNDS
+    readonly property var customSounds: SoundsCatalog.mapCustomSounds(pluginData.customSounds)
     readonly property var sounds: bundledSounds.concat(customSounds)
     readonly property var visibleSounds: sounds.filter(s => s.custom || (pluginData.hiddenSounds || []).indexOf(s.name) < 0)
 
@@ -1154,7 +1123,7 @@ PluginComponent {
 
                             Repeater {
                                 model: root.visibleSounds
-                                delegate: ActionTile {
+                                delegate: SoundTile {
                                     readonly property string itemId: root.soundId(modelData)
                                     width: Math.floor((soundGrid.width - (root.gridSpacing * 3)) / 4)
                                     height: root.cellHeight

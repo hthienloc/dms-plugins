@@ -4,6 +4,7 @@ import qs.DCommon.Widgets
 import qs.Modules.Plugins
 import qs.Modules.Settings.Widgets
 import "./shared"
+import "SoundpackUtils.js" as SoundpackUtils
 
 PluginSettings {
     id: root
@@ -22,14 +23,7 @@ PluginSettings {
     property string selectedPackPath: defaultSelectedPackPath
     property string selectedDevicePath: defaultSelectedDevicePath
 
-    readonly property string pluginDir: {
-        if (root.pluginService && typeof root.pluginService.getPluginPath === "function") {
-            const p = root.pluginService.getPluginPath(root.pluginId);
-            if (p)
-                return p;
-        }
-        return Paths.strip(Paths.config) + "/plugins/" + root.pluginId;
-    }
+    readonly property string pluginDir: SoundpackUtils.resolvePluginDir(root.pluginService, root.pluginId, Paths)
 
     // Soundpack discovery lists
     property var packLabels: []
@@ -46,9 +40,6 @@ PluginSettings {
         mouseEnabled = loadValue("mouseEnabled", defaultMouseEnabled);
         selectedPackPath = loadValue("selectedPackPath", defaultSelectedPackPath);
         selectedDevicePath = loadValue("selectedDevicePath", defaultSelectedDevicePath);
-        ipcSection.expanded = loadValue("ipcCommandsExpanded", true);
-        usageSection.expanded = loadValue("usageGuideExpanded", true);
-        creditsSection.expanded = loadValue("creditsExpanded", true);
     }
 
     Component.onCompleted: {
@@ -60,56 +51,17 @@ PluginSettings {
     onPluginServiceChanged: loadSettings()
 
     function scanSoundpacks() {
-        const script = `
-import os, json, sys
-res = []
-for p in sys.argv[1:]:
-    if not os.path.exists(p): continue
-    for d in os.listdir(p):
-        dp = os.path.join(p, d)
-        cfg = os.path.join(dp, 'config.json')
-        if os.path.exists(cfg):
-            try:
-                with open(cfg) as f:
-                    name = json.load(f).get('name', d)
-                    res.append((name, dp))
-            except:
-                res.append((d, dp))
-print(json.dumps(res))
-`;
-        const localPath = root.pluginDir + "/soundpacks";
-        const userPath = Paths.expandTilde("~/.config/dms-typing-sounds/soundpacks");
-
-        Proc.runCommand("typingSounds.scanSoundpacks", ["python3", "-c", script, userPath, localPath], (stdout, exitCode) => {
-            if (exitCode !== 0)
-                return;
-            try {
-                const data = JSON.parse(stdout.trim());
-                var labels = [];
-                var values = [];
-                for (var i = 0; i < data.length; i++) {
-                    labels.push(data[i][0]);
-                    values.push(data[i][1]);
-                }
-                root.packLabels = labels;
-                root.packValues = values;
-            } catch (e) {
-                console.warn("[TypingSounds] Failed to parse pack scanner output:", e);
-            }
-        });
+        SoundpackUtils.scanSoundpacks(Proc, Paths, root.pluginDir, "typingSounds.scanSoundpacks", (res) => {
+            root.packLabels = res.labels;
+            root.packValues = res.values;
+        }, root);
     }
 
     function scanDevices() {
-        InputDeviceScanner.scanKeyboards("typingSounds.scanDevices", devices => {
-            const labels = ["All Keyboards (Auto)"];
-            const values = ["all"];
-            for (let i = 0; i < devices.length; i++) {
-                labels.push(devices[i].label);
-                values.push(devices[i].value);
-            }
-            root.deviceLabels = labels;
-            root.deviceValues = values;
-        });
+        InputDeviceScanner.scanKeyboardOptions("typingSounds.scanDevices", "All Keyboards (Auto)", (res) => {
+            root.deviceLabels = res.labels;
+            root.deviceValues = res.values;
+        }, root);
     }
 
     Column {
@@ -226,140 +178,38 @@ print(json.dumps(res))
         }
     }
 
-    Column {
-        id: ipcSection
-        width: parent ? parent.width : 0
-        spacing: 0
-
-        property bool expanded: true
-
-        SettingsSectionLabel {
-            width: parent.width
-            text: I18n.trFor("typingSounds", "IPC Commands")
-            collapsible: true
-            expanded: ipcSection.expanded
-            onToggleRequested: {
-                ipcSection.expanded = !ipcSection.expanded;
-                if (root.pluginService)
-                    root.saveValue("ipcCommandsExpanded", ipcSection.expanded);
-            }
-        }
-
-        SettingsGroup {
-            width: parent.width
-            slotColor: SettingsMetrics.controlColor
-            visible: ipcSection.expanded
-
-            Column {
-                width: parent.width
-                spacing: Theme.spacingS
-
-                Repeater {
-                    model: [
-                        { text: "dms ipc typingSounds toggle", label: I18n.trFor("typingSounds", "Toggle typing sounds") },
-                        { text: "dms ipc typingSounds enable", label: I18n.trFor("typingSounds", "Enable typing sounds") },
-                        { text: "dms ipc typingSounds disable", label: I18n.trFor("typingSounds", "Disable typing sounds") }
-                    ]
-
-                    delegate: CopyBox {
-                        required property var modelData
-                        label: modelData.label
-                        text: modelData.text
-                    }
-                }
-            }
-        }
+    IpcCommandsSection {
+        settingsRoot: root
+        title: I18n.trFor("typingSounds", "IPC Commands")
+        items: [
+            { text: "dms ipc typingSounds toggle", label: I18n.trFor("typingSounds", "Toggle typing sounds") },
+            { text: "dms ipc typingSounds enable", label: I18n.trFor("typingSounds", "Enable typing sounds") },
+            { text: "dms ipc typingSounds disable", label: I18n.trFor("typingSounds", "Disable typing sounds") }
+        ]
     }
 
-    Column {
-        id: usageSection
-        width: parent ? parent.width : 0
-        spacing: 0
-
-        property bool expanded: true
-
-        SettingsSectionLabel {
-            width: parent.width
-            text: I18n.trFor("typingSounds", "How to Use")
-            collapsible: true
-            expanded: usageSection.expanded
-            onToggleRequested: {
-                usageSection.expanded = !usageSection.expanded;
-                if (root.pluginService)
-                    root.saveValue("usageGuideExpanded", usageSection.expanded);
+    UsageGuideSection {
+        settingsRoot: root
+        title: I18n.trFor("typingSounds", "How to Use")
+        items: [
+            {
+                icon: "admin_panel_settings",
+                title: I18n.trFor("typingSounds", "Input Group"),
+                subtitle: I18n.trFor("typingSounds", "Your user must belong to the input group to read keyboard events without root.")
             }
-        }
-
-        SettingsGroup {
-            width: parent.width
-            slotColor: SettingsMetrics.controlColor
-            visible: usageSection.expanded
-
-            Repeater {
-                model: [
-                    {
-                        icon: "admin_panel_settings",
-                        title: I18n.trFor("typingSounds", "Input Group"),
-                        subtitle: I18n.trFor("typingSounds", "Your user must belong to the input group to read keyboard events without root.")
-                    }
-                ]
-
-                delegate: SettingsRow {
-                    required property var modelData
-                    iconName: modelData.icon
-                    iconBox: true
-                    title: modelData.title
-                    subtitle: modelData.subtitle
-                }
-            }
-        }
+        ]
     }
 
-    Column {
-        id: creditsSection
-        width: parent ? parent.width : 0
-        spacing: 0
-
-        property bool expanded: true
-
-        SettingsSectionLabel {
-            width: parent.width
-            text: I18n.trFor("typingSounds", "Credits")
-            collapsible: true
-            expanded: creditsSection.expanded
-            onToggleRequested: {
-                creditsSection.expanded = !creditsSection.expanded;
-                if (root.pluginService)
-                    root.saveValue("creditsExpanded", creditsSection.expanded);
+    CreditsSection {
+        settingsRoot: root
+        title: I18n.trFor("typingSounds", "Credits")
+        items: [
+            {
+                author: "Mechvibes",
+                url: "https://github.com/hainguyents13/mechvibes",
+                role: I18n.trFor("typingSounds", "Bundled mechanical keyboard sound packs."),
+                icon: "keyboard"
             }
-        }
-
-        SettingsGroup {
-            width: parent.width
-            slotColor: SettingsMetrics.controlColor
-            visible: creditsSection.expanded
-
-            Repeater {
-                model: [
-                    {
-                        author: "Mechvibes",
-                        url: "https://github.com/hainguyents13/mechvibes",
-                        role: I18n.trFor("typingSounds", "Bundled mechanical keyboard sound packs."),
-                        icon: "keyboard"
-                    }
-                ]
-
-                delegate: SettingsRow {
-                    required property var modelData
-                    title: modelData.author
-                    subtitle: modelData.role
-                    iconName: modelData.icon
-                    iconBox: true
-                    clickable: true
-                    showChevron: true
-                    onClicked: Qt.openUrlExternally(modelData.url)
-                }
-            }
-        }
+        ]
     }
 }

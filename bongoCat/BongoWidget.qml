@@ -21,18 +21,37 @@ PluginComponent {
 
     pillRightClickAction: () => {
         root.forceSleep = !root.forceSleep;
-        if (root.forceSleep) root.isWaiting = true;
     }
 
 
-    property int catState: 0
-    property bool leftWasLast: false
-    property bool isBlinking: false
-    property bool isWaiting: true
-    property bool forceSleep: false
-    onForceSleepChanged: {
-        if (forceSleep) isWaiting = true;
+    BongoCatController {
+        id: catCtrl
+        selectedDevicePath: root.selectedDevicePath
+        mouseEnabled: root.mouseEnabled
+        waitingTimeout: root.waitingTimeout
+        pawHoldTime: root.pawHoldTime
+        doubleSlam: root.doubleSlam
+        classicIdle: root.classicIdle
+        enableBlinking: root.enableBlinking
+        live: root.surfaceLive
+        catSkin: root.catSkin
+        pixelSkinColor: root.pixelSkinColor
+        catColorMode: root.catColorMode
+        catCustomColor: root.catCustomColor
+        soundEnabled: root.soundEnabled
+        soundOnMouse: root.soundOnMouse
+        soundProfile: root.soundProfile
+        soundVolume: root._soundVol
+        showMetrics: root.showMetrics
+        metricsWindowSec: root.metricsWindowSec
     }
+
+    readonly property alias catState: catCtrl.catState
+    readonly property alias isBlinking: catCtrl.isBlinking
+    readonly property alias isWaiting: catCtrl.isWaiting
+    property alias forceSleep: catCtrl.forceSleep
+    readonly property alias liveWpm: catCtrl.liveWpm
+    readonly property alias cleanPercent: catCtrl.cleanPercent
 
     property var deviceOptions: ["All Keyboards (Auto)"]
     property var deviceMap: ({ "All Keyboards (Auto)": "all" })
@@ -40,26 +59,15 @@ PluginComponent {
 
     // Surface silent input-monitor failures (missing CLI tool / missing
     // input group) instead of leaving the cat motionless without a hint.
-    readonly property bool inputToolMissing: inputListener.inputToolMissing
-    readonly property bool notInInputGroup: inputListener.notInInputGroup
-    readonly property bool inputBroken: inputListener.inputBroken
-    readonly property string requiredTool: inputListener.requiredTool
+    readonly property alias inputToolMissing: catCtrl.inputToolMissing
+    readonly property alias notInInputGroup: catCtrl.notInInputGroup
+    readonly property alias inputBroken: catCtrl.inputBroken
+    readonly property alias requiredTool: catCtrl.requiredTool
     readonly property bool mouseBroken: mouseEnabled && selectedDevicePath !== "all" && mouseToolMissing
-    readonly property bool mouseToolMissing: inputListener.mouseToolMissing
-
-    onMouseEnabledChanged: {
-        clearMouseState();
-    }
+    readonly property alias mouseToolMissing: catCtrl.mouseToolMissing
 
     onSelectedDevicePathChanged: {
         console.log("[BongoCat] Device selection changed to:", selectedDevicePath);
-        resetMetrics();
-    }
-
-    Timer {
-        id: inputRestartTimer
-        interval: 200
-        onTriggered: inputProc.running = true
     }
 
     readonly property string selectedDeviceName: {
@@ -78,110 +86,6 @@ PluginComponent {
     // Keyboard, mouse buttons and scrolling each track their own paw state;
     // resolveCatState() merges them so no input source can clobber another
     // (e.g. releasing a key while a mouse button is still held).
-    property int kbState: 0
-    property int mouseState: 0
-    property int scrollState: 0
-    property bool scrollLeftWasLast: false
-    property bool mouseLeftDown: false
-    property bool mouseRightDown: false
-    property bool mouseOtherDown: false
-
-    function resolveCatState() {
-        const states = [kbState, mouseState, scrollState].filter(s => s !== 0);
-        if (states.length === 0) {
-            catState = 0;
-        } else if (states.indexOf(3) !== -1 || (states.indexOf(1) !== -1 && states.indexOf(2) !== -1)) {
-            catState = 3;
-        } else {
-            catState = states[0];
-        }
-    }
-
-    function updateMousePaws() {
-        isWaiting = false;
-        if ((mouseLeftDown && mouseRightDown) || mouseOtherDown) {
-            mouseState = 3;
-        } else if (mouseLeftDown) {
-            mouseState = 1;
-        } else if (mouseRightDown) {
-            mouseState = 2;
-        } else {
-            mouseState = 0;
-        }
-        resolveCatState();
-        waitingTimer.restart();
-    }
-
-    function clearMouseState() {
-        mouseLeftDown = false;
-        mouseRightDown = false;
-        mouseOtherDown = false;
-        mouseState = 0;
-        scrollState = 0;
-        scrollReleaseTimer.stop();
-        resolveCatState();
-    }
-
-    function onMouseButton(buttonName, pressed) {
-        if (pressed && soundOnMouse)
-            playClick(false);
-        if (buttonName === "BTN_LEFT") {
-            mouseLeftDown = pressed;
-        } else if (buttonName === "BTN_RIGHT") {
-            mouseRightDown = pressed;
-        } else {
-            mouseOtherDown = pressed;
-        }
-        updateMousePaws();
-    }
-
-    function onScrollTick() {
-        isWaiting = false;
-        scrollReleaseTimer.restart();
-        waitingTimer.restart();
-        // Rate-limit the drumming so fast touchpad scrolling doesn't strobe
-        if (scrollThrottle.running)
-            return;
-        scrollThrottle.restart();
-        scrollLeftWasLast = !scrollLeftWasLast;
-        scrollState = scrollLeftWasLast ? 1 : 2;
-        resolveCatState();
-    }
-
-    Timer {
-        id: scrollThrottle
-        interval: 75
-        repeat: false
-    }
-
-    Timer {
-        id: scrollReleaseTimer
-        interval: 150
-        repeat: false
-        onTriggered: {
-            root.scrollState = 0;
-            root.resolveCatState();
-        }
-    }
-
-    function handlePointerLine(data) {
-        if (data.includes("POINTER_BUTTON")) {
-            const match = data.match(/(BTN_[A-Z0-9_]+)/);
-            const name = match ? match[1] : "BTN_OTHER";
-            if (data.includes("pressed")) {
-                root.onMouseButton(name, true);
-            } else if (data.includes("released")) {
-                root.onMouseButton(name, false);
-            }
-        } else if (data.includes("POINTER_SCROLL")) {
-            // Ignore scroll-stop events (zero on both axes)
-            const vert = data.match(/vert\s+(-?\d+(?:\.\d+)?)/);
-            const horiz = data.match(/horiz\s+(-?\d+(?:\.\d+)?)/);
-            if (vert && horiz && parseFloat(vert[1]) === 0 && parseFloat(horiz[1]) === 0)
-                return;
-            root.onScrollTick();
-        }
-    }
     readonly property int waitingTimeout: ((pluginData && pluginData.waitingTimeout !== undefined ? pluginData.waitingTimeout : 5)) * 1000
 
     readonly property int pawHoldTime: (pluginData && pluginData.pawHoldTime !== undefined ? pluginData.pawHoldTime : 0)
@@ -206,15 +110,7 @@ PluginComponent {
         if (typeof c === "object" && c.hex) return String(c.hex);
         return "primary";
     }
-    readonly property color resolvedCatColor: {
-        if (root.classicIdle && root.isWaiting)
-            return Theme.surfaceText;
-        if (catColorMode === "primary")
-            return Theme.primary;
-        if (catColorMode === "custom")
-            return catCustomColor === "primary" ? Theme.primary : Qt.color(catCustomColor);
-        return Theme.surfaceText;
-    }
+    readonly property alias resolvedCatColor: catCtrl.resolvedCatColor
 
     // Label/value mapping for the popout dropdown (DDropdown is label-based).
     // Both directions go through I18n.trFor("bongoCat", ) so they stay consistent per locale.
@@ -237,80 +133,9 @@ PluginComponent {
     readonly property bool showMetrics: (pluginData && pluginData.showMetrics !== undefined ? pluginData.showMetrics : false)
     readonly property bool metricsInBar: (pluginData && pluginData.metricsInBar !== undefined ? pluginData.metricsInBar : false)
     readonly property int metricsWindowSec: (pluginData && pluginData.metricsWindowSec !== undefined ? pluginData.metricsWindowSec : 60)
-    readonly property int metricsWindowMs: metricsWindowSec * 1000
-
-    property int liveWpm: 0
-    property int cleanPercent: 100
-    // Plain timestamp buffers (ms). Read/written only in code, never in bindings.
-    property var _charStamps: []
-    property var _correctionStamps: []
-
-    // Keys that produce no character and must not inflate WPM.
-    readonly property var _nonCharKeys: ({
-        "KEY_LEFTSHIFT": 1, "KEY_RIGHTSHIFT": 1, "KEY_LEFTCTRL": 1, "KEY_RIGHTCTRL": 1,
-        "KEY_LEFTALT": 1, "KEY_RIGHTALT": 1, "KEY_LEFTMETA": 1, "KEY_RIGHTMETA": 1,
-        "KEY_CAPSLOCK": 1, "KEY_NUMLOCK": 1, "KEY_SCROLLLOCK": 1,
-        "KEY_ESC": 1, "KEY_ENTER": 1, "KEY_KPENTER": 1, "KEY_TAB": 1,
-        "KEY_LEFT": 1, "KEY_RIGHT": 1, "KEY_UP": 1, "KEY_DOWN": 1,
-        "KEY_HOME": 1, "KEY_END": 1, "KEY_PAGEUP": 1, "KEY_PAGEDOWN": 1, "KEY_INSERT": 1,
-        "KEY_COMPOSE": 1, "KEY_MENU": 1, "KEY_SYSRQ": 1, "KEY_PAUSE": 1
-    })
-
-    // Returns "char" | "correction" | "ignore".
-    function classifyKey(name) {
-        if (name === "KEY_BACKSPACE" || name === "KEY_DELETE")
-            return "correction";
-        if (_nonCharKeys[name] || /^KEY_F\d+$/.test(name))
-            return "ignore";
-        return "char";
-    }
-
-    // Called on every key press. With --show-keycodes a real KEY_ name is
-    // always present; an empty name means a non-key EV_KEY event (e.g. a mouse
-    // BTN_ on a combo device), which must not count toward typing metrics.
-    function recordKeystroke(keyName) {
-        if (!showMetrics || !keyName)
-            return;
-        const kind = classifyKey(keyName);
-        if (kind === "ignore")
-            return;
-        if (kind === "correction")
-            _correctionStamps.push(Date.now());
-        else
-            _charStamps.push(Date.now());
-    }
-
-    function _pruneAndCompute() {
-        const cutoff = Date.now() - metricsWindowMs;
-        _charStamps = _charStamps.filter(t => t >= cutoff);
-        _correctionStamps = _correctionStamps.filter(t => t >= cutoff);
-        const chars = _charStamps.length;
-        const corrections = _correctionStamps.length;
-        // 5 chars = 1 word; scale the window count up to a per-minute rate.
-        liveWpm = metricsWindowMs > 0 ? Math.round(chars / 5 * 60000 / metricsWindowMs) : 0;
-        cleanPercent = (chars + corrections) > 0
-            ? Math.round(100 * chars / (chars + corrections))
-            : 100;
-    }
 
     function resetMetrics() {
-        _charStamps = [];
-        _correctionStamps = [];
-        liveWpm = 0;
-        cleanPercent = 100;
-    }
-
-    onShowMetricsChanged: resetMetrics()
-    // Widening the window would otherwise show a misleadingly low reading until
-    // the (already-pruned) buffer refills; reset so it starts fresh.
-    onMetricsWindowSecChanged: resetMetrics()
-
-    Timer {
-        id: metricsTicker
-        interval: 1000
-        repeat: true
-        running: root.showMetrics && root.surfaceLive
-        onTriggered: root._pruneAndCompute()
+        catCtrl.resetMetrics();
     }
 
     function saveSetting(key, value) {
@@ -388,134 +213,19 @@ PluginComponent {
 
     readonly property string pixelSkinFolder: pixelSkinColor === "white" ? "pixel" : ("pixel_" + pixelSkinColor)
 
-    readonly property var pixelSpriteMap: [
-        Qt.resolvedUrl("./assets/skins/" + pixelSkinFolder + "/idle@4x.png"),
-        Qt.resolvedUrl("./assets/skins/" + pixelSkinFolder + "/left@4x.png"),
-        Qt.resolvedUrl("./assets/skins/" + pixelSkinFolder + "/right@4x.png"),
-        Qt.resolvedUrl("./assets/skins/" + pixelSkinFolder + "/both@4x.png")
-    ]
-    readonly property string pixelBlinkSprite: Qt.resolvedUrl("./assets/skins/" + pixelSkinFolder + "/blink@4x.png")
-    readonly property string pixelSleepSprite: Qt.resolvedUrl("./assets/skins/" + pixelSkinFolder + "/sleep@4x.png")
+    readonly property alias pixelSpriteMap: catCtrl.pixelSpriteMap
+    readonly property alias pixelBlinkSprite: catCtrl.pixelBlinkSprite
+    readonly property alias pixelSleepSprite: catCtrl.pixelSleepSprite
+    readonly property alias activeSpriteSource: catCtrl.activeSpriteSource
 
-    readonly property string activeSpriteSource: {
-        if (root.forceSleep || root.isWaiting) return pixelSleepSprite;
-        if (root.isBlinking && root.catState === 0) return pixelBlinkSprite;
-        return pixelSpriteMap[root.catState] || pixelSpriteMap[0];
-    }
-
-    function playClick(isBigHit) {
-        if (!soundEnabled || forceSleep)
-            return;
-        BongoSoundService.volume = _soundVol;
-        BongoSoundService.soundProfile = soundProfile;
-        BongoSoundService.play(isBigHit);
-    }
-
-    readonly property var glyphMap: ["bc", "dc", "ba", "da"]
-    readonly property string currentCatGlyph: root.forceSleep ? root.sleepGlyph : (root.isWaiting ? root.sleepGlyph : (root.isBlinking && root.catState === 0 ? root.blinkGlyph : root.glyphMap[root.catState]))
+    readonly property alias glyphMap: catCtrl.glyphMap
+    readonly property alias currentCatGlyph: catCtrl.currentCatGlyph
     readonly property real catGlyphPixelSize: Math.round(root.effectiveIconSize * root.catSize)
     readonly property int iconSize: Theme.iconSizeSmall
     readonly property int padding: Theme.spacingS
     readonly property int spacing: Theme.spacingXS
-    readonly property string blinkGlyph: "gh"
-    readonly property string sleepGlyph: "ef"
-
-    function onKeyPress(isBigHit) {
-        isWaiting = false;
-        playClick(isBigHit);
-        let targetState;
-        if (isBigHit) {
-            targetState = 3;
-        } else {
-            if (kbState !== 0) {
-                targetState = 3;
-            } else {
-                leftWasLast = !leftWasLast;
-                targetState = leftWasLast ? 1 : 2;
-            }
-        }
-        kbState = targetState;
-        resolveCatState();
-        waitingTimer.restart();
-    }
-
-    function onKeyRelease(isBigHit) {
-        let targetState;
-        if (isBigHit) {
-            targetState = 0;
-        } else {
-            if (kbState === 3) {
-                targetState = leftWasLast ? 1 : 2;
-            } else {
-                targetState = 0;
-            }
-        }
-        if (root.pawHoldTime > 0) {
-            pawHoldTimer.interval = root.pawHoldTime;
-            pawHoldTimer.restart();
-        } else {
-            kbState = targetState;
-            resolveCatState();
-        }
-    }
-
-    function onKeyRepeat(isBigHit) {
-        isWaiting = false;
-        let targetState;
-        if (kbState !== 0) {
-            targetState = kbState;
-        } else {
-            if (isBigHit) {
-                targetState = 3;
-            } else {
-                targetState = leftWasLast ? 1 : 2;
-            }
-        }
-        kbState = targetState;
-        resolveCatState();
-        waitingTimer.restart();
-    }
-
-    Timer {
-        id: waitingTimer
-        interval: root.waitingTimeout
-        onTriggered: {
-            // Don't fall asleep while a mouse button is physically held
-            if (root.mouseLeftDown || root.mouseRightDown || root.mouseOtherDown) {
-                restart();
-                return;
-            }
-            isWaiting = true;
-        }
-    }
-
-    Timer {
-        id: pawHoldTimer
-        onTriggered: {
-            if (kbState !== 0) {
-                kbState = 0;
-                resolveCatState();
-            }
-        }
-    }
-
-    Timer {
-        id: blinkIntervalTimer
-        interval: 6000 + Math.random() * 8000
-        repeat: true
-        running: root.enableBlinking && !root.isWaiting && !root.forceSleep && root.surfaceLive
-        onTriggered: {
-            interval = 6000 + Math.random() * 8000;
-            isBlinking = true;
-            blinkDurationTimer.start();
-        }
-    }
-
-    Timer {
-        id: blinkDurationTimer
-        interval: 300
-        onTriggered: isBlinking = false
-    }
+    readonly property alias blinkGlyph: catCtrl.blinkGlyph
+    readonly property alias sleepGlyph: catCtrl.sleepGlyph
 
     function fetchDevices() {
         InputDeviceScanner.scanKeyboards("bongoCat.fetchDevices", (devices) => {
@@ -541,7 +251,7 @@ PluginComponent {
             }
             root.deviceOptions = options;
             root.deviceMap = map;
-        });
+        }, root);
     }
 
     // pluginData may still be empty when Component.onCompleted runs, so also
@@ -568,32 +278,6 @@ PluginComponent {
     function triggerPopoutWithRefresh() {
         fetchDevices();
         root.triggerPopout();
-    }
-
-    InputEventListener {
-        id: inputListener
-        enabled: true
-        selectedDevicePath: root.selectedDevicePath
-        monitorMouse: root.mouseEnabled
-
-        onKeyPressed: (keyName, keyCode) => {
-            const isBigHit = root.doubleSlam && (keyName === "KEY_SPACE" || keyName === "KEY_ENTER" || keyName === "KEY_KPENTER");
-            root.recordKeystroke(keyName);
-            root.onKeyPress(isBigHit);
-        }
-        onKeyReleased: (keyName, keyCode) => {
-            const isBigHit = root.doubleSlam && (keyName === "KEY_SPACE" || keyName === "KEY_ENTER" || keyName === "KEY_KPENTER");
-            root.onKeyRelease(isBigHit);
-        }
-        onKeyRepeated: (keyName, keyCode) => {
-            const isBigHit = root.doubleSlam && (keyName === "KEY_SPACE" || keyName === "KEY_ENTER" || keyName === "KEY_KPENTER");
-            root.onKeyRepeat(isBigHit);
-        }
-        onRawLineReceived: line => {
-            if (root.mouseEnabled && (line.includes("POINTER_BUTTON") || line.includes("POINTER_SCROLL"))) {
-                root.handlePointerLine(line);
-            }
-        }
     }
 
     horizontalBarPill: Component {

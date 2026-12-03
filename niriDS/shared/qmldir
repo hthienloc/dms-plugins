@@ -2,3 +2,4 @@ module dms.common
 CopyBox 1.0 CopyBox.qml
 ShortcutCard 1.0 ShortcutCard.qml
 StatusDot 1.0 StatusDot.qml
+UsageGuideSection 1.0 UsageGuideSection.qml
