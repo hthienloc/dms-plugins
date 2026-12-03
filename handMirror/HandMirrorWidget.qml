@@ -1022,7 +1022,7 @@ PluginComponent {
     // Fullscreen Screen Border Flash Window
     PanelWindow {
         id: screenFlashWindow
-        screen: standaloneWindow.visible ? standaloneWindow.screen : (root.parentScreen || Screen)
+        screen: standaloneWindow.visible ? standaloneWindow.screen : (root.parentScreen || Quickshell.screens[0] || null)
         visible: false
         color: "transparent"
         

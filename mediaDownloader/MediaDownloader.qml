@@ -120,7 +120,7 @@ PluginComponent {
             if (exitCode === 0 && stdout.trim() !== "") {
                 root.ytdlpVersion = stdout.trim().split(" ")[0];
             }
-        });
+        }, undefined, undefined, root);
     }
 
     function detectPkgManager() {
@@ -139,7 +139,7 @@ PluginComponent {
                 echo 'your package manager'; \
             fi"], (stdout) => {
             root.ytdlpPkgCmd = stdout.trim();
-        });
+        }, undefined, undefined, root);
     }
 
     function updateYtdlp() {
@@ -170,7 +170,7 @@ PluginComponent {
                     ToastService.showError(errorMsg);
                 }
             }
-        });
+        }, undefined, undefined, root);
     }
 
     Component.onCompleted: {

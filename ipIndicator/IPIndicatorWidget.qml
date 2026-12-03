@@ -116,7 +116,7 @@ PluginComponent {
     // for commonly used shell pipelines. Keeps the main logic readable
     // and avoids dense sh -c invocations scattered through the code.
     function _runSh(taskId, script, callback) {
-        Proc.runCommand(taskId, ["sh", "-c", script], callback, 50, 3000);
+        Proc.runCommand(taskId, ["sh", "-c", script], callback, 50, 3000, root);
     }
 
     function _findVpnInterface() {
@@ -169,7 +169,7 @@ PluginComponent {
                 latencyMs = match[1] + " ms";
             else
                 latencyError = "N/A";
-        }, 50, 5000);
+        }, 50, 5000, root);
     }
 
     function fetchLocalDetails() {
@@ -268,7 +268,7 @@ PluginComponent {
                 }
             }
             checkComplete();
-        }, 50, 4000);
+        }, 50, 4000, root);
         // Fetch IPv6
         Proc.runCommand("fetch-ip-v6-" + index, ["curl", "-6", "-sL", "--connect-timeout", "3", provider.url], function(output, exitCode) {
             ipv6Done = true;
@@ -283,7 +283,7 @@ PluginComponent {
                 }
             }
             checkComplete();
-        }, 50, 4000);
+        }, 50, 4000, root);
     }
 
     function togglePrivacy() {

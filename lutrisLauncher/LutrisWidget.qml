@@ -164,7 +164,9 @@ PluginComponent {
                     statusMessage = "Error parsing game list"
                 }
             },
-            0
+            0,
+            undefined,
+            root
         )
     }
 
