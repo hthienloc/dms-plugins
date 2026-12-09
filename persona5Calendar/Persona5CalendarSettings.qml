@@ -54,7 +54,6 @@ PluginSettings {
 
             SettingsDropdownRow {
                 text: I18n.trFor("persona5Calendar", "Theme Palette")
-                description: I18n.trFor("persona5Calendar", "Vanilla, Royal, or Dynamic (Royal in Jan–Feb).")
                 options: [
                     I18n.trFor("persona5Calendar", "Dynamic (Vanilla, Royal in Jan/Feb)"),
                     I18n.trFor("persona5Calendar", "Vanilla (Persona 5)"),
@@ -76,7 +75,6 @@ PluginSettings {
 
             SettingsSliderRow {
                 text: I18n.trFor("persona5Calendar", "Widget Opacity")
-                description: I18n.trFor("persona5Calendar", "Adjust transparency of the calendar HUD.")
                 minimum: 20
                 maximum: 100
                 step: 5
@@ -110,7 +108,6 @@ PluginSettings {
 
             SettingsDropdownRow {
                 text: I18n.trFor("persona5Calendar", "Time of Day Logic")
-                description: I18n.trFor("persona5Calendar", "Use Persona 5 game schedule or local solar time.")
                 options: [
                     I18n.trFor("persona5Calendar", "Persona 5 Game Schedule"),
                     I18n.trFor("persona5Calendar", "Solar Schedule (Sun Times)")
@@ -131,7 +128,6 @@ PluginSettings {
 
             SettingsToggleRow {
                 text: I18n.trFor("persona5Calendar", "Display Weather Icon")
-                description: I18n.trFor("persona5Calendar", "Show current weather condition integrated with DMS WeatherService.")
                 checked: root.showWeather
                 modified: root.showWeather !== root.defaultShowWeather
                 resetByKeys: false
@@ -147,7 +143,6 @@ PluginSettings {
 
             SettingsToggleRow {
                 text: I18n.trFor("persona5Calendar", "Animate Weather")
-                description: I18n.trFor("persona5Calendar", "Cycle weather icon frames for game-authentic animation.")
                 checked: root.animateWeather
                 enabled: root.showWeather
                 modified: root.animateWeather !== root.defaultAnimateWeather
@@ -163,8 +158,7 @@ PluginSettings {
             }
 
             SettingsSliderRow {
-                text: I18n.trFor("persona5Calendar", "Animation Speed")
-                description: I18n.trFor("persona5Calendar", "Interval between weather animation frames (lower is faster).")
+                text: I18n.trFor("persona5Calendar", "Frame Interval")
                 minimum: 150
                 maximum: 800
                 step: 10
@@ -199,7 +193,6 @@ PluginSettings {
 
             SettingsDropdownRow {
                 text: I18n.trFor("persona5Calendar", "Click Action")
-                description: I18n.trFor("persona5Calendar", "Action triggered when clicking anywhere on the calendar.")
                 options: [
                     I18n.trFor("persona5Calendar", "Force Refresh Weather"),
                     I18n.trFor("persona5Calendar", "Show Date & Weather Toast"),
