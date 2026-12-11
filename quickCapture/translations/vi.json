@@ -17,6 +17,9 @@
   "Action on %1": {
     "Action on %1": "Hành động khi %1"
   },
+  "Active": {
+    "Active": ""
+  },
   "Adaptive": {
     "Adaptive": "Thích ứng"
   },
@@ -68,6 +71,9 @@
   "Auto Balance": {
     "Auto Balance": "Tự cân bằng"
   },
+  "Auto prefers GPU and falls back to %1 (no pause support).": {
+    "Auto prefers GPU and falls back to %1 (no pause support).": ""
+  },
   "Auto-apply background defaults": {
     "Auto-apply background defaults": "Tự áp dụng nền mặc định"
   },
@@ -88,6 +94,9 @@
   },
   "Automatically stack windows to avoid overlap": {
     "Automatically stack windows to avoid overlap": "Tự xếp chồng các cửa sổ để tránh chồng lấn"
+  },
+  "Back": {
+    "Back": ""
   },
   "Back to Annotation": {
     "Back to Annotation": "Quay lại chú thích"
@@ -145,6 +154,9 @@
   },
   "Bottom Right": {
     "Bottom Right": "Dưới cùng bên phải"
+  },
+  "Browse": {
+    "Browse": ""
   },
   "Callout": {
     "Callout": "Chú thích nổi"
@@ -212,6 +224,9 @@
   "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": {
     "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": "Đóng Trung tâm điều khiển trước khi chụp nếu thao tác được kích hoạt từ bảng Trung tâm điều khiển. Phím tắt và chụp qua IPC không bị ảnh hưởng."
   },
+  "Close Control Center before panel-triggered captures.": {
+    "Close Control Center before panel-triggered captures.": ""
+  },
   "Color": {
     "Color": "Màu sắc"
   },
@@ -223,6 +238,9 @@
   },
   "Color Picker": {
     "Color Picker": "Bộ chọn màu"
+  },
+  "Compact Bottom Toolbar": {
+    "Compact Bottom Toolbar": ""
   },
   "Configure up to %1 quick-access tool presets. Right-click during capture to open the radial menu.": {
     "Configure up to %1 quick-access tool presets. Right-click during capture to open the radial menu.": "Cấu hình tối đa %1 thiết lập công cụ truy cập nhanh. Nhấp chuột phải khi đang chụp để mở menu tròn."
@@ -311,6 +329,9 @@
   "Dim Intensity": {
     "Dim Intensity": "Mức độ làm tối"
   },
+  "Dim Pill When Unhovered": {
+    "Dim Pill When Unhovered": ""
+  },
   "Discard & Close": {
     "Discard & Close": "Bỏ và đóng"
   },
@@ -331,6 +352,9 @@
   },
   "Draw an outer ring using the stamp number color": {
     "Draw an outer ring using the stamp number color": "Vẽ vòng viền ngoài bằng màu của số trên dấu đánh số"
+  },
+  "Drop an image onto the bar icon to annotate it.": {
+    "Drop an image onto the bar icon to annotate it.": ""
   },
   "Drop image onto bar icon to annotate it": {
     "Drop image onto bar icon to annotate it": "Thả ảnh lên biểu tượng trên thanh để chú thích"
@@ -362,6 +386,9 @@
   "Eraser": {
     "Eraser": "Cục tẩy"
   },
+  "Fade the floating pill when not hovered.": {
+    "Fade the floating pill when not hovered.": ""
+  },
   "Failed to convert recording to GIF.": {
     "Failed to convert recording to GIF.": "Không thể chuyển bản ghi sang GIF."
   },
@@ -382,6 +409,9 @@
   },
   "Failed to save screenshot": {
     "Failed to save screenshot": "Không thể lưu ảnh chụp màn hình"
+  },
+  "Fallback if no DankBar": {
+    "Fallback if no DankBar": ""
   },
   "File": {
     "File": "Tệp"
@@ -443,6 +473,9 @@
   "From Clipboard": {
     "From Clipboard": "Từ clipboard"
   },
+  "Full": {
+    "Full": ""
+  },
   "Fullscreen": {
     "Fullscreen": "Toàn màn hình"
   },
@@ -454,6 +487,9 @@
   },
   "GPU encoder failed. Retrying with %1...": {
     "GPU encoder failed. Retrying with %1...": "Bộ mã hóa GPU thất bại. Đang thử lại với %1..."
+  },
+  "General": {
+    "General": ""
   },
   "General Shortcuts": {
     "General Shortcuts": "Phím tắt chung"
@@ -469,6 +505,9 @@
   },
   "Help": {
     "Help": "Trợ giúp"
+  },
+  "Hidden": {
+    "Hidden": ""
   },
   "Hide Annotations": {
     "Hide Annotations": "Ẩn chú thích"
@@ -497,8 +536,14 @@
   "Hover Trigger Delay": {
     "Hover Trigger Delay": "Độ trễ kích hoạt khi rê chuột"
   },
+  "How to Use": {
+    "How to Use": ""
+  },
   "IPC Commands": {
     "IPC Commands": "Lệnh IPC"
+  },
+  "Icon only": {
+    "Icon only": ""
   },
   "Image": {
     "Image": "Hình ảnh"
@@ -575,6 +620,12 @@
   "Left Click": {
     "Left Click": "Nhấp chuột trái"
   },
+  "Left Click Action": {
+    "Left Click Action": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
   "Light": {
     "Light": "Nhẹ / Sáng"
   },
@@ -605,6 +656,9 @@
   "Merging audio tracks...": {
     "Merging audio tracks...": "Đang gộp các track âm thanh..."
   },
+  "Mic": {
+    "Mic": ""
+  },
   "Microphone": {
     "Microphone": "Micro"
   },
@@ -616,6 +670,9 @@
   },
   "Middle Click Action": {
     "Middle Click Action": "Hành động khi nhấp chuột giữa"
+  },
+  "Middle-click": {
+    "Middle-click": ""
   },
   "Minimize Delay": {
     "Minimize Delay": "Độ trễ thu nhỏ"
@@ -713,6 +770,9 @@
   "Open folder": {
     "Open folder": "Mở thư mục"
   },
+  "Open the Quick Capture menu popout.": {
+    "Open the Quick Capture menu popout.": ""
+  },
   "Outline Variant": {
     "Outline Variant": "Biến thể viền"
   },
@@ -763,6 +823,9 @@
   },
   "Pixelate Intensity": {
     "Pixelate Intensity": "Mức độ pixel hóa"
+  },
+  "Popout Menu": {
+    "Popout Menu": ""
   },
   "Popup": {
     "Popup": "Popup"
@@ -833,6 +896,9 @@
   "Recent History": {
     "Recent History": "Lịch sử gần đây"
   },
+  "Record": {
+    "Record": ""
+  },
   "Record Fullscreen": {
     "Record Fullscreen": "Quay toàn màn hình"
   },
@@ -856,6 +922,9 @@
   },
   "Recording Folder": {
     "Recording Folder": "Thư mục lưu bản ghi"
+  },
+  "Recording Interface": {
+    "Recording Interface": ""
   },
   "Recording Paused": {
     "Recording Paused": "Đã tạm dừng ghi hình"
@@ -907,6 +976,9 @@
   },
   "Right Click Action": {
     "Right Click Action": "Hành động khi nhấp chuột phải"
+  },
+  "Right-click": {
+    "Right-click": ""
   },
   "Rotate Left": {
     "Rotate Left": "Xoay trái"
@@ -982,6 +1054,9 @@
   },
   "Screenshot saved to %1": {
     "Screenshot saved to %1": "Đã lưu ảnh chụp màn hình tại %1"
+  },
+  "Scroll": {
+    "Scroll": ""
   },
   "Scroll Interval": {
     "Scroll Interval": "Khoảng cách cuộn"
@@ -1063,6 +1138,12 @@
   },
   "Show only the image on a transparent background": {
     "Show only the image on a transparent background": "Chỉ hiện ảnh trên nền trong suốt"
+  },
+  "Shrink editor to match the captured region.": {
+    "Shrink editor to match the captured region.": ""
+  },
+  "Size": {
+    "Size": ""
   },
   "Skip confirmation": {
     "Skip confirmation": "Bỏ qua xác nhận"
@@ -1154,6 +1235,9 @@
   "Toggle Annotations": {
     "Toggle Annotations": "Bật/tắt chú thích"
   },
+  "Toggle Menu (IPC)": {
+    "Toggle Menu (IPC)": ""
+  },
   "Toggle Start / Stop": {
     "Toggle Start / Stop": "Bắt đầu / Dừng"
   },
@@ -1202,6 +1286,12 @@
   "Trigger on Hover": {
     "Trigger on Hover": "Kích hoạt khi rê chuột"
   },
+  "Trigger the configured middle-click capture action.": {
+    "Trigger the configured middle-click capture action.": ""
+  },
+  "Trigger the configured right-click capture action.": {
+    "Trigger the configured right-click capture action.": ""
+  },
   "Type note...": {
     "Type note...": "Nhập ghi chú..."
   },
@@ -1246,6 +1336,9 @@
   },
   "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": {
     "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": "Khi bật, trình chỉnh sửa sẽ thu nhỏ vừa với vùng đã chụp thay vì chiếm %1% màn hình."
+  },
+  "Where recording status and controls appear. Auto prefers DankBar.": {
+    "Where recording status and controls appear. Auto prefers DankBar.": ""
   },
   "Window": {
     "Window": "Cửa sổ"

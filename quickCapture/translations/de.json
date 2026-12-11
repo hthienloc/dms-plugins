@@ -17,6 +17,9 @@
   "Action on %1": {
     "Action on %1": "Aktion bei %1"
   },
+  "Active": {
+    "Active": ""
+  },
   "Adaptive": {
     "Adaptive": "Adaptiv"
   },
@@ -68,11 +71,14 @@
   "Auto Balance": {
     "Auto Balance": "Auto-Balance"
   },
+  "Auto prefers GPU and falls back to %1 (no pause support).": {
+    "Auto prefers GPU and falls back to %1 (no pause support).": ""
+  },
   "Auto-apply background defaults": {
     "Auto-apply background defaults": "Hintergrund-Vorgaben automatisch anwenden"
   },
   "Auto-close the loop when ending near the start point.": {
-    "Auto-close the loop when ending near the start point.": "Die Schleife automatisch schließen, wenn sie nahe dem Startpunkt endet."
+    "Auto-close the loop when ending near the start point.": "Die Schleife (Loop) automatisch schließen, wenn diese in der Nähe des Startpunkts endet."
   },
   "Auto-minimize": {
     "Auto-minimize": "Automatisch minimieren"
@@ -88,6 +94,9 @@
   },
   "Automatically stack windows to avoid overlap": {
     "Automatically stack windows to avoid overlap": "Fenster automatisch stapeln, um Überlappungen zu vermeiden"
+  },
+  "Back": {
+    "Back": ""
   },
   "Back to Annotation": {
     "Back to Annotation": "Zurück zur Annotation"
@@ -117,7 +126,7 @@
     "Bar Interactions": "Leisten-Interaktionen"
   },
   "Blink Recording Dot": {
-    "Blink Recording Dot": "Blinkender Aufnahme-Dot"
+    "Blink Recording Dot": "Aufnahme-Dot blinken"
   },
   "Blur Background Image": {
     "Blur Background Image": "Hintergrundbild verwischen"
@@ -145,6 +154,9 @@
   },
   "Bottom Right": {
     "Bottom Right": "Unten rechts"
+  },
+  "Browse": {
+    "Browse": ""
   },
   "Callout": {
     "Callout": "Callout"
@@ -210,7 +222,10 @@
     "Close": "Schließen"
   },
   "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": {
-    "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": "Kontrollzentrum vor Erfassung schließen, wenn diese über das Kontrollzentrum-Panel ausgelöst wird. Shortcuts und IPC-Erfassungen sind nicht betroffen."
+    "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": "Kontrollzentrum vor Erfassung schließen, wenn diese über das Kontrollzentrum-Panel ausgelöst wird. Shortcuts und IPC-Captures sind nicht betroffen."
+  },
+  "Close Control Center before panel-triggered captures.": {
+    "Close Control Center before panel-triggered captures.": ""
   },
   "Color": {
     "Color": "Farbe"
@@ -224,6 +239,9 @@
   "Color Picker": {
     "Color Picker": "Farbwähler"
   },
+  "Compact Bottom Toolbar": {
+    "Compact Bottom Toolbar": ""
+  },
   "Configure up to %1 quick-access tool presets. Right-click during capture to open the radial menu.": {
     "Configure up to %1 quick-access tool presets. Right-click during capture to open the radial menu.": "Konfigurieren Sie bis zu %1 Schnellzugriff-Werkzeug-Presets. Rechtsklick während dem Erfassen, um das Radialmenü zu öffnen."
   },
@@ -234,7 +252,7 @@
     "Container Format": "Container-Format"
   },
   "Controls the preview pixel budget while editing. Lower it if you experience lag. Does not affect the final saved image quality.": {
-    "Controls the preview pixel budget while editing. Lower it if you experience lag. Does not affect the final saved image quality.": "Steuert das Pixelbudget der Vorschau während der Bearbeitung. Verringern Sie es, wenn Verzögerungen auftreten. Hat keinen Einfluss auf die Qualität des endgültig gespeicherten Bildes."
+    "Controls the preview pixel budget while editing. Lower it if you experience lag. Does not affect the final saved image quality.": "Steuert das Pixelbudget der Vorschau während der Bearbeitung. Verringern Sie es, wenn Verzögerungen auftreten. Hat keinen Einfluss auf die Qualität des final gespeicherten Bildes."
   },
   "Converting recording to GIF...": {
     "Converting recording to GIF...": "Aufnahme wird in GIF konvertiert ..."
@@ -276,7 +294,7 @@
     "Credits": "Mitwirkende"
   },
   "Crop / Resize": {
-    "Crop / Resize": "Zuschneiden / Größe ändern"
+    "Crop / Resize": "Zuschneiden / Größenänderung"
   },
   "Custom": {
     "Custom": "Benutzerdef."
@@ -311,6 +329,9 @@
   "Dim Intensity": {
     "Dim Intensity": "Dimm-Intensität"
   },
+  "Dim Pill When Unhovered": {
+    "Dim Pill When Unhovered": ""
+  },
   "Discard & Close": {
     "Discard & Close": "Verwerfen & Schließen"
   },
@@ -331,6 +352,9 @@
   },
   "Draw an outer ring using the stamp number color": {
     "Draw an outer ring using the stamp number color": "Einen äußeren Ring unter Verwendung der Farbe der Stempelnummer zeichnen"
+  },
+  "Drop an image onto the bar icon to annotate it.": {
+    "Drop an image onto the bar icon to annotate it.": ""
   },
   "Drop image onto bar icon to annotate it": {
     "Drop image onto bar icon to annotate it": "Bild auf dem Leisten-Icon ablegen, um es zu annotieren"
@@ -362,6 +386,9 @@
   "Eraser": {
     "Eraser": "Radierer"
   },
+  "Fade the floating pill when not hovered.": {
+    "Fade the floating pill when not hovered.": ""
+  },
   "Failed to convert recording to GIF.": {
     "Failed to convert recording to GIF.": "Aufnahme konnte nicht in GIF konvertiert werden."
   },
@@ -382,6 +409,9 @@
   },
   "Failed to save screenshot": {
     "Failed to save screenshot": "Screenshot konnte nicht gespeichert werden"
+  },
+  "Fallback if no DankBar": {
+    "Fallback if no DankBar": ""
   },
   "File": {
     "File": "Datei"
@@ -443,6 +473,9 @@
   "From Clipboard": {
     "From Clipboard": "Aus Zwischenablage"
   },
+  "Full": {
+    "Full": ""
+  },
   "Fullscreen": {
     "Fullscreen": "Vollbild"
   },
@@ -454,6 +487,9 @@
   },
   "GPU encoder failed. Retrying with %1...": {
     "GPU encoder failed. Retrying with %1...": "GPU-Encoder fehlgeschlagen. Erneuter Versuch mit %1 ..."
+  },
+  "General": {
+    "General": ""
   },
   "General Shortcuts": {
     "General Shortcuts": "Allgemeine Shortcuts"
@@ -469,6 +505,9 @@
   },
   "Help": {
     "Help": "Hilfe"
+  },
+  "Hidden": {
+    "Hidden": ""
   },
   "Hide Annotations": {
     "Hide Annotations": "Annotationen ausblenden"
@@ -497,8 +536,14 @@
   "Hover Trigger Delay": {
     "Hover Trigger Delay": "Verzögerung beim Hover-Trigger"
   },
+  "How to Use": {
+    "How to Use": ""
+  },
   "IPC Commands": {
     "IPC Commands": "IPC-Befehle"
+  },
+  "Icon only": {
+    "Icon only": ""
   },
   "Image": {
     "Image": "Bild"
@@ -575,6 +620,12 @@
   "Left Click": {
     "Left Click": "Linksklick"
   },
+  "Left Click Action": {
+    "Left Click Action": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
   "Light": {
     "Light": "Hell"
   },
@@ -605,6 +656,9 @@
   "Merging audio tracks...": {
     "Merging audio tracks...": "Audiospuren werden zusammengeführt ..."
   },
+  "Mic": {
+    "Mic": ""
+  },
   "Microphone": {
     "Microphone": "Mikrofon"
   },
@@ -616,6 +670,9 @@
   },
   "Middle Click Action": {
     "Middle Click Action": "Mittelklick-Aktion"
+  },
+  "Middle-click": {
+    "Middle-click": ""
   },
   "Minimize Delay": {
     "Minimize Delay": "Verzögerung minimieren"
@@ -666,7 +723,7 @@
     "None": "Keine"
   },
   "Note: Starting tool mode overrides tool thickness and color defaults if the starting tool matches it.": {
-    "Note: Starting tool mode overrides tool thickness and color defaults if the starting tool matches it.": "Hinweis: Der Startwerkzeugmodus setzt die Vorgaben für Werkzeugstärke und -farbe außer Kraft, sofern das Startwerkzeug mit diesen übereinstimmt."
+    "Note: Starting tool mode overrides tool thickness and color defaults if the starting tool matches it.": "Hinweis: Der Startwerkzeugmodus setzt die Vorgaben für Werkzeugdicke und -farbe außer Kraft, sofern das Startwerkzeug mit diesen übereinstimmt."
   },
   "Notification": {
     "Notification": "Benachrichtigung"
@@ -705,13 +762,16 @@
     "Open Captures Folder": "Captures-Ordner öffnen"
   },
   "Open Folder": {
-    "Open Folder": ""
+    "Open Folder": "Ordner öffnen"
   },
   "Open Image": {
     "Open Image": "Bild öffnen"
   },
   "Open folder": {
     "Open folder": "Ordner öffnen"
+  },
+  "Open the Quick Capture menu popout.": {
+    "Open the Quick Capture menu popout.": ""
   },
   "Outline Variant": {
     "Outline Variant": "Umrissvariante"
@@ -763,6 +823,9 @@
   },
   "Pixelate Intensity": {
     "Pixelate Intensity": "Intensität bei Verpixeln"
+  },
+  "Popout Menu": {
+    "Popout Menu": ""
   },
   "Popup": {
     "Popup": "Popup"
@@ -833,6 +896,9 @@
   "Recent History": {
     "Recent History": "Historie zuletzt verwendet"
   },
+  "Record": {
+    "Record": ""
+  },
   "Record Fullscreen": {
     "Record Fullscreen": "Vollbild aufnehmen"
   },
@@ -857,6 +923,9 @@
   "Recording Folder": {
     "Recording Folder": "Aufnahmeordner"
   },
+  "Recording Interface": {
+    "Recording Interface": ""
+  },
   "Recording Paused": {
     "Recording Paused": "Aufnahme pausiert"
   },
@@ -876,7 +945,7 @@
     "Redact": "Redigieren"
   },
   "Redo": {
-    "Redo": "Wiederholen"
+    "Redo": "Wiederherstellen"
   },
   "Refresh": {
     "Refresh": "Aktualisieren"
@@ -907,6 +976,9 @@
   },
   "Right Click Action": {
     "Right Click Action": "Rechtsklick-Aktion"
+  },
+  "Right-click": {
+    "Right-click": ""
   },
   "Rotate Left": {
     "Rotate Left": "Nach links drehen"
@@ -983,11 +1055,14 @@
   "Screenshot saved to %1": {
     "Screenshot saved to %1": "Screenshot gespeichert in %1"
   },
+  "Scroll": {
+    "Scroll": ""
+  },
   "Scroll Interval": {
     "Scroll Interval": "Scroll-Intervall"
   },
   "Scroll capture: select a region, scroll content, then press %1 to finish.": {
-    "Scroll capture: select a region, scroll content, then press %1 to finish.": "Scroll-Erfassung: Eine Region auswählen, Inhalt scrollen, dann %1 zum Fertigstellen drücken."
+    "Scroll capture: select a region, scroll content, then press %1 to finish.": "Scroll-Erfassung: Eine Region auswählen, Content scrollen, dann %1 zum Fertigstellen drücken."
   },
   "Scrolling": {
     "Scrolling": "Scrolling"
@@ -1041,13 +1116,13 @@
     "Show Pill Border": "Pill-Umrandung zeigen"
   },
   "Show Recording Controls": {
-    "Show Recording Controls": ""
+    "Show Recording Controls": "Aufnahmesteuerungen zeigen"
   },
   "Show Recording Dot": {
-    "Show Recording Dot": ""
+    "Show Recording Dot": "Aufnahme-Dot zeigen"
   },
   "Show Recording Timer": {
-    "Show Recording Timer": ""
+    "Show Recording Timer": "Aufnahme-Timer zeigen"
   },
   "Show Region Border": {
     "Show Region Border": "Regionsumrandung zeigen"
@@ -1064,6 +1139,12 @@
   "Show only the image on a transparent background": {
     "Show only the image on a transparent background": "Nur das Bild auf einem transparenten Hintergrund zeigen"
   },
+  "Shrink editor to match the captured region.": {
+    "Shrink editor to match the captured region.": ""
+  },
+  "Size": {
+    "Size": ""
+  },
   "Skip confirmation": {
     "Skip confirmation": "Bestätigung überspringen"
   },
@@ -1071,7 +1152,7 @@
     "Slot %1": "Slot %1"
   },
   "Soften image details so screenshot content stands out": {
-    "Soften image details so screenshot content stands out": "Bilddetails weicher gestalten, damit der Screenshot-Inhalt hervorsticht"
+    "Soften image details so screenshot content stands out": "Bilddetails weicher gestalten, damit der Screenshot-Content hervorsticht"
   },
   "Solid Color": {
     "Solid Color": "Einheitliche Farbe"
@@ -1122,7 +1203,7 @@
     "Surface Container Highest": "Oberflächencontainer Am höchsten"
   },
   "Switch to your custom preset": {
-    "Switch to your custom preset": "Zu Ihrem benutzerdefinierten Preset wechseln"
+    "Switch to your custom preset": "Zu Ihrem benutzerdef. Preset wechseln"
   },
   "System Audio Device": {
     "System Audio Device": "System-Audiogerät"
@@ -1143,7 +1224,7 @@
     "Text Size": "Textgröße"
   },
   "Thickness": {
-    "Thickness": "Stärke"
+    "Thickness": "Dicke"
   },
   "This palette preset is read-only. Select one of the options below to switch to the Custom Palette and edit colors:": {
     "This palette preset is read-only. Select one of the options below to switch to the Custom Palette and edit colors:": "Dieses Paletten-Preset ist schreibgeschützt. Wählen Sie eine der folgenden Optionen, um zur benutzerdefinierten Palette zu wechseln und Farben zu bearbeiten:"
@@ -1153,6 +1234,9 @@
   },
   "Toggle Annotations": {
     "Toggle Annotations": "Annotationen umschalten"
+  },
+  "Toggle Menu (IPC)": {
+    "Toggle Menu (IPC)": ""
   },
   "Toggle Start / Stop": {
     "Toggle Start / Stop": "Start / Stopp umschalten"
@@ -1202,6 +1286,12 @@
   "Trigger on Hover": {
     "Trigger on Hover": "Beim Darüberfahren auslösen"
   },
+  "Trigger the configured middle-click capture action.": {
+    "Trigger the configured middle-click capture action.": ""
+  },
+  "Trigger the configured right-click capture action.": {
+    "Trigger the configured right-click capture action.": ""
+  },
   "Type note...": {
     "Type note...": "Notiz eintippen ..."
   },
@@ -1209,7 +1299,7 @@
     "Underline": "Unterstrichen"
   },
   "Undo": {
-    "Undo": "Rückgängig"
+    "Undo": "Rückgängig machen"
   },
   "Usage Guide": {
     "Usage Guide": "Gebrauchsanleitung"
@@ -1246,6 +1336,9 @@
   },
   "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": {
     "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": "Wenn aktiviert, wird der Editor so verkleinert, dass er mit dem erfassten Bereich übereinstimmt, anstatt %1% des Bildschirms auszufüllen."
+  },
+  "Where recording status and controls appear. Auto prefers DankBar.": {
+    "Where recording status and controls appear. Auto prefers DankBar.": ""
   },
   "Window": {
     "Window": "Fenster"

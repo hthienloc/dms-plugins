@@ -17,6 +17,9 @@
   "Action on %1": {
     "Action on %1": "Дія для %1"
   },
+  "Active": {
+    "Active": ""
+  },
   "Adaptive": {
     "Adaptive": "Адаптивний"
   },
@@ -68,6 +71,9 @@
   "Auto Balance": {
     "Auto Balance": "Автобаланс"
   },
+  "Auto prefers GPU and falls back to %1 (no pause support).": {
+    "Auto prefers GPU and falls back to %1 (no pause support).": ""
+  },
   "Auto-apply background defaults": {
     "Auto-apply background defaults": "Автоматично застосовувати значення фону за замовчуванням"
   },
@@ -88,6 +94,9 @@
   },
   "Automatically stack windows to avoid overlap": {
     "Automatically stack windows to avoid overlap": "Автоматично штабелювати вікна, щоб уникнути перекриття"
+  },
+  "Back": {
+    "Back": ""
   },
   "Back to Annotation": {
     "Back to Annotation": "Назад до анотацій"
@@ -145,6 +154,9 @@
   },
   "Bottom Right": {
     "Bottom Right": "Нижній правий"
+  },
+  "Browse": {
+    "Browse": ""
   },
   "Callout": {
     "Callout": "Виноска"
@@ -212,6 +224,9 @@
   "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": {
     "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": "Закрийте Центр керування перед захопленням, якщо він запущений із панелі Центру керування. Гарячі клавіші та IPC-захоплення не зачіпаються"
   },
+  "Close Control Center before panel-triggered captures.": {
+    "Close Control Center before panel-triggered captures.": ""
+  },
   "Color": {
     "Color": "Колір"
   },
@@ -223,6 +238,9 @@
   },
   "Color Picker": {
     "Color Picker": "Вибір кольору"
+  },
+  "Compact Bottom Toolbar": {
+    "Compact Bottom Toolbar": ""
   },
   "Configure up to %1 quick-access tool presets. Right-click during capture to open the radial menu.": {
     "Configure up to %1 quick-access tool presets. Right-click during capture to open the radial menu.": "Налаштуйте до %1 наборів налаштувань інструментів швидкого доступу. Клацніть правою кнопкою миші під час захоплення, щоб відкрити радіальне меню"
@@ -311,6 +329,9 @@
   "Dim Intensity": {
     "Dim Intensity": "Інтенсивність приглушення"
   },
+  "Dim Pill When Unhovered": {
+    "Dim Pill When Unhovered": ""
+  },
   "Discard & Close": {
     "Discard & Close": "Відкинути та закрити"
   },
@@ -331,6 +352,9 @@
   },
   "Draw an outer ring using the stamp number color": {
     "Draw an outer ring using the stamp number color": "Намалювати зовнішнє кільце, використовуючи колір штампа"
+  },
+  "Drop an image onto the bar icon to annotate it.": {
+    "Drop an image onto the bar icon to annotate it.": ""
   },
   "Drop image onto bar icon to annotate it": {
     "Drop image onto bar icon to annotate it": "Перетягніть зображення на іконку панелі, щоб анотувати його"
@@ -362,6 +386,9 @@
   "Eraser": {
     "Eraser": "Ластик"
   },
+  "Fade the floating pill when not hovered.": {
+    "Fade the floating pill when not hovered.": ""
+  },
   "Failed to convert recording to GIF.": {
     "Failed to convert recording to GIF.": "Не вдалося конвертувати запис у GIF"
   },
@@ -382,6 +409,9 @@
   },
   "Failed to save screenshot": {
     "Failed to save screenshot": "Не вдалося зберегти знімок екрану"
+  },
+  "Fallback if no DankBar": {
+    "Fallback if no DankBar": ""
   },
   "File": {
     "File": "Файл"
@@ -443,6 +473,9 @@
   "From Clipboard": {
     "From Clipboard": "Із буфера обміну"
   },
+  "Full": {
+    "Full": ""
+  },
   "Fullscreen": {
     "Fullscreen": "Повный екран"
   },
@@ -454,6 +487,9 @@
   },
   "GPU encoder failed. Retrying with %1...": {
     "GPU encoder failed. Retrying with %1...": "Помилка GPU-енкодера. Повторна спроба за допомогою %1..."
+  },
+  "General": {
+    "General": ""
   },
   "General Shortcuts": {
     "General Shortcuts": "Загальні гарячі клавіші"
@@ -469,6 +505,9 @@
   },
   "Help": {
     "Help": "Допомога"
+  },
+  "Hidden": {
+    "Hidden": ""
   },
   "Hide Annotations": {
     "Hide Annotations": "Приховати анотації"
@@ -497,8 +536,14 @@
   "Hover Trigger Delay": {
     "Hover Trigger Delay": "Затримка спрацювання при наведенні"
   },
+  "How to Use": {
+    "How to Use": ""
+  },
   "IPC Commands": {
     "IPC Commands": "Команди IPC"
+  },
+  "Icon only": {
+    "Icon only": ""
   },
   "Image": {
     "Image": "Зображення"
@@ -575,6 +620,12 @@
   "Left Click": {
     "Left Click": "Лівий клік"
   },
+  "Left Click Action": {
+    "Left Click Action": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
   "Light": {
     "Light": "Світлий"
   },
@@ -605,6 +656,9 @@
   "Merging audio tracks...": {
     "Merging audio tracks...": "Об'єднання аудіодоріжок..."
   },
+  "Mic": {
+    "Mic": ""
+  },
   "Microphone": {
     "Microphone": "Мікрофон"
   },
@@ -616,6 +670,9 @@
   },
   "Middle Click Action": {
     "Middle Click Action": "Дія середнього кліку"
+  },
+  "Middle-click": {
+    "Middle-click": ""
   },
   "Minimize Delay": {
     "Minimize Delay": "Затримка згортання"
@@ -705,13 +762,16 @@
     "Open Captures Folder": "Відкрити теку знімків екрану"
   },
   "Open Folder": {
-    "Open Folder": ""
+    "Open Folder": "Відкрити теку"
   },
   "Open Image": {
     "Open Image": "Відкрити зображення"
   },
   "Open folder": {
     "Open folder": "Відкрити папку"
+  },
+  "Open the Quick Capture menu popout.": {
+    "Open the Quick Capture menu popout.": ""
   },
   "Outline Variant": {
     "Outline Variant": "Варіант контуру"
@@ -763,6 +823,9 @@
   },
   "Pixelate Intensity": {
     "Pixelate Intensity": "Інтенсивність пікселізації"
+  },
+  "Popout Menu": {
+    "Popout Menu": ""
   },
   "Popup": {
     "Popup": "Спливаюче вікно"
@@ -833,6 +896,9 @@
   "Recent History": {
     "Recent History": "Недавня історія"
   },
+  "Record": {
+    "Record": ""
+  },
   "Record Fullscreen": {
     "Record Fullscreen": "Записати весь екран"
   },
@@ -856,6 +922,9 @@
   },
   "Recording Folder": {
     "Recording Folder": "Тека записів"
+  },
+  "Recording Interface": {
+    "Recording Interface": ""
   },
   "Recording Paused": {
     "Recording Paused": "Запис на паузі"
@@ -907,6 +976,9 @@
   },
   "Right Click Action": {
     "Right Click Action": "Дія правого кліку"
+  },
+  "Right-click": {
+    "Right-click": ""
   },
   "Rotate Left": {
     "Rotate Left": "Повернути вліво"
@@ -983,6 +1055,9 @@
   "Screenshot saved to %1": {
     "Screenshot saved to %1": "Знімок екрану збережено у %1"
   },
+  "Scroll": {
+    "Scroll": ""
+  },
   "Scroll Interval": {
     "Scroll Interval": "Інтервал прокрутки"
   },
@@ -1041,13 +1116,13 @@
     "Show Pill Border": "Показати межу пігулки"
   },
   "Show Recording Controls": {
-    "Show Recording Controls": ""
+    "Show Recording Controls": "Показати елементи керування записом"
   },
   "Show Recording Dot": {
-    "Show Recording Dot": ""
+    "Show Recording Dot": "Показати індикатор запису"
   },
   "Show Recording Timer": {
-    "Show Recording Timer": ""
+    "Show Recording Timer": "Показати таймер запису"
   },
   "Show Region Border": {
     "Show Region Border": "Показати межу області"
@@ -1063,6 +1138,12 @@
   },
   "Show only the image on a transparent background": {
     "Show only the image on a transparent background": "Показати лише зображення на прозорому фоні"
+  },
+  "Shrink editor to match the captured region.": {
+    "Shrink editor to match the captured region.": ""
+  },
+  "Size": {
+    "Size": ""
   },
   "Skip confirmation": {
     "Skip confirmation": "Пропустити підтвердження"
@@ -1154,6 +1235,9 @@
   "Toggle Annotations": {
     "Toggle Annotations": "Перемикати анотації"
   },
+  "Toggle Menu (IPC)": {
+    "Toggle Menu (IPC)": ""
+  },
   "Toggle Start / Stop": {
     "Toggle Start / Stop": "Перемикання Старт / Стоп"
   },
@@ -1202,6 +1286,12 @@
   "Trigger on Hover": {
     "Trigger on Hover": "Спрацювання при наведенні"
   },
+  "Trigger the configured middle-click capture action.": {
+    "Trigger the configured middle-click capture action.": ""
+  },
+  "Trigger the configured right-click capture action.": {
+    "Trigger the configured right-click capture action.": ""
+  },
   "Type note...": {
     "Type note...": "Введіть примітку..."
   },
@@ -1246,6 +1336,9 @@
   },
   "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": {
     "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": "Якщо увімкнено, редактор звужується відповідно до захопленої ділянки замість того, щоб заповнювати %1% екрана"
+  },
+  "Where recording status and controls appear. Auto prefers DankBar.": {
+    "Where recording status and controls appear. Auto prefers DankBar.": ""
   },
   "Window": {
     "Window": "Вікно"
