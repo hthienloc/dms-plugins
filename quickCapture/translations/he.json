@@ -17,6 +17,9 @@
   "Action on %1": {
     "Action on %1": "פעולה בעת %1"
   },
+  "Active": {
+    "Active": ""
+  },
   "Adaptive": {
     "Adaptive": "אדפטיבי"
   },
@@ -68,6 +71,9 @@
   "Auto Balance": {
     "Auto Balance": "איזון אוטומטי"
   },
+  "Auto prefers GPU and falls back to %1 (no pause support).": {
+    "Auto prefers GPU and falls back to %1 (no pause support).": ""
+  },
   "Auto-apply background defaults": {
     "Auto-apply background defaults": "החלת ברירות המחדל של הרקע אוטומטית"
   },
@@ -88,6 +94,9 @@
   },
   "Automatically stack windows to avoid overlap": {
     "Automatically stack windows to avoid overlap": "ערום/ערמי חלונות אוטומטית כדי למנוע חפיפה"
+  },
+  "Back": {
+    "Back": ""
   },
   "Back to Annotation": {
     "Back to Annotation": "חזרה לעריכת הערות"
@@ -145,6 +154,9 @@
   },
   "Bottom Right": {
     "Bottom Right": "ימין למטה"
+  },
+  "Browse": {
+    "Browse": ""
   },
   "Callout": {
     "Callout": "הבלטה"
@@ -212,6 +224,9 @@
   "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": {
     "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": "סגור/י את מרכז הבקרה לפני הלכידה כאשר היא מופעלת מתוך מרכז הבקרה. לכידות באמצעות קיצורים וIPC אינן מושפעות."
   },
+  "Close Control Center before panel-triggered captures.": {
+    "Close Control Center before panel-triggered captures.": ""
+  },
   "Color": {
     "Color": "צבע"
   },
@@ -223,6 +238,9 @@
   },
   "Color Picker": {
     "Color Picker": "בוחר הצבעים"
+  },
+  "Compact Bottom Toolbar": {
+    "Compact Bottom Toolbar": ""
   },
   "Configure up to %1 quick-access tool presets. Right-click during capture to open the radial menu.": {
     "Configure up to %1 quick-access tool presets. Right-click during capture to open the radial menu.": "הגדר/י עד %1 הגדרות כלים מוכנות לגישה מהירה. לחץ/י לחיצה ימנית במהלך הלכידה כדי לפתוח את התפריט המעגלי."
@@ -311,6 +329,9 @@
   "Dim Intensity": {
     "Dim Intensity": "עוצמת עמעום"
   },
+  "Dim Pill When Unhovered": {
+    "Dim Pill When Unhovered": ""
+  },
   "Discard & Close": {
     "Discard & Close": "השלכה וסגירה"
   },
@@ -331,6 +352,9 @@
   },
   "Draw an outer ring using the stamp number color": {
     "Draw an outer ring using the stamp number color": "ציור טבעת חיצונית באמצעות צבע מספר החותמת"
+  },
+  "Drop an image onto the bar icon to annotate it.": {
+    "Drop an image onto the bar icon to annotate it.": ""
   },
   "Drop image onto bar icon to annotate it": {
     "Drop image onto bar icon to annotate it": "גרור/גררי ושחרר/י תמונה על סמל הסרגל כדי לערוך אותה ולהוסיף לה הערות"
@@ -362,6 +386,9 @@
   "Eraser": {
     "Eraser": "מחק"
   },
+  "Fade the floating pill when not hovered.": {
+    "Fade the floating pill when not hovered.": ""
+  },
   "Failed to convert recording to GIF.": {
     "Failed to convert recording to GIF.": "המרה של ההקלטה לGIF נכשלה."
   },
@@ -382,6 +409,9 @@
   },
   "Failed to save screenshot": {
     "Failed to save screenshot": "שמירת צילום המסך נכשלה"
+  },
+  "Fallback if no DankBar": {
+    "Fallback if no DankBar": ""
   },
   "File": {
     "File": "קובץ"
@@ -443,6 +473,9 @@
   "From Clipboard": {
     "From Clipboard": "מלוח ההעתקה"
   },
+  "Full": {
+    "Full": ""
+  },
   "Fullscreen": {
     "Fullscreen": "מסך מלא"
   },
@@ -454,6 +487,9 @@
   },
   "GPU encoder failed. Retrying with %1...": {
     "GPU encoder failed. Retrying with %1...": "מקודד ה-GPU נכשל. מנסה שוב עם %1..."
+  },
+  "General": {
+    "General": ""
   },
   "General Shortcuts": {
     "General Shortcuts": "קיצורים כלליים"
@@ -469,6 +505,9 @@
   },
   "Help": {
     "Help": "עזרה"
+  },
+  "Hidden": {
+    "Hidden": ""
   },
   "Hide Annotations": {
     "Hide Annotations": "הסתרת הערות"
@@ -497,8 +536,14 @@
   "Hover Trigger Delay": {
     "Hover Trigger Delay": "השהיית הפעלה בריחוף"
   },
+  "How to Use": {
+    "How to Use": ""
+  },
   "IPC Commands": {
     "IPC Commands": "פקודות IPC"
+  },
+  "Icon only": {
+    "Icon only": ""
   },
   "Image": {
     "Image": "תמונה"
@@ -575,6 +620,12 @@
   "Left Click": {
     "Left Click": "לחיצה שמאלית"
   },
+  "Left Click Action": {
+    "Left Click Action": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
   "Light": {
     "Light": "בהיר"
   },
@@ -605,6 +656,9 @@
   "Merging audio tracks...": {
     "Merging audio tracks...": "ממזג רצועות שמע..."
   },
+  "Mic": {
+    "Mic": ""
+  },
   "Microphone": {
     "Microphone": "מיקרופון"
   },
@@ -616,6 +670,9 @@
   },
   "Middle Click Action": {
     "Middle Click Action": "פעולת לחיצה אמצעית"
+  },
+  "Middle-click": {
+    "Middle-click": ""
   },
   "Minimize Delay": {
     "Minimize Delay": "השהיית מזעור"
@@ -705,13 +762,16 @@
     "Open Captures Folder": "פתיחת תיקיית הלכידות"
   },
   "Open Folder": {
-    "Open Folder": ""
+    "Open Folder": "פתח/י תיקייה"
   },
   "Open Image": {
     "Open Image": "פתיחת תמונה"
   },
   "Open folder": {
     "Open folder": "פתח/י תיקייה"
+  },
+  "Open the Quick Capture menu popout.": {
+    "Open the Quick Capture menu popout.": ""
   },
   "Outline Variant": {
     "Outline Variant": "גרסת קו מתאר"
@@ -763,6 +823,9 @@
   },
   "Pixelate Intensity": {
     "Pixelate Intensity": "עוצמת פיקסול"
+  },
+  "Popout Menu": {
+    "Popout Menu": ""
   },
   "Popup": {
     "Popup": "חלון קופץ"
@@ -833,6 +896,9 @@
   "Recent History": {
     "Recent History": "היסטוריה אחרונה"
   },
+  "Record": {
+    "Record": ""
+  },
   "Record Fullscreen": {
     "Record Fullscreen": "הקלטת מסך מלא"
   },
@@ -856,6 +922,9 @@
   },
   "Recording Folder": {
     "Recording Folder": "תיקיית הקלטות"
+  },
+  "Recording Interface": {
+    "Recording Interface": ""
   },
   "Recording Paused": {
     "Recording Paused": "ההקלטה מושהית"
@@ -907,6 +976,9 @@
   },
   "Right Click Action": {
     "Right Click Action": "פעולת לחיצה ימנית"
+  },
+  "Right-click": {
+    "Right-click": ""
   },
   "Rotate Left": {
     "Rotate Left": "סיבוב שמאלה"
@@ -983,6 +1055,9 @@
   "Screenshot saved to %1": {
     "Screenshot saved to %1": "צילום המסך נשמר ב%1"
   },
+  "Scroll": {
+    "Scroll": ""
+  },
   "Scroll Interval": {
     "Scroll Interval": "מרווח גלילה"
   },
@@ -1041,13 +1116,13 @@
     "Show Pill Border": "הצגת מסגרת כפתור"
   },
   "Show Recording Controls": {
-    "Show Recording Controls": ""
+    "Show Recording Controls": "הצגת פקדי ההקלטה"
   },
   "Show Recording Dot": {
-    "Show Recording Dot": ""
+    "Show Recording Dot": "הצגת נקודת ההקלטה"
   },
   "Show Recording Timer": {
-    "Show Recording Timer": ""
+    "Show Recording Timer": "הצגת זמן ההקלטה"
   },
   "Show Region Border": {
     "Show Region Border": "הצגת מסגרת אזור"
@@ -1063,6 +1138,12 @@
   },
   "Show only the image on a transparent background": {
     "Show only the image on a transparent background": "הצג/י רק את התמונה על גבי רקע שקוף"
+  },
+  "Shrink editor to match the captured region.": {
+    "Shrink editor to match the captured region.": ""
+  },
+  "Size": {
+    "Size": ""
   },
   "Skip confirmation": {
     "Skip confirmation": "דלג/י על אישור"
@@ -1154,6 +1235,9 @@
   "Toggle Annotations": {
     "Toggle Annotations": "הצגה/הסתרה של הערות"
   },
+  "Toggle Menu (IPC)": {
+    "Toggle Menu (IPC)": ""
+  },
   "Toggle Start / Stop": {
     "Toggle Start / Stop": "החלפת מצב התחלה / עצירה"
   },
@@ -1202,6 +1286,12 @@
   "Trigger on Hover": {
     "Trigger on Hover": "הפעלה בריחוף"
   },
+  "Trigger the configured middle-click capture action.": {
+    "Trigger the configured middle-click capture action.": ""
+  },
+  "Trigger the configured right-click capture action.": {
+    "Trigger the configured right-click capture action.": ""
+  },
   "Type note...": {
     "Type note...": "הקלד/י הערה..."
   },
@@ -1246,6 +1336,9 @@
   },
   "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": {
     "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": "כאשר האפשרות מופעלת, העורך מתכווץ כך שיתאים לאזור שנלכד במקום למלא %1% מהמסך."
+  },
+  "Where recording status and controls appear. Auto prefers DankBar.": {
+    "Where recording status and controls appear. Auto prefers DankBar.": ""
   },
   "Window": {
     "Window": "חלון"

@@ -17,6 +17,9 @@
   "Action on %1": {
     "Action on %1": "الإجراء عند الضغط على %1"
   },
+  "Active": {
+    "Active": ""
+  },
   "Adaptive": {
     "Adaptive": "تكيفي"
   },
@@ -68,6 +71,9 @@
   "Auto Balance": {
     "Auto Balance": "موازنة تلقائية"
   },
+  "Auto prefers GPU and falls back to %1 (no pause support).": {
+    "Auto prefers GPU and falls back to %1 (no pause support).": ""
+  },
   "Auto-apply background defaults": {
     "Auto-apply background defaults": "تطبيق إعدادات الخلفية الافتراضية تلقائياً"
   },
@@ -88,6 +94,9 @@
   },
   "Automatically stack windows to avoid overlap": {
     "Automatically stack windows to avoid overlap": "ترتيب النوافذ تلقائياً لتجنب التداخل"
+  },
+  "Back": {
+    "Back": ""
   },
   "Back to Annotation": {
     "Back to Annotation": "العودة إلى التعليق التوضيحي"
@@ -145,6 +154,9 @@
   },
   "Bottom Right": {
     "Bottom Right": "أسفل اليمين"
+  },
+  "Browse": {
+    "Browse": ""
   },
   "Callout": {
     "Callout": "وسيلة إيضاح"
@@ -212,6 +224,9 @@
   "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": {
     "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": "أغلق مركز التحكم قبل الالتقاط عند تشغيله من لوحة مركز التحكم. الاختصارات وعمليات الالتقاط عبر IPC لا تتأثر."
   },
+  "Close Control Center before panel-triggered captures.": {
+    "Close Control Center before panel-triggered captures.": ""
+  },
   "Color": {
     "Color": "اللون"
   },
@@ -223,6 +238,9 @@
   },
   "Color Picker": {
     "Color Picker": "اداة اختيار الالوان"
+  },
+  "Compact Bottom Toolbar": {
+    "Compact Bottom Toolbar": ""
   },
   "Configure up to %1 quick-access tool presets. Right-click during capture to open the radial menu.": {
     "Configure up to %1 quick-access tool presets. Right-click during capture to open the radial menu.": "قم بتهيئة ما يصل إلى %1 إعدادات مسبقة لأدوات الوصول السريع. انقر بزر الماوس الأيمن أثناء الالتقاط لفتح القائمة الشعاعية."
@@ -311,6 +329,9 @@
   "Dim Intensity": {
     "Dim Intensity": "شدة التعتيم"
   },
+  "Dim Pill When Unhovered": {
+    "Dim Pill When Unhovered": ""
+  },
   "Discard & Close": {
     "Discard & Close": "تجاهل وإغلاق"
   },
@@ -331,6 +352,9 @@
   },
   "Draw an outer ring using the stamp number color": {
     "Draw an outer ring using the stamp number color": "ارسم حلقة خارجية باستخدام لون رقم الطابع"
+  },
+  "Drop an image onto the bar icon to annotate it.": {
+    "Drop an image onto the bar icon to annotate it.": ""
   },
   "Drop image onto bar icon to annotate it": {
     "Drop image onto bar icon to annotate it": "أفلت الصورة على أيقونة الشريط للتعليق عليها"
@@ -362,6 +386,9 @@
   "Eraser": {
     "Eraser": "الممحاة"
   },
+  "Fade the floating pill when not hovered.": {
+    "Fade the floating pill when not hovered.": ""
+  },
   "Failed to convert recording to GIF.": {
     "Failed to convert recording to GIF.": "فشل تحويل التسجيل إلى GIF."
   },
@@ -382,6 +409,9 @@
   },
   "Failed to save screenshot": {
     "Failed to save screenshot": "فشل حفظ لقطة الشاشة"
+  },
+  "Fallback if no DankBar": {
+    "Fallback if no DankBar": ""
   },
   "File": {
     "File": "ملف"
@@ -443,6 +473,9 @@
   "From Clipboard": {
     "From Clipboard": "من الحافظة"
   },
+  "Full": {
+    "Full": ""
+  },
   "Fullscreen": {
     "Fullscreen": "ملء الشاشة"
   },
@@ -454,6 +487,9 @@
   },
   "GPU encoder failed. Retrying with %1...": {
     "GPU encoder failed. Retrying with %1...": "فشل مشفر وحدة معالجة الرسومات. إعادة المحاولة باستخدام %1..."
+  },
+  "General": {
+    "General": ""
   },
   "General Shortcuts": {
     "General Shortcuts": "اختصارات عامة"
@@ -469,6 +505,9 @@
   },
   "Help": {
     "Help": "مساعدة"
+  },
+  "Hidden": {
+    "Hidden": ""
   },
   "Hide Annotations": {
     "Hide Annotations": "إخفاء التعليقات التوضيحية"
@@ -497,8 +536,14 @@
   "Hover Trigger Delay": {
     "Hover Trigger Delay": "تأخير تفعيل التحويم"
   },
+  "How to Use": {
+    "How to Use": ""
+  },
   "IPC Commands": {
     "IPC Commands": "أوامر IPC"
+  },
+  "Icon only": {
+    "Icon only": ""
   },
   "Image": {
     "Image": "صورة"
@@ -575,6 +620,12 @@
   "Left Click": {
     "Left Click": "النقر الأيسر"
   },
+  "Left Click Action": {
+    "Left Click Action": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
   "Light": {
     "Light": "خفيف"
   },
@@ -605,6 +656,9 @@
   "Merging audio tracks...": {
     "Merging audio tracks...": "جاري دمج المسارات الصوتية..."
   },
+  "Mic": {
+    "Mic": ""
+  },
   "Microphone": {
     "Microphone": "الميكروفون"
   },
@@ -616,6 +670,9 @@
   },
   "Middle Click Action": {
     "Middle Click Action": "إجراء النقر بزر الفأرة الأوسط"
+  },
+  "Middle-click": {
+    "Middle-click": ""
   },
   "Minimize Delay": {
     "Minimize Delay": "تقليل التأخير"
@@ -713,6 +770,9 @@
   "Open folder": {
     "Open folder": "فتح المجلد"
   },
+  "Open the Quick Capture menu popout.": {
+    "Open the Quick Capture menu popout.": ""
+  },
   "Outline Variant": {
     "Outline Variant": "تباين المخطط التفصيلي"
   },
@@ -763,6 +823,9 @@
   },
   "Pixelate Intensity": {
     "Pixelate Intensity": "كثافة التنميط"
+  },
+  "Popout Menu": {
+    "Popout Menu": ""
   },
   "Popup": {
     "Popup": "نافذة منبثقة"
@@ -833,6 +896,9 @@
   "Recent History": {
     "Recent History": "السجل الحديث"
   },
+  "Record": {
+    "Record": ""
+  },
   "Record Fullscreen": {
     "Record Fullscreen": "تسجيل الشاشة الكاملة"
   },
@@ -856,6 +922,9 @@
   },
   "Recording Folder": {
     "Recording Folder": "مجلد التسجيل"
+  },
+  "Recording Interface": {
+    "Recording Interface": ""
   },
   "Recording Paused": {
     "Recording Paused": "تم إيقاف التسجيل مؤقتاً"
@@ -907,6 +976,9 @@
   },
   "Right Click Action": {
     "Right Click Action": "إجراء النقر بالزر الأيمن"
+  },
+  "Right-click": {
+    "Right-click": ""
   },
   "Rotate Left": {
     "Rotate Left": "تدوير لليسار"
@@ -982,6 +1054,9 @@
   },
   "Screenshot saved to %1": {
     "Screenshot saved to %1": "تم حفظ لقطة الشاشة في %1"
+  },
+  "Scroll": {
+    "Scroll": ""
   },
   "Scroll Interval": {
     "Scroll Interval": "فاصل التمرير"
@@ -1063,6 +1138,12 @@
   },
   "Show only the image on a transparent background": {
     "Show only the image on a transparent background": "إظهار الصورة فقط على خلفية شفافة"
+  },
+  "Shrink editor to match the captured region.": {
+    "Shrink editor to match the captured region.": ""
+  },
+  "Size": {
+    "Size": ""
   },
   "Skip confirmation": {
     "Skip confirmation": "تخطي التأكيد"
@@ -1154,6 +1235,9 @@
   "Toggle Annotations": {
     "Toggle Annotations": "تبديل التعليقات التوضيحية"
   },
+  "Toggle Menu (IPC)": {
+    "Toggle Menu (IPC)": ""
+  },
   "Toggle Start / Stop": {
     "Toggle Start / Stop": "تبديل البدء / الإيقاف"
   },
@@ -1202,6 +1286,12 @@
   "Trigger on Hover": {
     "Trigger on Hover": "التشغيل عند التحويم"
   },
+  "Trigger the configured middle-click capture action.": {
+    "Trigger the configured middle-click capture action.": ""
+  },
+  "Trigger the configured right-click capture action.": {
+    "Trigger the configured right-click capture action.": ""
+  },
   "Type note...": {
     "Type note...": "اكتب ملاحظة..."
   },
@@ -1246,6 +1336,9 @@
   },
   "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": {
     "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": "عند التفعيل، يتقلص المحرر ليتناسب مع المنطقة الملتقطة بدلاً من ملء %1% من الشاشة."
+  },
+  "Where recording status and controls appear. Auto prefers DankBar.": {
+    "Where recording status and controls appear. Auto prefers DankBar.": ""
   },
   "Window": {
     "Window": "نافذة"

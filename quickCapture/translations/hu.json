@@ -17,6 +17,9 @@
   "Action on %1": {
     "Action on %1": "Művelet ezen: %1"
   },
+  "Active": {
+    "Active": ""
+  },
   "Adaptive": {
     "Adaptive": "Adaptív"
   },
@@ -68,6 +71,9 @@
   "Auto Balance": {
     "Auto Balance": "Automatikus egyensúly"
   },
+  "Auto prefers GPU and falls back to %1 (no pause support).": {
+    "Auto prefers GPU and falls back to %1 (no pause support).": ""
+  },
   "Auto-apply background defaults": {
     "Auto-apply background defaults": "Háttér-alapértelmezések automatikus alkalmazása"
   },
@@ -88,6 +94,9 @@
   },
   "Automatically stack windows to avoid overlap": {
     "Automatically stack windows to avoid overlap": "Ablakok automatikus egymásra helyezése az átfedések elkerülése érdekében"
+  },
+  "Back": {
+    "Back": ""
   },
   "Back to Annotation": {
     "Back to Annotation": "Vissza a jegyzethez"
@@ -145,6 +154,9 @@
   },
   "Bottom Right": {
     "Bottom Right": "Jobb lent"
+  },
+  "Browse": {
+    "Browse": ""
   },
   "Callout": {
     "Callout": "Kiemelés"
@@ -212,6 +224,9 @@
   "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": {
     "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": "Vezérlőközpont bezárása a rögzítés előtt, ha a Vezérlőközpont panelről indítják. A gyorsbillentyűket és az IPC-rögzítéseket nem érinti."
   },
+  "Close Control Center before panel-triggered captures.": {
+    "Close Control Center before panel-triggered captures.": ""
+  },
   "Color": {
     "Color": "Szín"
   },
@@ -223,6 +238,9 @@
   },
   "Color Picker": {
     "Color Picker": "Színválasztó"
+  },
+  "Compact Bottom Toolbar": {
+    "Compact Bottom Toolbar": ""
   },
   "Configure up to %1 quick-access tool presets. Right-click during capture to open the radial menu.": {
     "Configure up to %1 quick-access tool presets. Right-click during capture to open the radial menu.": "Legfeljebb %1 gyorshozzáférésű eszközbeállítás konfigurálható. A rögzítés közben kattints jobb gombbal a körmenü megnyitásához."
@@ -311,6 +329,9 @@
   "Dim Intensity": {
     "Dim Intensity": "Halványítás mértéke"
   },
+  "Dim Pill When Unhovered": {
+    "Dim Pill When Unhovered": ""
+  },
   "Discard & Close": {
     "Discard & Close": "Elvetés és bezárás"
   },
@@ -331,6 +352,9 @@
   },
   "Draw an outer ring using the stamp number color": {
     "Draw an outer ring using the stamp number color": "Külső gyűrű rajzolása a pecsétszám színével"
+  },
+  "Drop an image onto the bar icon to annotate it.": {
+    "Drop an image onto the bar icon to annotate it.": ""
   },
   "Drop image onto bar icon to annotate it": {
     "Drop image onto bar icon to annotate it": "Húzd a képet a tálcaikonra a jegyzetek készítéséhez"
@@ -362,6 +386,9 @@
   "Eraser": {
     "Eraser": "Radír"
   },
+  "Fade the floating pill when not hovered.": {
+    "Fade the floating pill when not hovered.": ""
+  },
   "Failed to convert recording to GIF.": {
     "Failed to convert recording to GIF.": "A felvétel GIF-fé alakítása sikertelen."
   },
@@ -382,6 +409,9 @@
   },
   "Failed to save screenshot": {
     "Failed to save screenshot": "A képernyőkép mentése sikertelen"
+  },
+  "Fallback if no DankBar": {
+    "Fallback if no DankBar": ""
   },
   "File": {
     "File": "Fájl"
@@ -443,6 +473,9 @@
   "From Clipboard": {
     "From Clipboard": "Vágólapról"
   },
+  "Full": {
+    "Full": ""
+  },
   "Fullscreen": {
     "Fullscreen": "Teljes képernyő"
   },
@@ -454,6 +487,9 @@
   },
   "GPU encoder failed. Retrying with %1...": {
     "GPU encoder failed. Retrying with %1...": "A GPU-kódoló meghibásodott. Újrapróbálás ezzel: %1…"
+  },
+  "General": {
+    "General": ""
   },
   "General Shortcuts": {
     "General Shortcuts": "Általános gyorsbillentyűk"
@@ -469,6 +505,9 @@
   },
   "Help": {
     "Help": "Súgó"
+  },
+  "Hidden": {
+    "Hidden": ""
   },
   "Hide Annotations": {
     "Hide Annotations": "Megjegyzések elrejtése"
@@ -497,8 +536,14 @@
   "Hover Trigger Delay": {
     "Hover Trigger Delay": "Rámutatási kioldási késleltetés"
   },
+  "How to Use": {
+    "How to Use": ""
+  },
   "IPC Commands": {
     "IPC Commands": "IPC-parancsok"
+  },
+  "Icon only": {
+    "Icon only": ""
   },
   "Image": {
     "Image": "Kép"
@@ -575,6 +620,12 @@
   "Left Click": {
     "Left Click": "Bal klikk"
   },
+  "Left Click Action": {
+    "Left Click Action": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
   "Light": {
     "Light": "Világos"
   },
@@ -605,6 +656,9 @@
   "Merging audio tracks...": {
     "Merging audio tracks...": "Hangsávok egyesítése…"
   },
+  "Mic": {
+    "Mic": ""
+  },
   "Microphone": {
     "Microphone": "Mikrofon"
   },
@@ -616,6 +670,9 @@
   },
   "Middle Click Action": {
     "Middle Click Action": "Középső kattintás művelete"
+  },
+  "Middle-click": {
+    "Middle-click": ""
   },
   "Minimize Delay": {
     "Minimize Delay": "Késleltetés minimalizálása"
@@ -713,6 +770,9 @@
   "Open folder": {
     "Open folder": "Mappa megnyitása"
   },
+  "Open the Quick Capture menu popout.": {
+    "Open the Quick Capture menu popout.": ""
+  },
   "Outline Variant": {
     "Outline Variant": "Körvonal változata"
   },
@@ -763,6 +823,9 @@
   },
   "Pixelate Intensity": {
     "Pixelate Intensity": "Pixelezés intenzitása"
+  },
+  "Popout Menu": {
+    "Popout Menu": ""
   },
   "Popup": {
     "Popup": "Felugró ablak"
@@ -833,6 +896,9 @@
   "Recent History": {
     "Recent History": "Előzmények"
   },
+  "Record": {
+    "Record": ""
+  },
   "Record Fullscreen": {
     "Record Fullscreen": "Teljes képernyő felvétele"
   },
@@ -856,6 +922,9 @@
   },
   "Recording Folder": {
     "Recording Folder": "Felvételi mappa"
+  },
+  "Recording Interface": {
+    "Recording Interface": ""
   },
   "Recording Paused": {
     "Recording Paused": "Felvétel szüneteltetve"
@@ -907,6 +976,9 @@
   },
   "Right Click Action": {
     "Right Click Action": "Jobbklikk-művelet"
+  },
+  "Right-click": {
+    "Right-click": ""
   },
   "Rotate Left": {
     "Rotate Left": "Forgatás balra"
@@ -982,6 +1054,9 @@
   },
   "Screenshot saved to %1": {
     "Screenshot saved to %1": "Képernyőkép elmentve ide: %1"
+  },
+  "Scroll": {
+    "Scroll": ""
   },
   "Scroll Interval": {
     "Scroll Interval": "Görgetési időköz"
@@ -1063,6 +1138,12 @@
   },
   "Show only the image on a transparent background": {
     "Show only the image on a transparent background": "Csak a kép megjelenítése átlátszó háttérrel"
+  },
+  "Shrink editor to match the captured region.": {
+    "Shrink editor to match the captured region.": ""
+  },
+  "Size": {
+    "Size": ""
   },
   "Skip confirmation": {
     "Skip confirmation": "Megerősítés kihagyása"
@@ -1154,6 +1235,9 @@
   "Toggle Annotations": {
     "Toggle Annotations": "Megjegyzések megjelenítése/elrejtése"
   },
+  "Toggle Menu (IPC)": {
+    "Toggle Menu (IPC)": ""
+  },
   "Toggle Start / Stop": {
     "Toggle Start / Stop": "Indítás / Leállítás váltása"
   },
@@ -1202,6 +1286,12 @@
   "Trigger on Hover": {
     "Trigger on Hover": "Aktiválás rámutatáskor"
   },
+  "Trigger the configured middle-click capture action.": {
+    "Trigger the configured middle-click capture action.": ""
+  },
+  "Trigger the configured right-click capture action.": {
+    "Trigger the configured right-click capture action.": ""
+  },
   "Type note...": {
     "Type note...": "Jegyzet írása…"
   },
@@ -1246,6 +1336,9 @@
   },
   "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": {
     "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": "Ha ez az opció engedélyezve van, a szerkesztő nem a képernyő %1%-át tölti ki, hanem a kijelölt terület méretére zsugorodik."
+  },
+  "Where recording status and controls appear. Auto prefers DankBar.": {
+    "Where recording status and controls appear. Auto prefers DankBar.": ""
   },
   "Window": {
     "Window": "Ablak"
