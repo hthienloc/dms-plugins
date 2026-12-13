@@ -8,4 +8,10 @@ Emote credits OpenMoji as the source of its emoji data:
 https://openmoji.org/
 https://github.com/hfg-gmuend/openmoji
 
+Multilingual emoji search keywords are derived from Unicode CLDR annotations:
+https://github.com/unicode-org/cldr/tree/main/common/annotations
+
+CLDR data is licensed under the Unicode License v3.0 (Unicode-3.0):
+https://www.unicode.org/license.html
+
 The Emoji Picker plugin is distributed under GPL-3.0-or-later.

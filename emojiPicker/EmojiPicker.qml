@@ -11,6 +11,7 @@ import qs.Services
 import qs.DCommon.Widgets
 import "./shared"
 import "emoji-data.js" as EmojiData
+import "emoji-i18n-data.js" as EmojiI18n
 
 PluginComponent {
     id: root
@@ -152,8 +153,17 @@ PluginComponent {
             const byCategory = {};
             const byEmoji = {};
 
+            const localizedKeywords = EmojiI18n.getLocalizedKeywords();
             for (const entry of entries) {
-                entry.searchText = [entry.name, entry.emoji].concat(entry.keywords || []).join(" ").toLowerCase();
+                // Index translated names/tags from Unicode CLDR in every supported
+                // locale so search works regardless of the current UI language.
+                const localized = localizedKeywords[entry.emoji] || {};
+                const localizedWords = Object.keys(localized).reduce(
+                    (words, locale) => words.concat(localized[locale] || []), []);
+                entry.searchText = [entry.name, entry.emoji]
+                    .concat(entry.keywords || [])
+                    .concat(localizedWords)
+                    .join(" ").toLowerCase();
                 if (!byCategory[entry.category])
                     byCategory[entry.category] = [];
                 byCategory[entry.category].push(entry);

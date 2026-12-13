@@ -1,6 +1,7 @@
 # Emoji Picker
 
 A centered emoji picker for searching, copying, and pasting emoji in Dux Shell.
+Search works in English and 20 other languages.
 
 ![screenshot](screenshot.png)
 ## Installation
@@ -21,6 +22,24 @@ Additional commands:
 dms ipc call emojiPicker open
 dms ipc call emojiPicker close
 ```
+
+## Multilingual search
+
+Search is not limited to English. Emoji names and tags from [Unicode CLDR](https://github.com/unicode-org/cldr/tree/main/common/annotations) are indexed for every locale below, and all locales are searched at once — the query language does not need to match the UI language:
+
+`ar` · `bg` · `de` · `es` · `fa` · `fr` · `he` · `hu` · `it` · `ja` · `ko` · `nl` · `pl` · `pt` · `ru` · `sv` · `tr` · `uk` · `vi` · `zh_CN` · `zh_TW`
+
+For example, each of these queries finds 😀:
+
+| Query | Language |
+| :--- | :--- |
+| `笑脸` / `高兴` | Chinese (Simplified) |
+| `笑顔` | Japanese |
+| `cara sonriendo` | Spanish |
+| `visage rieur` | French |
+| `grinsendes gesicht` | German |
+
+Esperanto (`eo`) has no CLDR annotation data, so that locale falls back to the English keywords.
 
 ## Controls
 
