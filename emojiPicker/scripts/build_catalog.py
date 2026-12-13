@@ -2,8 +2,9 @@
 """Generate the bundled QML-friendly emoji catalog and multilingual search index.
 
 The emoji catalog comes from Emote's static/emojis.csv. Multilingual search
-keywords come from Unicode CLDR's common/annotations, using the same locale
-codes as the plugin's UI translations (see translations/).
+keywords come from Unicode CLDR's common/annotations and common/annotationsDerived
+files, using the same locale codes as the plugin's UI translations (see
+translations/).
 """
 
 import csv
@@ -21,8 +22,12 @@ I18N_OUTPUT = ROOT / "emoji-i18n-data.js"
 CACHE_DIR = Path(__file__).resolve().parent / ".cldr-cache"
 
 CLDR_BASE_URL = (
-    "https://raw.githubusercontent.com/unicode-org/cldr/main/common/annotations"
+    "https://raw.githubusercontent.com/unicode-org/cldr/main/common"
 )
+# Derived annotations carry the localized names of flag and other generated
+# sequences (for example "Flagge: Deutschland" for 🇩🇪), which plain
+# annotations do not. Both layers are merged into a single keyword list.
+CLDR_ANNOTATION_DIRS = ("annotations", "annotationsDerived")
 
 # Plugin UI locale -> CLDR annotation locale.
 # "eo" is intentionally omitted: CLDR does not publish Esperanto annotations,
@@ -77,28 +82,47 @@ def emoji_cp(emoji):
     return emoji.replace("\uFE0F", "")
 
 
-def load_annotation_xml(cldr_locale, offline=False):
-    """Return {cp: [lowercased keyword, ...]} for one CLDR locale."""
-    CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    path = CACHE_DIR / f"{cldr_locale}.xml"
-    if not path.exists():
-        if offline:
-            print(f"  skipping uncached CLDR locale: {cldr_locale}")
-            return {}
-        url = f"{CLDR_BASE_URL}/{cldr_locale}.xml"
-        print(f"  downloading CLDR annotations: {cldr_locale}")
-        request = Request(url, headers={"User-Agent": "emojiPicker-catalog-builder/1.0"})
-        with urlopen(request, timeout=60) as response:
-            path.write_bytes(response.read())
+def cached_annotation_files(cldr_locale):
+    """Return the cache paths for one locale, in merge order."""
+    return [CACHE_DIR / f"{directory}-{cldr_locale}.xml" for directory in CLDR_ANNOTATION_DIRS]
 
-    root = ET.parse(path).getroot()
+
+def missing_cached_locales():
+    """CLDR locales that have no complete cache and cannot be built offline."""
+    missing = []
+    for cldr_locale in sorted(set(I18N_LOCALES.values())):
+        if not all(path.exists() for path in cached_annotation_files(cldr_locale)):
+            missing.append(cldr_locale)
+    return missing
+
+
+def load_annotation_xml(cldr_locale, offline=False):
+    """Return {cp: [lowercased keyword, ...]} for one CLDR locale.
+
+    Keywords from annotations and annotationsDerived are merged per code point.
+    """
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
     annotations = {}
-    for element in root.iter("annotation"):
-        cp = element.get("cp")
-        text = element.text or ""
-        words = {part.strip().lower() for part in text.split("|") if part.strip()}
-        if cp and words:
-            annotations.setdefault(cp, set()).update(words)
+
+    for directory, path in zip(CLDR_ANNOTATION_DIRS, cached_annotation_files(cldr_locale)):
+        if not path.exists():
+            if offline:
+                print(f"  skipping uncached CLDR file: {directory}/{cldr_locale}.xml")
+                continue
+            url = f"{CLDR_BASE_URL}/{directory}/{cldr_locale}.xml"
+            print(f"  downloading CLDR annotations: {directory}/{cldr_locale}.xml")
+            request = Request(url, headers={"User-Agent": "emojiPicker-catalog-builder/1.0"})
+            with urlopen(request, timeout=60) as response:
+                path.write_bytes(response.read())
+
+        root = ET.parse(path).getroot()
+        for element in root.iter("annotation"):
+            cp = element.get("cp")
+            text = element.text or ""
+            words = {part.strip().lower() for part in text.split("|") if part.strip()}
+            if cp and words:
+                annotations.setdefault(cp, set()).update(words)
+
     return {cp: sorted(values) for cp, values in annotations.items()}
 
 
@@ -123,16 +147,21 @@ def build_localized_index(emojis, offline=False):
 def main():
     offline = "--offline" in sys.argv
     if offline:
-        missing = [
-            loc
-            for loc in set(I18N_LOCALES.values())
-            if not (CACHE_DIR / f"{loc}.xml").exists()
-        ]
+        missing = missing_cached_locales()
         if missing:
+            # Never overwrite committed data with a partial index built from a
+            # cold cache; fail before either output file is touched.
             print(
-                "Warning: --offline with no cache for: " + ", ".join(sorted(missing)),
+                "error: --offline requires a populated cache for every CLDR locale; "
+                "missing: " + ", ".join(missing),
                 file=sys.stderr,
             )
+            print(
+                "hint: run the generator once with network access to populate "
+                f"{CACHE_DIR}",
+                file=sys.stderr,
+            )
+            return 1
 
     rows = []
     base_to_variants = {}
@@ -180,7 +209,8 @@ def main():
     localized = build_localized_index(emojis, offline)
     i18n = (
         "// Generated by scripts/build_catalog.py from Unicode CLDR annotations.\n"
-        "// CLDR data is licensed under Unicode-3.0. Maps emoji -> UI locale -> keywords.\n"
+        "// CLDR data is licensed under Unicode-3.0; see LICENSE-UNICODE.txt.\n"
+        "// Maps emoji -> UI locale -> keywords.\n"
     )
     i18n += "var localizedKeywords = " + json.dumps(localized, ensure_ascii=False, separators=(",", ":")) + ";\n"
     i18n += "var supportedSearchLocales = " + json.dumps(sorted(I18N_LOCALES), ensure_ascii=False, separators=(",", ":")) + ";\n"
@@ -189,7 +219,8 @@ def main():
     I18N_OUTPUT.write_text(i18n, encoding="utf-8")
     covered = sum(len(bucket) for bucket in localized.values())
     print(f"Generated multilingual index for {len(localized)} emojis ({covered} locale entries)")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

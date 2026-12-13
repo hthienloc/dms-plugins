@@ -25,7 +25,7 @@ dms ipc call emojiPicker close
 
 ## Multilingual search
 
-Search is not limited to English. Emoji names and tags from [Unicode CLDR](https://github.com/unicode-org/cldr/tree/main/common/annotations) are indexed for every locale below, and all locales are searched at once — the query language does not need to match the UI language:
+Search is not limited to English. Emoji names and tags from [Unicode CLDR](https://github.com/unicode-org/cldr/tree/main/common/annotations) (`common/annotations` plus `common/annotationsDerived`, which supplies localized flag names) are indexed for every locale below, and all locales are searched at once — the query language does not need to match the UI language:
 
 `ar` · `bg` · `de` · `es` · `fa` · `fr` · `he` · `hu` · `it` · `ja` · `ko` · `nl` · `pl` · `pt` · `ru` · `sv` · `tr` · `uk` · `vi` · `zh_CN` · `zh_TW`
 
@@ -96,7 +96,7 @@ Set **Default Action** to *Paste at cursor* to make left click and Enter paste, 
 - [Emote](https://github.com/tom-james-watson/emote) for the emoji catalog and inspiration
 - [OpenMoji](https://openmoji.org/) for the emoji metadata credited by Emote
 
-See [ATTRIBUTION.txt](ATTRIBUTION.txt) and [LICENSE-EMOTE.md](LICENSE-EMOTE.md) for attribution and licensing details.
+See [ATTRIBUTION.txt](ATTRIBUTION.txt), [LICENSE-EMOTE.md](LICENSE-EMOTE.md), and [LICENSE-UNICODE.txt](LICENSE-UNICODE.txt) for attribution and licensing details.
 
 ## License
 
