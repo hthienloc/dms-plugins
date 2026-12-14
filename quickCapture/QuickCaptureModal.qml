@@ -2522,7 +2522,7 @@ Item {
     property real userZoomScale: 1.0
     Behavior on userZoomScale {
         NumberAnimation {
-            duration: 90
+            duration: Theme.shorterDuration
             easing.type: Easing.OutCubic
         }
     }
@@ -2532,7 +2532,7 @@ Item {
     Behavior on userPanX {
         enabled: window.lastPanMouse.x === 0 && window.lastPanMouse.y === 0
         NumberAnimation {
-            duration: 90
+            duration: Theme.shorterDuration
             easing.type: Easing.OutCubic
         }
     }
@@ -2541,7 +2541,7 @@ Item {
     Behavior on userPanY {
         enabled: window.lastPanMouse.x === 0 && window.lastPanMouse.y === 0
         NumberAnimation {
-            duration: 90
+            duration: Theme.shorterDuration
             easing.type: Easing.OutCubic
         }
     }
