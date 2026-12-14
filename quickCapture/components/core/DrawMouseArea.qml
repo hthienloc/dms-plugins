@@ -29,6 +29,14 @@ MouseArea {
 
     property real penSmoothX: 0
     property real penSmoothY: 0
+    property bool panStartedInPress: false
+
+    function getBoardFocusPoint(x, y) {
+        if (!window.boardContainerItem)
+            return null;
+        const containerPt = drawMouseArea.mapToItem(window.boardContainerItem, x, y);
+        return Qt.point(containerPt.x - window.boardContainerItem.width / 2, containerPt.y - window.boardContainerItem.height / 2);
+    }
 
     function getAbsolutePoint(mx, my) {
         let rx = mx / window.editScale;
@@ -473,16 +481,21 @@ MouseArea {
         }
 
         const isDraggingStroke = !!window.currentStroke || (window.activeHandle !== "none") || (window.originalPoints && window.originalPoints.length > 0);
-        const canPan = window.currentTool === "select" && !isDraggingStroke && (window.lastPanMouse.x !== 0 || window.lastPanMouse.y !== 0);
+        const hasPanAnchor = window.lastPanMouse.x !== 0 || window.lastPanMouse.y !== 0;
+        const isSpacePanning = window.isPanSpacePressed && hasPanAnchor;
+        const isModPanning = (mouse.modifiers & Qt.ControlModifier) && (mouse.modifiers & Qt.ShiftModifier)
+            && window.currentTool === "select" && !isDraggingStroke && hasPanAnchor;
 
-        if (pressed && (mouse.buttons & Qt.LeftButton) && (mouse.modifiers & Qt.ControlModifier) && (mouse.modifiers & Qt.ShiftModifier) && canPan) {
+        if (pressed && (mouse.buttons & Qt.LeftButton) && (isSpacePanning || isModPanning)) {
             const currentPt = drawMouseArea.mapToItem(window.boardContainerItem, mouse.x, mouse.y);
             const dx = currentPt.x - window.lastPanMouse.x;
             const dy = currentPt.y - window.lastPanMouse.y;
-            window.updatePanOffset(window.userPanX + dx, window.userPanY + dy);
+            window.updatePanOffset(window._targetPanX + dx, window._targetPanY + dy);
             window.lastPanMouse = currentPt;
             return;
         }
+        if (panStartedInPress)
+            return;
 
         const origX = mouse.x / window.editScale;
         const origY = mouse.y / window.editScale;
@@ -519,6 +532,9 @@ MouseArea {
     cursorShape: {
         if (window.lastPanMouse.x !== 0 || window.lastPanMouse.y !== 0) {
             return Qt.ClosedHandCursor;
+        }
+        if (window.isPanSpacePressed) {
+            return Qt.OpenHandCursor;
         }
         if (window.currentTool === "crop") {
             const ch = (window.activeHandle !== "none" && window.activeHandle !== "new") ? window.activeHandle : hoveredHandle;
@@ -568,12 +584,19 @@ MouseArea {
             window.modalFocusScope.forceActiveFocus();
         }
 
+        panStartedInPress = false;
+        if (window.isPanSpacePressed && (mouse.button === Qt.LeftButton)) {
+            panStartedInPress = true;
+            window.lastPanMouse = drawMouseArea.mapToItem(window.boardContainerItem, mouse.x, mouse.y);
+            return;
+        }
         const isPanModifier = (mouse.button === Qt.LeftButton) && (mouse.modifiers & Qt.ControlModifier) && (mouse.modifiers & Qt.ShiftModifier);
         if (isPanModifier && window.currentTool === "select") {
             const absPt = getAbsolutePoint(mouse.x, mouse.y);
             const handle = window.selectedStroke ? window.getSelectedStrokeHandleAt(absPt.x, absPt.y) : "none";
             const hitStrokeIdx = window.findStrokeAt(absPt.x, absPt.y);
             if (handle === "none" && hitStrokeIdx === -1) {
+                panStartedInPress = true;
                 window.lastPanMouse = drawMouseArea.mapToItem(window.boardContainerItem, mouse.x, mouse.y);
                 return;
             }
@@ -862,24 +885,18 @@ MouseArea {
     }
 
     onDoubleClicked: mouse => {
-        if (window.currentTool !== "select")
-            return;
         if (mouse.button !== Qt.LeftButton)
+            return;
+        if (window.isPanSpacePressed) {
+            window.toggleDoubleClickZoom(getBoardFocusPoint(mouse.x, mouse.y));
+            return;
+        }
+        if (window.currentTool !== "select")
             return;
         const absPt = getAbsolutePoint(mouse.x, mouse.y);
         const strokeIdx = window.findStrokeAt(absPt.x, absPt.y);
         if (strokeIdx === -1) {
-            const isInitial = Math.abs(window.userZoomScale - 1.0) <= 0.001 && Math.abs(window.userPanX) <= 0.001 && Math.abs(window.userPanY) <= 0.001;
-            if (isInitial) {
-                let focusPt = null;
-                if (window.boardContainerItem) {
-                    const containerPt = drawMouseArea.mapToItem(window.boardContainerItem, mouse.x, mouse.y);
-                    focusPt = Qt.point(containerPt.x - window.boardContainerItem.width / 2, containerPt.y - window.boardContainerItem.height / 2);
-                }
-                window.zoomToPoint(2.0, focusPt);
-            } else {
-                window.resetUserZoom();
-            }
+            window.toggleDoubleClickZoom(getBoardFocusPoint(mouse.x, mouse.y));
             return;
         }
         const stroke = window.strokes[strokeIdx];
@@ -895,7 +912,8 @@ MouseArea {
             radialMenu.confirmAndClose(true);
             return;
         }
-        if (window.lastPanMouse.x !== 0 || window.lastPanMouse.y !== 0) {
+        if (panStartedInPress || window.lastPanMouse.x !== 0 || window.lastPanMouse.y !== 0) {
+            panStartedInPress = false;
             window.lastPanMouse = Qt.point(0, 0);
             return;
         }
@@ -960,15 +978,18 @@ MouseArea {
         penSmoothY = 0;
     }
 
+    onCanceled: {
+        shiftLockAxis = "none";
+        panStartedInPress = false;
+        window.lastPanMouse = Qt.point(0, 0);
+    }
+
     onWheel: wheel => {
-        if ((wheel.modifiers & Qt.ControlModifier) && (wheel.modifiers & Qt.ShiftModifier)) {
-            const zoomStep = wheel.angleDelta.y > 0 ? 0.1 : -0.1;
-            let focusPt = null;
-            if (window.boardContainerItem) {
-                const containerPt = drawMouseArea.mapToItem(window.boardContainerItem, wheel.x, wheel.y);
-                focusPt = Qt.point(containerPt.x - window.boardContainerItem.width / 2, containerPt.y - window.boardContainerItem.height / 2);
+        if (window.isPanSpacePressed || ((wheel.modifiers & Qt.ControlModifier) && (wheel.modifiers & Qt.ShiftModifier))) {
+            const steps = wheel.angleDelta.y / 120.0;
+            if (steps !== 0) {
+                window.zoomToPoint(window._targetZoomScale * Math.pow(1.15, steps), getBoardFocusPoint(wheel.x, wheel.y));
             }
-            window.adjustUserZoom(zoomStep, focusPt);
             wheel.accepted = true;
             return;
         }
@@ -977,7 +998,7 @@ MouseArea {
             if (wheel.modifiers & Qt.ControlModifier) {
                 const scrollDelta = wheel.angleDelta.y !== 0 ? wheel.angleDelta.y : wheel.angleDelta.x;
                 const panStep = scrollDelta > 0 ? 40 : -40;
-                window.updatePanOffset(window.userPanX, window.userPanY + panStep);
+                window.updatePanOffset(window._targetPanX, window._targetPanY + panStep);
                 wheel.accepted = true;
                 return;
             }
@@ -985,7 +1006,7 @@ MouseArea {
             if (wheel.modifiers & Qt.ShiftModifier) {
                 const scrollDelta = wheel.angleDelta.y !== 0 ? wheel.angleDelta.y : wheel.angleDelta.x;
                 const panStep = scrollDelta > 0 ? 40 : -40;
-                window.updatePanOffset(window.userPanX + panStep, window.userPanY);
+                window.updatePanOffset(window._targetPanX + panStep, window._targetPanY);
                 wheel.accepted = true;
                 return;
             }

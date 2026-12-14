@@ -2518,51 +2518,96 @@ Item {
     }
 
     // Dynamic scale to fit the screenshot (supports standard, high-DPI, and multi-monitor setups)
+    property real _targetZoomScale: 1.0
     property real userZoomScale: 1.0
+    Behavior on userZoomScale {
+        NumberAnimation {
+            duration: 90
+            easing.type: Easing.OutCubic
+        }
+    }
     readonly property real effectiveFitScale: window.fitScale * window.userZoomScale
+    property real _targetPanX: 0.0
     property real userPanX: 0.0
+    Behavior on userPanX {
+        enabled: window.lastPanMouse.x === 0 && window.lastPanMouse.y === 0
+        NumberAnimation {
+            duration: 90
+            easing.type: Easing.OutCubic
+        }
+    }
+    property real _targetPanY: 0.0
     property real userPanY: 0.0
+    Behavior on userPanY {
+        enabled: window.lastPanMouse.x === 0 && window.lastPanMouse.y === 0
+        NumberAnimation {
+            duration: 90
+            easing.type: Easing.OutCubic
+        }
+    }
     property bool isPanSpacePressed: false
     property point lastPanMouse: Qt.point(0, 0)
 
     function zoomToPoint(targetZoom, focusPt) {
-        const oldZoom = window.userZoomScale;
+        const oldZoom = window._targetZoomScale;
         const nextZoom = Helpers.clamp(targetZoom, 1.0, 4.0);
         if (Math.abs(nextZoom - oldZoom) <= 0.001)
             return;
 
-        window.userZoomScale = Math.round(nextZoom * 100) / 100.0;
-        if (window.userZoomScale === 1.0) {
+        const appliedZoom = Math.round(nextZoom * 1000) / 1000.0;
+        window._targetZoomScale = appliedZoom;
+        window.userZoomScale = appliedZoom;
+        if (appliedZoom === 1.0) {
+            window._targetPanX = 0;
+            window._targetPanY = 0;
             window.userPanX = 0;
             window.userPanY = 0;
             return;
         }
 
         if (focusPt && focusPt.x !== undefined && focusPt.y !== undefined) {
-            const ratio = window.userZoomScale / oldZoom;
-            const newPanX = window.userPanX - (ratio - 1.0) * (focusPt.x - window.userPanX);
-            const newPanY = window.userPanY - (ratio - 1.0) * (focusPt.y - window.userPanY);
+            const ratio = appliedZoom / oldZoom;
+            const newPanX = window._targetPanX - (ratio - 1.0) * (focusPt.x - window._targetPanX);
+            const newPanY = window._targetPanY - (ratio - 1.0) * (focusPt.y - window._targetPanY);
             window.updatePanOffset(newPanX, newPanY);
         }
     }
 
     function adjustUserZoom(delta, focusPt) {
-        window.zoomToPoint(window.userZoomScale + delta, focusPt);
+        window.zoomToPoint(window._targetZoomScale + delta, focusPt);
     }
 
     function resetUserZoom() {
+        window._targetZoomScale = 1.0;
+        window._targetPanX = 0;
+        window._targetPanY = 0;
         window.userZoomScale = 1.0;
         window.userPanX = 0;
         window.userPanY = 0;
     }
 
+    function toggleDoubleClickZoom(focusPt) {
+        const isInitial = Math.abs(window._targetZoomScale - 1.0) <= 0.001
+            && Math.abs(window._targetPanX) <= 0.001
+            && Math.abs(window._targetPanY) <= 0.001;
+        if (isInitial) {
+            window.zoomToPoint(2.0, focusPt);
+        } else {
+            window.resetUserZoom();
+        }
+    }
+
     function updatePanOffset(newX, newY) {
         const baseW = window.activeCanvas ? window.activeCanvas.width * window.activeCanvas.scale : 800;
         const baseH = window.activeCanvas ? window.activeCanvas.height * window.activeCanvas.scale : 600;
-        const maxPanX = Math.max(500, (baseW * (window.userZoomScale || 1.0)) / 2);
-        const maxPanY = Math.max(500, (baseH * (window.userZoomScale || 1.0)) / 2);
-        window.userPanX = Helpers.clamp(newX, -maxPanX, maxPanX);
-        window.userPanY = Helpers.clamp(newY, -maxPanY, maxPanY);
+        const maxPanX = Math.max(500, (baseW * (window._targetZoomScale || 1.0)) / 2);
+        const maxPanY = Math.max(500, (baseH * (window._targetZoomScale || 1.0)) / 2);
+        const clampedX = Helpers.clamp(newX, -maxPanX, maxPanX);
+        const clampedY = Helpers.clamp(newY, -maxPanY, maxPanY);
+        window._targetPanX = clampedX;
+        window._targetPanY = clampedY;
+        window.userPanX = clampedX;
+        window.userPanY = clampedY;
     }
 
     property real fitScale: {
@@ -3960,9 +4005,7 @@ Item {
 
         window.showAnnotations = true;
         window.showSizePreview = false;
-        window.userZoomScale = 1.0;
-        window.userPanX = 0;
-        window.userPanY = 0;
+        window.resetUserZoom();
         window.isPanSpacePressed = false;
         window.lastPanMouse = Qt.point(0, 0);
         window.previewX = 0;
@@ -4874,25 +4917,32 @@ Item {
                         anchors.fill: parent
                         z: -1
                         hoverEnabled: true
-                        cursorShape: (window.lastPanMouse.x !== 0 || window.lastPanMouse.y !== 0) ? Qt.ClosedHandCursor : Qt.ArrowCursor
+                        cursorShape: (window.lastPanMouse.x !== 0 || window.lastPanMouse.y !== 0) ? Qt.ClosedHandCursor : (window.isPanSpacePressed ? Qt.OpenHandCursor : Qt.ArrowCursor)
 
                         onPositionChanged: mouse => {
-                            if (window.currentTool === "select" && pressed && (mouse.buttons & Qt.LeftButton) && (mouse.modifiers & Qt.ControlModifier) && (mouse.modifiers & Qt.ShiftModifier)) {
+                            if (pressed && (mouse.buttons & Qt.LeftButton) && (window.isPanSpacePressed || (window.currentTool === "select" && (mouse.modifiers & Qt.ControlModifier) && (mouse.modifiers & Qt.ShiftModifier)))) {
                                 const currentPt = Qt.point(mouse.x, mouse.y);
                                 if (window.lastPanMouse.x === 0 && window.lastPanMouse.y === 0) {
                                     window.lastPanMouse = currentPt;
                                 } else {
                                     const dx = currentPt.x - window.lastPanMouse.x;
                                     const dy = currentPt.y - window.lastPanMouse.y;
-                                    window.updatePanOffset(window.userPanX + dx, window.userPanY + dy);
+                                    window.updatePanOffset(window._targetPanX + dx, window._targetPanY + dy);
                                     window.lastPanMouse = currentPt;
                                 }
                             }
                         }
 
                         onPressed: mouse => {
-                            if (window.currentTool === "select" && (mouse.button === Qt.LeftButton) && (mouse.modifiers & Qt.ControlModifier) && (mouse.modifiers & Qt.ShiftModifier)) {
+                            if ((mouse.button === Qt.LeftButton) && (window.isPanSpacePressed || (window.currentTool === "select" && (mouse.modifiers & Qt.ControlModifier) && (mouse.modifiers & Qt.ShiftModifier)))) {
                                 window.lastPanMouse = Qt.point(mouse.x, mouse.y);
+                            }
+                        }
+
+                        onDoubleClicked: mouse => {
+                            if (mouse.button === Qt.LeftButton && (window.isPanSpacePressed || window.currentTool === "select")) {
+                                const focusPt = Qt.point(mouse.x - boardContainer.width / 2, mouse.y - boardContainer.height / 2);
+                                window.toggleDoubleClickZoom(focusPt);
                             }
                         }
 
@@ -4900,11 +4950,17 @@ Item {
                             window.lastPanMouse = Qt.point(0, 0);
                         }
 
+                        onCanceled: {
+                            window.lastPanMouse = Qt.point(0, 0);
+                        }
+
                         onWheel: wheel => {
-                            if ((wheel.modifiers & Qt.ControlModifier) && (wheel.modifiers & Qt.ShiftModifier)) {
-                                const zoomStep = wheel.angleDelta.y > 0 ? 0.1 : -0.1;
-                                const focusPt = Qt.point(wheel.x - boardContainer.width / 2, wheel.y - boardContainer.height / 2);
-                                window.adjustUserZoom(zoomStep, focusPt);
+                            if (window.isPanSpacePressed || ((wheel.modifiers & Qt.ControlModifier) && (wheel.modifiers & Qt.ShiftModifier))) {
+                                const steps = wheel.angleDelta.y / 120.0;
+                                if (steps !== 0) {
+                                    const focusPt = Qt.point(wheel.x - boardContainer.width / 2, wheel.y - boardContainer.height / 2);
+                                    window.zoomToPoint(window._targetZoomScale * Math.pow(1.15, steps), focusPt);
+                                }
                                 wheel.accepted = true;
                                 return;
                             }
@@ -4913,7 +4969,7 @@ Item {
                                 if (wheel.modifiers & Qt.ControlModifier) {
                                     const scrollDelta = wheel.angleDelta.y !== 0 ? wheel.angleDelta.y : wheel.angleDelta.x;
                                     const panStep = scrollDelta > 0 ? 40 : -40;
-                                    window.updatePanOffset(window.userPanX, window.userPanY + panStep);
+                                    window.updatePanOffset(window._targetPanX, window._targetPanY + panStep);
                                     wheel.accepted = true;
                                     return;
                                 }
@@ -4921,14 +4977,14 @@ Item {
                                 if (wheel.modifiers & Qt.ShiftModifier) {
                                     const scrollDelta = wheel.angleDelta.y !== 0 ? wheel.angleDelta.y : wheel.angleDelta.x;
                                     const panStep = scrollDelta > 0 ? 40 : -40;
-                                    window.updatePanOffset(window.userPanX + panStep, window.userPanY);
+                                    window.updatePanOffset(window._targetPanX + panStep, window._targetPanY);
                                     wheel.accepted = true;
                                     return;
                                 }
 
                                 const normalScrollDelta = wheel.angleDelta.y !== 0 ? wheel.angleDelta.y : wheel.angleDelta.x;
                                 const normalPanStep = normalScrollDelta > 0 ? 40 : -40;
-                                window.updatePanOffset(window.userPanX, window.userPanY + normalPanStep);
+                                window.updatePanOffset(window._targetPanX, window._targetPanY + normalPanStep);
                                 wheel.accepted = true;
                             }
                         }
@@ -5104,16 +5160,15 @@ Item {
 
                     Rectangle {
                         id: canvasBorder
-                        x: drawingCanvas.x - 1
-                        y: drawingCanvas.y - 1
-                        width: drawingCanvas.width + 2
-                        height: drawingCanvas.height + 2
-                        scale: drawingCanvas.scale
-                        transformOrigin: drawingCanvas.transformOrigin
+                        anchors.centerIn: parent
+                        anchors.horizontalCenterOffset: window.userPanX
+                        anchors.verticalCenterOffset: window.userPanY
+                        width: drawingCanvas.width * drawingCanvas.scale + 2
+                        height: drawingCanvas.height * drawingCanvas.scale + 2
                         color: "transparent"
                         border.color: Theme.primary
-                        border.width: 1.5 / drawingCanvas.scale
-                        radius: Theme.cornerRadius / drawingCanvas.scale
+                        border.width: 1.5
+                        radius: Theme.cornerRadius
                         z: 10
                         visible: (config.pluginData["showCanvasBorder"] !== undefined ? config.pluginData["showCanvasBorder"] : true) && (window.effectiveBackgroundMode === "none")
                     }
