@@ -100,7 +100,6 @@ PluginSettings {
 
             SettingsToggleRow {
                 text: I18n.trFor("ipIndicator", "Use Country Flag as Icon")
-                description: I18n.trFor("ipIndicator", "Show the country's flag on the bar pill instead of the default globe icon.")
                 checked: root.useFlagIcon
                 modified: root.useFlagIcon !== root.defaultUseFlagIcon
                 resetByKeys: false
@@ -266,7 +265,6 @@ PluginSettings {
 
             SettingsSliderRow {
                 text: I18n.trFor("ipIndicator", "Refresh Interval")
-                description: I18n.trFor("ipIndicator", "How often to check for IP changes.")
                 minimum: 1
                 maximum: 60
                 step: 1
@@ -286,7 +284,7 @@ PluginSettings {
 
             SettingsToggleRow {
                 text: I18n.trFor("ipIndicator", "IP Change Notifications")
-                description: I18n.trFor("ipIndicator", "Show a desktop notification when your public IP address or ISP changes.")
+                description: I18n.trFor("ipIndicator", "Notify when public IP or ISP changes.")
                 checked: root.notifyOnIPChange
                 modified: root.notifyOnIPChange !== root.defaultNotifyOnIPChange
                 resetByKeys: false
@@ -302,7 +300,6 @@ PluginSettings {
 
             SettingsToggleRow {
                 text: I18n.trFor("ipIndicator", "Default to Privacy Mode")
-                description: I18n.trFor("ipIndicator", "Start the plugin with public IP details hidden by default.")
                 checked: root.privacyDefault
                 modified: root.privacyDefault !== root.defaultPrivacyDefault
                 resetByKeys: false

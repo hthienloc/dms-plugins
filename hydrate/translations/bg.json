@@ -1,10 +1,4 @@
 {
-  "<b>Left-click</b> the pill to open the hydration dashboard.": {
-    "<b>Left-click</b> the pill to open the hydration dashboard.": "<b>Щракнете с левия бутон</b> върху хапчето, за да отворите таблото за управление на хидратацията."
-  },
-  "<b>Right-click</b> the pill to instantly log <b>+1 cup</b>.": {
-    "<b>Right-click</b> the pill to instantly log <b>+1 cup</b>.": "<b>Щракнете с десния бутон</b> върху хапчето, за да регистрирате незабавно <b>+1 чаша</b>."
-  },
   "Behavior": {
     "Behavior": "Поведение"
   },
@@ -14,14 +8,17 @@
   "Display Mode": {
     "Display Mode": "Режим на показване"
   },
+  "Drink Reminders": {
+    "Drink Reminders": ""
+  },
   "Full (Logged / Goal)": {
     "Full (Logged / Goal)": "Пълен (записан/цел)"
   },
   "How often the icon shifts to remind you to drink.": {
     "How often the icon shifts to remind you to drink.": "Колко често иконата се измества, за да ви напомни да пиете."
   },
-  "How progress is shown on the bar.": {
-    "How progress is shown on the bar.": "Как напредъкът се показва на лентата."
+  "How to Use": {
+    "How to Use": ""
   },
   "Hydration Goals": {
     "Hydration Goals": "Цели за хидратация"
@@ -29,8 +26,17 @@
   "Icon Only": {
     "Icon Only": "Само икона"
   },
+  "Instantly log one cup of water from the pill.": {
+    "Instantly log one cup of water from the pill.": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
   "Logged Only": {
     "Logged Only": "Само регистрирани"
+  },
+  "Open the hydration dashboard from the bar pill.": {
+    "Open the hydration dashboard from the bar pill.": ""
   },
   "Percentage": {
     "Percentage": "Процент"
@@ -44,23 +50,14 @@
   "Reset Progress": {
     "Reset Progress": "Нулиране на напредъка"
   },
-  "Right-click the bar icon to quickly log +250ml.": {
-    "Right-click the bar icon to quickly log +250ml.": "Щракнете с десния бутон върху иконата на лентата, за да регистрирате бързо +250 ml."
-  },
-  "Show Hints": {
-    "Show Hints": "Показване на съвети"
-  },
-  "Target water intake per day.": {
-    "Target water intake per day.": "Целеви прием на вода на ден."
+  "Right-click": {
+    "Right-click": ""
   },
   "Text + Bar": {
     "Text + Bar": "Текст + лента"
   },
-  "The icon will <b>pulse or shift shape</b> when it's time to drink.": {
-    "The icon will <b>pulse or shift shape</b> when it's time to drink.": "Иконата ще <b>пулсира или ще промени формата си</b>, когато дойде време за пиене."
-  },
-  "Usage Guide": {
-    "Usage Guide": "Ръководство за употреба"
+  "Watch for the icon to pulse or shift shape when it is time to drink.": {
+    "Watch for the icon to pulse or shift shape when it is time to drink.": ""
   },
   "min": {
     "min": "мин"

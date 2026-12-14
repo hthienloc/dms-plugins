@@ -1,12 +1,6 @@
 {
-  "<b>Left-click</b> a game tile to launch it instantly.": {
-    "<b>Left-click</b> a game tile to launch it instantly.": "Anında başlatmak için bir oyun döşemesine <b>sol tıklayın</b>."
-  },
-  "<b>Right-click</b> a tile to view stats and manage visibility.": {
-    "<b>Right-click</b> a tile to view stats and manage visibility.": "İstatistikleri görüntülemek ve görünürlüğü yönetmek için bir kutucuğa <b>sağ tıklayın</b>."
-  },
-  "Behavior": {
-    "Behavior": "Davranış"
+  "Blacklist Mode": {
+    "Blacklist Mode": ""
   },
   "Can't hide favorites": {
     "Can't hide favorites": "Favoriler gizlenemiyor"
@@ -26,14 +20,17 @@
   "Hide": {
     "Hide": "Saklamak"
   },
-  "Hide games you don't play often to keep your list clean": {
-    "Hide games you don't play often to keep your list clean": "Listenizi temiz tutmak için sık oynamadığınız oyunları gizleyin"
+  "How to Use": {
+    "How to Use": ""
   },
   "Last Played Format": {
     "Last Played Format": "Son Oynatılan Format"
   },
-  "Left Click to launch a game, Right Click for more options": {
-    "Left Click to launch a game, Right Click for more options": "Bir oyunu başlatmak için Sol Tıklayın, daha fazla seçenek için Sağ Tıklayın"
+  "Launch a game tile instantly.": {
+    "Launch a game tile instantly.": ""
+  },
+  "Left-click": {
+    "Left-click": ""
   },
   "MM / DD / YYYY": {
     "MM / DD / YYYY": "AA / GG / YYYY"
@@ -47,23 +44,20 @@
   "Relative time": {
     "Relative time": "Göreceli zaman"
   },
-  "Show Hints": {
-    "Show Hints": "İpuçlarını Göster"
+  "Right-click": {
+    "Right-click": ""
   },
   "Synchronizing with Lutris...": {
     "Synchronizing with Lutris...": "Lutris'le senkronize ediliyor..."
   },
-  "Toggle <b>Blacklist</b> mode in the popout to manage hidden games.": {
-    "Toggle <b>Blacklist</b> mode in the popout to manage hidden games.": "Gizli oyunları yönetmek için açılır pencerede <b>Kara liste</b> moduna geçin."
+  "Toggle in the popout to manage hidden games.": {
+    "Toggle in the popout to manage hidden games.": ""
   },
   "Unhide": {
     "Unhide": "Göster"
   },
-  "Usage Guide": {
-    "Usage Guide": "Kullanım Kılavuzu"
-  },
-  "Use the star icon to favorite games for quick access": {
-    "Use the star icon to favorite games for quick access": "Hızlı erişim için favori oyunlara yıldız simgesini kullanın"
+  "View stats and manage visibility for a tile.": {
+    "View stats and manage visibility for a tile.": ""
   },
   "YYYY - MM - DD": {
     "YYYY - MM - DD": "YYYY - AA - GG"

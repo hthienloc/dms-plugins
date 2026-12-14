@@ -2,14 +2,8 @@
   "4-7-8 Breathing": {
     "4-7-8 Breathing": ""
   },
-  "<b>Left-click</b> the pill to start/pause the breathing session.": {
-    "<b>Left-click</b> the pill to start/pause the breathing session.": ""
-  },
-  "<b>Right-click</b> the pill to stop and reset the session.": {
-    "<b>Right-click</b> the pill to stop and reset the session.": ""
-  },
-  "Absolute path to custom audio.": {
-    "Absolute path to custom audio.": ""
+  "Absolute file path.": {
+    "Absolute file path.": ""
   },
   "All files": {
     "All files": ""
@@ -32,9 +26,6 @@
   "Auto-start Exercise": {
     "Auto-start Exercise": ""
   },
-  "Behavior": {
-    "Behavior": ""
-  },
   "Box Breathing": {
     "Box Breathing": ""
   },
@@ -43,6 +34,9 @@
   },
   "Breathe Out": {
     "Breathe Out": ""
+  },
+  "Choose from different breathing techniques.": {
+    "Choose from different breathing techniques.": ""
   },
   "Classic Card": {
     "Classic Card": ""
@@ -59,9 +53,6 @@
   "Default Exercise": {
     "Default Exercise": ""
   },
-  "Double-click an exercise tile to start it immediately.": {
-    "Double-click an exercise tile to start it immediately.": ""
-  },
   "Equal Breathing": {
     "Equal Breathing": ""
   },
@@ -74,23 +65,20 @@
   "Flowing Wave": {
     "Flowing Wave": ""
   },
-  "Follow the <b>visual guide</b> and <b>sound cues</b> to sync your breath.": {
-    "Follow the <b>visual guide</b> and <b>sound cues</b> to sync your breath.": ""
-  },
-  "General": {
-    "General": ""
-  },
   "Haptic Feedback": {
     "Haptic Feedback": ""
   },
   "Hold": {
     "Hold": ""
   },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
   "Mute": {
     "Mute": ""
-  },
-  "Open the <b>Popout</b> to choose different breathing techniques.": {
-    "Open the <b>Popout</b> to choose different breathing techniques.": ""
   },
   "Pause": {
     "Pause": ""
@@ -101,8 +89,8 @@
   "Play falling pitch during exhale (default is inhale only).": {
     "Play falling pitch during exhale (default is inhale only).": ""
   },
-  "Press 'Space' to Pause/Resume, 'R' to Reset.": {
-    "Press 'Space' to Pause/Resume, 'R' to Reset.": ""
+  "Popout": {
+    "Popout": ""
   },
   "Pulsating Glow": {
     "Pulsating Glow": ""
@@ -113,14 +101,17 @@
   "Resume": {
     "Resume": ""
   },
-  "Right-click bar icon to quickly toggle Start/Pause.": {
-    "Right-click bar icon to quickly toggle Start/Pause.": ""
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Select File": {
+    "Select File": ""
+  },
+  "Session Defaults": {
+    "Session Defaults": ""
   },
   "Session length for auto-started exercises.": {
     "Session length for auto-started exercises.": ""
-  },
-  "Show Hints": {
-    "Show Hints": ""
   },
   "Singing Bowl Chime": {
     "Singing Bowl Chime": ""
@@ -137,14 +128,20 @@
   "Start": {
     "Start": ""
   },
-  "Start exercise automatically on login.": {
-    "Start exercise automatically on login.": ""
+  "Start or pause the breathing session.": {
+    "Start or pause the breathing session.": ""
+  },
+  "Starts on login.": {
+    "Starts on login.": ""
   },
   "Stop": {
     "Stop": ""
   },
   "Stop Test": {
     "Stop Test": ""
+  },
+  "Stop and reset the current session.": {
+    "Stop and reset the current session.": ""
   },
   "Test Sound": {
     "Test Sound": ""
@@ -154,9 +151,6 @@
   },
   "Unmute": {
     "Unmute": ""
-  },
-  "Usage Guide": {
-    "Usage Guide": ""
   },
   "min": {
     "min": ""

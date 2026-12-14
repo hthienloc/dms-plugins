@@ -1,10 +1,4 @@
 {
-  "<b>Left-click</b> the pill to open the hydration dashboard.": {
-    "<b>Left-click</b> the pill to open the hydration dashboard.": "<b>Натисніть лівою кнопкою миші</b> таблетку, щоб відкрити інформаційну панель гідратації."
-  },
-  "<b>Right-click</b> the pill to instantly log <b>+1 cup</b>.": {
-    "<b>Right-click</b> the pill to instantly log <b>+1 cup</b>.": "<b>Натисніть правою кнопкою миші</b> таблетку, щоб миттєво зареєструвати <b>+1 чашку</b>."
-  },
   "Behavior": {
     "Behavior": "Поведінка"
   },
@@ -14,14 +8,17 @@
   "Display Mode": {
     "Display Mode": "Режим відображення"
   },
+  "Drink Reminders": {
+    "Drink Reminders": ""
+  },
   "Full (Logged / Goal)": {
     "Full (Logged / Goal)": "Повний (зареєстровано / ціль)"
   },
   "How often the icon shifts to remind you to drink.": {
     "How often the icon shifts to remind you to drink.": "Як часто піктограма зміщується, щоб нагадати вам випити."
   },
-  "How progress is shown on the bar.": {
-    "How progress is shown on the bar.": "Як прогрес відображається на панелі."
+  "How to Use": {
+    "How to Use": ""
   },
   "Hydration Goals": {
     "Hydration Goals": "Цілі гідратації"
@@ -29,8 +26,17 @@
   "Icon Only": {
     "Icon Only": "Лише значок"
   },
+  "Instantly log one cup of water from the pill.": {
+    "Instantly log one cup of water from the pill.": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
   "Logged Only": {
     "Logged Only": "Лише зареєстровані"
+  },
+  "Open the hydration dashboard from the bar pill.": {
+    "Open the hydration dashboard from the bar pill.": ""
   },
   "Percentage": {
     "Percentage": "Відсоток"
@@ -44,23 +50,14 @@
   "Reset Progress": {
     "Reset Progress": "Скинути прогрес"
   },
-  "Right-click the bar icon to quickly log +250ml.": {
-    "Right-click the bar icon to quickly log +250ml.": "Клацніть правою кнопкою миші значок панелі, щоб швидко зареєструвати +250 мл."
-  },
-  "Show Hints": {
-    "Show Hints": "Показати підказки"
-  },
-  "Target water intake per day.": {
-    "Target water intake per day.": "Цільове споживання води на добу."
+  "Right-click": {
+    "Right-click": ""
   },
   "Text + Bar": {
     "Text + Bar": "Текст + панель"
   },
-  "The icon will <b>pulse or shift shape</b> when it's time to drink.": {
-    "The icon will <b>pulse or shift shape</b> when it's time to drink.": "Піктограма <b>пульсує або змінює форму</b>, коли настане час пити."
-  },
-  "Usage Guide": {
-    "Usage Guide": "Інструкція з використання"
+  "Watch for the icon to pulse or shift shape when it is time to drink.": {
+    "Watch for the icon to pulse or shift shape when it is time to drink.": ""
   },
   "min": {
     "min": "хв"

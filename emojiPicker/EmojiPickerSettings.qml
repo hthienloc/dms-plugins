@@ -195,7 +195,6 @@ PluginSettings {
 
             SettingsDropdownRow {
                 text: I18n.trFor("emojiPicker", "Picker Size")
-                description: I18n.trFor("emojiPicker", "Choose the modal size that best fits your display.")
                 options: [
                     I18n.trFor("emojiPicker", "Compact (500 px)"),
                     I18n.trFor("emojiPicker", "Comfortable (560 px)"),
@@ -217,7 +216,6 @@ PluginSettings {
 
             SettingsDropdownRow {
                 text: I18n.trFor("emojiPicker", "Skin Tone")
-                description: I18n.trFor("emojiPicker", "Default skin tone modifier for people and hand emojis.")
                 options: [
                     "✋ " + I18n.trFor("emojiPicker", "Default"),
                     "✋🏻 " + I18n.trFor("emojiPicker", "Light"),
@@ -242,7 +240,6 @@ PluginSettings {
 
             SettingsSliderRow {
                 text: I18n.trFor("emojiPicker", "Emojis Per Row")
-                description: I18n.trFor("emojiPicker", "Number of emojis displayed per row. Each emoji stays square.")
                 minimum: 4
                 maximum: 16
                 step: 1
@@ -276,7 +273,6 @@ PluginSettings {
 
             SettingsToggleRow {
                 text: I18n.trFor("emojiPicker", "Copy Confirmation")
-                description: I18n.trFor("emojiPicker", "Show a toast containing the emoji after copying it.")
                 checked: root.showCopyToast
                 modified: root.showCopyToast !== root.defaultShowCopyToast
                 resetByKeys: false

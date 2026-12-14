@@ -50,7 +50,6 @@ PluginSettings {
             SettingsTextFieldRow {
                 id: triggerField
                 text: I18n.trFor("kaomojiPicker", "Launcher Trigger")
-                description: I18n.trFor("kaomojiPicker", "The keyword to trigger this launcher in the search bar.")
                 placeholderText: "kj"
                 value: root.trigger
                 modified: root.trigger !== root.defaultTrigger
@@ -67,7 +66,6 @@ PluginSettings {
 
             SettingsSliderRow {
                 text: I18n.trFor("kaomojiPicker", "Result Limit")
-                description: I18n.trFor("kaomojiPicker", "Maximum number of kaomoji to show in search results.")
                 minimum: 10
                 maximum: 200
                 step: 10
@@ -108,7 +106,7 @@ PluginSettings {
 
             SettingsToggleRow {
                 text: I18n.trFor("kaomojiPicker", "Enable History")
-                description: I18n.trFor("kaomojiPicker", "Show recently used kaomoji when the search is empty.")
+                description: I18n.trFor("kaomojiPicker", "Show recent items when search is empty.")
                 checked: root.enableHistory
                 modified: root.enableHistory !== root.defaultEnableHistory
                 resetByKeys: false
@@ -124,7 +122,6 @@ PluginSettings {
 
             SettingsSliderRow {
                 text: I18n.trFor("kaomojiPicker", "History Size")
-                description: I18n.trFor("kaomojiPicker", "Number of recently used items to keep.")
                 minimum: 5
                 maximum: 50
                 step: 5

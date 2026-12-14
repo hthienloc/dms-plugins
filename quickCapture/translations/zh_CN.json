@@ -41,6 +41,9 @@
   "Anonymous Copy": {
     "Anonymous Copy": ""
   },
+  "Applies to panel-triggered captures.": {
+    "Applies to panel-triggered captures.": ""
+  },
   "Arrow": {
     "Arrow": "箭头"
   },
@@ -65,14 +68,14 @@
   "Auto Balance": {
     "Auto Balance": "自动平衡"
   },
+  "Auto prefers DankBar.": {
+    "Auto prefers DankBar.": ""
+  },
   "Auto prefers GPU and falls back to %1 (no pause support).": {
     "Auto prefers GPU and falls back to %1 (no pause support).": ""
   },
   "Auto-apply background defaults": {
     "Auto-apply background defaults": "自动应用背景默认值"
-  },
-  "Auto-close the loop when ending near the start point.": {
-    "Auto-close the loop when ending near the start point.": "在结束点接近起点时自动闭合环路。"
   },
   "Auto-minimize": {
     "Auto-minimize": "自动最小化"
@@ -82,12 +85,6 @@
   },
   "Auto-tiling": {
     "Auto-tiling": "自动平铺"
-  },
-  "Automatically minimize the float window after a delay": {
-    "Automatically minimize the float window after a delay": "延迟后自动最小化悬浮窗口"
-  },
-  "Automatically stack windows to avoid overlap": {
-    "Automatically stack windows to avoid overlap": "自动堆叠窗口以避免重叠"
   },
   "Back": {
     "Back": ""
@@ -185,29 +182,14 @@
   "Choose Color": {
     "Choose Color": "选择颜色"
   },
-  "Choose notifications shown after copy or save.": {
-    "Choose notifications shown after copy or save.": "选择复制或保存后显示的通知。"
-  },
-  "Choose the editor shape for portrait or landscape screens.": {
-    "Choose the editor shape for portrait or landscape screens.": "为竖屏或横屏屏幕选择编辑器形状。"
-  },
-  "Choose which monitor to capture during full screen recording.": {
-    "Choose which monitor to capture during full screen recording.": "选择全屏录制期间要截取的显示器。"
-  },
   "Clean Text Eraser": {
     "Clean Text Eraser": "文本擦除工具"
-  },
-  "Clear saved region selection before each capture": {
-    "Clear saved region selection before each capture": "每次截图前清除已保存的区域选择"
   },
   "Clipboard": {
     "Clipboard": "剪贴板"
   },
   "Close": {
     "Close": "关闭"
-  },
-  "Close Control Center before panel-triggered captures.": {
-    "Close Control Center before panel-triggered captures.": ""
   },
   "Color": {
     "Color": "颜色"
@@ -287,9 +269,6 @@
   "Dark": {
     "Dark": "深色"
   },
-  "Darken the image to improve foreground contrast": {
-    "Darken the image to improve foreground contrast": "压暗图像以提高前景对比度"
-  },
   "Dashed Line": {
     "Dashed Line": "虚线"
   },
@@ -359,14 +338,8 @@
   "Ellipse": {
     "Ellipse": "椭圆"
   },
-  "Enable background automatically when opening the editor": {
-    "Enable background automatically when opening the editor": "打开编辑器时自动启用背景"
-  },
   "Eraser": {
     "Eraser": "橡皮"
-  },
-  "Fade the floating pill when not hovered.": {
-    "Fade the floating pill when not hovered.": ""
   },
   "Failed to convert recording to GIF.": {
     "Failed to convert recording to GIF.": "录像转换为 GIF 失败。"
@@ -430,9 +403,6 @@
   },
   "Font Size": {
     "Font Size": "字体大小"
-  },
-  "Font family used for number stamp labels": {
-    "Font family used for number stamp labels": "数字印章标签使用的字体族"
   },
   "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": {
     "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": "格式标记：%Y（年）、%y（两位全年）、%m（月）、%d（日）、%H（时）、%M（分）、%S（秒）、{zzz}（毫秒）"
@@ -1076,12 +1046,6 @@
   "Show Toolbar Border": {
     "Show Toolbar Border": "显示工具栏边框"
   },
-  "Show only the image on a transparent background": {
-    "Show only the image on a transparent background": "仅在透明背景上显示图像"
-  },
-  "Shrink editor to match the captured region.": {
-    "Shrink editor to match the captured region.": ""
-  },
   "Size": {
     "Size": ""
   },
@@ -1090,9 +1054,6 @@
   },
   "Slot %1": {
     "Slot %1": "槽 %1"
-  },
-  "Soften image details so screenshot content stands out": {
-    "Soften image details so screenshot content stands out": "柔化图像细节，让截图内容更突出"
   },
   "Solid Color": {
     "Solid Color": "纯色"
@@ -1276,9 +1237,6 @@
   },
   "WebP Quality": {
     "WebP Quality": "WebP 质量"
-  },
-  "Where recording status and controls appear. Auto prefers DankBar.": {
-    "Where recording status and controls appear. Auto prefers DankBar.": ""
   },
   "Window": {
     "Window": "窗口"

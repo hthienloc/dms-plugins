@@ -5,12 +5,6 @@
   "5m 10s": {
     "5m 10s": "5分10秒"
   },
-  "<b>Left-click</b> the pill to <b>Pause</b> or <b>Resume</b> the timer.": {
-    "<b>Left-click</b> the pill to <b>Pause</b> or <b>Resume</b> the timer.": ""
-  },
-  "<b>Right-click</b> the pill to <b>Reset</b> (or <b>Quick Start</b> if ready).": {
-    "<b>Right-click</b> the pill to <b>Reset</b> (or <b>Quick Start</b> if ready).": ""
-  },
   "All files": {
     "All files": ""
   },
@@ -20,14 +14,11 @@
   "Automatically Do Not Disturb": {
     "Automatically Do Not Disturb": ""
   },
-  "Automatically perform a system action when the timer finishes.": {
-    "Automatically perform a system action when the timer finishes.": "タイマーが終了すると、システムアクションが自動的に実行されます。"
-  },
   "Behavior": {
     "Behavior": "行動"
   },
-  "Comma-separated list of minutes for quick start buttons.": {
-    "Comma-separated list of minutes for quick start buttons.": "クイック スタート ボタンのカンマ区切りの分リスト。"
+  "Comma-separated minutes.": {
+    "Comma-separated minutes.": ""
   },
   "Custom": {
     "Custom": ""
@@ -50,26 +41,29 @@
   "Display Content": {
     "Display Content": "表示内容"
   },
-  "Execute a shell command when the timer finishes.": {
-    "Execute a shell command when the timer finishes.": "タイマーが終了したらシェルコマンドを実行します。"
-  },
-  "Full path to sound file. Leave empty for default.": {
-    "Full path to sound file. Leave empty for default.": "サウンド ファイルへのフルパス。 Leave empty for default."
+  "Full path. Empty = default.": {
+    "Full path. Empty = default.": ""
   },
   "Hibernate": {
     "Hibernate": "休止状態"
   },
+  "How to Use": {
+    "How to Use": ""
+  },
   "Icon Only": {
     "Icon Only": "アイコンのみ"
   },
-  "Left-click to Pause/Resume, Right-click to Reset (Quick Start when ready).": {
-    "Left-click to Pause/Resume, Right-click to Reset (Quick Start when ready).": "左クリックして一時停止/再開し、右クリックしてリセットします (準備ができたらクイックスタート)。"
+  "Left-click": {
+    "Left-click": ""
   },
   "Lock": {
     "Lock": ""
   },
   "Lock Screen": {
     "Lock Screen": "ロック画面"
+  },
+  "Minutes (Ready state only).": {
+    "Minutes (Ready state only).": ""
   },
   "None": {
     "None": "なし"
@@ -83,8 +77,14 @@
   "Notifications": {
     "Notifications": "通知"
   },
-  "Open the <b>Popout</b> to select presets or enter custom minutes.": {
-    "Open the <b>Popout</b> to select presets or enter custom minutes.": ""
+  "Open the popout to pick presets or enter custom minutes.": {
+    "Open the popout to pick presets or enter custom minutes.": ""
+  },
+  "Pause or resume the active timer from the pill.": {
+    "Pause or resume the active timer from the pill.": ""
+  },
+  "Popout": {
+    "Popout": ""
   },
   "Power Off": {
     "Power Off": "電源オフ"
@@ -101,14 +101,23 @@
   "Quick Presets": {
     "Quick Presets": ""
   },
+  "Reset the timer or quick-start when ready.": {
+    "Reset the timer or quick-start when ready.": ""
+  },
   "Reset to Ready": {
     "Reset to Ready": "準備完了にリセット"
   },
   "Right-Click Quick Start": {
     "Right-Click Quick Start": ""
   },
+  "Right-click": {
+    "Right-click": ""
+  },
   "Run Custom Shell Command": {
     "Run Custom Shell Command": "カスタムシェルコマンドを実行する"
+  },
+  "Select File": {
+    "Select File": ""
   },
   "Select a preset or enter minutes": {
     "Select a preset or enter minutes": "プリセットを選択するか、分を入力します"
@@ -122,17 +131,11 @@
   "Show Desktop Notification": {
     "Show Desktop Notification": "デスクトップ通知を表示する"
   },
-  "Show Hints": {
-    "Show Hints": "ヒントを表示する"
-  },
   "Show Icon": {
     "Show Icon": "アイコンを表示"
   },
   "Show Ready Placeholder": {
     "Show Ready Placeholder": "準備完了プレースホルダーを表示"
-  },
-  "Show placeholder digits/text when the timer is in the ready state.": {
-    "Show placeholder digits/text when the timer is in the ready state.": "タイマーが準備完了状態のときに、プレースホルダーの数字/テキストを表示します。"
   },
   "Shutdown": {
     "Shutdown": ""
@@ -149,23 +152,14 @@
   "Suspend": {
     "Suspend": "つるす"
   },
-  "The duration in minutes to start when right-clicking the icon in Ready state.": {
-    "The duration in minutes to start when right-clicking the icon in Ready state.": "準備完了状態のアイコンを右クリックしたときに開始するまでの期間 (分単位)。"
-  },
   "Timeout!": {
     "Timeout!": "タイムアウト！"
   },
   "Timer": {
     "Timer": "タイマー"
   },
-  "Toggle Do Not Disturb mode when the timer is active.": {
-    "Toggle Do Not Disturb mode when the timer is active.": ""
-  },
   "Trigger System Action": {
     "Trigger System Action": "システムアクションのトリガー"
-  },
-  "Usage Guide": {
-    "Usage Guide": ""
   },
   "Use System Notification Sound": {
     "Use System Notification Sound": "システム通知音を使用する"

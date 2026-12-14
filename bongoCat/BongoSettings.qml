@@ -96,7 +96,6 @@ PluginSettings {
 
             SettingsDropdownRow {
                 text: I18n.trFor("bongoCat", "Cat Skin")
-                description: I18n.trFor("bongoCat", "Choose between the classic vector font cat or the pixel doodle sprite skin.")
                 options: [
                     I18n.trFor("bongoCat", "Classic (Vector)"),
                     I18n.trFor("bongoCat", "Pixel Doodle")
@@ -156,7 +155,6 @@ PluginSettings {
             SettingsDropdownRow {
                 visible: root.catSkin === "pixel"
                 text: I18n.trFor("bongoCat", "Cat Color")
-                description: I18n.trFor("bongoCat", "Choose a color pattern for the Pixel Doodle skin.")
                 options: [
                     I18n.trFor("bongoCat", "Classic White"),
                     I18n.trFor("bongoCat", "Midnight Black"),
@@ -184,7 +182,6 @@ PluginSettings {
             SettingsDropdownRow {
                 visible: root.catSkin !== "pixel"
                 text: I18n.trFor("bongoCat", "Cat Color")
-                description: I18n.trFor("bongoCat", "Choose cat color style.")
                 options: [
                     I18n.trFor("bongoCat", "Classic B/W"),
                     I18n.trFor("bongoCat", "Theme Primary"),
@@ -209,14 +206,13 @@ PluginSettings {
                 visible: root.catSkin !== "pixel" && root.catColorMode === "custom"
                 settingKey: "catCustomColor"
                 label: I18n.trFor("bongoCat", "Custom Color")
-                description: I18n.trFor("bongoCat", "Used when Cat Color is set to Custom.")
                 defaultValue: Theme.primary
             }
 
             SettingsToggleRow {
                 visible: root.catSkin !== "pixel"
                 text: I18n.trFor("bongoCat", "Classic Color on Idle")
-                description: I18n.trFor("bongoCat", "Return the cat to the classic black and white color when sleeping or idle.")
+                description: I18n.trFor("bongoCat", "Black and white when sleeping or idle.")
                 checked: root.classicIdle
                 modified: root.classicIdle !== root.defaultClassicIdle
                 resetByKeys: false
@@ -262,7 +258,6 @@ PluginSettings {
 
             SettingsSliderRow {
                 text: I18n.trFor("bongoCat", "Sleep Timeout")
-                description: I18n.trFor("bongoCat", "Inactivity time before the cat falls asleep.")
                 minimum: 1
                 maximum: 10
                 step: 1
@@ -282,7 +277,7 @@ PluginSettings {
 
             SettingsSliderRow {
                 text: I18n.trFor("bongoCat", "Paw Hold Duration")
-                description: I18n.trFor("bongoCat", "How long the paws stay down after a key press (0 for instant).")
+                description: I18n.trFor("bongoCat", "0 for instant release.")
                 minimum: 0
                 maximum: 100
                 step: 5
@@ -302,7 +297,6 @@ PluginSettings {
 
             SettingsToggleRow {
                 text: I18n.trFor("bongoCat", "Space/Enter Double Slam")
-                description: I18n.trFor("bongoCat", "Pressing Space or Enter triggers both paws to slam the table.")
                 checked: root.doubleSlam
                 modified: root.doubleSlam !== root.defaultDoubleSlam
                 resetByKeys: false
@@ -318,7 +312,7 @@ PluginSettings {
 
             SettingsToggleRow {
                 text: I18n.trFor("bongoCat", "Mouse Interaction")
-                description: I18n.trFor("bongoCat", "Animate paws on mouse clicks and scroll.")
+                description: I18n.trFor("bongoCat", "Paws react to clicks and scroll.")
                 checked: root.mouseEnabled
                 modified: root.mouseEnabled !== root.defaultMouseEnabled
                 resetByKeys: false
@@ -351,7 +345,6 @@ PluginSettings {
             SettingsToggleRow {
                 visible: root.showMetrics
                 text: I18n.trFor("bongoCat", "Show Metrics in Bar")
-                description: I18n.trFor("bongoCat", "Also show WPM and correction rate next to the cat in the bar.")
                 checked: root.metricsInBar
                 modified: root.metricsInBar !== root.defaultMetricsInBar
                 resetByKeys: false
@@ -368,7 +361,6 @@ PluginSettings {
             SettingsSliderRow {
                 visible: root.showMetrics
                 text: I18n.trFor("bongoCat", "Measurement Window")
-                description: I18n.trFor("bongoCat", "Time span the speed and correction rate are averaged over.")
                 minimum: 5
                 maximum: 120
                 step: 5
@@ -403,7 +395,6 @@ PluginSettings {
 
             SettingsToggleRow {
                 text: I18n.trFor("bongoCat", "Enable Sounds")
-                description: I18n.trFor("bongoCat", "Play a soft key-click sound as you type.")
                 checked: root.soundEnabled
                 modified: root.soundEnabled !== root.defaultSoundEnabled
                 resetByKeys: false
@@ -420,7 +411,6 @@ PluginSettings {
             SettingsDropdownRow {
                 visible: root.soundEnabled
                 text: I18n.trFor("bongoCat", "Sound Profile")
-                description: I18n.trFor("bongoCat", "Choose the type of key-click sound.")
                 options: [
                     I18n.trFor("bongoCat", "Bongo"),
                     I18n.trFor("bongoCat", "Pop")
@@ -462,7 +452,6 @@ PluginSettings {
             SettingsToggleRow {
                 visible: root.soundEnabled && root.mouseEnabled
                 text: I18n.trFor("bongoCat", "Mouse Clicks")
-                description: I18n.trFor("bongoCat", "Also play a click on mouse buttons.")
                 checked: root.soundOnMouse
                 modified: root.soundOnMouse !== root.defaultSoundOnMouse
                 resetByKeys: false
@@ -539,7 +528,6 @@ PluginSettings {
 
             SettingsSliderRow {
                 text: I18n.trFor("bongoCat", "Background Opacity")
-                description: I18n.trFor("bongoCat", "Adjust transparency of the desktop widget card.")
                 minimum: 0
                 maximum: 100
                 step: 5
@@ -559,7 +547,6 @@ PluginSettings {
 
             SettingsToggleRow {
                 text: I18n.trFor("bongoCat", "Show Typing Metrics")
-                description: I18n.trFor("bongoCat", "Display live WPM and accuracy underneath the cat on the desktop.")
                 checked: root.desktopShowMetrics
                 modified: root.desktopShowMetrics !== root.defaultDesktopShowMetrics
                 resetByKeys: false

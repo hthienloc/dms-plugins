@@ -17,9 +17,6 @@
   "Auto (UI / System)": {
     "Auto (UI / System)": ""
   },
-  "Choose the modal size that best fits your display.": {
-    "Choose the modal size that best fits your display.": "ディスプレイに最適なモーダル サイズを選択してください。"
-  },
   "Clear All": {
     "Clear All": "すべてクリア"
   },
@@ -76,9 +73,6 @@
   },
   "Default Category": {
     "Default Category": "デフォルトのカテゴリ"
-  },
-  "Default skin tone modifier for people and hand emojis.": {
-    "Default skin tone modifier for people and hand emojis.": ""
   },
   "Discard the queue, or close the picker when the queue is empty.": {
     "Discard the queue, or close the picker when the queue is empty.": ""
@@ -155,9 +149,6 @@
   "No emoji found": {
     "No emoji found": "絵文字が見つかりませんでした"
   },
-  "Number of emojis displayed per row. Each emoji stays square.": {
-    "Number of emojis displayed per row. Each emoji stays square.": ""
-  },
   "Objects": {
     "Objects": "オブジェクト"
   },
@@ -220,9 +211,6 @@
   },
   "Search results": {
     "Search results": "検索結果"
-  },
-  "Show a toast containing the emoji after copying it.": {
-    "Show a toast containing the emoji after copying it.": "絵文字をコピーした後、その絵文字を含むトーストを表示します。"
   },
   "Skin Tone": {
     "Skin Tone": ""

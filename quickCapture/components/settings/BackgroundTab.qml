@@ -81,7 +81,6 @@ Column {
 
             SettingsToggleRow {
                 text: I18n.trFor("quickCapture", "Auto-apply background defaults")
-                description: I18n.trFor("quickCapture", "Enable background automatically when opening the editor")
                 checked: root.backgroundAutoApply
                 modified: root.backgroundAutoApply !== Defaults.values.backgroundAutoApply
                 resetByKeys: false
@@ -168,7 +167,6 @@ Column {
             SettingsToggleRow {
                 visible: root.imageMode
                 text: I18n.trFor("quickCapture", "Blur Background Image")
-                description: I18n.trFor("quickCapture", "Soften image details so screenshot content stands out")
                 checked: root.backgroundImageBlur
                 modified: root.backgroundImageBlur !== Defaults.values.backgroundImageBlur
                 resetByKeys: false
@@ -185,7 +183,6 @@ Column {
             SettingsToggleRow {
                 visible: root.imageMode
                 text: I18n.trFor("quickCapture", "Dim Background Image")
-                description: I18n.trFor("quickCapture", "Darken the image to improve foreground contrast")
                 checked: root.backgroundImageDim
                 modified: root.backgroundImageDim !== Defaults.values.backgroundImageDim
                 resetByKeys: false

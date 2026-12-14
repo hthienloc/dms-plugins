@@ -143,7 +143,6 @@ PluginSettings {
 
             SettingsSliderRow {
                 text: I18n.trFor("handMirror", "Smoothing (Denoise)")
-                description: I18n.trFor("handMirror", "Reduces camera noise by softening the image.")
                 minimum: 0
                 maximum: 100
                 step: 5

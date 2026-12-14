@@ -71,7 +71,7 @@ PluginSettings {
 
             SettingsToggleRow {
                 text: I18n.trFor("breathing", "Auto-start Exercise")
-                description: I18n.trFor("breathing", "Start exercise automatically on login.")
+                description: I18n.trFor("breathing", "Starts on login.")
                 checked: root.enableAutoStart
                 modified: root.enableAutoStart !== root.defaultEnableAutoStart
                 resetByKeys: false
@@ -236,7 +236,7 @@ PluginSettings {
             SettingsTextFieldRow {
                 id: customSoundField
                 text: I18n.trFor("breathing", "Custom Sound File")
-                description: I18n.trFor("breathing", "Absolute path to custom audio.")
+                description: I18n.trFor("breathing", "Absolute file path.")
                 placeholderText: "/home/user/sounds/my-sound.ogg"
                 value: root.customSoundPath
                 visible: root.enableSound && root.soundType === "custom"

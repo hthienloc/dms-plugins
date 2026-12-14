@@ -262,7 +262,6 @@ PluginSettings {
 
             SettingsToggleRow {
                 text: I18n.trFor("mediaDownloader", "Enable SponsorBlock")
-                description: I18n.trFor("mediaDownloader", "Automatically skip sponsor blocks in YouTube videos.")
                 checked: root.sponsorBlock
                 modified: root.sponsorBlock !== root.defaultSponsorBlock
                 resetByKeys: false
@@ -293,7 +292,6 @@ PluginSettings {
 
             SettingsToggleRow {
                 text: I18n.trFor("mediaDownloader", "Crop Thumbnail (1:1)")
-                description: I18n.trFor("mediaDownloader", "Crop the thumbnail to a perfect square before embedding.")
                 checked: root.cropThumbnail
                 enabled: root.embedThumbnail
                 modified: root.cropThumbnail !== root.defaultCropThumbnail
@@ -310,7 +308,6 @@ PluginSettings {
 
             SettingsToggleRow {
                 text: I18n.trFor("mediaDownloader", "Embed Metadata")
-                description: I18n.trFor("mediaDownloader", "Write metadata tags (title, artist, etc.) to the output file.")
                 checked: root.embedMetadata
                 modified: root.embedMetadata !== root.defaultEmbedMetadata
                 resetByKeys: false
@@ -341,7 +338,6 @@ PluginSettings {
 
             SettingsToggleRow {
                 text: I18n.trFor("mediaDownloader", "Limit Download Speed")
-                description: I18n.trFor("mediaDownloader", "Throttle downloads to prevent network congestion.")
                 checked: root.limitRate
                 modified: root.limitRate !== root.defaultLimitRate
                 resetByKeys: false

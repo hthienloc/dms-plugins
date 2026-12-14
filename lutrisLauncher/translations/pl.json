@@ -1,12 +1,6 @@
 {
-  "<b>Left-click</b> a game tile to launch it instantly.": {
-    "<b>Left-click</b> a game tile to launch it instantly.": "<b>Kliknij lewym przyciskiem myszy</b> kafelek gry, aby natychmiast go uruchomić."
-  },
-  "<b>Right-click</b> a tile to view stats and manage visibility.": {
-    "<b>Right-click</b> a tile to view stats and manage visibility.": "<b>Kliknij prawym przyciskiem myszy</b> kafelek, aby wyświetlić statystyki i zarządzać widocznością."
-  },
-  "Behavior": {
-    "Behavior": "Zachowanie"
+  "Blacklist Mode": {
+    "Blacklist Mode": ""
   },
   "Can't hide favorites": {
     "Can't hide favorites": "Nie można ukryć ulubionych"
@@ -26,14 +20,17 @@
   "Hide": {
     "Hide": "Ukrywać"
   },
-  "Hide games you don't play often to keep your list clean": {
-    "Hide games you don't play often to keep your list clean": "Ukryj gry, w które nie grasz często, aby Twoja lista była czysta"
+  "How to Use": {
+    "How to Use": ""
   },
   "Last Played Format": {
     "Last Played Format": "Ostatnio odtwarzany format"
   },
-  "Left Click to launch a game, Right Click for more options": {
-    "Left Click to launch a game, Right Click for more options": "Kliknij lewym przyciskiem myszy, aby uruchomić grę. Kliknij prawym przyciskiem myszy, aby uzyskać więcej opcji"
+  "Launch a game tile instantly.": {
+    "Launch a game tile instantly.": ""
+  },
+  "Left-click": {
+    "Left-click": ""
   },
   "MM / DD / YYYY": {
     "MM / DD / YYYY": "MM / DD / RRRR"
@@ -47,23 +44,20 @@
   "Relative time": {
     "Relative time": "Czas względny"
   },
-  "Show Hints": {
-    "Show Hints": "Pokaż wskazówki"
+  "Right-click": {
+    "Right-click": ""
   },
   "Synchronizing with Lutris...": {
     "Synchronizing with Lutris...": "Synchronizacja z Lutrisem..."
   },
-  "Toggle <b>Blacklist</b> mode in the popout to manage hidden games.": {
-    "Toggle <b>Blacklist</b> mode in the popout to manage hidden games.": "Przełącz tryb <b>Czarnej listy</b> w wyskakującym okienku, aby zarządzać ukrytymi grami."
+  "Toggle in the popout to manage hidden games.": {
+    "Toggle in the popout to manage hidden games.": ""
   },
   "Unhide": {
     "Unhide": "Odkryj"
   },
-  "Usage Guide": {
-    "Usage Guide": "Przewodnik użytkowania"
-  },
-  "Use the star icon to favorite games for quick access": {
-    "Use the star icon to favorite games for quick access": "Aby uzyskać szybki dostęp do ulubionych gier, użyj ikony gwiazdki"
+  "View stats and manage visibility for a tile.": {
+    "View stats and manage visibility for a tile.": ""
   },
   "YYYY - MM - DD": {
     "YYYY - MM - DD": "RRRR - MM - DD"

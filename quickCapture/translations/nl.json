@@ -41,6 +41,9 @@
   "Anonymous Copy": {
     "Anonymous Copy": "Anoniem kopiëren"
   },
+  "Applies to panel-triggered captures.": {
+    "Applies to panel-triggered captures.": ""
+  },
   "Arrow": {
     "Arrow": "Pijl"
   },
@@ -65,14 +68,14 @@
   "Auto Balance": {
     "Auto Balance": "Automatisch balanceren"
   },
+  "Auto prefers DankBar.": {
+    "Auto prefers DankBar.": ""
+  },
   "Auto prefers GPU and falls back to %1 (no pause support).": {
     "Auto prefers GPU and falls back to %1 (no pause support).": ""
   },
   "Auto-apply background defaults": {
     "Auto-apply background defaults": "Achtergrondstandaarden automatisch toepassen"
-  },
-  "Auto-close the loop when ending near the start point.": {
-    "Auto-close the loop when ending near the start point.": "De lus automatisch sluiten wanneer je eindigt bij het beginpunt."
   },
   "Auto-minimize": {
     "Auto-minimize": "Automatisch minimaliseren"
@@ -82,12 +85,6 @@
   },
   "Auto-tiling": {
     "Auto-tiling": "Automatisch tegelen"
-  },
-  "Automatically minimize the float window after a delay": {
-    "Automatically minimize the float window after a delay": "Het zwevende venster na een vertraging automatisch minimaliseren"
-  },
-  "Automatically stack windows to avoid overlap": {
-    "Automatically stack windows to avoid overlap": "Vensters automatisch stapelen om overlap te voorkomen"
   },
   "Back": {
     "Back": ""
@@ -185,29 +182,14 @@
   "Choose Color": {
     "Choose Color": "Kleur kiezen"
   },
-  "Choose notifications shown after copy or save.": {
-    "Choose notifications shown after copy or save.": "Kies welke meldingen worden getoond na kopiëren of opslaan."
-  },
-  "Choose the editor shape for portrait or landscape screens.": {
-    "Choose the editor shape for portrait or landscape screens.": "Kies de vorm van de editor voor staande of liggende schermen."
-  },
-  "Choose which monitor to capture during full screen recording.": {
-    "Choose which monitor to capture during full screen recording.": "Kies welke monitor wordt opgenomen bij een opname van het volledige scherm."
-  },
   "Clean Text Eraser": {
     "Clean Text Eraser": "Tekst netjes wissen"
-  },
-  "Clear saved region selection before each capture": {
-    "Clear saved region selection before each capture": "Opgeslagen regioselectie wissen voor elke opname"
   },
   "Clipboard": {
     "Clipboard": "Klembord"
   },
   "Close": {
     "Close": "Sluiten"
-  },
-  "Close Control Center before panel-triggered captures.": {
-    "Close Control Center before panel-triggered captures.": ""
   },
   "Color": {
     "Color": "Kleur"
@@ -287,9 +269,6 @@
   "Dark": {
     "Dark": "Donker"
   },
-  "Darken the image to improve foreground contrast": {
-    "Darken the image to improve foreground contrast": "De afbeelding verdonkeren om het contrast van de voorgrond te verbeteren"
-  },
   "Dashed Line": {
     "Dashed Line": "Streepjeslijn"
   },
@@ -359,14 +338,8 @@
   "Ellipse": {
     "Ellipse": "Ellips"
   },
-  "Enable background automatically when opening the editor": {
-    "Enable background automatically when opening the editor": "Achtergrond automatisch inschakelen bij openen van de editor"
-  },
   "Eraser": {
     "Eraser": "Gum"
-  },
-  "Fade the floating pill when not hovered.": {
-    "Fade the floating pill when not hovered.": ""
   },
   "Failed to convert recording to GIF.": {
     "Failed to convert recording to GIF.": "Converteren van opname naar GIF mislukt."
@@ -430,9 +403,6 @@
   },
   "Font Size": {
     "Font Size": "Lettergrootte"
-  },
-  "Font family used for number stamp labels": {
-    "Font family used for number stamp labels": "Lettertypefamilie voor labels van nummerstempels"
   },
   "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": {
     "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": "Opmaaktokens: %Y (jaar), %y (jaar in 2 cijfers), %m (maand), %d (dag), %H (uur), %M (minuut), %S (seconde), {zzz} (ms)"
@@ -1076,12 +1046,6 @@
   "Show Toolbar Border": {
     "Show Toolbar Border": "Werkbalkrand tonen"
   },
-  "Show only the image on a transparent background": {
-    "Show only the image on a transparent background": "Alleen de afbeelding tonen op een transparante achtergrond"
-  },
-  "Shrink editor to match the captured region.": {
-    "Shrink editor to match the captured region.": ""
-  },
   "Size": {
     "Size": ""
   },
@@ -1090,9 +1054,6 @@
   },
   "Slot %1": {
     "Slot %1": "Vak %1"
-  },
-  "Soften image details so screenshot content stands out": {
-    "Soften image details so screenshot content stands out": "Afbeeldingsdetails verzachten zodat de inhoud van de schermafbeelding opvalt"
   },
   "Solid Color": {
     "Solid Color": "Effen kleur"
@@ -1276,9 +1237,6 @@
   },
   "WebP Quality": {
     "WebP Quality": "WebP-kwaliteit"
-  },
-  "Where recording status and controls appear. Auto prefers DankBar.": {
-    "Where recording status and controls appear. Auto prefers DankBar.": ""
   },
   "Window": {
     "Window": "Venster"

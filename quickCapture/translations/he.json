@@ -41,6 +41,9 @@
   "Anonymous Copy": {
     "Anonymous Copy": "העתקה אנונימית"
   },
+  "Applies to panel-triggered captures.": {
+    "Applies to panel-triggered captures.": ""
+  },
   "Arrow": {
     "Arrow": "חץ"
   },
@@ -65,14 +68,14 @@
   "Auto Balance": {
     "Auto Balance": "איזון אוטומטי"
   },
+  "Auto prefers DankBar.": {
+    "Auto prefers DankBar.": ""
+  },
   "Auto prefers GPU and falls back to %1 (no pause support).": {
     "Auto prefers GPU and falls back to %1 (no pause support).": ""
   },
   "Auto-apply background defaults": {
     "Auto-apply background defaults": "החלת ברירות המחדל של הרקע אוטומטית"
-  },
-  "Auto-close the loop when ending near the start point.": {
-    "Auto-close the loop when ending near the start point.": "סגירה אוטומטית של הלולאה כאשר מסיימים בסמוך לנקודת ההתחלה."
   },
   "Auto-minimize": {
     "Auto-minimize": "מזעור אוטומטי"
@@ -82,12 +85,6 @@
   },
   "Auto-tiling": {
     "Auto-tiling": "ריצוף אוטומטי"
-  },
-  "Automatically minimize the float window after a delay": {
-    "Automatically minimize the float window after a delay": "מזער/י אוטומטית את החלון הצף לאחר השהיה"
-  },
-  "Automatically stack windows to avoid overlap": {
-    "Automatically stack windows to avoid overlap": "ערום/ערמי חלונות אוטומטית כדי למנוע חפיפה"
   },
   "Back": {
     "Back": ""
@@ -185,29 +182,14 @@
   "Choose Color": {
     "Choose Color": "בחר/י צבע"
   },
-  "Choose notifications shown after copy or save.": {
-    "Choose notifications shown after copy or save.": "בחר/י אילו התראות יוצגו לאחר העתקה או שמירה."
-  },
-  "Choose the editor shape for portrait or landscape screens.": {
-    "Choose the editor shape for portrait or landscape screens.": "בחר/י את צורת העורך למסכים לאורך או לרוחב."
-  },
-  "Choose which monitor to capture during full screen recording.": {
-    "Choose which monitor to capture during full screen recording.": "בחר/י איזה מסך ללכוד במהלך הקלטת מסך מלא."
-  },
   "Clean Text Eraser": {
     "Clean Text Eraser": "מחק טקסט נקי"
-  },
-  "Clear saved region selection before each capture": {
-    "Clear saved region selection before each capture": "נקה/י את בחירת האזור השמורה לפני כל לכידה"
   },
   "Clipboard": {
     "Clipboard": "לוח ההעתקה"
   },
   "Close": {
     "Close": "סגירה"
-  },
-  "Close Control Center before panel-triggered captures.": {
-    "Close Control Center before panel-triggered captures.": ""
   },
   "Color": {
     "Color": "צבע"
@@ -287,9 +269,6 @@
   "Dark": {
     "Dark": "כהה"
   },
-  "Darken the image to improve foreground contrast": {
-    "Darken the image to improve foreground contrast": "הכהה/הכהי את התמונה כדי לשפר את הניגודיות של התוכן בחזית"
-  },
   "Dashed Line": {
     "Dashed Line": "קו מקווקו"
   },
@@ -359,14 +338,8 @@
   "Ellipse": {
     "Ellipse": "אליפסה"
   },
-  "Enable background automatically when opening the editor": {
-    "Enable background automatically when opening the editor": "הפעל/י רקע אוטומטית בעת פתיחת העורך"
-  },
   "Eraser": {
     "Eraser": "מחק"
-  },
-  "Fade the floating pill when not hovered.": {
-    "Fade the floating pill when not hovered.": ""
   },
   "Failed to convert recording to GIF.": {
     "Failed to convert recording to GIF.": "המרה של ההקלטה לGIF נכשלה."
@@ -430,9 +403,6 @@
   },
   "Font Size": {
     "Font Size": "גודל הגופן"
-  },
-  "Font family used for number stamp labels": {
-    "Font family used for number stamp labels": "משפחת גופן המשמשת לתוויות מספרי החותמת"
   },
   "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": {
     "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": "תווי תבנית: %Y (שנה), %y (שנה ב2 ספרות), %m (חודש), %d (יום), %H (שעה), %M (דקה), %S (שנייה), {zzz} (מילישניות)"
@@ -1076,12 +1046,6 @@
   "Show Toolbar Border": {
     "Show Toolbar Border": "הצגת מסגרת סרגל כלים"
   },
-  "Show only the image on a transparent background": {
-    "Show only the image on a transparent background": "הצג/י רק את התמונה על גבי רקע שקוף"
-  },
-  "Shrink editor to match the captured region.": {
-    "Shrink editor to match the captured region.": ""
-  },
   "Size": {
     "Size": ""
   },
@@ -1090,9 +1054,6 @@
   },
   "Slot %1": {
     "Slot %1": "משבצת %1"
-  },
-  "Soften image details so screenshot content stands out": {
-    "Soften image details so screenshot content stands out": "רכך/רככי את פרטי התמונה כך שתוכן צילום המסך יבלוט"
   },
   "Solid Color": {
     "Solid Color": "צבע אחיד"
@@ -1276,9 +1237,6 @@
   },
   "WebP Quality": {
     "WebP Quality": "איכות WebP"
-  },
-  "Where recording status and controls appear. Auto prefers DankBar.": {
-    "Where recording status and controls appear. Auto prefers DankBar.": ""
   },
   "Window": {
     "Window": "חלון"

@@ -5,12 +5,6 @@
   "5m 10s": {
     "5m 10s": "5 минут 10 секунд"
   },
-  "<b>Left-click</b> the pill to <b>Pause</b> or <b>Resume</b> the timer.": {
-    "<b>Left-click</b> the pill to <b>Pause</b> or <b>Resume</b> the timer.": ""
-  },
-  "<b>Right-click</b> the pill to <b>Reset</b> (or <b>Quick Start</b> if ready).": {
-    "<b>Right-click</b> the pill to <b>Reset</b> (or <b>Quick Start</b> if ready).": ""
-  },
   "All files": {
     "All files": ""
   },
@@ -20,14 +14,11 @@
   "Automatically Do Not Disturb": {
     "Automatically Do Not Disturb": ""
   },
-  "Automatically perform a system action when the timer finishes.": {
-    "Automatically perform a system action when the timer finishes.": "Автоматически выполнять системное действие по завершении таймера."
-  },
   "Behavior": {
     "Behavior": "Поведение"
   },
-  "Comma-separated list of minutes for quick start buttons.": {
-    "Comma-separated list of minutes for quick start buttons.": "Список минут, разделенный запятыми, для кнопок быстрого запуска."
+  "Comma-separated minutes.": {
+    "Comma-separated minutes.": ""
   },
   "Custom": {
     "Custom": ""
@@ -50,26 +41,29 @@
   "Display Content": {
     "Display Content": "Отображать контент"
   },
-  "Execute a shell command when the timer finishes.": {
-    "Execute a shell command when the timer finishes.": "Выполните команду оболочки после завершения таймера."
-  },
-  "Full path to sound file. Leave empty for default.": {
-    "Full path to sound file. Leave empty for default.": "Полный путь к звуковому файлу. Оставьте пустым по умолчанию."
+  "Full path. Empty = default.": {
+    "Full path. Empty = default.": ""
   },
   "Hibernate": {
     "Hibernate": "Спящий режим"
   },
+  "How to Use": {
+    "How to Use": ""
+  },
   "Icon Only": {
     "Icon Only": "Только значок"
   },
-  "Left-click to Pause/Resume, Right-click to Reset (Quick Start when ready).": {
-    "Left-click to Pause/Resume, Right-click to Reset (Quick Start when ready).": "Щелкните левой кнопкой мыши, чтобы приостановить/возобновить, щелкните правой кнопкой мыши, чтобы сбросить (быстрый старт, когда все будет готово)."
+  "Left-click": {
+    "Left-click": ""
   },
   "Lock": {
     "Lock": ""
   },
   "Lock Screen": {
     "Lock Screen": "Экран блокировки"
+  },
+  "Minutes (Ready state only).": {
+    "Minutes (Ready state only).": ""
   },
   "None": {
     "None": "Никто"
@@ -83,8 +77,14 @@
   "Notifications": {
     "Notifications": "Уведомления"
   },
-  "Open the <b>Popout</b> to select presets or enter custom minutes.": {
-    "Open the <b>Popout</b> to select presets or enter custom minutes.": ""
+  "Open the popout to pick presets or enter custom minutes.": {
+    "Open the popout to pick presets or enter custom minutes.": ""
+  },
+  "Pause or resume the active timer from the pill.": {
+    "Pause or resume the active timer from the pill.": ""
+  },
+  "Popout": {
+    "Popout": ""
   },
   "Power Off": {
     "Power Off": "Выключить питание"
@@ -101,14 +101,23 @@
   "Quick Presets": {
     "Quick Presets": ""
   },
+  "Reset the timer or quick-start when ready.": {
+    "Reset the timer or quick-start when ready.": ""
+  },
   "Reset to Ready": {
     "Reset to Ready": "Сброс до готовности"
   },
   "Right-Click Quick Start": {
     "Right-Click Quick Start": ""
   },
+  "Right-click": {
+    "Right-click": ""
+  },
   "Run Custom Shell Command": {
     "Run Custom Shell Command": "Запустите пользовательскую команду оболочки"
+  },
+  "Select File": {
+    "Select File": ""
   },
   "Select a preset or enter minutes": {
     "Select a preset or enter minutes": "Выберите предустановку или введите минуты"
@@ -122,17 +131,11 @@
   "Show Desktop Notification": {
     "Show Desktop Notification": "Показать уведомление на рабочем столе"
   },
-  "Show Hints": {
-    "Show Hints": "Показать подсказки"
-  },
   "Show Icon": {
     "Show Icon": "Показать значок"
   },
   "Show Ready Placeholder": {
     "Show Ready Placeholder": "Показать готовый заполнитель"
-  },
-  "Show placeholder digits/text when the timer is in the ready state.": {
-    "Show placeholder digits/text when the timer is in the ready state.": "Показывать цифры/текст заполнителя, когда таймер находится в состоянии готовности."
   },
   "Shutdown": {
     "Shutdown": ""
@@ -149,23 +152,14 @@
   "Suspend": {
     "Suspend": "Приостановить"
   },
-  "The duration in minutes to start when right-clicking the icon in Ready state.": {
-    "The duration in minutes to start when right-clicking the icon in Ready state.": "Продолжительность в минутах, которая начнется при щелчке правой кнопкой мыши по значку в состоянии «Готово»."
-  },
   "Timeout!": {
     "Timeout!": "Тайм-аут!"
   },
   "Timer": {
     "Timer": "Таймер"
   },
-  "Toggle Do Not Disturb mode when the timer is active.": {
-    "Toggle Do Not Disturb mode when the timer is active.": ""
-  },
   "Trigger System Action": {
     "Trigger System Action": "Триггерное действие системы"
-  },
-  "Usage Guide": {
-    "Usage Guide": ""
   },
   "Use System Notification Sound": {
     "Use System Notification Sound": "Использовать звук системного уведомления"

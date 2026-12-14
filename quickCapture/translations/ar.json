@@ -41,6 +41,9 @@
   "Anonymous Copy": {
     "Anonymous Copy": "نسخة مجهولة"
   },
+  "Applies to panel-triggered captures.": {
+    "Applies to panel-triggered captures.": ""
+  },
   "Arrow": {
     "Arrow": "سهم متجه"
   },
@@ -65,14 +68,14 @@
   "Auto Balance": {
     "Auto Balance": "موازنة تلقائية"
   },
+  "Auto prefers DankBar.": {
+    "Auto prefers DankBar.": ""
+  },
   "Auto prefers GPU and falls back to %1 (no pause support).": {
     "Auto prefers GPU and falls back to %1 (no pause support).": ""
   },
   "Auto-apply background defaults": {
     "Auto-apply background defaults": "تطبيق إعدادات الخلفية الافتراضية تلقائياً"
-  },
-  "Auto-close the loop when ending near the start point.": {
-    "Auto-close the loop when ending near the start point.": "إغلاق الحلقة تلقائياً عند الانتهاء بالقرب من نقطة البداية."
   },
   "Auto-minimize": {
     "Auto-minimize": "تصغير تلقائي"
@@ -82,12 +85,6 @@
   },
   "Auto-tiling": {
     "Auto-tiling": "تجانب تلقائي"
-  },
-  "Automatically minimize the float window after a delay": {
-    "Automatically minimize the float window after a delay": "تصغير النافذة العائمة تلقائياً بعد تأخير"
-  },
-  "Automatically stack windows to avoid overlap": {
-    "Automatically stack windows to avoid overlap": "ترتيب النوافذ تلقائياً لتجنب التداخل"
   },
   "Back": {
     "Back": ""
@@ -185,29 +182,14 @@
   "Choose Color": {
     "Choose Color": "اختيار اللون"
   },
-  "Choose notifications shown after copy or save.": {
-    "Choose notifications shown after copy or save.": "اختر الإشعارات التي تظهر بعد النسخ أو الحفظ."
-  },
-  "Choose the editor shape for portrait or landscape screens.": {
-    "Choose the editor shape for portrait or landscape screens.": "اختر شكل المحرر للشاشات العمودية أو الأفقية."
-  },
-  "Choose which monitor to capture during full screen recording.": {
-    "Choose which monitor to capture during full screen recording.": "اختر الشاشة المراد التقاطها أثناء تسجيل ملء الشاشة."
-  },
   "Clean Text Eraser": {
     "Clean Text Eraser": "ممساحة النصوص النظيفة"
-  },
-  "Clear saved region selection before each capture": {
-    "Clear saved region selection before each capture": "مسح تحديد المنطقة المحفوظة قبل كل التقاط"
   },
   "Clipboard": {
     "Clipboard": "الحافظة"
   },
   "Close": {
     "Close": "اغلاق"
-  },
-  "Close Control Center before panel-triggered captures.": {
-    "Close Control Center before panel-triggered captures.": ""
   },
   "Color": {
     "Color": "اللون"
@@ -287,9 +269,6 @@
   "Dark": {
     "Dark": "داكن"
   },
-  "Darken the image to improve foreground contrast": {
-    "Darken the image to improve foreground contrast": "تغميق الصورة لتحسين تباين المقدمة"
-  },
   "Dashed Line": {
     "Dashed Line": "خط متقطع"
   },
@@ -359,14 +338,8 @@
   "Ellipse": {
     "Ellipse": "شكل بيضاوي"
   },
-  "Enable background automatically when opening the editor": {
-    "Enable background automatically when opening the editor": "تمكين الخلفية تلقائياً عند فتح المحرر"
-  },
   "Eraser": {
     "Eraser": "الممحاة"
-  },
-  "Fade the floating pill when not hovered.": {
-    "Fade the floating pill when not hovered.": ""
   },
   "Failed to convert recording to GIF.": {
     "Failed to convert recording to GIF.": "فشل تحويل التسجيل إلى GIF."
@@ -430,9 +403,6 @@
   },
   "Font Size": {
     "Font Size": "حجم الخط"
-  },
-  "Font family used for number stamp labels": {
-    "Font family used for number stamp labels": "عائلة الخط المستخدمة لملصقات أرقام الطوابع"
   },
   "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": {
     "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": "رموز التنسيق: %Y (السنة)، %y (السنة برقمين)، %m (الشهر)، %d (اليوم)، %H (الساعة)، %M (الدقيقة)، %S (الثانية)، {zzz} (جزء من الثانية)"
@@ -1076,12 +1046,6 @@
   "Show Toolbar Border": {
     "Show Toolbar Border": "إظهار حدود شريط الأدوات"
   },
-  "Show only the image on a transparent background": {
-    "Show only the image on a transparent background": "إظهار الصورة فقط على خلفية شفافة"
-  },
-  "Shrink editor to match the captured region.": {
-    "Shrink editor to match the captured region.": ""
-  },
   "Size": {
     "Size": ""
   },
@@ -1090,9 +1054,6 @@
   },
   "Slot %1": {
     "Slot %1": "الخانة %1"
-  },
-  "Soften image details so screenshot content stands out": {
-    "Soften image details so screenshot content stands out": "تنعيم تفاصيل الصورة ليبرز محتوى لقطة الشاشة"
   },
   "Solid Color": {
     "Solid Color": "لون مصمت"
@@ -1276,9 +1237,6 @@
   },
   "WebP Quality": {
     "WebP Quality": "جودة WebP"
-  },
-  "Where recording status and controls appear. Auto prefers DankBar.": {
-    "Where recording status and controls appear. Auto prefers DankBar.": ""
   },
   "Window": {
     "Window": "نافذة"

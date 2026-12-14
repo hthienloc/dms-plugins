@@ -186,7 +186,6 @@ Column {
 
             SettingsDropdownRow {
                 text: I18n.trFor("quickCapture", "Fullscreen Target")
-                description: I18n.trFor("quickCapture", "Choose which monitor to capture during full screen recording.")
                 options: root.screenTargetOptions.map(o => o.label)
                 optionValues: root.screenTargetOptions.map(o => o.value)
                 currentValue: root.recordingScreenTarget
@@ -493,7 +492,7 @@ Column {
 
             SettingsDropdownRow {
                 text: I18n.trFor("quickCapture", "Recording Status Location")
-                description: I18n.trFor("quickCapture", "Where recording status and controls appear. Auto prefers DankBar.")
+                description: I18n.trFor("quickCapture", "Auto prefers DankBar.")
                 options: [
                     I18n.trFor("quickCapture", "Auto"),
                     I18n.trFor("quickCapture", "DankBar"),
@@ -533,7 +532,6 @@ Column {
             SettingsToggleRow {
                 visible: root.recordingStatusLocation !== "bar"
                 text: I18n.trFor("quickCapture", "Dim Pill When Unhovered")
-                description: I18n.trFor("quickCapture", "Fade the floating pill when not hovered.")
                 checked: root.dimUnfocusedRecordingPill
                 modified: root.dimUnfocusedRecordingPill !== Defaults.values.dimUnfocusedRecordingPill
                 resetByKeys: false

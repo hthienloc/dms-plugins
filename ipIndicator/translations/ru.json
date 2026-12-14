@@ -1,13 +1,4 @@
 {
-  "<b>Left-click</b> the pill to open the IP details popout.": {
-    "<b>Left-click</b> the pill to open the IP details popout.": ""
-  },
-  "<b>Middle-click</b> the pill to toggle privacy mode.": {
-    "<b>Middle-click</b> the pill to toggle privacy mode.": ""
-  },
-  "<b>Right-click</b> the pill to manually force a refresh.": {
-    "<b>Right-click</b> the pill to manually force a refresh.": ""
-  },
   "Bar Display": {
     "Bar Display": "Барный дисплей"
   },
@@ -20,14 +11,14 @@
   "City + IP": {
     "City + IP": "Город + ИП"
   },
-  "Click any <b>IP address</b> in the popout to copy it to the clipboard.": {
-    "Click any <b>IP address</b> in the popout to copy it to the clipboard.": ""
-  },
-  "Click the <b>eye icon</b> in the popout to toggle privacy mode.": {
-    "Click the <b>eye icon</b> in the popout to toggle privacy mode.": ""
+  "Click any IP address in the popout to copy it to the clipboard.": {
+    "Click any IP address in the popout to copy it to the clipboard.": ""
   },
   "Copied to clipboard": {
     "Copied to clipboard": ""
+  },
+  "Copy Address": {
+    "Copy Address": ""
   },
   "Copy IPv4": {
     "Copy IPv4": ""
@@ -59,8 +50,8 @@
   "Gateway": {
     "Gateway": "шлюз"
   },
-  "How often to check for IP changes.": {
-    "How often to check for IP changes.": "Как часто проверять смену IP."
+  "How to Use": {
+    "How to Use": ""
   },
   "IP Address": {
     "IP Address": "IP-адрес"
@@ -86,6 +77,9 @@
   "Latency": {
     "Latency": "Задержка"
   },
+  "Left-click": {
+    "Left-click": ""
+  },
   "Local IP": {
     "Local IP": "Локальный IP"
   },
@@ -95,11 +89,23 @@
   "Location": {
     "Location": "Расположение"
   },
-  "Middle-click the bar icon or use the eye button to toggle Privacy Mode": {
-    "Middle-click the bar icon or use the eye button to toggle Privacy Mode": ""
+  "Manually force an IP and location refresh.": {
+    "Manually force an IP and location refresh.": ""
+  },
+  "Middle-click the pill or click the eye icon in the popout to hide IP details.": {
+    "Middle-click the pill or click the eye icon in the popout to hide IP details.": ""
+  },
+  "Notify when public IP or ISP changes.": {
+    "Notify when public IP or ISP changes.": ""
+  },
+  "Open the IP details popout from the bar pill.": {
+    "Open the IP details popout from the bar pill.": ""
   },
   "Popout Content": {
     "Popout Content": ""
+  },
+  "Privacy Mode": {
+    "Privacy Mode": ""
   },
   "Public Connection": {
     "Public Connection": "Общественное соединение"
@@ -110,11 +116,8 @@
   "Refresh Network Info": {
     "Refresh Network Info": ""
   },
-  "Right-click the bar icon to quickly refresh network status": {
-    "Right-click the bar icon to quickly refresh network status": "Щелкните правой кнопкой мыши значок панели, чтобы быстро обновить состояние сети."
-  },
-  "Show Hints": {
-    "Show Hints": "Показать подсказки"
+  "Right-click": {
+    "Right-click": ""
   },
   "Show IPv4": {
     "Show IPv4": ""
@@ -145,18 +148,6 @@
   },
   "Show Public IP in Bar": {
     "Show Public IP in Bar": ""
-  },
-  "Show a desktop notification when your public IP address or ISP changes.": {
-    "Show a desktop notification when your public IP address or ISP changes.": "Показывать уведомление на рабочем столе при изменении вашего общедоступного IP-адреса или интернет-провайдера."
-  },
-  "Show the country's flag on the bar pill instead of the default globe icon.": {
-    "Show the country's flag on the bar pill instead of the default globe icon.": "Покажите флаг страны на таблетке вместо значка глобуса по умолчанию."
-  },
-  "Start the plugin with public IP details hidden by default.": {
-    "Start the plugin with public IP details hidden by default.": "Запустите плагин со скрытыми по умолчанию сведениями об общедоступном IP-адресе."
-  },
-  "Usage Guide": {
-    "Usage Guide": ""
   },
   "Use Country Flag as Icon": {
     "Use Country Flag as Icon": "Использовать флаг страны в качестве значка"

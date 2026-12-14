@@ -1,4 +1,37 @@
 {
+  "1080p (Full HD)": {
+    "1080p (Full HD)": ""
+  },
+  "128 kbps (Low Quality)": {
+    "128 kbps (Low Quality)": ""
+  },
+  "192 kbps (Medium Quality)": {
+    "192 kbps (Medium Quality)": ""
+  },
+  "320 kbps (High Quality)": {
+    "320 kbps (High Quality)": ""
+  },
+  "480p (SD)": {
+    "480p (SD)": ""
+  },
+  "720p (HD)": {
+    "720p (HD)": ""
+  },
+  "Advanced": {
+    "Advanced": ""
+  },
+  "Audio Defaults": {
+    "Audio Defaults": ""
+  },
+  "Audio Download Folder": {
+    "Audio Download Folder": ""
+  },
+  "Audio Quality": {
+    "Audio Quality": ""
+  },
+  "Best Available Quality": {
+    "Best Available Quality": ""
+  },
   "Cancel": {
     "Cancel": ""
   },
@@ -11,6 +44,9 @@
   "Completed": {
     "Completed": ""
   },
+  "Crop Thumbnail (1:1)": {
+    "Crop Thumbnail (1:1)": ""
+  },
   "Custom Audio": {
     "Custom Audio": ""
   },
@@ -20,6 +56,9 @@
   "Download Audio": {
     "Download Audio": ""
   },
+  "Download Folders": {
+    "Download Folders": ""
+  },
   "Download Video": {
     "Download Video": ""
   },
@@ -28,6 +67,27 @@
   },
   "Downloads Queue": {
     "Downloads Queue": ""
+  },
+  "Drag and Drop": {
+    "Drag and Drop": ""
+  },
+  "Drop a link directly onto the pill to paste it and open the popout.": {
+    "Drop a link directly onto the pill to paste it and open the popout.": ""
+  },
+  "Embed Metadata": {
+    "Embed Metadata": ""
+  },
+  "Embed Subtitles": {
+    "Embed Subtitles": ""
+  },
+  "Embed Thumbnail": {
+    "Embed Thumbnail": ""
+  },
+  "Enable SponsorBlock": {
+    "Enable SponsorBlock": ""
+  },
+  "FLAC (Lossless)": {
+    "FLAC (Lossless)": ""
   },
   "Fetching info...": {
     "Fetching info...": ""
@@ -41,8 +101,32 @@
   "Format & bitrate": {
     "Format & bitrate": ""
   },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "KB/s": {
+    "KB/s": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
+  "Limit Download Speed": {
+    "Limit Download Speed": ""
+  },
   "Loading metadata...": {
     "Loading metadata...": ""
+  },
+  "MP3 (Most Compatible)": {
+    "MP3 (Most Compatible)": ""
+  },
+  "MP4 (Compatible)": {
+    "MP4 (Compatible)": ""
+  },
+  "Max Resolution": {
+    "Max Resolution": ""
+  },
+  "Max Speed Limit": {
+    "Max Speed Limit": ""
   },
   "Music": {
     "Music": ""
@@ -53,6 +137,15 @@
   "Open Folder": {
     "Open Folder": ""
   },
+  "Open the media downloader popout from the bar pill.": {
+    "Open the media downloader popout from the bar pill.": ""
+  },
+  "Opus (Low Bitrate efficient)": {
+    "Opus (Low Bitrate efficient)": ""
+  },
+  "Paste a URL from the clipboard and open the popout.": {
+    "Paste a URL from the clipboard and open the popout.": ""
+  },
   "Paste a video or audio link above to download": {
     "Paste a video or audio link above to download": ""
   },
@@ -61,6 +154,12 @@
   },
   "Play": {
     "Play": ""
+  },
+  "Preferred Audio Format": {
+    "Preferred Audio Format": ""
+  },
+  "Preferred Format": {
+    "Preferred Format": ""
   },
   "Quality": {
     "Quality": ""
@@ -86,13 +185,34 @@
   "Retry": {
     "Retry": ""
   },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Select Directory": {
+    "Select Directory": ""
+  },
   "Update Engine": {
     "Update Engine": ""
   },
   "Updating...": {
     "Updating...": ""
   },
+  "Video Defaults": {
+    "Video Defaults": ""
+  },
+  "Video Download Folder": {
+    "Video Download Folder": ""
+  },
   "Videos": {
     "Videos": ""
+  },
+  "WAV (Uncompressed)": {
+    "WAV (Uncompressed)": ""
+  },
+  "WebM (Open Format)": {
+    "WebM (Open Format)": ""
+  },
+  "e.g. %1": {
+    "e.g. %1": ""
   }
 }

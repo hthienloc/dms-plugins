@@ -1,10 +1,4 @@
 {
-  "<b>Left-click</b> the pill to open the hydration dashboard.": {
-    "<b>Left-click</b> the pill to open the hydration dashboard.": "Sıvı alımı kontrol panelini açmak için hapa <b>sol tıklayın</b>."
-  },
-  "<b>Right-click</b> the pill to instantly log <b>+1 cup</b>.": {
-    "<b>Right-click</b> the pill to instantly log <b>+1 cup</b>.": "Anında <b>+1 fincan</b> kaydetmek için hapa <b>sağ tıklayın</b>."
-  },
   "Behavior": {
     "Behavior": "Davranış"
   },
@@ -14,14 +8,17 @@
   "Display Mode": {
     "Display Mode": "Ekran Modu"
   },
+  "Drink Reminders": {
+    "Drink Reminders": ""
+  },
   "Full (Logged / Goal)": {
     "Full (Logged / Goal)": "Tam (Kayıtlı / Hedef)"
   },
   "How often the icon shifts to remind you to drink.": {
     "How often the icon shifts to remind you to drink.": "Simgenin size içmenizi hatırlatmak için ne sıklıkta değiştiği."
   },
-  "How progress is shown on the bar.": {
-    "How progress is shown on the bar.": "Çubukta ilerleme nasıl gösterilir?"
+  "How to Use": {
+    "How to Use": ""
   },
   "Hydration Goals": {
     "Hydration Goals": "Hidrasyon Hedefleri"
@@ -29,8 +26,17 @@
   "Icon Only": {
     "Icon Only": "Yalnızca Simge"
   },
+  "Instantly log one cup of water from the pill.": {
+    "Instantly log one cup of water from the pill.": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
   "Logged Only": {
     "Logged Only": "Yalnızca Günlüğe Kaydedildi"
+  },
+  "Open the hydration dashboard from the bar pill.": {
+    "Open the hydration dashboard from the bar pill.": ""
   },
   "Percentage": {
     "Percentage": "Yüzde"
@@ -44,23 +50,14 @@
   "Reset Progress": {
     "Reset Progress": "İlerlemeyi Sıfırla"
   },
-  "Right-click the bar icon to quickly log +250ml.": {
-    "Right-click the bar icon to quickly log +250ml.": "+250 ml'yi hızlıca kaydetmek için çubuk simgesine sağ tıklayın."
-  },
-  "Show Hints": {
-    "Show Hints": "İpuçlarını Göster"
-  },
-  "Target water intake per day.": {
-    "Target water intake per day.": "Günlük su alımını hedefleyin."
+  "Right-click": {
+    "Right-click": ""
   },
   "Text + Bar": {
     "Text + Bar": "Metin + Çubuk"
   },
-  "The icon will <b>pulse or shift shape</b> when it's time to drink.": {
-    "The icon will <b>pulse or shift shape</b> when it's time to drink.": "İçme zamanı geldiğinde simge <b>atım yapacak veya şeklini değiştirecektir</b>."
-  },
-  "Usage Guide": {
-    "Usage Guide": "Kullanım Kılavuzu"
+  "Watch for the icon to pulse or shift shape when it is time to drink.": {
+    "Watch for the icon to pulse or shift shape when it is time to drink.": ""
   },
   "min": {
     "min": "dk."

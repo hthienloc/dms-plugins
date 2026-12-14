@@ -2,17 +2,14 @@
   "Active": {
     "Active": ""
   },
-  "Adjust the distance of the overlay from screen edges": {
-    "Adjust the distance of the overlay from screen edges": ""
-  },
   "All Keyboards (Auto)": {
     "All Keyboards (Auto)": ""
   },
   "All Keys": {
     "All Keys": ""
   },
-  "Allow mouse clicks to pass through the overlay to underlying windows": {
-    "Allow mouse clicks to pass through the overlay to underlying windows": ""
+  "Between shortcut keys (e.g. +, -, ➔).": {
+    "Between shortcut keys (e.g. +, -, ➔).": ""
   },
   "Bottom Center": {
     "Bottom Center": ""
@@ -23,11 +20,11 @@
   "Bottom Right": {
     "Bottom Right": ""
   },
+  "CapsLock, NumLock, ScrollLock.": {
+    "CapsLock, NumLock, ScrollLock.": ""
+  },
   "Click-through": {
     "Click-through": ""
-  },
-  "Connector character between shortcut keys (e.g. +, -, ➔)": {
-    "Connector character between shortcut keys (e.g. +, -, ➔)": ""
   },
   "Credits": {
     "Credits": ""
@@ -47,17 +44,14 @@
   "Display Position": {
     "Display Position": ""
   },
-  "Displays keystrokes on an always-on-top floating screen overlay.": {
-    "Displays keystrokes on an always-on-top floating screen overlay.": ""
-  },
   "Enable Visualizer": {
     "Enable Visualizer": ""
   },
   "Enable visualizer": {
     "Enable visualizer": ""
   },
-  "Ensure your user belongs to the <b>input</b> group to read keyboard events without root.": {
-    "Ensure your user belongs to the <b>input</b> group to read keyboard events without root.": ""
+  "Ensure your user belongs to the input group to read keyboard events without root.": {
+    "Ensure your user belongs to the input group to read keyboard events without root.": ""
   },
   "Entry Animation": {
     "Entry Animation": ""
@@ -74,8 +68,8 @@
   "Font Size": {
     "Font Size": ""
   },
-  "General Settings": {
-    "General Settings": ""
+  "How to Use": {
+    "How to Use": ""
   },
   "IPC Commands": {
     "IPC Commands": ""
@@ -83,17 +77,11 @@
   "Ignore Lock Keys": {
     "Ignore Lock Keys": ""
   },
-  "Ignore system lock keys (CapsLock, NumLock, ScrollLock) to avoid noise": {
-    "Ignore system lock keys (CapsLock, NumLock, ScrollLock) to avoid noise": ""
-  },
-  "Inactivity duration before overlay disappears": {
-    "Inactivity duration before overlay disappears": ""
-  },
   "Input Device": {
     "Input Device": ""
   },
-  "Key combinations are rendered as visual keycaps, and standard typing as stream text.": {
-    "Key combinations are rendered as visual keycaps, and standard typing as stream text.": ""
+  "Input Group": {
+    "Input Group": ""
   },
   "Keyboard Device": {
     "Keyboard Device": ""
@@ -119,14 +107,17 @@
   "Low Profile": {
     "Low Profile": ""
   },
-  "Maximum characters buffer shown for normal text": {
-    "Maximum characters buffer shown for normal text": ""
+  "Max lines shown.": {
+    "Max lines shown.": ""
   },
   "Minimal": {
     "Minimal": ""
   },
   "Missing tool: %1": {
     "Missing tool: %1": ""
+  },
+  "Modifier shortcuts (e.g. Ctrl + Alt + T).": {
+    "Modifier shortcuts (e.g. Ctrl + Alt + T).": ""
   },
   "Modifiers": {
     "Modifiers": ""
@@ -142,9 +133,6 @@
   },
   "Normal Typing Limit": {
     "Normal Typing Limit": ""
-  },
-  "Number of lines to display for keystroke history": {
-    "Number of lines to display for keystroke history": ""
   },
   "Original visual design and keycap styling inspired by <b>keyviz</b>.": {
     "Original visual design and keycap styling inspired by <b>keyviz</b>.": ""
@@ -191,21 +179,6 @@
   "Show Standalone Modifiers": {
     "Show Standalone Modifiers": ""
   },
-  "Show a real-time status bar of active modifier keys currently being held down": {
-    "Show a real-time status bar of active modifier keys currently being held down": ""
-  },
-  "Toggle to display modifier shortcuts (e.g., Ctrl + Alt + T)": {
-    "Toggle to display modifier shortcuts (e.g., Ctrl + Alt + T)": ""
-  },
-  "Toggle to display modifiers and control keys as macOS symbols (e.g. ⌘, ⌥, ⇧, ⌃, ⏎)": {
-    "Toggle to display modifiers and control keys as macOS symbols (e.g. ⌘, ⌥, ⇧, ⌃, ⏎)": ""
-  },
-  "Toggle to display modifiers like Ctrl or Shift when pressed alone": {
-    "Toggle to display modifiers like Ctrl or Shift when pressed alone": ""
-  },
-  "Toggle to display normal letters instead of just modifier shortcuts": {
-    "Toggle to display normal letters instead of just modifier shortcuts": ""
-  },
   "Toggle visualizer": {
     "Toggle visualizer": ""
   },
@@ -218,9 +191,6 @@
   "Top Right": {
     "Top Right": ""
   },
-  "Usage Guide": {
-    "Usage Guide": ""
-  },
   "Use macOS Symbols": {
     "Use macOS Symbols": ""
   },
@@ -230,10 +200,13 @@
   "Visibility Options": {
     "Visibility Options": ""
   },
-  "Visual style for rendered keycaps (Default, Laptop, Low Profile, PBT, Minimal)": {
-    "Visual style for rendered keycaps (Default, Laptop, Low Profile, PBT, Minimal)": ""
+  "Visualizer": {
+    "Visualizer": ""
   },
   "Zoom": {
     "Zoom": ""
+  },
+  "e.g. ⌘, ⌥, ⇧, ⌃, ⏎.": {
+    "e.g. ⌘, ⌥, ⇧, ⌃, ⏎.": ""
   }
 }

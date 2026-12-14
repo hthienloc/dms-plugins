@@ -107,7 +107,6 @@ Column {
 
             SettingsButtonGroupRow {
                 text: I18n.trFor("quickCapture", "Aspect Ratio")
-                description: I18n.trFor("quickCapture", "Choose the editor shape for portrait or landscape screens.")
                 model: [
                     I18n.trFor("quickCapture", "Landscape"),
                     I18n.trFor("quickCapture", "Portrait")
@@ -191,7 +190,6 @@ Column {
 
             SettingsToggleRow {
                 text: I18n.trFor("quickCapture", "Scale Editor to Screenshot Size")
-                description: I18n.trFor("quickCapture", "Shrink editor to match the captured region.")
                 checked: root.modalScaleToContent
                 modified: root.modalScaleToContent !== Defaults.values.modalScaleToContent
                 resetByKeys: false

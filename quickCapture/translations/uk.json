@@ -41,6 +41,9 @@
   "Anonymous Copy": {
     "Anonymous Copy": "Анонімна копія"
   },
+  "Applies to panel-triggered captures.": {
+    "Applies to panel-triggered captures.": ""
+  },
   "Arrow": {
     "Arrow": "Стрілка"
   },
@@ -65,14 +68,14 @@
   "Auto Balance": {
     "Auto Balance": "Автобаланс"
   },
+  "Auto prefers DankBar.": {
+    "Auto prefers DankBar.": ""
+  },
   "Auto prefers GPU and falls back to %1 (no pause support).": {
     "Auto prefers GPU and falls back to %1 (no pause support).": ""
   },
   "Auto-apply background defaults": {
     "Auto-apply background defaults": "Автоматично застосовувати значення фону за замовчуванням"
-  },
-  "Auto-close the loop when ending near the start point.": {
-    "Auto-close the loop when ending near the start point.": "Автоматично закривати цикл при завершенні поблизу початкової точки"
   },
   "Auto-minimize": {
     "Auto-minimize": "Автозгортання"
@@ -82,12 +85,6 @@
   },
   "Auto-tiling": {
     "Auto-tiling": "Автоплитка"
-  },
-  "Automatically minimize the float window after a delay": {
-    "Automatically minimize the float window after a delay": "Автоматично згортати плаваюче вікно з певною затримкою"
-  },
-  "Automatically stack windows to avoid overlap": {
-    "Automatically stack windows to avoid overlap": "Автоматично штабелювати вікна, щоб уникнути перекриття"
   },
   "Back": {
     "Back": ""
@@ -185,29 +182,14 @@
   "Choose Color": {
     "Choose Color": "Вибрати колір"
   },
-  "Choose notifications shown after copy or save.": {
-    "Choose notifications shown after copy or save.": "Виберіть сповіщення, що відображаються після копіювання або збереження"
-  },
-  "Choose the editor shape for portrait or landscape screens.": {
-    "Choose the editor shape for portrait or landscape screens.": "Виберіть форму редактора для портретного або альбомного екрана"
-  },
-  "Choose which monitor to capture during full screen recording.": {
-    "Choose which monitor to capture during full screen recording.": "Виберіть монітор для запису під час повноекранного запису"
-  },
   "Clean Text Eraser": {
     "Clean Text Eraser": "Очищення тексту"
-  },
-  "Clear saved region selection before each capture": {
-    "Clear saved region selection before each capture": "Очищати виділену область перед кожним захопленням"
   },
   "Clipboard": {
     "Clipboard": "Буфер обміну"
   },
   "Close": {
     "Close": "Закрити"
-  },
-  "Close Control Center before panel-triggered captures.": {
-    "Close Control Center before panel-triggered captures.": ""
   },
   "Color": {
     "Color": "Колір"
@@ -287,9 +269,6 @@
   "Dark": {
     "Dark": "Темний"
   },
-  "Darken the image to improve foreground contrast": {
-    "Darken the image to improve foreground contrast": "Затемнити зображення для покращення контрастності переднього плану"
-  },
   "Dashed Line": {
     "Dashed Line": "Штрихова лінія"
   },
@@ -359,14 +338,8 @@
   "Ellipse": {
     "Ellipse": "Еліпс"
   },
-  "Enable background automatically when opening the editor": {
-    "Enable background automatically when opening the editor": "Автоматично вмикати фон при відкритті редактора"
-  },
   "Eraser": {
     "Eraser": "Ластик"
-  },
-  "Fade the floating pill when not hovered.": {
-    "Fade the floating pill when not hovered.": ""
   },
   "Failed to convert recording to GIF.": {
     "Failed to convert recording to GIF.": "Не вдалося конвертувати запис у GIF"
@@ -430,9 +403,6 @@
   },
   "Font Size": {
     "Font Size": "Розмір шрифту"
-  },
-  "Font family used for number stamp labels": {
-    "Font family used for number stamp labels": "Сімейство шрифтів для міток штампа"
   },
   "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": {
     "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": "Токени формату: %Y (Рік), %y (рік з 2 цифр), %m (Місяць), %d (День), %H (Година), %M (Хвилина), %S (Секунда), {zzz} (Мс)"
@@ -1076,12 +1046,6 @@
   "Show Toolbar Border": {
     "Show Toolbar Border": "Показати межу панелі інструментів"
   },
-  "Show only the image on a transparent background": {
-    "Show only the image on a transparent background": "Показати лише зображення на прозорому фоні"
-  },
-  "Shrink editor to match the captured region.": {
-    "Shrink editor to match the captured region.": ""
-  },
   "Size": {
     "Size": ""
   },
@@ -1090,9 +1054,6 @@
   },
   "Slot %1": {
     "Slot %1": "Слот %1"
-  },
-  "Soften image details so screenshot content stands out": {
-    "Soften image details so screenshot content stands out": "Пом'якшити деталі зображення, щоб вміст знімка екрану виділявся"
   },
   "Solid Color": {
     "Solid Color": "Однотонний колір"
@@ -1276,9 +1237,6 @@
   },
   "WebP Quality": {
     "WebP Quality": "Якість WebP"
-  },
-  "Where recording status and controls appear. Auto prefers DankBar.": {
-    "Where recording status and controls appear. Auto prefers DankBar.": ""
   },
   "Window": {
     "Window": "Вікно"

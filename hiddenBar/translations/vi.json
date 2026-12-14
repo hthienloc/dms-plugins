@@ -1,15 +1,6 @@
 {
-  "<b>Hover</b> the icon (or trigger zone) to temporarily expand the hidden area.": {
-    "<b>Hover</b> the icon (or trigger zone) to temporarily expand the hidden area.": ""
-  },
-  "<b>Left-click</b> the icon to manually toggle the expanded state.": {
-    "<b>Left-click</b> the icon to manually toggle the expanded state.": ""
-  },
-  "<b>Right-click</b> the icon while expanded to <b>PIN</b> (prevent auto-collapse).": {
-    "<b>Right-click</b> the icon while expanded to <b>PIN</b> (prevent auto-collapse).": ""
-  },
-  "Adjust the height (thickness) of the trigger area perpendicular to the bar.": {
-    "Adjust the height (thickness) of the trigger area perpendicular to the bar.": ""
+  "0 = hide all.": {
+    "0 = hide all.": ""
   },
   "Allow triggering expansion by hovering over the area where icons are hidden.": {
     "Allow triggering expansion by hovering over the area where icons are hidden.": "Cho phép kích hoạt mở rộng bằng cách di chuột qua khu vực ẩn biểu tượng."
@@ -29,14 +20,14 @@
   "Auto": {
     "Auto": ""
   },
-  "Auto hides every eligible widget. Blacklist hides all except the widgets you pick. Whitelist hides only the widgets you pick.": {
-    "Auto hides every eligible widget. Blacklist hides all except the widgets you pick. Whitelist hides only the widgets you pick.": ""
-  },
   "Auto-collapse": {
     "Auto-collapse": "Tự động thu gọn"
   },
   "Auto-expand on hover": {
     "Auto-expand on hover": "Tự động mở rộng khi di chuột"
+  },
+  "Auto: all eligible. Blacklist: all except picked. Whitelist: picked only.": {
+    "Auto: all eligible. Blacklist: all except picked. Whitelist: picked only.": ""
   },
   "Battery": {
     "Battery": ""
@@ -68,12 +59,6 @@
   "Color Picker": {
     "Color Picker": ""
   },
-  "Completely hide the trigger icon pill when the bar is collapsed.": {
-    "Completely hide the trigger icon pill when the bar is collapsed.": ""
-  },
-  "Completely hide the trigger icon pill when the bar is expanded.": {
-    "Completely hide the trigger icon pill when the bar is expanded.": ""
-  },
   "Control Center": {
     "Control Center": ""
   },
@@ -83,20 +68,11 @@
   "Expand Area": {
     "Expand Area": ""
   },
-  "Expansion & Collapse": {
-    "Expansion & Collapse": "Mở rộng & Thu gọn"
+  "Expansion": {
+    "Expansion": ""
   },
   "Extended trigger area": {
     "Extended trigger area": "Khu vực kích hoạt mở rộng"
-  },
-  "Fine-tune the horizontal popout width.": {
-    "Fine-tune the horizontal popout width.": ""
-  },
-  "Fine-tune the popout height.": {
-    "Fine-tune the popout height.": ""
-  },
-  "Fine-tune the trigger zone width along the bar axis. Positive values expand it, negative values shrink it.": {
-    "Fine-tune the trigger zone width along the bar axis. Positive values expand it, negative values shrink it.": ""
   },
   "Focused Window": {
     "Focused Window": ""
@@ -113,20 +89,17 @@
   "Hide icon pill when expanded": {
     "Hide icon pill when expanded": ""
   },
-  "Highlight the expansion trigger zone.": {
-    "Highlight the expansion trigger zone.": ""
-  },
   "Horizontal Row": {
     "Horizontal Row": ""
+  },
+  "Hover": {
+    "Hover": ""
   },
   "Hover delay": {
     "Hover delay": "Độ trễ di chuột"
   },
-  "How icons are arranged inside the popout.": {
-    "How icons are arranged inside the popout.": ""
-  },
-  "How long the slide animation takes.": {
-    "How long the slide animation takes.": ""
+  "How to Use": {
+    "How to Use": ""
   },
   "IPC Commands": {
     "IPC Commands": ""
@@ -149,8 +122,11 @@
   "Layout": {
     "Layout": ""
   },
-  "Limit the number of widgets to hide. Set to 0 to hide all.": {
-    "Limit the number of widgets to hide. Set to 0 to hide all.": "Giới hạn số lượng vật dụng cần ẩn. Đặt thành 0 để ẩn tất cả."
+  "Left-click": {
+    "Left-click": ""
+  },
+  "Manually toggle the expanded state of the hidden bar.": {
+    "Manually toggle the expanded state of the hidden bar.": ""
   },
   "Max hidden widgets": {
     "Max hidden widgets": "Các vật dụng ẩn tối đa"
@@ -164,20 +140,11 @@
   "Network Speed Monitor": {
     "Network Speed Monitor": ""
   },
-  "Never hide the clock widget.": {
-    "Never hide the clock widget.": "Không bao giờ ẩn tiện ích đồng hồ."
-  },
-  "Never hide the system tray widgets.": {
-    "Never hide the system tray widgets.": "Không bao giờ ẩn các widget trên khay hệ thống."
-  },
   "Never hide these widgets:": {
     "Never hide these widgets:": ""
   },
   "No manageable widgets detected yet. Add widgets to the bar, then run 'dms restart'.": {
     "No manageable widgets detected yet. Add widgets to the bar, then run 'dms restart'.": ""
-  },
-  "Note": {
-    "Note": ""
   },
   "Notepad": {
     "Notepad": ""
@@ -188,8 +155,14 @@
   "Only hide these widgets:": {
     "Only hide these widgets:": ""
   },
+  "Perpendicular to the bar.": {
+    "Perpendicular to the bar.": ""
+  },
   "Pin Expansion": {
     "Pin Expansion": ""
+  },
+  "Pin the expanded area to prevent auto-collapse.": {
+    "Pin the expanded area to prevent auto-collapse.": ""
   },
   "Popout Layout": {
     "Popout Layout": ""
@@ -206,26 +179,26 @@
   "Privacy Indicator": {
     "Privacy Indicator": ""
   },
+  "Right-click": {
+    "Right-click": ""
+  },
   "Running Apps": {
     "Running Apps": ""
   },
   "Separator": {
     "Separator": ""
   },
-  "Shift the trigger zone position along the bar axis. Positive values shift right/down, negative values shift left/up.": {
-    "Shift the trigger zone position along the bar axis. Positive values shift right/down, negative values shift left/up.": ""
+  "Shift trigger zone along the bar (+ right/down, - left/up).": {
+    "Shift trigger zone along the bar (+ right/down, - left/up).": ""
   },
-  "Shift the trigger zone position perpendicular to the bar axis. Positive values shift down/right, negative values shift up/left.": {
-    "Shift the trigger zone position perpendicular to the bar axis. Positive values shift down/right, negative values shift up/left.": ""
+  "Shift trigger zone perpendicular to the bar (+ down/right, - up/left).": {
+    "Shift trigger zone perpendicular to the bar (+ down/right, - up/left).": ""
   },
-  "Show hidden plugins in a separate popout menu instead of expanding the status bar.": {
-    "Show hidden plugins in a separate popout menu instead of expanding the status bar.": ""
+  "Show hidden widgets in a popout instead of expanding the bar.": {
+    "Show hidden widgets in a popout instead of expanding the bar.": ""
   },
   "Show region preview": {
     "Show region preview": "Hiển thị bản xem trước khu vực"
-  },
-  "Slide widgets in and out instead of switching instantly. When off, the space is reclaimed immediately.": {
-    "Slide widgets in and out instead of switching instantly. When off, the space is reclaimed immediately.": ""
   },
   "Spacer": {
     "Spacer": ""
@@ -238,6 +211,9 @@
   },
   "System Update": {
     "System Update": ""
+  },
+  "Temporarily expand the hidden area from the icon or trigger zone.": {
+    "Temporarily expand the hidden area from the icon or trigger zone.": ""
   },
   "Toggle Expansion": {
     "Toggle Expansion": ""
@@ -260,20 +236,11 @@
   "Unpin Expansion": {
     "Unpin Expansion": ""
   },
-  "Usage Guide": {
-    "Usage Guide": "Hướng dẫn sử dụng"
-  },
   "Use Popout Overflow": {
     "Use Popout Overflow": ""
   },
   "VPN": {
     "VPN": ""
-  },
-  "Wait time before collapsing automatically.": {
-    "Wait time before collapsing automatically.": ""
-  },
-  "Wait time before expanding on hover.": {
-    "Wait time before expanding on hover.": ""
   },
   "Weather Widget": {
     "Weather Widget": ""

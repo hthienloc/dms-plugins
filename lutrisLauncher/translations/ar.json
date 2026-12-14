@@ -1,12 +1,6 @@
 {
-  "<b>Left-click</b> a game tile to launch it instantly.": {
-    "<b>Left-click</b> a game tile to launch it instantly.": "<b>انقر بزر الماوس الأيسر</b> على مربع اللعبة لتشغيله على الفور."
-  },
-  "<b>Right-click</b> a tile to view stats and manage visibility.": {
-    "<b>Right-click</b> a tile to view stats and manage visibility.": "<b>انقر بزر الماوس الأيمن</b> على أحد المربعات لعرض الإحصائيات وإدارة الرؤية."
-  },
-  "Behavior": {
-    "Behavior": "سلوك"
+  "Blacklist Mode": {
+    "Blacklist Mode": ""
   },
   "Can't hide favorites": {
     "Can't hide favorites": "لا يمكن إخفاء المفضلة"
@@ -26,14 +20,17 @@
   "Hide": {
     "Hide": "يخفي"
   },
-  "Hide games you don't play often to keep your list clean": {
-    "Hide games you don't play often to keep your list clean": "قم بإخفاء الألعاب التي لا تلعبها كثيرًا للحفاظ على قائمتك نظيفة"
+  "How to Use": {
+    "How to Use": ""
   },
   "Last Played Format": {
     "Last Played Format": "آخر تنسيق تم تشغيله"
   },
-  "Left Click to launch a game, Right Click for more options": {
-    "Left Click to launch a game, Right Click for more options": "انقر بزر الماوس الأيسر لبدء اللعبة، وانقر بزر الماوس الأيمن لمزيد من الخيارات"
+  "Launch a game tile instantly.": {
+    "Launch a game tile instantly.": ""
+  },
+  "Left-click": {
+    "Left-click": ""
   },
   "MM / DD / YYYY": {
     "MM / DD / YYYY": "ش ش / ي د / س س س س"
@@ -47,23 +44,20 @@
   "Relative time": {
     "Relative time": "الوقت النسبي"
   },
-  "Show Hints": {
-    "Show Hints": "إظهار التلميحات"
+  "Right-click": {
+    "Right-click": ""
   },
   "Synchronizing with Lutris...": {
     "Synchronizing with Lutris...": "المزامنة مع Lutris..."
   },
-  "Toggle <b>Blacklist</b> mode in the popout to manage hidden games.": {
-    "Toggle <b>Blacklist</b> mode in the popout to manage hidden games.": "قم بتبديل وضع <b>القائمة السوداء</b> في النافذة المنبثقة لإدارة الألعاب المخفية."
+  "Toggle in the popout to manage hidden games.": {
+    "Toggle in the popout to manage hidden games.": ""
   },
   "Unhide": {
     "Unhide": "إظهار"
   },
-  "Usage Guide": {
-    "Usage Guide": "دليل الاستخدام"
-  },
-  "Use the star icon to favorite games for quick access": {
-    "Use the star icon to favorite games for quick access": "استخدم أيقونة النجمة للألعاب المفضلة للوصول السريع"
+  "View stats and manage visibility for a tile.": {
+    "View stats and manage visibility for a tile.": ""
   },
   "YYYY - MM - DD": {
     "YYYY - MM - DD": "YYYY - ش ش - يوم"

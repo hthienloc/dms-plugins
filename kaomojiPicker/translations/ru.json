@@ -1,9 +1,6 @@
 {
-  "<b>Left-click</b> a kaomoji to copy or paste it instantly.": {
-    "<b>Left-click</b> a kaomoji to copy or paste it instantly.": "<b>Нажмите левой кнопкой мыши</b> каомодзи, чтобы мгновенно скопировать или вставить его."
-  },
-  "<b>Right-click</b> an entry to <b>Pin/Unpin</b> it or remove it from <b>History</b>.": {
-    "<b>Right-click</b> an entry to <b>Pin/Unpin</b> it or remove it from <b>History</b>.": "<b>Нажмите правой кнопкой мыши</b> запись, чтобы <b>закрепить/открепить</b> ее или удалить ее из <b>Истории</b>."
+  "Copy or paste a selected kaomoji instantly.": {
+    "Copy or paste a selected kaomoji instantly.": ""
   },
   "Directly paste the selected kaomoji into the active window (Enter to paste, Shift + Enter to copy).": {
     "Directly paste the selected kaomoji into the active window (Enter to paste, Shift + Enter to copy).": "Вставьте выбранный каомодзи непосредственно в активное окно (Enter для вставки, Shift + Enter для копирования)."
@@ -11,20 +8,23 @@
   "Enable History": {
     "Enable History": "Включить историю"
   },
-  "General Settings": {
-    "General Settings": "Общие настройки"
+  "Filter kaomoji by category or keyword, such as kj cat.": {
+    "Filter kaomoji by category or keyword, such as kj cat.": ""
   },
   "History Size": {
     "History Size": "Размер истории"
   },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Launcher": {
+    "Launcher": ""
+  },
   "Launcher Trigger": {
     "Launcher Trigger": "Триггер запуска"
   },
-  "Maximum number of kaomoji to show in search results.": {
-    "Maximum number of kaomoji to show in search results.": "Максимальное количество каомодзи, отображаемых в результатах поиска."
-  },
-  "Number of recently used items to keep.": {
-    "Number of recently used items to keep.": "Количество недавно использованных предметов, которые нужно сохранить."
+  "Left-click": {
+    "Left-click": ""
   },
   "Paste on Select": {
     "Paste on Select": "Вставить на выбор"
@@ -32,28 +32,31 @@
   "Pin Kaomoji": {
     "Pin Kaomoji": "Пин Каомодзи"
   },
+  "Pin, unpin, or remove an entry from history.": {
+    "Pin, unpin, or remove an entry from history.": ""
+  },
   "Remove from History": {
     "Remove from History": "Удалить из истории"
   },
   "Result Limit": {
     "Result Limit": "Предел результата"
   },
-  "Search by category or keyword (e.g., <code>kj cat</code>).": {
-    "Search by category or keyword (e.g., <code>kj cat</code>).": "Выполните поиск по категории или ключевому слову (например, <code>kj cat</code>)."
+  "Right-click": {
+    "Right-click": ""
   },
-  "Show recently used kaomoji when the search is empty.": {
-    "Show recently used kaomoji when the search is empty.": "Показывать недавно использованные каомодзи, когда поиск пуст."
+  "Search": {
+    "Search": ""
   },
-  "The keyword to trigger this launcher in the search bar.": {
-    "The keyword to trigger this launcher in the search bar.": "Ключевое слово для запуска этой программы запуска в строке поиска."
+  "Show recent items when search is empty.": {
+    "Show recent items when search is empty.": ""
   },
-  "Type the <b>Trigger Key</b> (default: <code>kj</code>) in the DMS search bar.": {
-    "Type the <b>Trigger Key</b> (default: <code>kj</code>) in the DMS search bar.": "Введите <b>Клавишу триггера</b> (по умолчанию: <code>kj</code>) в строке поиска DMS."
+  "Trigger Key": {
+    "Trigger Key": ""
+  },
+  "Type the trigger key (default: kj) in the DMS search bar.": {
+    "Type the trigger key (default: kj) in the DMS search bar.": ""
   },
   "Unpin Kaomoji": {
     "Unpin Kaomoji": "Открепить Каомодзи"
-  },
-  "Usage Guide": {
-    "Usage Guide": "Руководство по использованию"
   }
 }

@@ -1,10 +1,4 @@
 {
-  "Activate the display selector via the <b>Control Center</b> or configured <b>keybindings</b>.": {
-    "Activate the display selector via the <b>Control Center</b> or configured <b>keybindings</b>.": ""
-  },
-  "Adjust the background dimming opacity when the display settings modal is open": {
-    "Adjust the background dimming opacity when the display settings modal is open": ""
-  },
   "Apply: Extend Displays": {
     "Apply: Extend Displays": ""
   },
@@ -17,14 +11,14 @@
   "Apply: Mirror Displays": {
     "Apply: Mirror Displays": ""
   },
-  "Automatically re-enable the laptop screen if all external monitors are disconnected": {
-    "Automatically re-enable the laptop screen if all external monitors are disconnected": "Réactiver automatiquement l'écran de l'ordinateur portable si tous les moniteurs externes sont déconnectés"
-  },
-  "Choose what happens automatically when an external monitor is plugged in": {
-    "Choose what happens automatically when an external monitor is plugged in": "Choisissez ce qui se passe automatiquement lorsqu'un moniteur externe est branché"
-  },
   "Close Modal": {
     "Close Modal": ""
+  },
+  "Display Behavior": {
+    "Display Behavior": ""
+  },
+  "Display Selector": {
+    "Display Selector": ""
   },
   "Do Nothing": {
     "Do Nothing": "Ne rien faire"
@@ -38,8 +32,8 @@
   "External Only": {
     "External Only": "Externe uniquement"
   },
-  "General Settings": {
-    "General Settings": ""
+  "How to Use": {
+    "How to Use": ""
   },
   "IPC Commands": {
     "IPC Commands": ""
@@ -49,6 +43,9 @@
   },
   "Manual Control": {
     "Manual Control": "Contrôle manuel"
+  },
+  "Manual Control toggles are session-only; use DMS Settings → Displays for persistent settings.": {
+    "Manual Control toggles are session-only; use DMS Settings → Displays for persistent settings.": ""
   },
   "Mirror": {
     "Mirror": "Miroir"
@@ -65,28 +62,28 @@
   "Open Modal": {
     "Open Modal": ""
   },
+  "Open the display selector from the Control Center or configured keybindings.": {
+    "Open the display selector from the Control Center or configured keybindings.": ""
+  },
   "Preferred internal display": {
     "Preferred internal display": "Affichage interne préféré"
   },
   "Project": {
     "Project": "Projet"
   },
+  "Re-enable laptop screen when all external monitors disconnect.": {
+    "Re-enable laptop screen when all external monitors disconnect.": ""
+  },
   "Show Menu": {
     "Show Menu": "Afficher le menu"
-  },
-  "The name of your laptop display (e.g. eDP-1). Leave empty for auto-detection.": {
-    "The name of your laptop display (e.g. eDP-1). Leave empty for auto-detection.": "Le nom de l'écran de votre ordinateur portable (par exemple eDP-1). Laissez vide pour la détection automatique."
   },
   "Toggle Modal": {
     "Toggle Modal": ""
   },
-  "Usage Guide": {
-    "Usage Guide": ""
-  },
-  "Use the <b>IPC commands</b> above to automate display switching.": {
-    "Use the <b>IPC commands</b> above to automate display switching.": ""
-  },
   "When monitor is connected": {
     "When monitor is connected": "Lorsque le moniteur est connecté"
+  },
+  "e.g. eDP-1. Empty = auto-detect.": {
+    "e.g. eDP-1. Empty = auto-detect.": ""
   }
 }

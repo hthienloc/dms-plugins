@@ -17,9 +17,6 @@
   "Auto (UI / System)": {
     "Auto (UI / System)": ""
   },
-  "Choose the modal size that best fits your display.": {
-    "Choose the modal size that best fits your display.": "Välj den modala storlek som bäst passar din skärm."
-  },
   "Clear All": {
     "Clear All": "Rensa alla"
   },
@@ -76,9 +73,6 @@
   },
   "Default Category": {
     "Default Category": "Standardkategori"
-  },
-  "Default skin tone modifier for people and hand emojis.": {
-    "Default skin tone modifier for people and hand emojis.": ""
   },
   "Discard the queue, or close the picker when the queue is empty.": {
     "Discard the queue, or close the picker when the queue is empty.": ""
@@ -155,9 +149,6 @@
   "No emoji found": {
     "No emoji found": "Ingen emoji hittades"
   },
-  "Number of emojis displayed per row. Each emoji stays square.": {
-    "Number of emojis displayed per row. Each emoji stays square.": ""
-  },
   "Objects": {
     "Objects": "Objekt"
   },
@@ -220,9 +211,6 @@
   },
   "Search results": {
     "Search results": "Sökresultat"
-  },
-  "Show a toast containing the emoji after copying it.": {
-    "Show a toast containing the emoji after copying it.": "Visa en skål som innehåller emojin efter att ha kopierat den."
   },
   "Skin Tone": {
     "Skin Tone": ""

@@ -399,7 +399,6 @@ Column {
 
             SettingsFontDropdownRow {
                 text: I18n.trFor("quickCapture", "%1 Font").arg(I18n.trFor("quickCapture", "Stamp"))
-                description: I18n.trFor("quickCapture", "Font family used for number stamp labels")
                 currentFont: root.stampFontFamily
                 modified: root.stampFontFamily !== Defaults.values.stampFontFamily
                 resetByKeys: false
@@ -575,7 +574,6 @@ Column {
 
             SettingsToggleRow {
                 text: I18n.trFor("quickCapture", "Pen Auto-Close")
-                description: I18n.trFor("quickCapture", "Auto-close the loop when ending near the start point.")
                 checked: root.penAutoClose
                 modified: root.penAutoClose !== Defaults.values.penAutoClose
                 resetByKeys: false

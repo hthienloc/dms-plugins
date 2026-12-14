@@ -1,9 +1,6 @@
 {
-  "<b>Left-click</b> a kaomoji to copy or paste it instantly.": {
-    "<b>Left-click</b> a kaomoji to copy or paste it instantly.": "Anında kopyalamak veya yapıştırmak için bir kaomojiyi <b>sol tıklayın</b>."
-  },
-  "<b>Right-click</b> an entry to <b>Pin/Unpin</b> it or remove it from <b>History</b>.": {
-    "<b>Right-click</b> an entry to <b>Pin/Unpin</b> it or remove it from <b>History</b>.": "Bir girişi <b>Sabitlemek/Sabitlemeyi Kaldırmak</b> için <b>sağ tıklayın</b> veya <b>Geçmiş</b>'ten kaldırın."
+  "Copy or paste a selected kaomoji instantly.": {
+    "Copy or paste a selected kaomoji instantly.": ""
   },
   "Directly paste the selected kaomoji into the active window (Enter to paste, Shift + Enter to copy).": {
     "Directly paste the selected kaomoji into the active window (Enter to paste, Shift + Enter to copy).": "Seçilen kaomojiyi doğrudan etkin pencereye yapıştırın (Yapıştırmak için Enter, kopyalamak için Shift + Enter)."
@@ -11,20 +8,23 @@
   "Enable History": {
     "Enable History": "Geçmişi Etkinleştir"
   },
-  "General Settings": {
-    "General Settings": "Genel Ayarlar"
+  "Filter kaomoji by category or keyword, such as kj cat.": {
+    "Filter kaomoji by category or keyword, such as kj cat.": ""
   },
   "History Size": {
     "History Size": "Geçmiş Boyutu"
   },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Launcher": {
+    "Launcher": ""
+  },
   "Launcher Trigger": {
     "Launcher Trigger": "Başlatıcı Tetikleyici"
   },
-  "Maximum number of kaomoji to show in search results.": {
-    "Maximum number of kaomoji to show in search results.": "Arama sonuçlarında gösterilecek maksimum kaomoji sayısı."
-  },
-  "Number of recently used items to keep.": {
-    "Number of recently used items to keep.": "Saklanacak son kullanılan öğelerin sayısı."
+  "Left-click": {
+    "Left-click": ""
   },
   "Paste on Select": {
     "Paste on Select": "Seçime Yapıştır"
@@ -32,28 +32,31 @@
   "Pin Kaomoji": {
     "Pin Kaomoji": "Kaomoji'yi sabitle"
   },
+  "Pin, unpin, or remove an entry from history.": {
+    "Pin, unpin, or remove an entry from history.": ""
+  },
   "Remove from History": {
     "Remove from History": "Geçmişten Kaldır"
   },
   "Result Limit": {
     "Result Limit": "Sonuç Sınırı"
   },
-  "Search by category or keyword (e.g., <code>kj cat</code>).": {
-    "Search by category or keyword (e.g., <code>kj cat</code>).": "Kategoriye veya anahtar kelimeye göre arama yapın (ör. <code>kj cat</code>)."
+  "Right-click": {
+    "Right-click": ""
   },
-  "Show recently used kaomoji when the search is empty.": {
-    "Show recently used kaomoji when the search is empty.": "Arama boş olduğunda son kullanılan kaomojiyi göster."
+  "Search": {
+    "Search": ""
   },
-  "The keyword to trigger this launcher in the search bar.": {
-    "The keyword to trigger this launcher in the search bar.": "Arama çubuğunda bu başlatıcıyı tetikleyecek anahtar kelime."
+  "Show recent items when search is empty.": {
+    "Show recent items when search is empty.": ""
   },
-  "Type the <b>Trigger Key</b> (default: <code>kj</code>) in the DMS search bar.": {
-    "Type the <b>Trigger Key</b> (default: <code>kj</code>) in the DMS search bar.": "DMS arama çubuğuna <b>Tetikleme Anahtarını</b> (varsayılan: <code>kj</code>) yazın."
+  "Trigger Key": {
+    "Trigger Key": ""
+  },
+  "Type the trigger key (default: kj) in the DMS search bar.": {
+    "Type the trigger key (default: kj) in the DMS search bar.": ""
   },
   "Unpin Kaomoji": {
     "Unpin Kaomoji": "Kaomoji'nin sabitlemesini kaldır"
-  },
-  "Usage Guide": {
-    "Usage Guide": "Kullanım Kılavuzu"
   }
 }

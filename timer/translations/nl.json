@@ -5,12 +5,6 @@
   "5m 10s": {
     "5m 10s": ""
   },
-  "<b>Left-click</b> the pill to <b>Pause</b> or <b>Resume</b> the timer.": {
-    "<b>Left-click</b> the pill to <b>Pause</b> or <b>Resume</b> the timer.": ""
-  },
-  "<b>Right-click</b> the pill to <b>Reset</b> (or <b>Quick Start</b> if ready).": {
-    "<b>Right-click</b> the pill to <b>Reset</b> (or <b>Quick Start</b> if ready).": ""
-  },
   "All files": {
     "All files": ""
   },
@@ -20,14 +14,11 @@
   "Automatically Do Not Disturb": {
     "Automatically Do Not Disturb": ""
   },
-  "Automatically perform a system action when the timer finishes.": {
-    "Automatically perform a system action when the timer finishes.": ""
-  },
   "Behavior": {
     "Behavior": ""
   },
-  "Comma-separated list of minutes for quick start buttons.": {
-    "Comma-separated list of minutes for quick start buttons.": ""
+  "Comma-separated minutes.": {
+    "Comma-separated minutes.": ""
   },
   "Custom": {
     "Custom": ""
@@ -50,26 +41,29 @@
   "Display Content": {
     "Display Content": ""
   },
-  "Execute a shell command when the timer finishes.": {
-    "Execute a shell command when the timer finishes.": ""
-  },
-  "Full path to sound file. Leave empty for default.": {
-    "Full path to sound file. Leave empty for default.": ""
+  "Full path. Empty = default.": {
+    "Full path. Empty = default.": ""
   },
   "Hibernate": {
     "Hibernate": ""
   },
+  "How to Use": {
+    "How to Use": ""
+  },
   "Icon Only": {
     "Icon Only": ""
   },
-  "Left-click to Pause/Resume, Right-click to Reset (Quick Start when ready).": {
-    "Left-click to Pause/Resume, Right-click to Reset (Quick Start when ready).": ""
+  "Left-click": {
+    "Left-click": ""
   },
   "Lock": {
     "Lock": ""
   },
   "Lock Screen": {
     "Lock Screen": ""
+  },
+  "Minutes (Ready state only).": {
+    "Minutes (Ready state only).": ""
   },
   "None": {
     "None": ""
@@ -83,8 +77,14 @@
   "Notifications": {
     "Notifications": ""
   },
-  "Open the <b>Popout</b> to select presets or enter custom minutes.": {
-    "Open the <b>Popout</b> to select presets or enter custom minutes.": ""
+  "Open the popout to pick presets or enter custom minutes.": {
+    "Open the popout to pick presets or enter custom minutes.": ""
+  },
+  "Pause or resume the active timer from the pill.": {
+    "Pause or resume the active timer from the pill.": ""
+  },
+  "Popout": {
+    "Popout": ""
   },
   "Power Off": {
     "Power Off": ""
@@ -101,14 +101,23 @@
   "Quick Presets": {
     "Quick Presets": ""
   },
+  "Reset the timer or quick-start when ready.": {
+    "Reset the timer or quick-start when ready.": ""
+  },
   "Reset to Ready": {
     "Reset to Ready": ""
   },
   "Right-Click Quick Start": {
     "Right-Click Quick Start": ""
   },
+  "Right-click": {
+    "Right-click": ""
+  },
   "Run Custom Shell Command": {
     "Run Custom Shell Command": ""
+  },
+  "Select File": {
+    "Select File": ""
   },
   "Select a preset or enter minutes": {
     "Select a preset or enter minutes": ""
@@ -122,17 +131,11 @@
   "Show Desktop Notification": {
     "Show Desktop Notification": ""
   },
-  "Show Hints": {
-    "Show Hints": ""
-  },
   "Show Icon": {
     "Show Icon": ""
   },
   "Show Ready Placeholder": {
     "Show Ready Placeholder": ""
-  },
-  "Show placeholder digits/text when the timer is in the ready state.": {
-    "Show placeholder digits/text when the timer is in the ready state.": ""
   },
   "Shutdown": {
     "Shutdown": ""
@@ -149,23 +152,14 @@
   "Suspend": {
     "Suspend": ""
   },
-  "The duration in minutes to start when right-clicking the icon in Ready state.": {
-    "The duration in minutes to start when right-clicking the icon in Ready state.": ""
-  },
   "Timeout!": {
     "Timeout!": ""
   },
   "Timer": {
     "Timer": ""
   },
-  "Toggle Do Not Disturb mode when the timer is active.": {
-    "Toggle Do Not Disturb mode when the timer is active.": ""
-  },
   "Trigger System Action": {
     "Trigger System Action": ""
-  },
-  "Usage Guide": {
-    "Usage Guide": ""
   },
   "Use System Notification Sound": {
     "Use System Notification Sound": ""

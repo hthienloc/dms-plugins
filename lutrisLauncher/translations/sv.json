@@ -1,12 +1,6 @@
 {
-  "<b>Left-click</b> a game tile to launch it instantly.": {
-    "<b>Left-click</b> a game tile to launch it instantly.": "<b>Vänsterklicka</b> på en spelbricka för att starta den direkt."
-  },
-  "<b>Right-click</b> a tile to view stats and manage visibility.": {
-    "<b>Right-click</b> a tile to view stats and manage visibility.": "<b>Högerklicka</b> på en ruta för att se statistik och hantera synlighet."
-  },
-  "Behavior": {
-    "Behavior": "Beteende"
+  "Blacklist Mode": {
+    "Blacklist Mode": ""
   },
   "Can't hide favorites": {
     "Can't hide favorites": "Kan inte dölja favoriter"
@@ -26,14 +20,17 @@
   "Hide": {
     "Hide": "Dölja"
   },
-  "Hide games you don't play often to keep your list clean": {
-    "Hide games you don't play often to keep your list clean": "Göm spel du inte spelar ofta för att hålla din lista ren"
+  "How to Use": {
+    "How to Use": ""
   },
   "Last Played Format": {
     "Last Played Format": "Senast spelade format"
   },
-  "Left Click to launch a game, Right Click for more options": {
-    "Left Click to launch a game, Right Click for more options": "Vänsterklicka för att starta ett spel, högerklicka för fler alternativ"
+  "Launch a game tile instantly.": {
+    "Launch a game tile instantly.": ""
+  },
+  "Left-click": {
+    "Left-click": ""
   },
   "MM / DD / YYYY": {
     "MM / DD / YYYY": "MM / DD / ÅÅÅÅ"
@@ -47,23 +44,20 @@
   "Relative time": {
     "Relative time": "Relativ tid"
   },
-  "Show Hints": {
-    "Show Hints": "Visa tips"
+  "Right-click": {
+    "Right-click": ""
   },
   "Synchronizing with Lutris...": {
     "Synchronizing with Lutris...": "Synkroniserar med Lutris..."
   },
-  "Toggle <b>Blacklist</b> mode in the popout to manage hidden games.": {
-    "Toggle <b>Blacklist</b> mode in the popout to manage hidden games.": "Växla <b>Svartlista</b>-läget i popout-fönstret för att hantera dolda spel."
+  "Toggle in the popout to manage hidden games.": {
+    "Toggle in the popout to manage hidden games.": ""
   },
   "Unhide": {
     "Unhide": "Visa upp"
   },
-  "Usage Guide": {
-    "Usage Guide": "Användningsguide"
-  },
-  "Use the star icon to favorite games for quick access": {
-    "Use the star icon to favorite games for quick access": "Använd stjärnikonen för att favoritspel för snabb åtkomst"
+  "View stats and manage visibility for a tile.": {
+    "View stats and manage visibility for a tile.": ""
   },
   "YYYY - MM - DD": {
     "YYYY - MM - DD": "ÅÅÅÅ - MM - DD"

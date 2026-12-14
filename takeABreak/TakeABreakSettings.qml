@@ -284,7 +284,7 @@ PluginSettings {
 
             SettingsSliderRow {
                 text: I18n.trFor("takeABreak", "Pre-break Warning Timing")
-                description: I18n.trFor("takeABreak", "How many seconds before the break to show the warning notification.")
+                description: I18n.trFor("takeABreak", "Seconds before break.")
                 minimum: 0
                 maximum: 15
                 step: 1
@@ -319,7 +319,7 @@ PluginSettings {
 
             SettingsToggleRow {
                 text: I18n.trFor("takeABreak", "Suppress in Fullscreen")
-                description: I18n.trFor("takeABreak", "Automatically snooze breaks if an application is running in fullscreen.")
+                description: I18n.trFor("takeABreak", "Auto-snooze when an app is fullscreen.")
                 checked: root.suppressFullscreen
                 modified: root.suppressFullscreen !== root.defaultSuppressFullscreen
                 resetByKeys: false
@@ -366,7 +366,7 @@ PluginSettings {
 
             SettingsToggleRow {
                 text: I18n.trFor("takeABreak", "Pause Music during Break")
-                description: I18n.trFor("takeABreak", "Pause music during breaks and resume afterward.")
+                description: I18n.trFor("takeABreak", "Resumes automatically afterward.")
                 checked: root.pauseMusic
                 modified: root.pauseMusic !== root.defaultPauseMusic
                 resetByKeys: false
@@ -382,7 +382,6 @@ PluginSettings {
 
             SettingsToggleRow {
                 text: I18n.trFor("takeABreak", "Enable Sound Alerts")
-                description: I18n.trFor("takeABreak", "Play a gentle sound when a break starts and ends.")
                 checked: root.soundEnabled
                 modified: root.soundEnabled !== root.defaultSoundEnabled
                 resetByKeys: false
@@ -432,7 +431,6 @@ PluginSettings {
 
             SettingsDropdownRow {
                 text: I18n.trFor("takeABreak", "Pre-warning Position")
-                description: I18n.trFor("takeABreak", "Where the pre-warning notification appears.")
                 options: [
                     I18n.trFor("takeABreak", "Top Left"),
                     I18n.trFor("takeABreak", "Top Center"),
@@ -459,7 +457,6 @@ PluginSettings {
 
             SettingsSliderRow {
                 text: I18n.trFor("takeABreak", "Pre-warning Opacity")
-                description: I18n.trFor("takeABreak", "How transparent the pre-warning notification should be.")
                 minimum: 20
                 maximum: 100
                 step: 5
@@ -479,7 +476,6 @@ PluginSettings {
 
             SettingsSliderRow {
                 text: I18n.trFor("takeABreak", "Overlay Background Opacity")
-                description: I18n.trFor("takeABreak", "How transparent the fullscreen break background should be.")
                 minimum: 50
                 maximum: 100
                 step: 5

@@ -29,11 +29,14 @@
   "Enable typing sounds": {
     "Enable typing sounds": ""
   },
-  "General": {
-    "General": ""
+  "How to Use": {
+    "How to Use": ""
   },
   "IPC Commands": {
     "IPC Commands": ""
+  },
+  "Input Group": {
+    "Input Group": ""
   },
   "Keyboard Device": {
     "Keyboard Device": ""
@@ -47,14 +50,8 @@
   "Mouse Interaction": {
     "Mouse Interaction": ""
   },
-  "Play mechanical keyboard sounds globally as you type.": {
-    "Play mechanical keyboard sounds globally as you type.": ""
-  },
-  "Play sounds for mouse clicks": {
-    "Play sounds for mouse clicks": ""
-  },
-  "Select a custom sound pack in the settings to change key sounds.": {
-    "Select a custom sound pack in the settings to change key sounds.": ""
+  "Playback": {
+    "Playback": ""
   },
   "Sound Pack": {
     "Sound Pack": ""
@@ -62,8 +59,8 @@
   "Sound Volume": {
     "Sound Volume": ""
   },
-  "Test": {
-    "Test": ""
+  "Test Sound": {
+    "Test Sound": ""
   },
   "Toggle typing sounds": {
     "Toggle typing sounds": ""
@@ -71,16 +68,13 @@
   "Typing Sounds": {
     "Typing Sounds": ""
   },
-  "Usage Guide": {
-    "Usage Guide": ""
-  },
   "User not in 'input' group (run: sudo usermod -aG input $USER)": {
     "User not in 'input' group (run: sudo usermod -aG input $USER)": ""
   },
   "Volume": {
     "Volume": ""
   },
-  "You must be in the <b>input</b> group to allow keyboard event reading without root.": {
-    "You must be in the <b>input</b> group to allow keyboard event reading without root.": ""
+  "Your user must belong to the input group to read keyboard events without root.": {
+    "Your user must belong to the input group to read keyboard events without root.": ""
   }
 }

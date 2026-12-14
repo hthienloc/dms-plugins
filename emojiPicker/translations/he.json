@@ -17,9 +17,6 @@
   "Auto (UI / System)": {
     "Auto (UI / System)": ""
   },
-  "Choose the modal size that best fits your display.": {
-    "Choose the modal size that best fits your display.": "בחר את הגודל המודאלי המתאים ביותר לתצוגה שלך."
-  },
   "Clear All": {
     "Clear All": "נקה הכל"
   },
@@ -76,9 +73,6 @@
   },
   "Default Category": {
     "Default Category": "קטגוריית ברירת מחדל"
-  },
-  "Default skin tone modifier for people and hand emojis.": {
-    "Default skin tone modifier for people and hand emojis.": ""
   },
   "Discard the queue, or close the picker when the queue is empty.": {
     "Discard the queue, or close the picker when the queue is empty.": ""
@@ -155,9 +149,6 @@
   "No emoji found": {
     "No emoji found": "לא נמצא אמוג'י"
   },
-  "Number of emojis displayed per row. Each emoji stays square.": {
-    "Number of emojis displayed per row. Each emoji stays square.": ""
-  },
   "Objects": {
     "Objects": "חפצים"
   },
@@ -220,9 +211,6 @@
   },
   "Search results": {
     "Search results": "תוצאות חיפוש"
-  },
-  "Show a toast containing the emoji after copying it.": {
-    "Show a toast containing the emoji after copying it.": "הצג טוסט המכיל את האימוג'י לאחר העתקתו."
   },
   "Skin Tone": {
     "Skin Tone": ""

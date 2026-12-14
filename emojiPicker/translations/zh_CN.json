@@ -17,9 +17,6 @@
   "Auto (UI / System)": {
     "Auto (UI / System)": ""
   },
-  "Choose the modal size that best fits your display.": {
-    "Choose the modal size that best fits your display.": "选择最适合您的显示器的模态尺寸。"
-  },
   "Clear All": {
     "Clear All": "全部清除"
   },
@@ -76,9 +73,6 @@
   },
   "Default Category": {
     "Default Category": "默认类别"
-  },
-  "Default skin tone modifier for people and hand emojis.": {
-    "Default skin tone modifier for people and hand emojis.": ""
   },
   "Discard the queue, or close the picker when the queue is empty.": {
     "Discard the queue, or close the picker when the queue is empty.": ""
@@ -155,9 +149,6 @@
   "No emoji found": {
     "No emoji found": "没有找到表情符号"
   },
-  "Number of emojis displayed per row. Each emoji stays square.": {
-    "Number of emojis displayed per row. Each emoji stays square.": ""
-  },
   "Objects": {
     "Objects": "对象"
   },
@@ -220,9 +211,6 @@
   },
   "Search results": {
     "Search results": "搜索结果"
-  },
-  "Show a toast containing the emoji after copying it.": {
-    "Show a toast containing the emoji after copying it.": "复制后显示包含表情符号的吐司。"
   },
   "Skin Tone": {
     "Skin Tone": ""

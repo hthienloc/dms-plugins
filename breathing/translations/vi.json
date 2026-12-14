@@ -2,14 +2,8 @@
   "4-7-8 Breathing": {
     "4-7-8 Breathing": "Hơi thở 4-7-8"
   },
-  "<b>Left-click</b> the pill to start/pause the breathing session.": {
-    "<b>Left-click</b> the pill to start/pause the breathing session.": ""
-  },
-  "<b>Right-click</b> the pill to stop and reset the session.": {
-    "<b>Right-click</b> the pill to stop and reset the session.": ""
-  },
-  "Absolute path to custom audio.": {
-    "Absolute path to custom audio.": ""
+  "Absolute file path.": {
+    "Absolute file path.": ""
   },
   "All files": {
     "All files": ""
@@ -32,9 +26,6 @@
   "Auto-start Exercise": {
     "Auto-start Exercise": "Bài tập tự động bắt đầu"
   },
-  "Behavior": {
-    "Behavior": "Hành vi"
-  },
   "Box Breathing": {
     "Box Breathing": "Hơi thở hộp"
   },
@@ -43,6 +34,9 @@
   },
   "Breathe Out": {
     "Breathe Out": "thở ra"
+  },
+  "Choose from different breathing techniques.": {
+    "Choose from different breathing techniques.": ""
   },
   "Classic Card": {
     "Classic Card": "Thẻ cổ điển"
@@ -59,9 +53,6 @@
   "Default Exercise": {
     "Default Exercise": "Bài tập mặc định"
   },
-  "Double-click an exercise tile to start it immediately.": {
-    "Double-click an exercise tile to start it immediately.": "Bấm đúp vào ô bài tập để bắt đầu ngay."
-  },
   "Equal Breathing": {
     "Equal Breathing": "Hơi thở bình đẳng"
   },
@@ -74,23 +65,20 @@
   "Flowing Wave": {
     "Flowing Wave": "Sóng Chảy"
   },
-  "Follow the <b>visual guide</b> and <b>sound cues</b> to sync your breath.": {
-    "Follow the <b>visual guide</b> and <b>sound cues</b> to sync your breath.": ""
-  },
-  "General": {
-    "General": "Tổng quan"
-  },
   "Haptic Feedback": {
     "Haptic Feedback": "Phản hồi xúc giác"
   },
   "Hold": {
     "Hold": "Giữ"
   },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
   "Mute": {
     "Mute": ""
-  },
-  "Open the <b>Popout</b> to choose different breathing techniques.": {
-    "Open the <b>Popout</b> to choose different breathing techniques.": ""
   },
   "Pause": {
     "Pause": "Tạm dừng"
@@ -101,8 +89,8 @@
   "Play falling pitch during exhale (default is inhale only).": {
     "Play falling pitch during exhale (default is inhale only).": ""
   },
-  "Press 'Space' to Pause/Resume, 'R' to Reset.": {
-    "Press 'Space' to Pause/Resume, 'R' to Reset.": "Nhấn 'Space' để Tạm dừng/Tiếp tục, 'R' để Đặt lại."
+  "Popout": {
+    "Popout": ""
   },
   "Pulsating Glow": {
     "Pulsating Glow": "Rực rỡ"
@@ -113,14 +101,17 @@
   "Resume": {
     "Resume": "Bản tóm tắt"
   },
-  "Right-click bar icon to quickly toggle Start/Pause.": {
-    "Right-click bar icon to quickly toggle Start/Pause.": "Nhấp chuột phải vào biểu tượng thanh để nhanh chóng chuyển đổi Bắt đầu/Tạm dừng."
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Select File": {
+    "Select File": ""
+  },
+  "Session Defaults": {
+    "Session Defaults": ""
   },
   "Session length for auto-started exercises.": {
     "Session length for auto-started exercises.": ""
-  },
-  "Show Hints": {
-    "Show Hints": "Hiển thị gợi ý"
   },
   "Singing Bowl Chime": {
     "Singing Bowl Chime": ""
@@ -137,14 +128,20 @@
   "Start": {
     "Start": "Bắt đầu"
   },
-  "Start exercise automatically on login.": {
-    "Start exercise automatically on login.": "Bắt đầu bài tập tự động khi đăng nhập."
+  "Start or pause the breathing session.": {
+    "Start or pause the breathing session.": ""
+  },
+  "Starts on login.": {
+    "Starts on login.": ""
   },
   "Stop": {
     "Stop": "Dừng lại"
   },
   "Stop Test": {
     "Stop Test": "Dừng kiểm tra"
+  },
+  "Stop and reset the current session.": {
+    "Stop and reset the current session.": ""
   },
   "Test Sound": {
     "Test Sound": "Kiểm tra âm thanh"
@@ -154,9 +151,6 @@
   },
   "Unmute": {
     "Unmute": ""
-  },
-  "Usage Guide": {
-    "Usage Guide": ""
   },
   "min": {
     "min": ""

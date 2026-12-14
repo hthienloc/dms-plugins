@@ -41,6 +41,9 @@
   "Anonymous Copy": {
     "Anonymous Copy": "Névtelen másolat"
   },
+  "Applies to panel-triggered captures.": {
+    "Applies to panel-triggered captures.": ""
+  },
   "Arrow": {
     "Arrow": "Nyíl"
   },
@@ -65,14 +68,14 @@
   "Auto Balance": {
     "Auto Balance": "Automatikus egyensúly"
   },
+  "Auto prefers DankBar.": {
+    "Auto prefers DankBar.": ""
+  },
   "Auto prefers GPU and falls back to %1 (no pause support).": {
     "Auto prefers GPU and falls back to %1 (no pause support).": ""
   },
   "Auto-apply background defaults": {
     "Auto-apply background defaults": "Háttér-alapértelmezések automatikus alkalmazása"
-  },
-  "Auto-close the loop when ending near the start point.": {
-    "Auto-close the loop when ending near the start point.": "Hurok automatikus bezárása, ha a kezdőpont közelében fejeződik be."
   },
   "Auto-minimize": {
     "Auto-minimize": "Automatikus minimalizálás"
@@ -82,12 +85,6 @@
   },
   "Auto-tiling": {
     "Auto-tiling": "Automatikus csempézés"
-  },
-  "Automatically minimize the float window after a delay": {
-    "Automatically minimize the float window after a delay": "A lebegő ablak automatikus minimalizálása késleltetés után"
-  },
-  "Automatically stack windows to avoid overlap": {
-    "Automatically stack windows to avoid overlap": "Ablakok automatikus egymásra helyezése az átfedések elkerülése érdekében"
   },
   "Back": {
     "Back": ""
@@ -185,29 +182,14 @@
   "Choose Color": {
     "Choose Color": "Szín választása"
   },
-  "Choose notifications shown after copy or save.": {
-    "Choose notifications shown after copy or save.": "Válaszd ki a másolás vagy mentés után megjelenő értesítéseket."
-  },
-  "Choose the editor shape for portrait or landscape screens.": {
-    "Choose the editor shape for portrait or landscape screens.": "Válaszd ki a szerkesztő elrendezését álló vagy fekvő képernyőkhöz."
-  },
-  "Choose which monitor to capture during full screen recording.": {
-    "Choose which monitor to capture during full screen recording.": "Válaszd ki a rögzíteni kívánt monitort a teljes képernyős felvétel során."
-  },
   "Clean Text Eraser": {
     "Clean Text Eraser": "Szövegradír"
-  },
-  "Clear saved region selection before each capture": {
-    "Clear saved region selection before each capture": "Mentett kijelölési terület törlése minden rögzítés előtt"
   },
   "Clipboard": {
     "Clipboard": "Vágólap"
   },
   "Close": {
     "Close": "Bezárás"
-  },
-  "Close Control Center before panel-triggered captures.": {
-    "Close Control Center before panel-triggered captures.": ""
   },
   "Color": {
     "Color": "Szín"
@@ -287,9 +269,6 @@
   "Dark": {
     "Dark": "Sötét"
   },
-  "Darken the image to improve foreground contrast": {
-    "Darken the image to improve foreground contrast": "A kép sötétítése az előtér kontrasztjának növelése érdekében"
-  },
   "Dashed Line": {
     "Dashed Line": "Szaggatott vonal"
   },
@@ -359,14 +338,8 @@
   "Ellipse": {
     "Ellipse": "Ellipszis"
   },
-  "Enable background automatically when opening the editor": {
-    "Enable background automatically when opening the editor": "Háttér automatikus engedélyezése a szerkesztő megnyitásakor"
-  },
   "Eraser": {
     "Eraser": "Radír"
-  },
-  "Fade the floating pill when not hovered.": {
-    "Fade the floating pill when not hovered.": ""
   },
   "Failed to convert recording to GIF.": {
     "Failed to convert recording to GIF.": "A felvétel GIF-fé alakítása sikertelen."
@@ -430,9 +403,6 @@
   },
   "Font Size": {
     "Font Size": "Betűméret"
-  },
-  "Font family used for number stamp labels": {
-    "Font family used for number stamp labels": "A számbélyegző-címkékhez használt betűtípuscsalád"
   },
   "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": {
     "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": "Formátumjelek: %Y (Év), %y (2 jegyű év), %m (Hónap), %d (Nap), %H (Óra), %M (Perc), %S (Másodperc), {zzz} (Ms)"
@@ -1076,12 +1046,6 @@
   "Show Toolbar Border": {
     "Show Toolbar Border": "Eszköztár szegélyének megjelenítése"
   },
-  "Show only the image on a transparent background": {
-    "Show only the image on a transparent background": "Csak a kép megjelenítése átlátszó háttérrel"
-  },
-  "Shrink editor to match the captured region.": {
-    "Shrink editor to match the captured region.": ""
-  },
   "Size": {
     "Size": ""
   },
@@ -1090,9 +1054,6 @@
   },
   "Slot %1": {
     "Slot %1": "%1. hely"
-  },
-  "Soften image details so screenshot content stands out": {
-    "Soften image details so screenshot content stands out": "Lágyítja a kép részleteit, hogy a képernyőkép tartalma kiemelkedjen"
   },
   "Solid Color": {
     "Solid Color": "Egyszínű"
@@ -1276,9 +1237,6 @@
   },
   "WebP Quality": {
     "WebP Quality": "WebP-minőség"
-  },
-  "Where recording status and controls appear. Auto prefers DankBar.": {
-    "Where recording status and controls appear. Auto prefers DankBar.": ""
   },
   "Window": {
     "Window": "Ablak"

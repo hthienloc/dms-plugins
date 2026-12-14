@@ -41,6 +41,9 @@
   "Anonymous Copy": {
     "Anonymous Copy": ""
   },
+  "Applies to panel-triggered captures.": {
+    "Applies to panel-triggered captures.": ""
+  },
   "Arrow": {
     "Arrow": ""
   },
@@ -65,14 +68,14 @@
   "Auto Balance": {
     "Auto Balance": ""
   },
+  "Auto prefers DankBar.": {
+    "Auto prefers DankBar.": ""
+  },
   "Auto prefers GPU and falls back to %1 (no pause support).": {
     "Auto prefers GPU and falls back to %1 (no pause support).": ""
   },
   "Auto-apply background defaults": {
     "Auto-apply background defaults": ""
-  },
-  "Auto-close the loop when ending near the start point.": {
-    "Auto-close the loop when ending near the start point.": ""
   },
   "Auto-minimize": {
     "Auto-minimize": ""
@@ -82,12 +85,6 @@
   },
   "Auto-tiling": {
     "Auto-tiling": ""
-  },
-  "Automatically minimize the float window after a delay": {
-    "Automatically minimize the float window after a delay": ""
-  },
-  "Automatically stack windows to avoid overlap": {
-    "Automatically stack windows to avoid overlap": ""
   },
   "Back": {
     "Back": ""
@@ -185,29 +182,14 @@
   "Choose Color": {
     "Choose Color": "Välj färg"
   },
-  "Choose notifications shown after copy or save.": {
-    "Choose notifications shown after copy or save.": ""
-  },
-  "Choose the editor shape for portrait or landscape screens.": {
-    "Choose the editor shape for portrait or landscape screens.": ""
-  },
-  "Choose which monitor to capture during full screen recording.": {
-    "Choose which monitor to capture during full screen recording.": ""
-  },
   "Clean Text Eraser": {
     "Clean Text Eraser": ""
-  },
-  "Clear saved region selection before each capture": {
-    "Clear saved region selection before each capture": ""
   },
   "Clipboard": {
     "Clipboard": "Urklipp"
   },
   "Close": {
     "Close": "Stäng"
-  },
-  "Close Control Center before panel-triggered captures.": {
-    "Close Control Center before panel-triggered captures.": ""
   },
   "Color": {
     "Color": "Färg"
@@ -287,9 +269,6 @@
   "Dark": {
     "Dark": ""
   },
-  "Darken the image to improve foreground contrast": {
-    "Darken the image to improve foreground contrast": ""
-  },
   "Dashed Line": {
     "Dashed Line": ""
   },
@@ -359,14 +338,8 @@
   "Ellipse": {
     "Ellipse": ""
   },
-  "Enable background automatically when opening the editor": {
-    "Enable background automatically when opening the editor": ""
-  },
   "Eraser": {
     "Eraser": ""
-  },
-  "Fade the floating pill when not hovered.": {
-    "Fade the floating pill when not hovered.": ""
   },
   "Failed to convert recording to GIF.": {
     "Failed to convert recording to GIF.": ""
@@ -430,9 +403,6 @@
   },
   "Font Size": {
     "Font Size": "Teckenstorlek"
-  },
-  "Font family used for number stamp labels": {
-    "Font family used for number stamp labels": ""
   },
   "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": {
     "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": ""
@@ -1076,12 +1046,6 @@
   "Show Toolbar Border": {
     "Show Toolbar Border": ""
   },
-  "Show only the image on a transparent background": {
-    "Show only the image on a transparent background": ""
-  },
-  "Shrink editor to match the captured region.": {
-    "Shrink editor to match the captured region.": ""
-  },
   "Size": {
     "Size": ""
   },
@@ -1090,9 +1054,6 @@
   },
   "Slot %1": {
     "Slot %1": ""
-  },
-  "Soften image details so screenshot content stands out": {
-    "Soften image details so screenshot content stands out": ""
   },
   "Solid Color": {
     "Solid Color": ""
@@ -1276,9 +1237,6 @@
   },
   "WebP Quality": {
     "WebP Quality": ""
-  },
-  "Where recording status and controls appear. Auto prefers DankBar.": {
-    "Where recording status and controls appear. Auto prefers DankBar.": ""
   },
   "Window": {
     "Window": ""

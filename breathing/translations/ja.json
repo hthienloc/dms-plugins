@@ -2,14 +2,8 @@
   "4-7-8 Breathing": {
     "4-7-8 Breathing": "4-7-8 呼吸"
   },
-  "<b>Left-click</b> the pill to start/pause the breathing session.": {
-    "<b>Left-click</b> the pill to start/pause the breathing session.": ""
-  },
-  "<b>Right-click</b> the pill to stop and reset the session.": {
-    "<b>Right-click</b> the pill to stop and reset the session.": ""
-  },
-  "Absolute path to custom audio.": {
-    "Absolute path to custom audio.": ""
+  "Absolute file path.": {
+    "Absolute file path.": ""
   },
   "All files": {
     "All files": ""
@@ -32,9 +26,6 @@
   "Auto-start Exercise": {
     "Auto-start Exercise": "自動開始エクササイズ"
   },
-  "Behavior": {
-    "Behavior": "行動"
-  },
   "Box Breathing": {
     "Box Breathing": "ボックス呼吸"
   },
@@ -43,6 +34,9 @@
   },
   "Breathe Out": {
     "Breathe Out": "息を吐き出す"
+  },
+  "Choose from different breathing techniques.": {
+    "Choose from different breathing techniques.": ""
   },
   "Classic Card": {
     "Classic Card": "クラシックカード"
@@ -59,9 +53,6 @@
   "Default Exercise": {
     "Default Exercise": "デフォルトの演習"
   },
-  "Double-click an exercise tile to start it immediately.": {
-    "Double-click an exercise tile to start it immediately.": "エクササイズ タイルをダブルクリックすると、すぐに開始できます。"
-  },
   "Equal Breathing": {
     "Equal Breathing": "均等な呼吸"
   },
@@ -74,23 +65,20 @@
   "Flowing Wave": {
     "Flowing Wave": "流れる波"
   },
-  "Follow the <b>visual guide</b> and <b>sound cues</b> to sync your breath.": {
-    "Follow the <b>visual guide</b> and <b>sound cues</b> to sync your breath.": ""
-  },
-  "General": {
-    "General": "一般的な"
-  },
   "Haptic Feedback": {
     "Haptic Feedback": "触覚フィードバック"
   },
   "Hold": {
     "Hold": "所有"
   },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
   "Mute": {
     "Mute": ""
-  },
-  "Open the <b>Popout</b> to choose different breathing techniques.": {
-    "Open the <b>Popout</b> to choose different breathing techniques.": ""
   },
   "Pause": {
     "Pause": "一時停止"
@@ -101,8 +89,8 @@
   "Play falling pitch during exhale (default is inhale only).": {
     "Play falling pitch during exhale (default is inhale only).": ""
   },
-  "Press 'Space' to Pause/Resume, 'R' to Reset.": {
-    "Press 'Space' to Pause/Resume, 'R' to Reset.": "「スペース」を押して一時停止/再開し、「R」を押してリセットします。"
+  "Popout": {
+    "Popout": ""
   },
   "Pulsating Glow": {
     "Pulsating Glow": "脈動する輝き"
@@ -113,14 +101,17 @@
   "Resume": {
     "Resume": "再開する"
   },
-  "Right-click bar icon to quickly toggle Start/Pause.": {
-    "Right-click bar icon to quickly toggle Start/Pause.": "バーアイコンを右クリックして、開始/一時停止をすばやく切り替えます。"
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Select File": {
+    "Select File": ""
+  },
+  "Session Defaults": {
+    "Session Defaults": ""
   },
   "Session length for auto-started exercises.": {
     "Session length for auto-started exercises.": ""
-  },
-  "Show Hints": {
-    "Show Hints": "ヒントを表示する"
   },
   "Singing Bowl Chime": {
     "Singing Bowl Chime": ""
@@ -137,14 +128,20 @@
   "Start": {
     "Start": "始める"
   },
-  "Start exercise automatically on login.": {
-    "Start exercise automatically on login.": "ログイン時に自動的にエクササイズを開始します。"
+  "Start or pause the breathing session.": {
+    "Start or pause the breathing session.": ""
+  },
+  "Starts on login.": {
+    "Starts on login.": ""
   },
   "Stop": {
     "Stop": "停止"
   },
   "Stop Test": {
     "Stop Test": "テストの停止"
+  },
+  "Stop and reset the current session.": {
+    "Stop and reset the current session.": ""
   },
   "Test Sound": {
     "Test Sound": "テストサウンド"
@@ -154,9 +151,6 @@
   },
   "Unmute": {
     "Unmute": ""
-  },
-  "Usage Guide": {
-    "Usage Guide": ""
   },
   "min": {
     "min": ""

@@ -5,12 +5,6 @@
   "5m 10s": {
     "5m 10s": "5m 10s"
   },
-  "<b>Left-click</b> the pill to <b>Pause</b> or <b>Resume</b> the timer.": {
-    "<b>Left-click</b> the pill to <b>Pause</b> or <b>Resume</b> the timer.": ""
-  },
-  "<b>Right-click</b> the pill to <b>Reset</b> (or <b>Quick Start</b> if ready).": {
-    "<b>Right-click</b> the pill to <b>Reset</b> (or <b>Quick Start</b> if ready).": ""
-  },
   "All files": {
     "All files": ""
   },
@@ -20,14 +14,11 @@
   "Automatically Do Not Disturb": {
     "Automatically Do Not Disturb": ""
   },
-  "Automatically perform a system action when the timer finishes.": {
-    "Automatically perform a system action when the timer finishes.": "Realiza automáticamente una acción del sistema cuando finaliza el cronómetro."
-  },
   "Behavior": {
     "Behavior": "Comportamiento"
   },
-  "Comma-separated list of minutes for quick start buttons.": {
-    "Comma-separated list of minutes for quick start buttons.": "Lista de minutos separados por comas para los botones de inicio rápido."
+  "Comma-separated minutes.": {
+    "Comma-separated minutes.": ""
   },
   "Custom": {
     "Custom": ""
@@ -50,26 +41,29 @@
   "Display Content": {
     "Display Content": "Mostrar contenido"
   },
-  "Execute a shell command when the timer finishes.": {
-    "Execute a shell command when the timer finishes.": "Ejecute un comando de shell cuando finalice el cronómetro."
-  },
-  "Full path to sound file. Leave empty for default.": {
-    "Full path to sound file. Leave empty for default.": "Ruta completa al archivo de sonido. Déjelo vacío por defecto."
+  "Full path. Empty = default.": {
+    "Full path. Empty = default.": ""
   },
   "Hibernate": {
     "Hibernate": "Hibernar"
   },
+  "How to Use": {
+    "How to Use": ""
+  },
   "Icon Only": {
     "Icon Only": "Sólo icono"
   },
-  "Left-click to Pause/Resume, Right-click to Reset (Quick Start when ready).": {
-    "Left-click to Pause/Resume, Right-click to Reset (Quick Start when ready).": "Haga clic con el botón izquierdo para pausar/reanudar, haga clic con el botón derecho para restablecer (Inicio rápido cuando esté listo)."
+  "Left-click": {
+    "Left-click": ""
   },
   "Lock": {
     "Lock": ""
   },
   "Lock Screen": {
     "Lock Screen": "Pantalla de bloqueo"
+  },
+  "Minutes (Ready state only).": {
+    "Minutes (Ready state only).": ""
   },
   "None": {
     "None": "Ninguno"
@@ -83,8 +77,14 @@
   "Notifications": {
     "Notifications": "Notificaciones"
   },
-  "Open the <b>Popout</b> to select presets or enter custom minutes.": {
-    "Open the <b>Popout</b> to select presets or enter custom minutes.": ""
+  "Open the popout to pick presets or enter custom minutes.": {
+    "Open the popout to pick presets or enter custom minutes.": ""
+  },
+  "Pause or resume the active timer from the pill.": {
+    "Pause or resume the active timer from the pill.": ""
+  },
+  "Popout": {
+    "Popout": ""
   },
   "Power Off": {
     "Power Off": "Apagar"
@@ -101,14 +101,23 @@
   "Quick Presets": {
     "Quick Presets": ""
   },
+  "Reset the timer or quick-start when ready.": {
+    "Reset the timer or quick-start when ready.": ""
+  },
   "Reset to Ready": {
     "Reset to Ready": "Restablecer a Listo"
   },
   "Right-Click Quick Start": {
     "Right-Click Quick Start": ""
   },
+  "Right-click": {
+    "Right-click": ""
+  },
   "Run Custom Shell Command": {
     "Run Custom Shell Command": "Ejecutar comando de shell personalizado"
+  },
+  "Select File": {
+    "Select File": ""
   },
   "Select a preset or enter minutes": {
     "Select a preset or enter minutes": "Seleccione un preajuste o introduzca minutos"
@@ -122,17 +131,11 @@
   "Show Desktop Notification": {
     "Show Desktop Notification": "Mostrar notificación de escritorio"
   },
-  "Show Hints": {
-    "Show Hints": "Mostrar sugerencias"
-  },
   "Show Icon": {
     "Show Icon": "Mostrar icono"
   },
   "Show Ready Placeholder": {
     "Show Ready Placeholder": "Mostrar marcador de posición listo"
-  },
-  "Show placeholder digits/text when the timer is in the ready state.": {
-    "Show placeholder digits/text when the timer is in the ready state.": "Muestra dígitos/texto del marcador de posición cuando el temporizador está en estado listo."
   },
   "Shutdown": {
     "Shutdown": ""
@@ -149,23 +152,14 @@
   "Suspend": {
     "Suspend": "Suspender"
   },
-  "The duration in minutes to start when right-clicking the icon in Ready state.": {
-    "The duration in minutes to start when right-clicking the icon in Ready state.": "La duración en minutos para comenzar al hacer clic con el botón derecho en el icono en estado Listo."
-  },
   "Timeout!": {
     "Timeout!": "¡Se acabó el tiempo!"
   },
   "Timer": {
     "Timer": "Minutero"
   },
-  "Toggle Do Not Disturb mode when the timer is active.": {
-    "Toggle Do Not Disturb mode when the timer is active.": ""
-  },
   "Trigger System Action": {
     "Trigger System Action": "Acción del sistema de activación"
-  },
-  "Usage Guide": {
-    "Usage Guide": ""
   },
   "Use System Notification Sound": {
     "Use System Notification Sound": "Usar sonido de notificación del sistema"

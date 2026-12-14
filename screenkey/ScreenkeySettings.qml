@@ -128,7 +128,6 @@ PluginSettings {
 
             SettingsToggleRow {
                 text: I18n.trFor("screenkey", "Click-through")
-                description: I18n.trFor("screenkey", "Allow mouse clicks to pass through the overlay to underlying windows")
                 checked: root.clickThrough
                 modified: root.clickThrough !== root.defaultClickThrough
                 resetByKeys: false
@@ -144,7 +143,6 @@ PluginSettings {
 
             SettingsSliderRow {
                 text: I18n.trFor("screenkey", "Fade Timeout")
-                description: I18n.trFor("screenkey", "Inactivity duration before overlay disappears")
                 minimum: 500
                 maximum: 5000
                 step: 100
@@ -264,7 +262,6 @@ PluginSettings {
 
             SettingsDropdownRow {
                 text: I18n.trFor("screenkey", "Keycap Style")
-                description: I18n.trFor("screenkey", "Visual style for rendered keycaps (Default, Laptop, Low Profile, PBT, Minimal)")
                 options: [
                     I18n.trFor("screenkey", "Default"),
                     I18n.trFor("screenkey", "Laptop"),
@@ -322,7 +319,6 @@ PluginSettings {
 
             SettingsSliderRow {
                 text: I18n.trFor("screenkey", "Screen Margin")
-                description: I18n.trFor("screenkey", "Adjust the distance of the overlay from screen edges")
                 minimum: 0
                 maximum: 100
                 step: 1
@@ -342,7 +338,6 @@ PluginSettings {
 
             SettingsSliderRow {
                 text: I18n.trFor("screenkey", "Normal Typing Limit")
-                description: I18n.trFor("screenkey", "Maximum characters buffer shown for normal text")
                 minimum: 5
                 maximum: 50
                 step: 1
@@ -362,7 +357,7 @@ PluginSettings {
 
             SettingsSliderRow {
                 text: I18n.trFor("screenkey", "Keystroke History Limit")
-                description: I18n.trFor("screenkey", "Number of lines to display for keystroke history")
+                description: I18n.trFor("screenkey", "Max lines shown.")
                 minimum: 1
                 maximum: 5
                 step: 1
@@ -404,7 +399,7 @@ PluginSettings {
             SettingsTextFieldRow {
                 id: customSeparatorField
                 text: I18n.trFor("screenkey", "Custom Separator")
-                description: I18n.trFor("screenkey", "Connector character between shortcut keys (e.g. +, -, ➔)")
+                description: I18n.trFor("screenkey", "Between shortcut keys (e.g. +, -, ➔).")
                 placeholderText: "+"
                 value: root.customSeparator
                 modified: root.customSeparator !== root.defaultCustomSeparator
@@ -437,7 +432,7 @@ PluginSettings {
 
             SettingsToggleRow {
                 text: I18n.trFor("screenkey", "Show Key Combinations")
-                description: I18n.trFor("screenkey", "Toggle to display modifier shortcuts (e.g., Ctrl + Alt + T)")
+                description: I18n.trFor("screenkey", "Modifier shortcuts (e.g. Ctrl + Alt + T).")
                 checked: root.showShortcuts
                 modified: root.showShortcuts !== root.defaultShowShortcuts
                 resetByKeys: false
@@ -453,7 +448,7 @@ PluginSettings {
 
             SettingsToggleRow {
                 text: I18n.trFor("screenkey", "Use macOS Symbols")
-                description: I18n.trFor("screenkey", "Show modifiers as macOS symbols (⌘, ⌥, ⇧, ⌃, ⏎).")
+                description: I18n.trFor("screenkey", "e.g. ⌘, ⌥, ⇧, ⌃, ⏎.")
                 checked: root.macSymbols
                 modified: root.macSymbols !== root.defaultMacSymbols
                 resetByKeys: false
@@ -469,7 +464,6 @@ PluginSettings {
 
             SettingsToggleRow {
                 text: I18n.trFor("screenkey", "Show Held Modifiers")
-                description: I18n.trFor("screenkey", "Show a real-time status bar of active modifier keys currently being held down")
                 checked: root.showModifierStatus
                 modified: root.showModifierStatus !== root.defaultShowModifierStatus
                 resetByKeys: false
@@ -485,7 +479,6 @@ PluginSettings {
 
             SettingsToggleRow {
                 text: I18n.trFor("screenkey", "Show Standalone Modifiers")
-                description: I18n.trFor("screenkey", "Toggle to display modifiers like Ctrl or Shift when pressed alone")
                 checked: root.showOnlyModifiers
                 modified: root.showOnlyModifiers !== root.defaultShowOnlyModifiers
                 resetByKeys: false
@@ -501,7 +494,7 @@ PluginSettings {
 
             SettingsToggleRow {
                 text: I18n.trFor("screenkey", "Ignore Lock Keys")
-                description: I18n.trFor("screenkey", "Ignore system lock keys (CapsLock, NumLock, ScrollLock) to avoid noise")
+                description: I18n.trFor("screenkey", "CapsLock, NumLock, ScrollLock.")
                 checked: root.ignoreFilterKeys
                 modified: root.ignoreFilterKeys !== root.defaultIgnoreFilterKeys
                 resetByKeys: false
@@ -517,7 +510,6 @@ PluginSettings {
 
             SettingsToggleRow {
                 text: I18n.trFor("screenkey", "Show Normal Keystrokes")
-                description: I18n.trFor("screenkey", "Toggle to display normal letters instead of just modifier shortcuts")
                 checked: root.showNormalKeys
                 modified: root.showNormalKeys !== root.defaultShowNormalKeys
                 resetByKeys: false

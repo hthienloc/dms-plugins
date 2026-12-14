@@ -2,14 +2,8 @@
   "4-7-8 Breathing": {
     "4-7-8 Breathing": "4-7-8 Respiration"
   },
-  "<b>Left-click</b> the pill to start/pause the breathing session.": {
-    "<b>Left-click</b> the pill to start/pause the breathing session.": ""
-  },
-  "<b>Right-click</b> the pill to stop and reset the session.": {
-    "<b>Right-click</b> the pill to stop and reset the session.": ""
-  },
-  "Absolute path to custom audio.": {
-    "Absolute path to custom audio.": ""
+  "Absolute file path.": {
+    "Absolute file path.": ""
   },
   "All files": {
     "All files": ""
@@ -32,9 +26,6 @@
   "Auto-start Exercise": {
     "Auto-start Exercise": "Exercice de démarrage automatique"
   },
-  "Behavior": {
-    "Behavior": "Comportement"
-  },
   "Box Breathing": {
     "Box Breathing": "Respiration en boîte"
   },
@@ -43,6 +34,9 @@
   },
   "Breathe Out": {
     "Breathe Out": "Expirer"
+  },
+  "Choose from different breathing techniques.": {
+    "Choose from different breathing techniques.": ""
   },
   "Classic Card": {
     "Classic Card": "Carte Classique"
@@ -59,9 +53,6 @@
   "Default Exercise": {
     "Default Exercise": "Exercice par défaut"
   },
-  "Double-click an exercise tile to start it immediately.": {
-    "Double-click an exercise tile to start it immediately.": "Double-cliquez sur une vignette d’exercice pour le démarrer immédiatement."
-  },
   "Equal Breathing": {
     "Equal Breathing": "Respiration égale"
   },
@@ -74,23 +65,20 @@
   "Flowing Wave": {
     "Flowing Wave": "Vague qui coule"
   },
-  "Follow the <b>visual guide</b> and <b>sound cues</b> to sync your breath.": {
-    "Follow the <b>visual guide</b> and <b>sound cues</b> to sync your breath.": ""
-  },
-  "General": {
-    "General": "Général"
-  },
   "Haptic Feedback": {
     "Haptic Feedback": "Retour haptique"
   },
   "Hold": {
     "Hold": "Prise"
   },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
   "Mute": {
     "Mute": ""
-  },
-  "Open the <b>Popout</b> to choose different breathing techniques.": {
-    "Open the <b>Popout</b> to choose different breathing techniques.": ""
   },
   "Pause": {
     "Pause": "Pause"
@@ -101,8 +89,8 @@
   "Play falling pitch during exhale (default is inhale only).": {
     "Play falling pitch during exhale (default is inhale only).": ""
   },
-  "Press 'Space' to Pause/Resume, 'R' to Reset.": {
-    "Press 'Space' to Pause/Resume, 'R' to Reset.": "Appuyez sur « Espace » pour mettre en pause/reprendre, « R » pour réinitialiser."
+  "Popout": {
+    "Popout": ""
   },
   "Pulsating Glow": {
     "Pulsating Glow": "Lueur pulsée"
@@ -113,14 +101,17 @@
   "Resume": {
     "Resume": "CV"
   },
-  "Right-click bar icon to quickly toggle Start/Pause.": {
-    "Right-click bar icon to quickly toggle Start/Pause.": "Cliquez avec le bouton droit sur l'icône de la barre pour basculer rapidement Démarrer/Pause."
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Select File": {
+    "Select File": ""
+  },
+  "Session Defaults": {
+    "Session Defaults": ""
   },
   "Session length for auto-started exercises.": {
     "Session length for auto-started exercises.": ""
-  },
-  "Show Hints": {
-    "Show Hints": "Afficher les conseils"
   },
   "Singing Bowl Chime": {
     "Singing Bowl Chime": ""
@@ -137,14 +128,20 @@
   "Start": {
     "Start": "Commencer"
   },
-  "Start exercise automatically on login.": {
-    "Start exercise automatically on login.": "Commencez l'exercice automatiquement lors de la connexion."
+  "Start or pause the breathing session.": {
+    "Start or pause the breathing session.": ""
+  },
+  "Starts on login.": {
+    "Starts on login.": ""
   },
   "Stop": {
     "Stop": "Arrêt"
   },
   "Stop Test": {
     "Stop Test": "Arrêter le test"
+  },
+  "Stop and reset the current session.": {
+    "Stop and reset the current session.": ""
   },
   "Test Sound": {
     "Test Sound": "Tester le son"
@@ -154,9 +151,6 @@
   },
   "Unmute": {
     "Unmute": ""
-  },
-  "Usage Guide": {
-    "Usage Guide": ""
   },
   "min": {
     "min": ""

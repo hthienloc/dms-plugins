@@ -47,7 +47,6 @@ PluginSettings {
 
             SettingsDropdownRow {
                 text: I18n.trFor("niriDS", "When monitor is connected")
-                description: I18n.trFor("niriDS", "Choose what happens automatically when an external monitor is plugged in")
                 options: [
                     I18n.trFor("niriDS", "Show Menu"),
                     I18n.trFor("niriDS", "External Only"),
@@ -89,7 +88,7 @@ PluginSettings {
             SettingsTextFieldRow {
                 id: fallbackDisplayField
                 text: I18n.trFor("niriDS", "Preferred internal display")
-                description: I18n.trFor("niriDS", "The name of your laptop display (e.g. eDP-1). Leave empty for auto-detection.")
+                description: I18n.trFor("niriDS", "e.g. eDP-1. Empty = auto-detect.")
                 placeholderText: "eDP-1"
                 value: root.fallbackDisplay
                 modified: root.fallbackDisplay !== root.defaultFallbackDisplay
@@ -106,7 +105,6 @@ PluginSettings {
 
             SettingsSliderRow {
                 text: I18n.trFor("niriDS", "Modal Background Opacity")
-                description: I18n.trFor("niriDS", "Adjust the background dimming opacity when the display settings modal is open")
                 minimum: 0
                 maximum: 100
                 step: 5

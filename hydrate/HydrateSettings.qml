@@ -43,7 +43,6 @@ PluginSettings {
 
             SettingsSliderRow {
                 text: I18n.trFor("hydrate", "Daily Target")
-                description: I18n.trFor("hydrate", "Target water intake per day.")
                 minimum: 500
                 maximum: 5000
                 step: 100
@@ -98,7 +97,6 @@ PluginSettings {
 
             SettingsDropdownRow {
                 text: I18n.trFor("hydrate", "Display Mode")
-                description: I18n.trFor("hydrate", "How progress is shown on the bar.")
                 options: [
                     I18n.trFor("hydrate", "Full (Logged / Goal)"),
                     I18n.trFor("hydrate", "Logged Only"),

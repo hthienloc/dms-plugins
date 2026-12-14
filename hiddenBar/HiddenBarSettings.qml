@@ -147,7 +147,6 @@ PluginSettings {
             SettingsDropdownRow {
                 visible: root.usePopout
                 text: I18n.trFor("hiddenBar", "Popout Layout")
-                description: I18n.trFor("hiddenBar", "How icons are arranged inside the popout.")
                 options: [
                     I18n.trFor("hiddenBar", "Horizontal Row"),
                     I18n.trFor("hiddenBar", "Grid")
@@ -169,7 +168,6 @@ PluginSettings {
             SettingsSliderRow {
                 visible: root.usePopout && root.popoutLayout === "row"
                 text: I18n.trFor("hiddenBar", "Popout width adjustment")
-                description: I18n.trFor("hiddenBar", "Fine-tune the horizontal popout width.")
                 minimum: -150
                 maximum: 150
                 step: 5
@@ -190,7 +188,6 @@ PluginSettings {
             SettingsSliderRow {
                 visible: root.usePopout
                 text: I18n.trFor("hiddenBar", "Popout height adjustment")
-                description: I18n.trFor("hiddenBar", "Fine-tune the popout height.")
                 minimum: -150
                 maximum: 150
                 step: 5
@@ -242,7 +239,6 @@ PluginSettings {
             SettingsSliderRow {
                 visible: root.autoExpand
                 text: I18n.trFor("hiddenBar", "Hover delay")
-                description: I18n.trFor("hiddenBar", "Wait time before expanding on hover.")
                 minimum: 0
                 maximum: 1000
                 step: 25
@@ -278,7 +274,6 @@ PluginSettings {
             SettingsSliderRow {
                 visible: root.autoCollapse
                 text: I18n.trFor("hiddenBar", "Collapse delay")
-                description: I18n.trFor("hiddenBar", "Wait time before collapsing automatically.")
                 minimum: 0
                 maximum: 10
                 step: 1
@@ -298,7 +293,6 @@ PluginSettings {
 
             SettingsToggleRow {
                 text: I18n.trFor("hiddenBar", "Animate collapse")
-                description: I18n.trFor("hiddenBar", "Animate widget hide/show transitions.")
                 checked: root.animateCollapse
                 modified: root.animateCollapse !== root.defaultAnimateCollapse
                 resetByKeys: false
@@ -315,7 +309,6 @@ PluginSettings {
             SettingsSliderRow {
                 visible: root.animateCollapse
                 text: I18n.trFor("hiddenBar", "Animation duration")
-                description: I18n.trFor("hiddenBar", "How long the slide animation takes.")
                 minimum: 80
                 maximum: 600
                 step: 10
@@ -335,7 +328,6 @@ PluginSettings {
 
             SettingsToggleRow {
                 text: I18n.trFor("hiddenBar", "Hide icon pill when collapsed")
-                description: I18n.trFor("hiddenBar", "Completely hide the trigger icon pill when the bar is collapsed.")
                 checked: root.hideIconPillWhenCollapsed
                 modified: root.hideIconPillWhenCollapsed !== root.defaultHideIconPillWhenCollapsed
                 resetByKeys: false
@@ -351,7 +343,6 @@ PluginSettings {
 
             SettingsToggleRow {
                 text: I18n.trFor("hiddenBar", "Hide icon pill when expanded")
-                description: I18n.trFor("hiddenBar", "Completely hide the trigger icon pill when the bar is expanded.")
                 checked: root.hideIconPillWhenExpanded
                 modified: root.hideIconPillWhenExpanded !== root.defaultHideIconPillWhenExpanded
                 resetByKeys: false
@@ -398,7 +389,6 @@ PluginSettings {
 
             SettingsToggleRow {
                 text: I18n.trFor("hiddenBar", "Show region preview")
-                description: I18n.trFor("hiddenBar", "Highlight the expansion trigger zone.")
                 checked: root.showRegionPreview
                 modified: root.showRegionPreview !== root.defaultShowRegionPreview
                 resetByKeys: false
@@ -414,7 +404,6 @@ PluginSettings {
 
             SettingsSliderRow {
                 text: I18n.trFor("hiddenBar", "Trigger area width adjustment")
-                description: I18n.trFor("hiddenBar", "Adjust trigger zone width along the bar.")
                 minimum: -150
                 maximum: 150
                 step: 5
@@ -454,7 +443,7 @@ PluginSettings {
 
             SettingsSliderRow {
                 text: I18n.trFor("hiddenBar", "Trigger area height adjustment")
-                description: I18n.trFor("hiddenBar", "Adjust the height (thickness) of the trigger area perpendicular to the bar.")
+                description: I18n.trFor("hiddenBar", "Perpendicular to the bar.")
                 minimum: -30
                 maximum: 30
                 step: 1
@@ -532,7 +521,6 @@ PluginSettings {
             SettingsToggleRow {
                 visible: root.widgetSelectionMode === "auto"
                 text: I18n.trFor("hiddenBar", "Keep System Tray")
-                description: I18n.trFor("hiddenBar", "Never hide the system tray widgets.")
                 checked: root.excludeTray
                 modified: root.excludeTray !== root.defaultExcludeTray
                 resetByKeys: false
@@ -549,7 +537,6 @@ PluginSettings {
             SettingsToggleRow {
                 visible: root.widgetSelectionMode === "auto"
                 text: I18n.trFor("hiddenBar", "Keep Clock")
-                description: I18n.trFor("hiddenBar", "Never hide the clock widget.")
                 checked: root.excludeClock
                 modified: root.excludeClock !== root.defaultExcludeClock
                 resetByKeys: false
@@ -758,7 +745,7 @@ PluginSettings {
 
             SettingsSliderRow {
                 text: I18n.trFor("hiddenBar", "Max hidden widgets")
-                description: I18n.trFor("hiddenBar", "Limit the number of widgets to hide. Set to 0 to hide all.")
+                description: I18n.trFor("hiddenBar", "0 = hide all.")
                 minimum: 0
                 maximum: 20
                 step: 1

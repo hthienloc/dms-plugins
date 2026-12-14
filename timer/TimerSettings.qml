@@ -87,7 +87,7 @@ PluginSettings {
             SettingsTextFieldRow {
                 id: presetsField
                 text: I18n.trFor("timer", "Quick Presets")
-                description: I18n.trFor("timer", "Comma-separated list of minutes for quick start buttons.")
+                description: I18n.trFor("timer", "Comma-separated minutes.")
                 placeholderText: "1, 2, 5, 10, 15, 20, 25, 30, 45, 60, 90, 120"
                 value: root.presets
                 modified: root.presets !== root.defaultPresets
@@ -106,7 +106,7 @@ PluginSettings {
             SettingsTextFieldRow {
                 id: quickStartMinutesField
                 text: I18n.trFor("timer", "Right-Click Quick Start")
-                description: I18n.trFor("timer", "The duration in minutes to start when right-clicking the icon in Ready state.")
+                description: I18n.trFor("timer", "Minutes (Ready state only).")
                 placeholderText: "25"
                 value: root.quickStartMinutes
                 modified: root.quickStartMinutes !== root.defaultQuickStartMinutes
@@ -154,7 +154,6 @@ PluginSettings {
 
             SettingsToggleRow {
                 text: I18n.trFor("timer", "Show Ready Placeholder")
-                description: I18n.trFor("timer", "Show placeholder digits/text when the timer is in the ready state.")
                 checked: root.showReadyPlaceholder
                 modified: root.showReadyPlaceholder !== root.defaultShowReadyPlaceholder
                 resetByKeys: false
@@ -282,7 +281,6 @@ PluginSettings {
 
             SettingsToggleRow {
                 text: I18n.trFor("timer", "Automatically Do Not Disturb")
-                description: I18n.trFor("timer", "Toggle Do Not Disturb mode when the timer is active.")
                 checked: root.autoDND
                 modified: root.autoDND !== root.defaultAutoDND
                 resetByKeys: false
@@ -313,7 +311,6 @@ PluginSettings {
 
             SettingsDropdownRow {
                 text: I18n.trFor("timer", "Trigger System Action")
-                description: I18n.trFor("timer", "Automatically perform a system action when the timer finishes.")
                 options: [
                     I18n.trFor("timer", "None"),
                     I18n.trFor("timer", "Lock Screen"),
@@ -340,7 +337,6 @@ PluginSettings {
                 id: customCommandField
                 visible: root.systemActionOnTimeout === "custom"
                 text: I18n.trFor("timer", "Run Custom Shell Command")
-                description: I18n.trFor("timer", "Execute a shell command when the timer finishes.")
                 placeholderText: "e.g., systemctl suspend"
                 value: root.customCommandOnTimeout
                 modified: root.customCommandOnTimeout !== root.defaultCustomCommandOnTimeout
@@ -374,7 +370,7 @@ PluginSettings {
             SettingsTextFieldRow {
                 id: soundPathField
                 text: I18n.trFor("timer", "Custom Sound Path")
-                description: I18n.trFor("timer", "Full path to sound file. Leave empty for default.")
+                description: I18n.trFor("timer", "Full path. Empty = default.")
                 placeholderText: "/usr/share/sounds/freedesktop/stereo/complete.oga"
                 value: root.soundPath
                 modified: root.soundPath !== root.defaultSoundPath

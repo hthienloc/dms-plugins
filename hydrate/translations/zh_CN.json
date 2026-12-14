@@ -1,10 +1,4 @@
 {
-  "<b>Left-click</b> the pill to open the hydration dashboard.": {
-    "<b>Left-click</b> the pill to open the hydration dashboard.": "<b>左键单击</b>药丸以打开水合仪表板。"
-  },
-  "<b>Right-click</b> the pill to instantly log <b>+1 cup</b>.": {
-    "<b>Right-click</b> the pill to instantly log <b>+1 cup</b>.": "<b>右键单击</b>药丸即可立即记录<b>+1杯</b>。"
-  },
   "Behavior": {
     "Behavior": "行为"
   },
@@ -14,14 +8,17 @@
   "Display Mode": {
     "Display Mode": "显示模式"
   },
+  "Drink Reminders": {
+    "Drink Reminders": ""
+  },
   "Full (Logged / Goal)": {
     "Full (Logged / Goal)": "已满（记录/目标）"
   },
   "How often the icon shifts to remind you to drink.": {
     "How often the icon shifts to remind you to drink.": "图标提醒您喝酒的频率。"
   },
-  "How progress is shown on the bar.": {
-    "How progress is shown on the bar.": "进度条上如何显示进度。"
+  "How to Use": {
+    "How to Use": ""
   },
   "Hydration Goals": {
     "Hydration Goals": "补水目标"
@@ -29,8 +26,17 @@
   "Icon Only": {
     "Icon Only": "仅图标"
   },
+  "Instantly log one cup of water from the pill.": {
+    "Instantly log one cup of water from the pill.": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
   "Logged Only": {
     "Logged Only": "仅记录"
+  },
+  "Open the hydration dashboard from the bar pill.": {
+    "Open the hydration dashboard from the bar pill.": ""
   },
   "Percentage": {
     "Percentage": "百分比"
@@ -44,23 +50,14 @@
   "Reset Progress": {
     "Reset Progress": "重置进度"
   },
-  "Right-click the bar icon to quickly log +250ml.": {
-    "Right-click the bar icon to quickly log +250ml.": "右键点击条形图标即可快速登录+250ml。"
-  },
-  "Show Hints": {
-    "Show Hints": "显示提示"
-  },
-  "Target water intake per day.": {
-    "Target water intake per day.": "每天目标饮水量。"
+  "Right-click": {
+    "Right-click": ""
   },
   "Text + Bar": {
     "Text + Bar": "文字+栏"
   },
-  "The icon will <b>pulse or shift shape</b> when it's time to drink.": {
-    "The icon will <b>pulse or shift shape</b> when it's time to drink.": "当到了喝水的时间时，图标会<b>跳动或改变形状</b>。"
-  },
-  "Usage Guide": {
-    "Usage Guide": "使用指南"
+  "Watch for the icon to pulse or shift shape when it is time to drink.": {
+    "Watch for the icon to pulse or shift shape when it is time to drink.": ""
   },
   "min": {
     "min": "分钟"

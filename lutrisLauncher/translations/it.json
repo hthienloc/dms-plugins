@@ -1,12 +1,6 @@
 {
-  "<b>Left-click</b> a game tile to launch it instantly.": {
-    "<b>Left-click</b> a game tile to launch it instantly.": "<b>Fai clic con il pulsante sinistro del mouse</b> sul riquadro di un gioco per avviarlo immediatamente."
-  },
-  "<b>Right-click</b> a tile to view stats and manage visibility.": {
-    "<b>Right-click</b> a tile to view stats and manage visibility.": "<b>Fai clic con il pulsante destro del mouse</b> su un riquadro per visualizzare le statistiche e gestire la visibilità."
-  },
-  "Behavior": {
-    "Behavior": "Comportamento"
+  "Blacklist Mode": {
+    "Blacklist Mode": ""
   },
   "Can't hide favorites": {
     "Can't hide favorites": "Impossibile nascondere i preferiti"
@@ -26,14 +20,17 @@
   "Hide": {
     "Hide": "Nascondere"
   },
-  "Hide games you don't play often to keep your list clean": {
-    "Hide games you don't play often to keep your list clean": "Nascondi i giochi a cui non giochi spesso per mantenere pulito il tuo elenco"
+  "How to Use": {
+    "How to Use": ""
   },
   "Last Played Format": {
     "Last Played Format": "Ultimo formato riprodotto"
   },
-  "Left Click to launch a game, Right Click for more options": {
-    "Left Click to launch a game, Right Click for more options": "Fare clic con il tasto sinistro per avviare un gioco, fare clic con il tasto destro per ulteriori opzioni"
+  "Launch a game tile instantly.": {
+    "Launch a game tile instantly.": ""
+  },
+  "Left-click": {
+    "Left-click": ""
   },
   "MM / DD / YYYY": {
     "MM / DD / YYYY": "MM/GG/AAAA"
@@ -47,23 +44,20 @@
   "Relative time": {
     "Relative time": "Tempo relativo"
   },
-  "Show Hints": {
-    "Show Hints": "Mostra suggerimenti"
+  "Right-click": {
+    "Right-click": ""
   },
   "Synchronizing with Lutris...": {
     "Synchronizing with Lutris...": "Sincronizzazione con Lutris..."
   },
-  "Toggle <b>Blacklist</b> mode in the popout to manage hidden games.": {
-    "Toggle <b>Blacklist</b> mode in the popout to manage hidden games.": "Attiva la modalità <b>Lista nera</b> nel popout per gestire i giochi nascosti."
+  "Toggle in the popout to manage hidden games.": {
+    "Toggle in the popout to manage hidden games.": ""
   },
   "Unhide": {
     "Unhide": "Scopri"
   },
-  "Usage Guide": {
-    "Usage Guide": "Guida all'uso"
-  },
-  "Use the star icon to favorite games for quick access": {
-    "Use the star icon to favorite games for quick access": "Utilizza l'icona a forma di stella per i giochi preferiti per un accesso rapido"
+  "View stats and manage visibility for a tile.": {
+    "View stats and manage visibility for a tile.": ""
   },
   "YYYY - MM - DD": {
     "YYYY - MM - DD": "AAAA - MM - GG"

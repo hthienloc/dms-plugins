@@ -2,11 +2,8 @@
   "'evtest' was not found — install it to monitor a specific keyboard, or switch to Auto mode.": {
     "'evtest' was not found — install it to monitor a specific keyboard, or switch to Auto mode.": ""
   },
-  "<b>Left-click</b> the cat to open the settings popout.": {
-    "<b>Left-click</b> the cat to open the settings popout.": ""
-  },
-  "<b>Right-click</b> the cat to manually toggle <b>Sleep Mode</b>.": {
-    "<b>Right-click</b> the cat to manually toggle <b>Sleep Mode</b>.": ""
+  "0 for instant release.": {
+    "0 for instant release.": ""
   },
   "Add to input group": {
     "Add to input group": "입력 그룹에 추가"
@@ -14,17 +11,8 @@
   "Add your user to the 'input' group to detect keyboard activity:": {
     "Add your user to the 'input' group to detect keyboard activity:": ""
   },
-  "Adjust transparency of the desktop widget card.": {
-    "Adjust transparency of the desktop widget card.": ""
-  },
   "After running the command, logout and login again for changes to take effect.": {
     "After running the command, logout and login again for changes to take effect.": "명령을 실행한 후 로그아웃했다가 다시 로그인하면 변경 사항이 적용됩니다."
-  },
-  "Also play a click on mouse buttons.": {
-    "Also play a click on mouse buttons.": ""
-  },
-  "Also show WPM and correction rate next to the cat in the bar.": {
-    "Also show WPM and correction rate next to the cat in the bar.": ""
   },
   "Appearance": {
     "Appearance": ""
@@ -38,8 +26,8 @@
   "Background Opacity": {
     "Background Opacity": ""
   },
-  "Behavior": {
-    "Behavior": ""
+  "Black and white when sleeping or idle.": {
+    "Black and white when sleeping or idle.": ""
   },
   "Blink": {
     "Blink": ""
@@ -58,15 +46,6 @@
   },
   "Cat Skin": {
     "Cat Skin": ""
-  },
-  "Choose a color pattern for the Pixel Doodle skin.": {
-    "Choose a color pattern for the Pixel Doodle skin.": ""
-  },
-  "Choose between the classic vector font cat or the pixel doodle sprite skin.": {
-    "Choose between the classic vector font cat or the pixel doodle sprite skin.": ""
-  },
-  "Choose the type of key-click sound.": {
-    "Choose the type of key-click sound.": ""
   },
   "Classic (Vector)": {
     "Classic (Vector)": ""
@@ -95,14 +74,11 @@
   "Custom Color": {
     "Custom Color": ""
   },
+  "Cyberpunk": {
+    "Cyberpunk": ""
+  },
   "Desktop Widget": {
     "Desktop Widget": ""
-  },
-  "Display live WPM and accuracy underneath the cat on the desktop.": {
-    "Display live WPM and accuracy underneath the cat on the desktop.": ""
-  },
-  "Display live typing speed (WPM) and correction rate in the popout. Only keystroke timing is counted; no key contents are stored.": {
-    "Display live typing speed (WPM) and correction rate in the popout. Only keystroke timing is counted; no key contents are stored.": ""
   },
   "Enable Blinking": {
     "Enable Blinking": ""
@@ -113,14 +89,17 @@
   "Ginger Orange": {
     "Ginger Orange": ""
   },
-  "How long the paws stay down after a key press (0 for instant).": {
-    "How long the paws stay down after a key press (0 for instant).": ""
+  "How to Use": {
+    "How to Use": ""
   },
-  "Inactivity time before the cat falls asleep.": {
-    "Inactivity time before the cat falls asleep.": ""
+  "Interaction": {
+    "Interaction": ""
   },
-  "Input & Behavior": {
-    "Input & Behavior": ""
+  "Left-click": {
+    "Left-click": ""
+  },
+  "Manually toggle Sleep Mode.": {
+    "Manually toggle Sleep Mode.": ""
   },
   "Measurement Window": {
     "Measurement Window": ""
@@ -137,35 +116,26 @@
   "Mouse interaction needs the 'libinput' CLI — install it (Arch: libinput-tools, Debian/Ubuntu: libinput-tools, Fedora: libinput-utils) or switch the keyboard to Auto mode.": {
     "Mouse interaction needs the 'libinput' CLI — install it (Arch: libinput-tools, Debian/Ubuntu: libinput-tools, Fedora: libinput-utils) or switch the keyboard to Auto mode.": ""
   },
+  "Open the settings popout.": {
+    "Open the settings popout.": ""
+  },
   "Paw": {
     "Paw": ""
   },
   "Paw Hold Duration": {
     "Paw Hold Duration": ""
   },
-  "Paws react to mouse input: left and right click hold the matching paw, other buttons slam both, scrolling drums with alternating paws.": {
-    "Paws react to mouse input: left and right click hold the matching paw, other buttons slam both, scrolling drums with alternating paws.": ""
+  "Paws react to clicks and scroll.": {
+    "Paws react to clicks and scroll.": ""
   },
   "Pixel Doodle": {
     "Pixel Doodle": ""
   },
-  "Play a soft key-click sound as you type.": {
-    "Play a soft key-click sound as you type.": ""
-  },
   "Pop": {
     "Pop": ""
   },
-  "Pressing Space or Enter triggers both paws to slam the table.": {
-    "Pressing Space or Enter triggers both paws to slam the table.": ""
-  },
-  "Recolor the cat. Classic keeps the theme's default black and white, Primary follows the system accent, or pick a custom color.": {
-    "Recolor the cat. Classic keeps the theme's default black and white, Primary follows the system accent, or pick a custom color.": ""
-  },
-  "Return the cat to the classic black and white color when sleeping or idle.": {
-    "Return the cat to the classic black and white color when sleeping or idle.": ""
-  },
-  "Right-click bar icon to toggle sleep mode.": {
-    "Right-click bar icon to toggle sleep mode.": ""
+  "Right-click": {
+    "Right-click": ""
   },
   "Sakura Pink": {
     "Sakura Pink": ""
@@ -173,14 +143,14 @@
   "Setup": {
     "Setup": "설정"
   },
-  "Show Hints": {
-    "Show Hints": "힌트 표시"
-  },
   "Show Metrics in Bar": {
     "Show Metrics in Bar": ""
   },
   "Show Typing Metrics": {
     "Show Typing Metrics": ""
+  },
+  "Show live WPM and correction rate in popout (counts timing only).": {
+    "Show live WPM and correction rate in popout (counts timing only).": ""
   },
   "Siamese": {
     "Siamese": ""
@@ -212,20 +182,8 @@
   "The 'libinput' CLI was not found, so Auto mode can't see your keyboard. Install it (Arch: libinput-tools, Debian/Ubuntu: libinput-tools, Fedora: libinput-utils) or pick a specific keyboard below.": {
     "The 'libinput' CLI was not found, so Auto mode can't see your keyboard. Install it (Arch: libinput-tools, Debian/Ubuntu: libinput-tools, Fedora: libinput-utils) or pick a specific keyboard below.": ""
   },
-  "The cat will automatically tap its paws as you type.": {
-    "The cat will automatically tap its paws as you type.": ""
-  },
   "Theme Primary": {
     "Theme Primary": ""
-  },
-  "Time span the speed and correction rate are averaged over.": {
-    "Time span the speed and correction rate are averaged over.": ""
-  },
-  "Usage Guide": {
-    "Usage Guide": "이용안내"
-  },
-  "Used when Cat Color is set to Custom.": {
-    "Used when Cat Color is set to Custom.": ""
   },
   "Vertical Offset": {
     "Vertical Offset": ""
@@ -235,5 +193,8 @@
   },
   "Your user is not in the 'input' group, so keyboard events can't be read. Run: sudo usermod -aG input $USER — then log out and back in.": {
     "Your user is not in the 'input' group, so keyboard events can't be read. Run: sudo usermod -aG input $USER — then log out and back in.": ""
+  },
+  "Zombie": {
+    "Zombie": ""
   }
 }

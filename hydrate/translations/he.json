@@ -1,10 +1,4 @@
 {
-  "<b>Left-click</b> the pill to open the hydration dashboard.": {
-    "<b>Left-click</b> the pill to open the hydration dashboard.": "<b>לחץ באמצעות לחצן העכבר השמאלי</b> על הגלולה כדי לפתוח את לוח המחוונים של הידרציה."
-  },
-  "<b>Right-click</b> the pill to instantly log <b>+1 cup</b>.": {
-    "<b>Right-click</b> the pill to instantly log <b>+1 cup</b>.": "<b>לחץ באמצעות לחצן העכבר הימני</b> על הגלולה כדי לרשום מיידית <b>+1 כוס</b>."
-  },
   "Behavior": {
     "Behavior": "הִתְנַהֲגוּת"
   },
@@ -14,14 +8,17 @@
   "Display Mode": {
     "Display Mode": "מצב תצוגה"
   },
+  "Drink Reminders": {
+    "Drink Reminders": ""
+  },
   "Full (Logged / Goal)": {
     "Full (Logged / Goal)": "מלא (נרשם / יעד)"
   },
   "How often the icon shifts to remind you to drink.": {
     "How often the icon shifts to remind you to drink.": "באיזו תדירות הסמל עובר כדי להזכיר לך לשתות."
   },
-  "How progress is shown on the bar.": {
-    "How progress is shown on the bar.": "כיצד מוצגת ההתקדמות בסרגל."
+  "How to Use": {
+    "How to Use": ""
   },
   "Hydration Goals": {
     "Hydration Goals": "יעדי הידרציה"
@@ -29,8 +26,17 @@
   "Icon Only": {
     "Icon Only": "סמל בלבד"
   },
+  "Instantly log one cup of water from the pill.": {
+    "Instantly log one cup of water from the pill.": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
   "Logged Only": {
     "Logged Only": "נרשם בלבד"
+  },
+  "Open the hydration dashboard from the bar pill.": {
+    "Open the hydration dashboard from the bar pill.": ""
   },
   "Percentage": {
     "Percentage": "אֲחוּזִים"
@@ -44,23 +50,14 @@
   "Reset Progress": {
     "Reset Progress": "אפס התקדמות"
   },
-  "Right-click the bar icon to quickly log +250ml.": {
-    "Right-click the bar icon to quickly log +250ml.": "לחץ לחיצה ימנית על סמל הסרגל כדי לרשום במהירות +250 מ\"ל."
-  },
-  "Show Hints": {
-    "Show Hints": "הצג רמזים"
-  },
-  "Target water intake per day.": {
-    "Target water intake per day.": "צריכת מים יעד ליום."
+  "Right-click": {
+    "Right-click": ""
   },
   "Text + Bar": {
     "Text + Bar": "טקסט + סרגל"
   },
-  "The icon will <b>pulse or shift shape</b> when it's time to drink.": {
-    "The icon will <b>pulse or shift shape</b> when it's time to drink.": "הסמל <b>ידפק או ישתנה צורה</b> כשיגיע הזמן לשתות."
-  },
-  "Usage Guide": {
-    "Usage Guide": "מדריך שימוש"
+  "Watch for the icon to pulse or shift shape when it is time to drink.": {
+    "Watch for the icon to pulse or shift shape when it is time to drink.": ""
   },
   "min": {
     "min": "דקה"

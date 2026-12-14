@@ -51,7 +51,6 @@ PluginSettings {
 
             SettingsSliderRow {
                 text: I18n.trFor("activateLinux", "Opacity")
-                description: I18n.trFor("activateLinux", "Adjust the transparency of the watermark.")
                 minimum: 0
                 maximum: 100
                 step: 5
@@ -122,7 +121,6 @@ PluginSettings {
 
             SettingsToggleRow {
                 text: I18n.trFor("activateLinux", "Customize Text")
-                description: I18n.trFor("activateLinux", "Enable manual override for the watermark text.")
                 checked: root.customizeText
                 modified: root.customizeText !== root.defaultCustomizeText
                 resetByKeys: false

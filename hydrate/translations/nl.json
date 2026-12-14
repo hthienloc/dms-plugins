@@ -1,10 +1,4 @@
 {
-  "<b>Left-click</b> the pill to open the hydration dashboard.": {
-    "<b>Left-click</b> the pill to open the hydration dashboard.": "<b>Klik met de linkermuisknop</b> op de pil om het hydratatiedashboard te openen."
-  },
-  "<b>Right-click</b> the pill to instantly log <b>+1 cup</b>.": {
-    "<b>Right-click</b> the pill to instantly log <b>+1 cup</b>.": "<b>Klik met de rechtermuisknop</b> op de pil om direct <b>+1 kopje</b> te loggen."
-  },
   "Behavior": {
     "Behavior": "Gedrag"
   },
@@ -14,14 +8,17 @@
   "Display Mode": {
     "Display Mode": "Weergavemodus"
   },
+  "Drink Reminders": {
+    "Drink Reminders": ""
+  },
   "Full (Logged / Goal)": {
     "Full (Logged / Goal)": "Volledig (gelogd / doel)"
   },
   "How often the icon shifts to remind you to drink.": {
     "How often the icon shifts to remind you to drink.": "Hoe vaak het pictogram verschuift om u eraan te herinneren dat u moet drinken."
   },
-  "How progress is shown on the bar.": {
-    "How progress is shown on the bar.": "Hoe de voortgang wordt weergegeven op de balk."
+  "How to Use": {
+    "How to Use": ""
   },
   "Hydration Goals": {
     "Hydration Goals": "Hydratatiedoelen"
@@ -29,8 +26,17 @@
   "Icon Only": {
     "Icon Only": "Alleen pictogram"
   },
+  "Instantly log one cup of water from the pill.": {
+    "Instantly log one cup of water from the pill.": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
   "Logged Only": {
     "Logged Only": "Alleen ingelogd"
+  },
+  "Open the hydration dashboard from the bar pill.": {
+    "Open the hydration dashboard from the bar pill.": ""
   },
   "Percentage": {
     "Percentage": "Percentage"
@@ -44,23 +50,14 @@
   "Reset Progress": {
     "Reset Progress": "Voortgang resetten"
   },
-  "Right-click the bar icon to quickly log +250ml.": {
-    "Right-click the bar icon to quickly log +250ml.": "Klik met de rechtermuisknop op het balkpictogram om snel +250 ml te registreren."
-  },
-  "Show Hints": {
-    "Show Hints": "Toon tips"
-  },
-  "Target water intake per day.": {
-    "Target water intake per day.": "Streef naar waterinname per dag."
+  "Right-click": {
+    "Right-click": ""
   },
   "Text + Bar": {
     "Text + Bar": "Tekst + Balk"
   },
-  "The icon will <b>pulse or shift shape</b> when it's time to drink.": {
-    "The icon will <b>pulse or shift shape</b> when it's time to drink.": "Het pictogram <b>pulseert of verandert van vorm</b> wanneer het tijd is om te drinken."
-  },
-  "Usage Guide": {
-    "Usage Guide": "Gebruiksgids"
+  "Watch for the icon to pulse or shift shape when it is time to drink.": {
+    "Watch for the icon to pulse or shift shape when it is time to drink.": ""
   },
   "min": {
     "min": "min"

@@ -26,15 +26,6 @@
   "45 minutes": {
     "45 minutes": "45 Minuten"
   },
-  "<b>Left-click</b> the pill to open the sound selector.": {
-    "<b>Left-click</b> the pill to open the sound selector.": ""
-  },
-  "<b>Middle-click</b> the pill to toggle your chosen sound preset.": {
-    "<b>Middle-click</b> the pill to toggle your chosen sound preset.": ""
-  },
-  "<b>Right-click</b> the pill to toggle mute.": {
-    "<b>Right-click</b> the pill to toggle mute.": ""
-  },
   "A preset named \"%1\" already exists.": {
     "A preset named \"%1\" already exists.": ""
   },
@@ -95,11 +86,14 @@
   "Enable Sleep Timer": {
     "Enable Sleep Timer": "Aktivieren Sie den Sleep-Timer"
   },
+  "How to Use": {
+    "How to Use": ""
+  },
   "Individual Sounds": {
     "Individual Sounds": ""
   },
-  "Initial volume when starting.": {
-    "Initial volume when starting.": "Anfangslautstärke beim Start."
+  "Left-click": {
+    "Left-click": ""
   },
   "Lock": {
     "Lock": ""
@@ -107,11 +101,17 @@
   "Master volume is muted": {
     "Master volume is muted": ""
   },
+  "Middle-click": {
+    "Middle-click": ""
+  },
   "Middle-click Preset": {
     "Middle-click Preset": ""
   },
   "Mute": {
     "Mute": ""
+  },
+  "Mute or unmute all playing sounds.": {
+    "Mute or unmute all playing sounds.": ""
   },
   "Next Page": {
     "Next Page": ""
@@ -121,6 +121,9 @@
   },
   "None": {
     "None": ""
+  },
+  "Open the sound selector from the bar pill.": {
+    "Open the sound selector from the bar pill.": ""
   },
   "Overwrite Selected Preset": {
     "Overwrite Selected Preset": ""
@@ -139,6 +142,9 @@
   },
   "Play some sounds first to save as preset!": {
     "Play some sounds first to save as preset!": ""
+  },
+  "Plays on login.": {
+    "Plays on login.": ""
   },
   "Power": {
     "Power": ""
@@ -173,6 +179,9 @@
   "Resume": {
     "Resume": ""
   },
+  "Right-click": {
+    "Right-click": ""
+  },
   "Save Preset": {
     "Save Preset": ""
   },
@@ -188,20 +197,14 @@
   "Select Mode": {
     "Select Mode": ""
   },
-  "Select preset to play automatically when you log in.": {
-    "Select preset to play automatically when you log in.": ""
-  },
   "Select preset…": {
     "Select preset…": ""
   },
   "Set Sleep Timer (30m)": {
     "Set Sleep Timer (30m)": ""
   },
-  "Set the <b>Sleep Timer</b> in the popout to turn off sounds after a delay.": {
-    "Set the <b>Sleep Timer</b> in the popout to turn off sounds after a delay.": ""
-  },
-  "Show Hints": {
-    "Show Hints": "Hinweise anzeigen"
+  "Set a timer in the popout to stop sounds after a delay.": {
+    "Set a timer in the popout to stop sounds after a delay.": ""
   },
   "Show Visual Scene": {
     "Show Visual Scene": ""
@@ -221,17 +224,14 @@
   "Sound assets and inspiration.": {
     "Sound assets and inspiration.": ""
   },
-  "Sound preset to play/toggle when middle-clicking the bar icon.": {
-    "Sound preset to play/toggle when middle-clicking the bar icon.": ""
-  },
   "Stop": {
     "Stop": ""
   },
-  "Stop audio automatically after set duration.": {
-    "Stop audio automatically after set duration.": "Stoppen Sie den Ton automatisch nach der eingestellten Dauer."
-  },
   "Suspend": {
     "Suspend": ""
+  },
+  "Toggle your chosen sound preset.": {
+    "Toggle your chosen sound preset.": ""
   },
   "UI redesign concept and aesthetics.": {
     "UI redesign concept and aesthetics.": ""
@@ -239,17 +239,11 @@
   "Unmute": {
     "Unmute": ""
   },
-  "Usage Guide": {
-    "Usage Guide": ""
-  },
   "Visible Sounds": {
     "Visible Sounds": ""
   },
   "When done:": {
     "When done:": ""
-  },
-  "You can play <b>multiple sounds</b> simultaneously to create your own atmosphere.": {
-    "You can play <b>multiple sounds</b> simultaneously to create your own atmosphere.": ""
   },
   "minutes left": {
     "minutes left": ""

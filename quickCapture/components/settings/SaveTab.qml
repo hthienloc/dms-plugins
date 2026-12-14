@@ -213,7 +213,6 @@ Column {
 
             SettingsDropdownRow {
                 text: I18n.trFor("quickCapture", "Post-Capture Notification")
-                description: I18n.trFor("quickCapture", "Choose notifications shown after copy or save.")
                 options: [
                     I18n.trFor("quickCapture", "Notification"),
                     I18n.trFor("quickCapture", "Toast"),

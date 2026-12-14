@@ -41,6 +41,9 @@
   "Anonymous Copy": {
     "Anonymous Copy": "Copia anonima"
   },
+  "Applies to panel-triggered captures.": {
+    "Applies to panel-triggered captures.": ""
+  },
   "Arrow": {
     "Arrow": "Vettore della freccia"
   },
@@ -65,14 +68,14 @@
   "Auto Balance": {
     "Auto Balance": "Bilanciamento automatico"
   },
+  "Auto prefers DankBar.": {
+    "Auto prefers DankBar.": ""
+  },
   "Auto prefers GPU and falls back to %1 (no pause support).": {
     "Auto prefers GPU and falls back to %1 (no pause support).": ""
   },
   "Auto-apply background defaults": {
     "Auto-apply background defaults": "Applica automaticamente le impostazioni predefinite dello sfondo"
-  },
-  "Auto-close the loop when ending near the start point.": {
-    "Auto-close the loop when ending near the start point.": "Chiudi automaticamente il tracciato quando termina vicino al punto di partenza."
   },
   "Auto-minimize": {
     "Auto-minimize": "Riduzione automatica a icona"
@@ -82,12 +85,6 @@
   },
   "Auto-tiling": {
     "Auto-tiling": "Disposizione automatica a griglia"
-  },
-  "Automatically minimize the float window after a delay": {
-    "Automatically minimize the float window after a delay": "Riduce automaticamente a icona la finestra fluttuante dopo un ritardo"
-  },
-  "Automatically stack windows to avoid overlap": {
-    "Automatically stack windows to avoid overlap": "Impila automaticamente le finestre per evitare sovrapposizioni"
   },
   "Back": {
     "Back": ""
@@ -185,29 +182,14 @@
   "Choose Color": {
     "Choose Color": "Scegli il colore"
   },
-  "Choose notifications shown after copy or save.": {
-    "Choose notifications shown after copy or save.": "Scegli le notifiche mostrate dopo la copia o il salvataggio."
-  },
-  "Choose the editor shape for portrait or landscape screens.": {
-    "Choose the editor shape for portrait or landscape screens.": "Scegli la forma dell'editor per schermi verticali o orizzontali."
-  },
-  "Choose which monitor to capture during full screen recording.": {
-    "Choose which monitor to capture during full screen recording.": "Scegli quale monitor catturare durante la registrazione a schermo intero."
-  },
   "Clean Text Eraser": {
     "Clean Text Eraser": "Gomma testo pulita"
-  },
-  "Clear saved region selection before each capture": {
-    "Clear saved region selection before each capture": "Cancella la selezione della regione salvata prima di ogni cattura"
   },
   "Clipboard": {
     "Clipboard": "Appunti"
   },
   "Close": {
     "Close": "Chiudi"
-  },
-  "Close Control Center before panel-triggered captures.": {
-    "Close Control Center before panel-triggered captures.": ""
   },
   "Color": {
     "Color": "Colore"
@@ -287,9 +269,6 @@
   "Dark": {
     "Dark": "Scuro"
   },
-  "Darken the image to improve foreground contrast": {
-    "Darken the image to improve foreground contrast": "Scurisci l'immagine per migliorare il contrasto del primo piano"
-  },
   "Dashed Line": {
     "Dashed Line": "Linea tratteggiata"
   },
@@ -359,14 +338,8 @@
   "Ellipse": {
     "Ellipse": "Ellisse"
   },
-  "Enable background automatically when opening the editor": {
-    "Enable background automatically when opening the editor": "Attiva automaticamente lo sfondo all'apertura dell'editor"
-  },
   "Eraser": {
     "Eraser": "Gomma"
-  },
-  "Fade the floating pill when not hovered.": {
-    "Fade the floating pill when not hovered.": ""
   },
   "Failed to convert recording to GIF.": {
     "Failed to convert recording to GIF.": "Impossibile convertire la registrazione in GIF."
@@ -430,9 +403,6 @@
   },
   "Font Size": {
     "Font Size": "Dimensione del Font"
-  },
-  "Font family used for number stamp labels": {
-    "Font family used for number stamp labels": "Famiglia di font usata per le etichette numeriche del timbro"
   },
   "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": {
     "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": "oken di formato: %Y (Anno), %y (Anno a 2 cifre), %m (Mese), %d (Giorno), %H (Ora), %M (Minuto), %S (Secondo), {zzz} (Ms)"
@@ -1076,12 +1046,6 @@
   "Show Toolbar Border": {
     "Show Toolbar Border": "Mostra il bordo della barra degli strumenti"
   },
-  "Show only the image on a transparent background": {
-    "Show only the image on a transparent background": "Mostra solo l'immagine su sfondo trasparente"
-  },
-  "Shrink editor to match the captured region.": {
-    "Shrink editor to match the captured region.": ""
-  },
   "Size": {
     "Size": ""
   },
@@ -1090,9 +1054,6 @@
   },
   "Slot %1": {
     "Slot %1": "Slot %1"
-  },
-  "Soften image details so screenshot content stands out": {
-    "Soften image details so screenshot content stands out": "Attenua i dettagli dell'immagine per mettere in risalto il contenuto dello screenshot"
   },
   "Solid Color": {
     "Solid Color": "Colore pieno"
@@ -1276,9 +1237,6 @@
   },
   "WebP Quality": {
     "WebP Quality": "Qualità WebP"
-  },
-  "Where recording status and controls appear. Auto prefers DankBar.": {
-    "Where recording status and controls appear. Auto prefers DankBar.": ""
   },
   "Window": {
     "Window": "Finestra"

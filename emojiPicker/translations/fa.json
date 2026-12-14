@@ -17,9 +17,6 @@
   "Auto (UI / System)": {
     "Auto (UI / System)": ""
   },
-  "Choose the modal size that best fits your display.": {
-    "Choose the modal size that best fits your display.": "اندازه مودال را انتخاب کنید که به بهترین وجه متناسب با صفحه نمایش شما باشد."
-  },
   "Clear All": {
     "Clear All": "پاک کردن همه"
   },
@@ -76,9 +73,6 @@
   },
   "Default Category": {
     "Default Category": "دسته پیش فرض"
-  },
-  "Default skin tone modifier for people and hand emojis.": {
-    "Default skin tone modifier for people and hand emojis.": ""
   },
   "Discard the queue, or close the picker when the queue is empty.": {
     "Discard the queue, or close the picker when the queue is empty.": ""
@@ -155,9 +149,6 @@
   "No emoji found": {
     "No emoji found": "ایموجی پیدا نشد"
   },
-  "Number of emojis displayed per row. Each emoji stays square.": {
-    "Number of emojis displayed per row. Each emoji stays square.": ""
-  },
   "Objects": {
     "Objects": "اشیاء"
   },
@@ -220,9 +211,6 @@
   },
   "Search results": {
     "Search results": "نتایج جستجو"
-  },
-  "Show a toast containing the emoji after copying it.": {
-    "Show a toast containing the emoji after copying it.": "پس از کپی کردن، نان تست حاوی ایموجی را نشان دهید."
   },
   "Skin Tone": {
     "Skin Tone": ""

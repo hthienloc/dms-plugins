@@ -1,10 +1,4 @@
 {
-  "<b>Left-click</b> the pill to start a new screen scan.": {
-    "<b>Left-click</b> the pill to start a new screen scan.": "<b>Kattintson a bal gombbal</b> a tablettára az új képernyő-ellenőrzés elindításához."
-  },
-  "<b>Right-click</b> the pill to perform a quick scan or open results.": {
-    "<b>Right-click</b> the pill to perform a quick scan or open results.": "<b>Kattintson a jobb gombbal</b> a tablettára a gyors vizsgálat végrehajtásához vagy az eredmények megnyitásához."
-  },
   "Auto-copy to Clipboard": {
     "Auto-copy to Clipboard": "Automatikus másolás a vágólapra"
   },
@@ -17,11 +11,14 @@
   "Copy Text": {
     "Copy Text": "Szöveg másolása"
   },
-  "Drop an image or URL onto the pill icon to scan it instantly": {
-    "Drop an image or URL onto the pill icon to scan it instantly": "Azonnali beolvasáshoz húzzon egy képet vagy URL-t a pirula ikonra"
+  "Drag an image onto the pill to extract its text.": {
+    "Drag an image onto the pill to extract its text.": ""
   },
-  "Dropping an <b>image</b> onto the pill will scan it for text.": {
-    "Dropping an <b>image</b> onto the pill will scan it for text.": "Ha egy <b>képet</b> a tablettára ejt, a rendszer beolvassa a szöveget."
+  "Drop Image": {
+    "Drop Image": ""
+  },
+  "How to Use": {
+    "How to Use": ""
   },
   "Install the required packages:": {
     "Install the required packages:": "Telepítse a szükséges csomagokat:"
@@ -32,14 +29,20 @@
   "Keep results when closed": {
     "Keep results when closed": "Zárva tartsa meg az eredményeket"
   },
+  "Left-click": {
+    "Left-click": ""
+  },
   "No image scanned yet": {
     "No image scanned yet": "Még nincs beolvasott kép"
+  },
+  "Perform a quick scan or open recent results.": {
+    "Perform a quick scan or open recent results.": ""
   },
   "Recognition Languages": {
     "Recognition Languages": "Felismerési nyelvek"
   },
-  "Right-click pill to scan clipboard, Middle-click to take screenshot": {
-    "Right-click pill to scan clipboard, Middle-click to take screenshot": ""
+  "Right-click": {
+    "Right-click": ""
   },
   "Save Text": {
     "Save Text": "Szöveg mentése"
@@ -47,25 +50,19 @@
   "Scan Clipboard": {
     "Scan Clipboard": "Vágólap beolvasása"
   },
-  "Scanned text is automatically copied to the <b>clipboard</b>.": {
-    "Scanned text is automatically copied to the <b>clipboard</b>.": "A beolvasott szöveg automatikusan a <b>vágólapra</b> másolódik."
-  },
   "Screenshot": {
     "Screenshot": ""
   },
   "Select File": {
     "Select File": "Válassza a Fájl lehetőséget"
   },
-  "Show Hints": {
-    "Show Hints": "Tippek megjelenítése"
-  },
   "Show popout on right-click": {
     "Show popout on right-click": "Előugró ablak megjelenítése jobb gombbal"
   },
+  "Start a new screen scan from the pill.": {
+    "Start a new screen scan from the pill.": ""
+  },
   "Text will appear here...": {
     "Text will appear here...": "A szöveg itt fog megjelenni..."
-  },
-  "Usage Guide": {
-    "Usage Guide": "Használati útmutató"
   }
 }

@@ -17,9 +17,6 @@
   "Auto (UI / System)": {
     "Auto (UI / System)": ""
   },
-  "Choose the modal size that best fits your display.": {
-    "Choose the modal size that best fits your display.": "Wählen Sie die Modalgröße, die am besten zu Ihrem Display passt."
-  },
   "Clear All": {
     "Clear All": "Alles löschen"
   },
@@ -76,9 +73,6 @@
   },
   "Default Category": {
     "Default Category": "Standardkategorie"
-  },
-  "Default skin tone modifier for people and hand emojis.": {
-    "Default skin tone modifier for people and hand emojis.": ""
   },
   "Discard the queue, or close the picker when the queue is empty.": {
     "Discard the queue, or close the picker when the queue is empty.": ""
@@ -155,9 +149,6 @@
   "No emoji found": {
     "No emoji found": "Kein Emoji gefunden"
   },
-  "Number of emojis displayed per row. Each emoji stays square.": {
-    "Number of emojis displayed per row. Each emoji stays square.": ""
-  },
   "Objects": {
     "Objects": "Objekte"
   },
@@ -220,9 +211,6 @@
   },
   "Search results": {
     "Search results": "Suchergebnisse"
-  },
-  "Show a toast containing the emoji after copying it.": {
-    "Show a toast containing the emoji after copying it.": "Zeigen Sie nach dem Kopieren einen Toast mit dem Emoji an."
   },
   "Skin Tone": {
     "Skin Tone": ""

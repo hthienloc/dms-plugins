@@ -235,7 +235,7 @@ Column {
 
             SettingsToggleRow {
                 text: I18n.trFor("quickCapture", "Hide Control Center on Capture")
-                description: I18n.trFor("quickCapture", "Close Control Center before panel-triggered captures.")
+                description: I18n.trFor("quickCapture", "Applies to panel-triggered captures.")
                 checked: root.defaultHideControlCenter
                 modified: root.defaultHideControlCenter !== true
                 resetByKeys: false
@@ -251,7 +251,6 @@ Column {
 
             SettingsToggleRow {
                 text: I18n.trFor("quickCapture", "Reset Last Region")
-                description: I18n.trFor("quickCapture", "Clear saved region selection before each capture")
                 checked: root.resetLastRegion
                 modified: root.resetLastRegion !== false
                 resetByKeys: false

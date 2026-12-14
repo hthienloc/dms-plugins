@@ -17,9 +17,6 @@
   "Auto (UI / System)": {
     "Auto (UI / System)": ""
   },
-  "Choose the modal size that best fits your display.": {
-    "Choose the modal size that best fits your display.": "디스플레이에 가장 적합한 모달 크기를 선택하세요."
-  },
   "Clear All": {
     "Clear All": "모두 지우기"
   },
@@ -76,9 +73,6 @@
   },
   "Default Category": {
     "Default Category": "기본 카테고리"
-  },
-  "Default skin tone modifier for people and hand emojis.": {
-    "Default skin tone modifier for people and hand emojis.": ""
   },
   "Discard the queue, or close the picker when the queue is empty.": {
     "Discard the queue, or close the picker when the queue is empty.": ""
@@ -155,9 +149,6 @@
   "No emoji found": {
     "No emoji found": "이모티콘을 찾을 수 없습니다."
   },
-  "Number of emojis displayed per row. Each emoji stays square.": {
-    "Number of emojis displayed per row. Each emoji stays square.": ""
-  },
   "Objects": {
     "Objects": "사물"
   },
@@ -220,9 +211,6 @@
   },
   "Search results": {
     "Search results": "검색결과"
-  },
-  "Show a toast containing the emoji after copying it.": {
-    "Show a toast containing the emoji after copying it.": "복사한 후 이모티콘이 포함된 토스트를 표시합니다."
   },
   "Skin Tone": {
     "Skin Tone": ""

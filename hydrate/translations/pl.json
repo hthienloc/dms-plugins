@@ -1,10 +1,4 @@
 {
-  "<b>Left-click</b> the pill to open the hydration dashboard.": {
-    "<b>Left-click</b> the pill to open the hydration dashboard.": "<b>Kliknij lewym przyciskiem myszy</b> pigułkę, aby otworzyć panel nawodnienia."
-  },
-  "<b>Right-click</b> the pill to instantly log <b>+1 cup</b>.": {
-    "<b>Right-click</b> the pill to instantly log <b>+1 cup</b>.": "<b>Kliknij pigułkę prawym przyciskiem myszy</b>, aby natychmiast zarejestrować <b>+1 filiżankę</b>."
-  },
   "Behavior": {
     "Behavior": "Zachowanie"
   },
@@ -14,14 +8,17 @@
   "Display Mode": {
     "Display Mode": "Tryb wyświetlania"
   },
+  "Drink Reminders": {
+    "Drink Reminders": ""
+  },
   "Full (Logged / Goal)": {
     "Full (Logged / Goal)": "Pełny (zalogowany / cel)"
   },
   "How often the icon shifts to remind you to drink.": {
     "How often the icon shifts to remind you to drink.": "Jak często ikona zmienia się, przypominając o konieczności picia."
   },
-  "How progress is shown on the bar.": {
-    "How progress is shown on the bar.": "Sposób pokazywania postępu na pasku."
+  "How to Use": {
+    "How to Use": ""
   },
   "Hydration Goals": {
     "Hydration Goals": "Cele nawodnienia"
@@ -29,8 +26,17 @@
   "Icon Only": {
     "Icon Only": "Tylko ikona"
   },
+  "Instantly log one cup of water from the pill.": {
+    "Instantly log one cup of water from the pill.": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
   "Logged Only": {
     "Logged Only": "Tylko zalogowany"
+  },
+  "Open the hydration dashboard from the bar pill.": {
+    "Open the hydration dashboard from the bar pill.": ""
   },
   "Percentage": {
     "Percentage": "Procent"
@@ -44,23 +50,14 @@
   "Reset Progress": {
     "Reset Progress": "Zresetuj postęp"
   },
-  "Right-click the bar icon to quickly log +250ml.": {
-    "Right-click the bar icon to quickly log +250ml.": "Kliknij prawym przyciskiem myszy ikonę paska, aby szybko zarejestrować +250ml."
-  },
-  "Show Hints": {
-    "Show Hints": "Pokaż wskazówki"
-  },
-  "Target water intake per day.": {
-    "Target water intake per day.": "Docelowe dzienne spożycie wody."
+  "Right-click": {
+    "Right-click": ""
   },
   "Text + Bar": {
     "Text + Bar": "Tekst + pasek"
   },
-  "The icon will <b>pulse or shift shape</b> when it's time to drink.": {
-    "The icon will <b>pulse or shift shape</b> when it's time to drink.": "Ikona będzie <b>pulsować lub zmieniać kształt</b>, gdy nadejdzie czas picia."
-  },
-  "Usage Guide": {
-    "Usage Guide": "Przewodnik użytkowania"
+  "Watch for the icon to pulse or shift shape when it is time to drink.": {
+    "Watch for the icon to pulse or shift shape when it is time to drink.": ""
   },
   "min": {
     "min": "min"

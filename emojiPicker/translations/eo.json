@@ -17,9 +17,6 @@
   "Auto (UI / System)": {
     "Auto (UI / System)": ""
   },
-  "Choose the modal size that best fits your display.": {
-    "Choose the modal size that best fits your display.": "Elektu la modalan grandecon, kiu plej taŭgas por via ekrano."
-  },
   "Clear All": {
     "Clear All": "Forigi Ĉion"
   },
@@ -76,9 +73,6 @@
   },
   "Default Category": {
     "Default Category": "Defaŭlta Kategorio"
-  },
-  "Default skin tone modifier for people and hand emojis.": {
-    "Default skin tone modifier for people and hand emojis.": ""
   },
   "Discard the queue, or close the picker when the queue is empty.": {
     "Discard the queue, or close the picker when the queue is empty.": ""
@@ -155,9 +149,6 @@
   "No emoji found": {
     "No emoji found": "Neniu emoji trovita"
   },
-  "Number of emojis displayed per row. Each emoji stays square.": {
-    "Number of emojis displayed per row. Each emoji stays square.": ""
-  },
   "Objects": {
     "Objects": "Objektoj"
   },
@@ -220,9 +211,6 @@
   },
   "Search results": {
     "Search results": "Serĉrezultoj"
-  },
-  "Show a toast containing the emoji after copying it.": {
-    "Show a toast containing the emoji after copying it.": "Montru rostpanon enhavantan la emoji post kopii ĝin."
   },
   "Skin Tone": {
     "Skin Tone": ""

@@ -1,10 +1,4 @@
 {
-  "<b>Left-click</b> the pill to start a new screen scan.": {
-    "<b>Left-click</b> the pill to start a new screen scan.": "Yeni bir ekran taraması başlatmak için hapa <b>sol tıklayın</b>."
-  },
-  "<b>Right-click</b> the pill to perform a quick scan or open results.": {
-    "<b>Right-click</b> the pill to perform a quick scan or open results.": "Hızlı bir tarama gerçekleştirmek veya sonuçları açmak için hapa <b>sağ tıklayın</b>."
-  },
   "Auto-copy to Clipboard": {
     "Auto-copy to Clipboard": "Panoya otomatik kopyala"
   },
@@ -17,11 +11,14 @@
   "Copy Text": {
     "Copy Text": "Metni Kopyala"
   },
-  "Drop an image or URL onto the pill icon to scan it instantly": {
-    "Drop an image or URL onto the pill icon to scan it instantly": "Anında taramak için hap simgesinin üzerine bir resim veya URL bırakın"
+  "Drag an image onto the pill to extract its text.": {
+    "Drag an image onto the pill to extract its text.": ""
   },
-  "Dropping an <b>image</b> onto the pill will scan it for text.": {
-    "Dropping an <b>image</b> onto the pill will scan it for text.": "Hapın üzerine bir <b>görüntü</b> bırakmak, onu metin açısından tarayacaktır."
+  "Drop Image": {
+    "Drop Image": ""
+  },
+  "How to Use": {
+    "How to Use": ""
   },
   "Install the required packages:": {
     "Install the required packages:": "Gerekli paketleri yükleyin:"
@@ -32,14 +29,20 @@
   "Keep results when closed": {
     "Keep results when closed": "Sonuçları kapalıyken tut"
   },
+  "Left-click": {
+    "Left-click": ""
+  },
   "No image scanned yet": {
     "No image scanned yet": "Henüz taranan resim yok"
+  },
+  "Perform a quick scan or open recent results.": {
+    "Perform a quick scan or open recent results.": ""
   },
   "Recognition Languages": {
     "Recognition Languages": "Tanıma Dilleri"
   },
-  "Right-click pill to scan clipboard, Middle-click to take screenshot": {
-    "Right-click pill to scan clipboard, Middle-click to take screenshot": ""
+  "Right-click": {
+    "Right-click": ""
   },
   "Save Text": {
     "Save Text": "Metni Kaydet"
@@ -47,25 +50,19 @@
   "Scan Clipboard": {
     "Scan Clipboard": "Panoyu Tara"
   },
-  "Scanned text is automatically copied to the <b>clipboard</b>.": {
-    "Scanned text is automatically copied to the <b>clipboard</b>.": "Taranan metin otomatik olarak <b>panoya</b> kopyalanır."
-  },
   "Screenshot": {
     "Screenshot": ""
   },
   "Select File": {
     "Select File": "Dosya Seç"
   },
-  "Show Hints": {
-    "Show Hints": "İpuçlarını Göster"
-  },
   "Show popout on right-click": {
     "Show popout on right-click": "Sağ tıklamayla açılan pencereyi göster"
   },
+  "Start a new screen scan from the pill.": {
+    "Start a new screen scan from the pill.": ""
+  },
   "Text will appear here...": {
     "Text will appear here...": "Metin burada görünecek..."
-  },
-  "Usage Guide": {
-    "Usage Guide": "Kullanım Kılavuzu"
   }
 }

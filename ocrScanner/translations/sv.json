@@ -1,10 +1,4 @@
 {
-  "<b>Left-click</b> the pill to start a new screen scan.": {
-    "<b>Left-click</b> the pill to start a new screen scan.": "<b>Vänsterklicka</b> på p-piller för att starta en ny skärmsökning."
-  },
-  "<b>Right-click</b> the pill to perform a quick scan or open results.": {
-    "<b>Right-click</b> the pill to perform a quick scan or open results.": "<b>Högerklicka</b> på p-piller för att göra en snabbskanning eller öppna resultat."
-  },
   "Auto-copy to Clipboard": {
     "Auto-copy to Clipboard": "Autokopiera till Urklipp"
   },
@@ -17,11 +11,14 @@
   "Copy Text": {
     "Copy Text": "Kopiera text"
   },
-  "Drop an image or URL onto the pill icon to scan it instantly": {
-    "Drop an image or URL onto the pill icon to scan it instantly": "Släpp en bild eller webbadress på pillerikonen för att skanna den direkt"
+  "Drag an image onto the pill to extract its text.": {
+    "Drag an image onto the pill to extract its text.": ""
   },
-  "Dropping an <b>image</b> onto the pill will scan it for text.": {
-    "Dropping an <b>image</b> onto the pill will scan it for text.": "Om du släpper en <b>bild</b> på p-piller skannas den efter text."
+  "Drop Image": {
+    "Drop Image": ""
+  },
+  "How to Use": {
+    "How to Use": ""
   },
   "Install the required packages:": {
     "Install the required packages:": "Installera de nödvändiga paketen:"
@@ -32,14 +29,20 @@
   "Keep results when closed": {
     "Keep results when closed": "Behåll resultatet när det är stängt"
   },
+  "Left-click": {
+    "Left-click": ""
+  },
   "No image scanned yet": {
     "No image scanned yet": "Ingen bild har skannats ännu"
+  },
+  "Perform a quick scan or open recent results.": {
+    "Perform a quick scan or open recent results.": ""
   },
   "Recognition Languages": {
     "Recognition Languages": "Erkännande språk"
   },
-  "Right-click pill to scan clipboard, Middle-click to take screenshot": {
-    "Right-click pill to scan clipboard, Middle-click to take screenshot": ""
+  "Right-click": {
+    "Right-click": ""
   },
   "Save Text": {
     "Save Text": "Spara text"
@@ -47,25 +50,19 @@
   "Scan Clipboard": {
     "Scan Clipboard": "Skanna Urklipp"
   },
-  "Scanned text is automatically copied to the <b>clipboard</b>.": {
-    "Scanned text is automatically copied to the <b>clipboard</b>.": "Skannad text kopieras automatiskt till <b>urklipp</b>."
-  },
   "Screenshot": {
     "Screenshot": ""
   },
   "Select File": {
     "Select File": "Välj Arkiv"
   },
-  "Show Hints": {
-    "Show Hints": "Visa tips"
-  },
   "Show popout on right-click": {
     "Show popout on right-click": "Visa popout vid högerklick"
   },
+  "Start a new screen scan from the pill.": {
+    "Start a new screen scan from the pill.": ""
+  },
   "Text will appear here...": {
     "Text will appear here...": "Text kommer att dyka upp här..."
-  },
-  "Usage Guide": {
-    "Usage Guide": "Användningsguide"
   }
 }

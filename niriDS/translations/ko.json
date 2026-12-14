@@ -1,10 +1,4 @@
 {
-  "Activate the display selector via the <b>Control Center</b> or configured <b>keybindings</b>.": {
-    "Activate the display selector via the <b>Control Center</b> or configured <b>keybindings</b>.": ""
-  },
-  "Adjust the background dimming opacity when the display settings modal is open": {
-    "Adjust the background dimming opacity when the display settings modal is open": ""
-  },
   "Apply: Extend Displays": {
     "Apply: Extend Displays": ""
   },
@@ -17,14 +11,14 @@
   "Apply: Mirror Displays": {
     "Apply: Mirror Displays": ""
   },
-  "Automatically re-enable the laptop screen if all external monitors are disconnected": {
-    "Automatically re-enable the laptop screen if all external monitors are disconnected": "모든 외부 모니터의 연결이 끊어지면 노트북 화면을 자동으로 다시 활성화합니다."
-  },
-  "Choose what happens automatically when an external monitor is plugged in": {
-    "Choose what happens automatically when an external monitor is plugged in": "외부 모니터가 연결되면 자동으로 수행되는 작업을 선택하세요."
-  },
   "Close Modal": {
     "Close Modal": ""
+  },
+  "Display Behavior": {
+    "Display Behavior": ""
+  },
+  "Display Selector": {
+    "Display Selector": ""
   },
   "Do Nothing": {
     "Do Nothing": "아무것도 하지 않음"
@@ -38,8 +32,8 @@
   "External Only": {
     "External Only": "외부 전용"
   },
-  "General Settings": {
-    "General Settings": ""
+  "How to Use": {
+    "How to Use": ""
   },
   "IPC Commands": {
     "IPC Commands": ""
@@ -49,6 +43,9 @@
   },
   "Manual Control": {
     "Manual Control": "수동 제어"
+  },
+  "Manual Control toggles are session-only; use DMS Settings → Displays for persistent settings.": {
+    "Manual Control toggles are session-only; use DMS Settings → Displays for persistent settings.": ""
   },
   "Mirror": {
     "Mirror": "거울"
@@ -65,28 +62,28 @@
   "Open Modal": {
     "Open Modal": ""
   },
+  "Open the display selector from the Control Center or configured keybindings.": {
+    "Open the display selector from the Control Center or configured keybindings.": ""
+  },
   "Preferred internal display": {
     "Preferred internal display": "선호하는 내부 디스플레이"
   },
   "Project": {
     "Project": "프로젝트"
   },
+  "Re-enable laptop screen when all external monitors disconnect.": {
+    "Re-enable laptop screen when all external monitors disconnect.": ""
+  },
   "Show Menu": {
     "Show Menu": "메뉴 표시"
-  },
-  "The name of your laptop display (e.g. eDP-1). Leave empty for auto-detection.": {
-    "The name of your laptop display (e.g. eDP-1). Leave empty for auto-detection.": "노트북 디스플레이의 이름(예: eDP-1) 자동 감지를 위해 비워두세요."
   },
   "Toggle Modal": {
     "Toggle Modal": ""
   },
-  "Usage Guide": {
-    "Usage Guide": ""
-  },
-  "Use the <b>IPC commands</b> above to automate display switching.": {
-    "Use the <b>IPC commands</b> above to automate display switching.": ""
-  },
   "When monitor is connected": {
     "When monitor is connected": "모니터가 연결되면"
+  },
+  "e.g. eDP-1. Empty = auto-detect.": {
+    "e.g. eDP-1. Empty = auto-detect.": ""
   }
 }

@@ -1,12 +1,6 @@
 {
-  "<b>Left-click</b> a game tile to launch it instantly.": {
-    "<b>Left-click</b> a game tile to launch it instantly.": "<b>Kattintson a bal gombbal</b> egy játéklapkára az azonnali elindításhoz."
-  },
-  "<b>Right-click</b> a tile to view stats and manage visibility.": {
-    "<b>Right-click</b> a tile to view stats and manage visibility.": "<b>Kattintson jobb gombbal</b> egy csempére a statisztikák megtekintéséhez és a láthatóság kezeléséhez."
-  },
-  "Behavior": {
-    "Behavior": "Viselkedés"
+  "Blacklist Mode": {
+    "Blacklist Mode": ""
   },
   "Can't hide favorites": {
     "Can't hide favorites": "A kedvenceket nem lehet elrejteni"
@@ -26,14 +20,17 @@
   "Hide": {
     "Hide": "Elrejt"
   },
-  "Hide games you don't play often to keep your list clean": {
-    "Hide games you don't play often to keep your list clean": "Rejtse el azokat a játékokat, amelyekkel ritkán játszik, hogy tisztán tartsa a listát"
+  "How to Use": {
+    "How to Use": ""
   },
   "Last Played Format": {
     "Last Played Format": "Utoljára játszott formátum"
   },
-  "Left Click to launch a game, Right Click for more options": {
-    "Left Click to launch a game, Right Click for more options": "A bal egérgombbal játék indításához, jobb gombbal pedig további lehetőségekért"
+  "Launch a game tile instantly.": {
+    "Launch a game tile instantly.": ""
+  },
+  "Left-click": {
+    "Left-click": ""
   },
   "MM / DD / YYYY": {
     "MM / DD / YYYY": "HH/NN/ÉÉÉÉ"
@@ -47,23 +44,20 @@
   "Relative time": {
     "Relative time": "Relatív idő"
   },
-  "Show Hints": {
-    "Show Hints": "Tippek megjelenítése"
+  "Right-click": {
+    "Right-click": ""
   },
   "Synchronizing with Lutris...": {
     "Synchronizing with Lutris...": "Szinkronizálás a Lutris-szal..."
   },
-  "Toggle <b>Blacklist</b> mode in the popout to manage hidden games.": {
-    "Toggle <b>Blacklist</b> mode in the popout to manage hidden games.": "A rejtett játékok kezeléséhez kapcsolja be a <b>Feketelista</b> módot az előugró ablakban."
+  "Toggle in the popout to manage hidden games.": {
+    "Toggle in the popout to manage hidden games.": ""
   },
   "Unhide": {
     "Unhide": "Felfed"
   },
-  "Usage Guide": {
-    "Usage Guide": "Használati útmutató"
-  },
-  "Use the star icon to favorite games for quick access": {
-    "Use the star icon to favorite games for quick access": "A gyors hozzáférés érdekében használja a csillag ikont kedvenc játékokhoz"
+  "View stats and manage visibility for a tile.": {
+    "View stats and manage visibility for a tile.": ""
   },
   "YYYY - MM - DD": {
     "YYYY - MM - DD": "ÉÉÉÉ – HH – NN"

@@ -2,14 +2,8 @@
   "4-7-8 Breathing": {
     "4-7-8 Breathing": "4-7-8 호흡"
   },
-  "<b>Left-click</b> the pill to start/pause the breathing session.": {
-    "<b>Left-click</b> the pill to start/pause the breathing session.": ""
-  },
-  "<b>Right-click</b> the pill to stop and reset the session.": {
-    "<b>Right-click</b> the pill to stop and reset the session.": ""
-  },
-  "Absolute path to custom audio.": {
-    "Absolute path to custom audio.": ""
+  "Absolute file path.": {
+    "Absolute file path.": ""
   },
   "All files": {
     "All files": ""
@@ -32,9 +26,6 @@
   "Auto-start Exercise": {
     "Auto-start Exercise": "운동 자동 시작"
   },
-  "Behavior": {
-    "Behavior": "행동"
-  },
   "Box Breathing": {
     "Box Breathing": "상자호흡"
   },
@@ -43,6 +34,9 @@
   },
   "Breathe Out": {
     "Breathe Out": "숨을 내쉬세요"
+  },
+  "Choose from different breathing techniques.": {
+    "Choose from different breathing techniques.": ""
   },
   "Classic Card": {
     "Classic Card": "클래식 카드"
@@ -59,9 +53,6 @@
   "Default Exercise": {
     "Default Exercise": "기본 운동"
   },
-  "Double-click an exercise tile to start it immediately.": {
-    "Double-click an exercise tile to start it immediately.": "운동 타일을 두 번 클릭하면 즉시 시작됩니다."
-  },
   "Equal Breathing": {
     "Equal Breathing": "평등한 호흡"
   },
@@ -74,23 +65,20 @@
   "Flowing Wave": {
     "Flowing Wave": "흐르는 파도"
   },
-  "Follow the <b>visual guide</b> and <b>sound cues</b> to sync your breath.": {
-    "Follow the <b>visual guide</b> and <b>sound cues</b> to sync your breath.": ""
-  },
-  "General": {
-    "General": "일반적인"
-  },
   "Haptic Feedback": {
     "Haptic Feedback": "햅틱 피드백"
   },
   "Hold": {
     "Hold": "잡고 있다"
   },
+  "How to Use": {
+    "How to Use": ""
+  },
+  "Left-click": {
+    "Left-click": ""
+  },
   "Mute": {
     "Mute": ""
-  },
-  "Open the <b>Popout</b> to choose different breathing techniques.": {
-    "Open the <b>Popout</b> to choose different breathing techniques.": ""
   },
   "Pause": {
     "Pause": "정지시키다"
@@ -101,8 +89,8 @@
   "Play falling pitch during exhale (default is inhale only).": {
     "Play falling pitch during exhale (default is inhale only).": ""
   },
-  "Press 'Space' to Pause/Resume, 'R' to Reset.": {
-    "Press 'Space' to Pause/Resume, 'R' to Reset.": "일시 중지/다시 시작하려면 'Space'를 누르고 재설정하려면 'R'을 누르세요."
+  "Popout": {
+    "Popout": ""
   },
   "Pulsating Glow": {
     "Pulsating Glow": "맥동하는 빛"
@@ -113,14 +101,17 @@
   "Resume": {
     "Resume": "재개하다"
   },
-  "Right-click bar icon to quickly toggle Start/Pause.": {
-    "Right-click bar icon to quickly toggle Start/Pause.": "시작/일시 중지를 빠르게 전환하려면 막대 아이콘을 마우스 오른쪽 버튼으로 클릭하세요."
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Select File": {
+    "Select File": ""
+  },
+  "Session Defaults": {
+    "Session Defaults": ""
   },
   "Session length for auto-started exercises.": {
     "Session length for auto-started exercises.": ""
-  },
-  "Show Hints": {
-    "Show Hints": "힌트 표시"
   },
   "Singing Bowl Chime": {
     "Singing Bowl Chime": ""
@@ -137,14 +128,20 @@
   "Start": {
     "Start": "시작"
   },
-  "Start exercise automatically on login.": {
-    "Start exercise automatically on login.": "로그인 시 자동으로 운동을 시작합니다."
+  "Start or pause the breathing session.": {
+    "Start or pause the breathing session.": ""
+  },
+  "Starts on login.": {
+    "Starts on login.": ""
   },
   "Stop": {
     "Stop": "멈추다"
   },
   "Stop Test": {
     "Stop Test": "테스트 중지"
+  },
+  "Stop and reset the current session.": {
+    "Stop and reset the current session.": ""
   },
   "Test Sound": {
     "Test Sound": "테스트 사운드"
@@ -154,9 +151,6 @@
   },
   "Unmute": {
     "Unmute": ""
-  },
-  "Usage Guide": {
-    "Usage Guide": ""
   },
   "min": {
     "min": ""

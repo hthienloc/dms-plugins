@@ -1,24 +1,9 @@
 {
-  "Action triggered when clicking anywhere on the calendar.": {
-    "Action triggered when clicking anywhere on the calendar.": ""
-  },
-  "Adjust transparency of the calendar HUD.": {
-    "Adjust transparency of the calendar HUD.": ""
-  },
   "Animate Weather": {
     "Animate Weather": ""
   },
-  "Animation Speed": {
-    "Animation Speed": ""
-  },
   "Appearance": {
     "Appearance": ""
-  },
-  "Calculate time periods using Persona 5 game schedule or local solar calculations via DMS WeatherService.": {
-    "Calculate time periods using Persona 5 game schedule or local solar calculations via DMS WeatherService.": ""
-  },
-  "Choose standard Persona 5 (Vanilla), Persona 5 Royal, or Dynamic (auto-switches to Royal in Jan & Feb).": {
-    "Choose standard Persona 5 (Vanilla), Persona 5 Royal, or Dynamic (auto-switches to Royal in Jan & Feb).": ""
   },
   "Click Action": {
     "Click Action": ""
@@ -29,9 +14,6 @@
   "Credits": {
     "Credits": ""
   },
-  "Cycle weather icon frames for game-authentic animation.": {
-    "Cycle weather icon frames for game-authentic animation.": ""
-  },
   "Display Weather Icon": {
     "Display Weather Icon": ""
   },
@@ -41,14 +23,14 @@
   "Force Refresh Weather": {
     "Force Refresh Weather": ""
   },
+  "Frame Interval": {
+    "Frame Interval": ""
+  },
   "High-resolution calendar vector graphics and assets": {
     "High-resolution calendar vector graphics and assets": ""
   },
   "Interactions": {
     "Interactions": ""
-  },
-  "Interval between weather animation frames (lower is faster).": {
-    "Interval between weather animation frames (lower is faster).": ""
   },
   "None": {
     "None": ""
@@ -56,26 +38,26 @@
   "Original Persona 5 Calendar skin concept": {
     "Original Persona 5 Calendar skin concept": ""
   },
+  "Persona 5 & Persona 5 Royal IP, UI design, and visual assets (©ATLUS. ©SEGA.)": {
+    "Persona 5 & Persona 5 Royal IP, UI design, and visual assets (©ATLUS. ©SEGA.)": ""
+  },
   "Persona 5 Game Schedule": {
     "Persona 5 Game Schedule": ""
   },
   "Royal (Persona 5 Royal)": {
     "Royal (Persona 5 Royal)": ""
   },
+  "Schedule": {
+    "Schedule": ""
+  },
   "Show Date & Weather Toast": {
     "Show Date & Weather Toast": ""
-  },
-  "Show current weather condition integrated with DMS WeatherService.": {
-    "Show current weather condition integrated with DMS WeatherService.": ""
   },
   "Solar Schedule (Sun Times)": {
     "Solar Schedule (Sun Times)": ""
   },
   "Theme Palette": {
     "Theme Palette": ""
-  },
-  "Time & Weather": {
-    "Time & Weather": ""
   },
   "Time of Day Logic": {
     "Time of Day Logic": ""

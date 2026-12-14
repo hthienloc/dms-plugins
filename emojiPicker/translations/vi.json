@@ -17,9 +17,6 @@
   "Auto (UI / System)": {
     "Auto (UI / System)": ""
   },
-  "Choose the modal size that best fits your display.": {
-    "Choose the modal size that best fits your display.": "Chọn kích thước cửa sổ phù hợp nhất với màn hình của bạn."
-  },
   "Clear All": {
     "Clear All": "Xóa tất cả"
   },
@@ -76,9 +73,6 @@
   },
   "Default Category": {
     "Default Category": "Danh mục mặc định"
-  },
-  "Default skin tone modifier for people and hand emojis.": {
-    "Default skin tone modifier for people and hand emojis.": ""
   },
   "Discard the queue, or close the picker when the queue is empty.": {
     "Discard the queue, or close the picker when the queue is empty.": ""
@@ -155,9 +149,6 @@
   "No emoji found": {
     "No emoji found": "Không tìm thấy emoji"
   },
-  "Number of emojis displayed per row. Each emoji stays square.": {
-    "Number of emojis displayed per row. Each emoji stays square.": ""
-  },
   "Objects": {
     "Objects": "Đồ vật"
   },
@@ -220,9 +211,6 @@
   },
   "Search results": {
     "Search results": "Kết quả tìm kiếm"
-  },
-  "Show a toast containing the emoji after copying it.": {
-    "Show a toast containing the emoji after copying it.": "Hiển thị thông báo chứa emoji sau khi sao chép."
   },
   "Skin Tone": {
     "Skin Tone": ""

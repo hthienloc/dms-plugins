@@ -113,7 +113,6 @@ PluginSettings {
 
             SettingsToggleRow {
                 text: I18n.trFor("typingSounds", "Mouse Interaction")
-                description: I18n.trFor("typingSounds", "Play sounds for mouse clicks")
                 checked: root.mouseEnabled
                 modified: root.mouseEnabled !== root.defaultMouseEnabled
                 resetByKeys: false

@@ -17,9 +17,6 @@
   "Auto (UI / System)": {
     "Auto (UI / System)": ""
   },
-  "Choose the modal size that best fits your display.": {
-    "Choose the modal size that best fits your display.": "Выберите размер модального окна, который лучше всего подходит для вашего дисплея."
-  },
   "Clear All": {
     "Clear All": "Очистить все"
   },
@@ -76,9 +73,6 @@
   },
   "Default Category": {
     "Default Category": "Категория по умолчанию"
-  },
-  "Default skin tone modifier for people and hand emojis.": {
-    "Default skin tone modifier for people and hand emojis.": ""
   },
   "Discard the queue, or close the picker when the queue is empty.": {
     "Discard the queue, or close the picker when the queue is empty.": ""
@@ -155,9 +149,6 @@
   "No emoji found": {
     "No emoji found": "Эмодзи не найдено"
   },
-  "Number of emojis displayed per row. Each emoji stays square.": {
-    "Number of emojis displayed per row. Each emoji stays square.": ""
-  },
   "Objects": {
     "Objects": "Объекты"
   },
@@ -220,9 +211,6 @@
   },
   "Search results": {
     "Search results": "Результаты поиска"
-  },
-  "Show a toast containing the emoji after copying it.": {
-    "Show a toast containing the emoji after copying it.": "Покажите тост, содержащий смайлик, после его копирования."
   },
   "Skin Tone": {
     "Skin Tone": ""

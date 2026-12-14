@@ -41,6 +41,9 @@
   "Anonymous Copy": {
     "Anonymous Copy": "Sao chép ẩn danh"
   },
+  "Applies to panel-triggered captures.": {
+    "Applies to panel-triggered captures.": ""
+  },
   "Arrow": {
     "Arrow": "Mũi Tên Vector"
   },
@@ -65,14 +68,14 @@
   "Auto Balance": {
     "Auto Balance": "Tự cân bằng"
   },
+  "Auto prefers DankBar.": {
+    "Auto prefers DankBar.": ""
+  },
   "Auto prefers GPU and falls back to %1 (no pause support).": {
     "Auto prefers GPU and falls back to %1 (no pause support).": ""
   },
   "Auto-apply background defaults": {
     "Auto-apply background defaults": "Tự áp dụng nền mặc định"
-  },
-  "Auto-close the loop when ending near the start point.": {
-    "Auto-close the loop when ending near the start point.": "Tự đóng vòng khi điểm kết thúc nằm gần điểm bắt đầu."
   },
   "Auto-minimize": {
     "Auto-minimize": "Tự thu nhỏ"
@@ -82,12 +85,6 @@
   },
   "Auto-tiling": {
     "Auto-tiling": "Tự xếp lát"
-  },
-  "Automatically minimize the float window after a delay": {
-    "Automatically minimize the float window after a delay": "Tự thu nhỏ cửa sổ nổi sau một khoảng trễ"
-  },
-  "Automatically stack windows to avoid overlap": {
-    "Automatically stack windows to avoid overlap": "Tự xếp chồng các cửa sổ để tránh chồng lấn"
   },
   "Back": {
     "Back": ""
@@ -185,29 +182,14 @@
   "Choose Color": {
     "Choose Color": "Chọn màu"
   },
-  "Choose notifications shown after copy or save.": {
-    "Choose notifications shown after copy or save.": "Chọn thông báo hiển thị sau khi sao chép hoặc lưu."
-  },
-  "Choose the editor shape for portrait or landscape screens.": {
-    "Choose the editor shape for portrait or landscape screens.": "Chọn hình dạng trình chỉnh sửa cho màn hình dọc hoặc ngang."
-  },
-  "Choose which monitor to capture during full screen recording.": {
-    "Choose which monitor to capture during full screen recording.": "Chọn màn hình sẽ được ghi khi quay toàn màn hình."
-  },
   "Clean Text Eraser": {
     "Clean Text Eraser": "Tẩy chữ sạch"
-  },
-  "Clear saved region selection before each capture": {
-    "Clear saved region selection before each capture": "Xóa vùng chọn đã lưu trước mỗi lần chụp"
   },
   "Clipboard": {
     "Clipboard": "Bảng nhớ tạm"
   },
   "Close": {
     "Close": "Đóng"
-  },
-  "Close Control Center before panel-triggered captures.": {
-    "Close Control Center before panel-triggered captures.": ""
   },
   "Color": {
     "Color": "Màu sắc"
@@ -287,9 +269,6 @@
   "Dark": {
     "Dark": "Tối"
   },
-  "Darken the image to improve foreground contrast": {
-    "Darken the image to improve foreground contrast": "Làm tối ảnh để tăng độ tương phản của phần tiền cảnh"
-  },
   "Dashed Line": {
     "Dashed Line": "Nét đứt"
   },
@@ -359,14 +338,8 @@
   "Ellipse": {
     "Ellipse": "Hình elip / hình tròn"
   },
-  "Enable background automatically when opening the editor": {
-    "Enable background automatically when opening the editor": "Tự bật nền khi mở trình chỉnh sửa"
-  },
   "Eraser": {
     "Eraser": "Cục tẩy"
-  },
-  "Fade the floating pill when not hovered.": {
-    "Fade the floating pill when not hovered.": ""
   },
   "Failed to convert recording to GIF.": {
     "Failed to convert recording to GIF.": "Không thể chuyển bản ghi sang GIF."
@@ -430,9 +403,6 @@
   },
   "Font Size": {
     "Font Size": "Kích thước phông chữ"
-  },
-  "Font family used for number stamp labels": {
-    "Font family used for number stamp labels": "Phông chữ dùng cho nhãn dấu đánh số"
   },
   "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": {
     "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": "Các token định dạng: %Y (năm), %y (năm 2 chữ số), %m (tháng), %d (ngày), %H (giờ), %M (phút), %S (giây), {zzz} (mili giây)"
@@ -1076,12 +1046,6 @@
   "Show Toolbar Border": {
     "Show Toolbar Border": "Hiện viền thanh công cụ"
   },
-  "Show only the image on a transparent background": {
-    "Show only the image on a transparent background": "Chỉ hiện ảnh trên nền trong suốt"
-  },
-  "Shrink editor to match the captured region.": {
-    "Shrink editor to match the captured region.": ""
-  },
   "Size": {
     "Size": ""
   },
@@ -1090,9 +1054,6 @@
   },
   "Slot %1": {
     "Slot %1": "Ô %1"
-  },
-  "Soften image details so screenshot content stands out": {
-    "Soften image details so screenshot content stands out": "Làm mềm chi tiết ảnh để nội dung ảnh chụp nổi bật hơn"
   },
   "Solid Color": {
     "Solid Color": "Màu đặc"
@@ -1276,9 +1237,6 @@
   },
   "WebP Quality": {
     "WebP Quality": "Chất lượng WebP"
-  },
-  "Where recording status and controls appear. Auto prefers DankBar.": {
-    "Where recording status and controls appear. Auto prefers DankBar.": ""
   },
   "Window": {
     "Window": "Cửa sổ"

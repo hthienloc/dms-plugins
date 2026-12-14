@@ -1,12 +1,6 @@
 {
-  "<b>Left-click</b> a game tile to launch it instantly.": {
-    "<b>Left-click</b> a game tile to launch it instantly.": "<b>Клацніть лівою кнопкою миші</b> плитку гри, щоб миттєво запустити її."
-  },
-  "<b>Right-click</b> a tile to view stats and manage visibility.": {
-    "<b>Right-click</b> a tile to view stats and manage visibility.": "<b>Клацніть правою кнопкою миші</b> плитку, щоб переглянути статистику та керувати видимістю."
-  },
-  "Behavior": {
-    "Behavior": "Поведінка"
+  "Blacklist Mode": {
+    "Blacklist Mode": ""
   },
   "Can't hide favorites": {
     "Can't hide favorites": "Неможливо приховати вибране"
@@ -26,14 +20,17 @@
   "Hide": {
     "Hide": "Сховати"
   },
-  "Hide games you don't play often to keep your list clean": {
-    "Hide games you don't play often to keep your list clean": "Сховайте ігри, у які ви рідко граєте, щоб зберегти свій список чистим"
+  "How to Use": {
+    "How to Use": ""
   },
   "Last Played Format": {
     "Last Played Format": "Формат останнього відтворення"
   },
-  "Left Click to launch a game, Right Click for more options": {
-    "Left Click to launch a game, Right Click for more options": "Клацніть лівою кнопкою миші, щоб запустити гру, клацніть правою кнопкою миші, щоб отримати додаткові параметри"
+  "Launch a game tile instantly.": {
+    "Launch a game tile instantly.": ""
+  },
+  "Left-click": {
+    "Left-click": ""
   },
   "MM / DD / YYYY": {
     "MM / DD / YYYY": "ММ/ДД/РРРР"
@@ -47,23 +44,20 @@
   "Relative time": {
     "Relative time": "Відносний час"
   },
-  "Show Hints": {
-    "Show Hints": "Показати підказки"
+  "Right-click": {
+    "Right-click": ""
   },
   "Synchronizing with Lutris...": {
     "Synchronizing with Lutris...": "Синхронізація з Lutris..."
   },
-  "Toggle <b>Blacklist</b> mode in the popout to manage hidden games.": {
-    "Toggle <b>Blacklist</b> mode in the popout to manage hidden games.": "Перемкніть режим <b>Чорний список</b> у спливаючому вікні, щоб керувати прихованими іграми."
+  "Toggle in the popout to manage hidden games.": {
+    "Toggle in the popout to manage hidden games.": ""
   },
   "Unhide": {
     "Unhide": "Показати"
   },
-  "Usage Guide": {
-    "Usage Guide": "Інструкція з використання"
-  },
-  "Use the star icon to favorite games for quick access": {
-    "Use the star icon to favorite games for quick access": "Для швидкого доступу до улюблених ігор використовуйте значок зірочки"
+  "View stats and manage visibility for a tile.": {
+    "View stats and manage visibility for a tile.": ""
   },
   "YYYY - MM - DD": {
     "YYYY - MM - DD": "РРРР - ММ - ДД"

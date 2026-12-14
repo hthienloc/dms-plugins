@@ -8,14 +8,11 @@
   "Alert Volume": {
     "Alert Volume": ""
   },
-  "Audio & Playback": {
-    "Audio & Playback": ""
+  "Audio": {
+    "Audio": ""
   },
-  "Automatically pause active music players when a break starts, and resume them when the break ends.": {
-    "Automatically pause active music players when a break starts, and resume them when the break ends.": ""
-  },
-  "Automatically snooze breaks if an application is running in fullscreen.": {
-    "Automatically snooze breaks if an application is running in fullscreen.": ""
+  "Auto-snooze when an app is fullscreen.": {
+    "Auto-snooze when an app is fullscreen.": ""
   },
   "Automatically snooze breaks if your microphone is active.": {
     "Automatically snooze breaks if your microphone is active.": ""
@@ -47,6 +44,9 @@
   "Completed": {
     "Completed": ""
   },
+  "Control Center": {
+    "Control Center": ""
+  },
   "Currently on a break": {
     "Currently on a break": ""
   },
@@ -62,14 +62,8 @@
   "Hide Pre-Warning": {
     "Hide Pre-Warning": ""
   },
-  "How many seconds before the break to show the warning notification.": {
-    "How many seconds before the break to show the warning notification.": ""
-  },
-  "How transparent the fullscreen break background should be.": {
-    "How transparent the fullscreen break background should be.": ""
-  },
-  "How transparent the pre-warning notification should be.": {
-    "How transparent the pre-warning notification should be.": ""
+  "How to Use": {
+    "How to Use": ""
   },
   "Left Center": {
     "Left Center": ""
@@ -95,20 +89,26 @@
   "Next: Short Break": {
     "Next: Short Break": ""
   },
+  "Open the Control Center widget to view break countdowns and statistics.": {
+    "Open the Control Center widget to view break countdowns and statistics.": ""
+  },
   "Overlay Background Opacity": {
     "Overlay Background Opacity": ""
   },
   "Pause": {
     "Pause": ""
   },
+  "Pause & Reset": {
+    "Pause & Reset": ""
+  },
   "Pause Music during Break": {
     "Pause Music during Break": ""
   },
+  "Pause, resume, or reset the current break session from the popout.": {
+    "Pause, resume, or reset the current break session from the popout.": ""
+  },
   "Paused": {
     "Paused": ""
-  },
-  "Play a gentle sound when a break starts and ends.": {
-    "Play a gentle sound when a break starts and ends.": ""
   },
   "Pre-break Warning Timing": {
     "Pre-break Warning Timing": ""
@@ -140,14 +140,17 @@
   "Resume": {
     "Resume": ""
   },
+  "Resumes automatically afterward.": {
+    "Resumes automatically afterward.": ""
+  },
   "Right Center": {
     "Right Center": ""
   },
   "Roll your eyes clockwise, then counter-clockwise.": {
     "Roll your eyes clockwise, then counter-clockwise.": ""
   },
-  "Settings": {
-    "Settings": ""
+  "Seconds before break.": {
+    "Seconds before break.": ""
   },
   "Short Break": {
     "Short Break": ""
@@ -182,6 +185,12 @@
   "Snooze 5m": {
     "Snooze 5m": ""
   },
+  "Snooze for five minutes or skip an active break from the detail view.": {
+    "Snooze for five minutes or skip an active break from the detail view.": ""
+  },
+  "Snooze or Skip": {
+    "Snooze or Skip": ""
+  },
   "Snoozed": {
     "Snoozed": ""
   },
@@ -206,8 +215,8 @@
   "Test Alert Sound": {
     "Test Alert Sound": ""
   },
-  "Testing & Preview": {
-    "Testing & Preview": ""
+  "Testing": {
+    "Testing": ""
   },
   "This Week": {
     "This Week": ""
@@ -238,9 +247,6 @@
   },
   "Week:": {
     "Week:": ""
-  },
-  "Where the pre-warning notification appears.": {
-    "Where the pre-warning notification appears.": ""
   },
   "Your": {
     "Your": ""

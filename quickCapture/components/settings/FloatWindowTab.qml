@@ -62,7 +62,6 @@ Column {
 
             SettingsToggleRow {
                 text: I18n.trFor("quickCapture", "Auto-minimize")
-                description: I18n.trFor("quickCapture", "Automatically minimize the float window after a delay")
                 checked: root.autoMinimize
                 modified: root.autoMinimize !== Defaults.values.autoMinimize
                 resetByKeys: false
@@ -177,7 +176,6 @@ Column {
 
             SettingsToggleRow {
                 text: I18n.trFor("quickCapture", "Transparent Background")
-                description: I18n.trFor("quickCapture", "Show only the image on a transparent background")
                 checked: root.transparentBg
                 modified: root.transparentBg !== Defaults.values.transparentBg
                 resetByKeys: false
@@ -249,7 +247,6 @@ Column {
 
             SettingsToggleRow {
                 text: I18n.trFor("quickCapture", "Auto-tiling")
-                description: I18n.trFor("quickCapture", "Automatically stack windows to avoid overlap")
                 checked: root.autoTiling
                 modified: root.autoTiling !== Defaults.values.autoTiling
                 resetByKeys: false

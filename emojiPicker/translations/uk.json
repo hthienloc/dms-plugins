@@ -17,9 +17,6 @@
   "Auto (UI / System)": {
     "Auto (UI / System)": ""
   },
-  "Choose the modal size that best fits your display.": {
-    "Choose the modal size that best fits your display.": "Виберіть модальний розмір, який найкраще підходить для вашого дисплея."
-  },
   "Clear All": {
     "Clear All": "Очистити все"
   },
@@ -76,9 +73,6 @@
   },
   "Default Category": {
     "Default Category": "Категорія за замовчуванням"
-  },
-  "Default skin tone modifier for people and hand emojis.": {
-    "Default skin tone modifier for people and hand emojis.": ""
   },
   "Discard the queue, or close the picker when the queue is empty.": {
     "Discard the queue, or close the picker when the queue is empty.": ""
@@ -155,9 +149,6 @@
   "No emoji found": {
     "No emoji found": "Емодзі не знайдено"
   },
-  "Number of emojis displayed per row. Each emoji stays square.": {
-    "Number of emojis displayed per row. Each emoji stays square.": ""
-  },
   "Objects": {
     "Objects": "Об'єкти"
   },
@@ -220,9 +211,6 @@
   },
   "Search results": {
     "Search results": "Результати пошуку"
-  },
-  "Show a toast containing the emoji after copying it.": {
-    "Show a toast containing the emoji after copying it.": "Покажіть тост, що містить емодзі, після його копіювання."
   },
   "Skin Tone": {
     "Skin Tone": ""

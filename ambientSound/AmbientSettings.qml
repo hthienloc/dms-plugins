@@ -105,7 +105,6 @@ PluginSettings {
 
             SettingsSliderRow {
                 text: I18n.trFor("ambientSound", "Default Volume")
-                description: I18n.trFor("ambientSound", "Initial volume when starting.")
                 minimum: 0
                 maximum: 100
                 step: 5
@@ -140,7 +139,6 @@ PluginSettings {
 
             SettingsToggleRow {
                 text: I18n.trFor("ambientSound", "Enable Sleep Timer")
-                description: I18n.trFor("ambientSound", "Stop audio automatically after set duration.")
                 checked: root.enableSleepTimer
                 modified: root.enableSleepTimer !== root.defaultEnableSleepTimer
                 resetByKeys: false
@@ -217,7 +215,7 @@ PluginSettings {
             SettingsDropdownRow {
                 visible: root.autoStartMode === "preset"
                 text: I18n.trFor("ambientSound", "Auto-play Preset")
-                description: I18n.trFor("ambientSound", "Select preset to play automatically when you log in.")
+                description: I18n.trFor("ambientSound", "Plays on login.")
                 options: root.presetLabels
                 optionValues: root.presetValues
                 currentValue: root.autoStartPreset
@@ -296,7 +294,6 @@ PluginSettings {
 
             SettingsDropdownRow {
                 text: I18n.trFor("ambientSound", "Middle-click Preset")
-                description: I18n.trFor("ambientSound", "Sound preset to play/toggle when middle-clicking the bar icon.")
                 options: root.presetLabels
                 optionValues: root.presetValues
                 currentValue: root.middleClickAction
