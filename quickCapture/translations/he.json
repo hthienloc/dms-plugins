@@ -11,9 +11,6 @@
   "2 Connecting Lines": {
     "2 Connecting Lines": "2 קווים מחברים"
   },
-  "Action": {
-    "Action": "פעולה"
-  },
   "Action on %1": {
     "Action on %1": "פעולה בעת %1"
   },
@@ -52,9 +49,6 @@
   },
   "Audio": {
     "Audio": "שמע"
-  },
-  "Audio & Overlay": {
-    "Audio & Overlay": "שמע ושכבת כיסוי"
   },
   "Audio Codec": {
     "Audio Codec": "קודק אודיו"
@@ -121,9 +115,6 @@
   },
   "Balanced": {
     "Balanced": "מאוזן"
-  },
-  "Bar Interactions": {
-    "Bar Interactions": "אינטראקציות בסרגל"
   },
   "Blink Recording Dot": {
     "Blink Recording Dot": "הבהוב נקודת הקלטה"
@@ -200,12 +191,6 @@
   "Choose the editor shape for portrait or landscape screens.": {
     "Choose the editor shape for portrait or landscape screens.": "בחר/י את צורת העורך למסכים לאורך או לרוחב."
   },
-  "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": {
-    "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": "בחר/י היכן יוצגו מצב ההקלטה ופקדי השליטה: אוטומטי (DuxBar אם הוא זמין, אחרת קפסולה צפה), DuxBar, קפסולה צפה או שניהם."
-  },
-  "Choose whether the editor opens as a modal overlay or a movable floating window.": {
-    "Choose whether the editor opens as a modal overlay or a movable floating window.": "בחר/י האם העורך ייפתח כשכבת כיסוי מודלית או כחלון צף הניתן להזזה."
-  },
   "Choose which monitor to capture during full screen recording.": {
     "Choose which monitor to capture during full screen recording.": "בחר/י איזה מסך ללכוד במהלך הקלטת מסך מלא."
   },
@@ -220,9 +205,6 @@
   },
   "Close": {
     "Close": "סגירה"
-  },
-  "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": {
-    "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": "סגור/י את מרכז הבקרה לפני הלכידה כאשר היא מופעלת מתוך מרכז הבקרה. לכידות באמצעות קיצורים וIPC אינן מושפעות."
   },
   "Close Control Center before panel-triggered captures.": {
     "Close Control Center before panel-triggered captures.": ""
@@ -356,9 +338,6 @@
   "Drop an image onto the bar icon to annotate it.": {
     "Drop an image onto the bar icon to annotate it.": ""
   },
-  "Drop image onto bar icon to annotate it": {
-    "Drop image onto bar icon to annotate it": "גרור/גררי ושחרר/י תמונה על סמל הסרגל כדי לערוך אותה ולהוסיף לה הערות"
-  },
   "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": {
     "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": "כל פקודה מקבלת action: %1 (פתיחת העורך) או %2 (חלון שמוצג תמיד מעל)."
   },
@@ -461,9 +440,6 @@
   "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": {
     "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": "תווי תבנית: {user} (שם משתמש), ‎\\n (שורה חדשה), %Y (שנה), %y (שנה ב2 ספרות), %m (חודש), %d (יום), %H (שעה), %M (דקה), %S (שנייה)"
   },
-  "Format: %1 (%2 FPS)": {
-    "Format: %1 (%2 FPS)": "פורמט: %1 (%2 FPS)"
-  },
   "Framerate": {
     "Framerate": "קצב פריימים"
   },
@@ -511,12 +487,6 @@
   },
   "Hide Annotations": {
     "Hide Annotations": "הסתרת הערות"
-  },
-  "Hide Control Center": {
-    "Hide Control Center": "הסתרת מרכז הבקרה"
-  },
-  "Hide Control Center by Default": {
-    "Hide Control Center by Default": "הסתרת מרכז הבקרה כברירת מחדל"
   },
   "Hide Control Center on Capture": {
     "Hide Control Center on Capture": "הסתרת מרכז הבקרה בעת לכידה"
@@ -575,9 +545,6 @@
   "Initial Width": {
     "Initial Width": "רוחב התחלתי"
   },
-  "Initial state for the Control Center toggle.": {
-    "Initial state for the Control Center toggle.": "מצב התחלתי עבור מתג מרכז הבקרה."
-  },
   "Inline": {
     "Inline": "מוטמע"
   },
@@ -586,9 +553,6 @@
   },
   "Insert Image": {
     "Insert Image": "הוספת תמונה"
-  },
-  "Interaction / Result": {
-    "Interaction / Result": "אינטראקציה / תוצאה"
   },
   "Invalid or corrupted image file.": {
     "Invalid or corrupted image file.": "קובץ התמונה אינו תקין או פגום."
@@ -616,9 +580,6 @@
   },
   "Left Center": {
     "Left Center": "צד שמאל במרכז"
-  },
-  "Left Click": {
-    "Left Click": "לחיצה שמאלית"
   },
   "Left Click Action": {
     "Left Click Action": ""
@@ -664,9 +625,6 @@
   },
   "Microphone Device": {
     "Microphone Device": "התקן מיקרופון"
-  },
-  "Middle Click": {
-    "Middle Click": "לחיצה אמצעית"
   },
   "Middle Click Action": {
     "Middle Click Action": "פעולת לחיצה אמצעית"
@@ -766,9 +724,6 @@
   },
   "Open Image": {
     "Open Image": "פתיחת תמונה"
-  },
-  "Open folder": {
-    "Open folder": "פתח/י תיקייה"
   },
   "Open the Quick Capture menu popout.": {
     "Open the Quick Capture menu popout.": ""
@@ -971,9 +926,6 @@
   "Right Center": {
     "Right Center": "צד ימין במרכז"
   },
-  "Right Click": {
-    "Right Click": "לחיצה ימנית"
-  },
   "Right Click Action": {
     "Right Click Action": "פעולת לחיצה ימנית"
   },
@@ -1082,17 +1034,8 @@
   "Select one or more installed Tesseract language packs for OCR text recognition.": {
     "Select one or more installed Tesseract language packs for OCR text recognition.": "בחר/י חבילת שפה אחת או יותר של Tesseract שמותקנות לצורך זיהוי טקסט עם OCR."
   },
-  "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": {
-    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": "בחר/י Backend להקלטת מסך. מצב אוטומטי מנסה תחילה את המעבד הגרפי (GPU) ועובר למעבד (CPU) (%1) במקרה הצורך."
-  },
-  "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": {
-    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": "בחר/י Backend להקלטת מסך. מצב אוטומטי מנסה תחילה GPU ועובר לCPU (%1) במקרה הצורך. הערה: השהיה אינה נתמכת עם %1."
-  },
   "Selected Tool / Action": {
     "Selected Tool / Action": "כלי / פעולה שנבחרו"
-  },
-  "Settings": {
-    "Settings": "הגדרות"
   },
   "Shadow Strength": {
     "Shadow Strength": "עוצמת הצל"
@@ -1105,9 +1048,6 @@
   },
   "Show Annotations": {
     "Show Annotations": "הצגת הערות"
-  },
-  "Show Control Center": {
-    "Show Control Center": "הצגת מרכז הבקרה"
   },
   "Show Keyboard Shortcut Hints": {
     "Show Keyboard Shortcut Hints": "הצגת רמזים לקיצורי מקלדת"
@@ -1162,6 +1102,9 @@
   },
   "Solid Line": {
     "Solid Line": "קו רציף"
+  },
+  "Spacebar Action": {
+    "Spacebar Action": ""
   },
   "Spawn Position": {
     "Spawn Position": "מיקום הופעה"
@@ -1238,6 +1181,9 @@
   "Toggle Menu (IPC)": {
     "Toggle Menu (IPC)": ""
   },
+  "Toggle Pan": {
+    "Toggle Pan": ""
+  },
   "Toggle Start / Stop": {
     "Toggle Start / Stop": "החלפת מצב התחלה / עצירה"
   },
@@ -1301,9 +1247,6 @@
   "Undo": {
     "Undo": "ביטול"
   },
-  "Usage Guide": {
-    "Usage Guide": "מדריך שימוש"
-  },
   "Use Existing Custom": {
     "Use Existing Custom": "שימוש במותאם אישית קיים"
   },
@@ -1333,9 +1276,6 @@
   },
   "WebP Quality": {
     "WebP Quality": "איכות WebP"
-  },
-  "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": {
-    "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": "כאשר האפשרות מופעלת, העורך מתכווץ כך שיתאים לאזור שנלכד במקום למלא %1% מהמסך."
   },
   "Where recording status and controls appear. Auto prefers DankBar.": {
     "Where recording status and controls appear. Auto prefers DankBar.": ""

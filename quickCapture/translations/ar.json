@@ -11,9 +11,6 @@
   "2 Connecting Lines": {
     "2 Connecting Lines": "خطا اتصال"
   },
-  "Action": {
-    "Action": "إجراء"
-  },
   "Action on %1": {
     "Action on %1": "الإجراء عند الضغط على %1"
   },
@@ -52,9 +49,6 @@
   },
   "Audio": {
     "Audio": "الصوت"
-  },
-  "Audio & Overlay": {
-    "Audio & Overlay": "الصوت والتراكب"
   },
   "Audio Codec": {
     "Audio Codec": "برنامج ترميز الصوت"
@@ -121,9 +115,6 @@
   },
   "Balanced": {
     "Balanced": "متوازن"
-  },
-  "Bar Interactions": {
-    "Bar Interactions": "تفاعلات الشريط"
   },
   "Blink Recording Dot": {
     "Blink Recording Dot": "وميض نقطة التسجيل"
@@ -200,12 +191,6 @@
   "Choose the editor shape for portrait or landscape screens.": {
     "Choose the editor shape for portrait or landscape screens.": "اختر شكل المحرر للشاشات العمودية أو الأفقية."
   },
-  "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": {
-    "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": "اختر مكان ظهور حالة التسجيل وعناصر التحكم: تلقائي (DankBar إذا كان موجودًا، وإلا القرص العائم)، DankBar، القرص العائم، أو كلاهما."
-  },
-  "Choose whether the editor opens as a modal overlay or a movable floating window.": {
-    "Choose whether the editor opens as a modal overlay or a movable floating window.": "اختر ما إذا كان المحرر يفتح كطبقة تراكب مشروطة أو نافذة عائمة قابلة للتحريك."
-  },
   "Choose which monitor to capture during full screen recording.": {
     "Choose which monitor to capture during full screen recording.": "اختر الشاشة المراد التقاطها أثناء تسجيل ملء الشاشة."
   },
@@ -220,9 +205,6 @@
   },
   "Close": {
     "Close": "اغلاق"
-  },
-  "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": {
-    "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": "أغلق مركز التحكم قبل الالتقاط عند تشغيله من لوحة مركز التحكم. الاختصارات وعمليات الالتقاط عبر IPC لا تتأثر."
   },
   "Close Control Center before panel-triggered captures.": {
     "Close Control Center before panel-triggered captures.": ""
@@ -356,9 +338,6 @@
   "Drop an image onto the bar icon to annotate it.": {
     "Drop an image onto the bar icon to annotate it.": ""
   },
-  "Drop image onto bar icon to annotate it": {
-    "Drop image onto bar icon to annotate it": "أفلت الصورة على أيقونة الشريط للتعليق عليها"
-  },
   "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": {
     "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": "يقبل كل أمر إجراء: %1 (فتح المحرر) أو %2 (نافذة تبقى في المقدمة دائماً)."
   },
@@ -461,9 +440,6 @@
   "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": {
     "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": "رموز التنسيق: {user} (اسم المستخدم)، \\n (سطر جديد)، %Y (السنة)، %y (السنة برقمين)، %m (الشهر)، %d (اليوم)، %H (الساعة)، %M (الدقيقة)، %S (الثانية)"
   },
-  "Format: %1 (%2 FPS)": {
-    "Format: %1 (%2 FPS)": "التنسيق: %1 (%2 إطار في الثانية)"
-  },
   "Framerate": {
     "Framerate": "معدل الإطارات"
   },
@@ -511,12 +487,6 @@
   },
   "Hide Annotations": {
     "Hide Annotations": "إخفاء التعليقات التوضيحية"
-  },
-  "Hide Control Center": {
-    "Hide Control Center": "إخفاء مركز التحكم"
-  },
-  "Hide Control Center by Default": {
-    "Hide Control Center by Default": "إخفاء مركز التحكم افتراضياً"
   },
   "Hide Control Center on Capture": {
     "Hide Control Center on Capture": "إخفاء مركز التحكم عند الالتقاط"
@@ -575,9 +545,6 @@
   "Initial Width": {
     "Initial Width": "العرض الأولي"
   },
-  "Initial state for the Control Center toggle.": {
-    "Initial state for the Control Center toggle.": "الحالة الأولية لتبديل مركز التحكم."
-  },
   "Inline": {
     "Inline": "مضمن"
   },
@@ -586,9 +553,6 @@
   },
   "Insert Image": {
     "Insert Image": "إدراج صورة"
-  },
-  "Interaction / Result": {
-    "Interaction / Result": "التفاعل / النتيجة"
   },
   "Invalid or corrupted image file.": {
     "Invalid or corrupted image file.": "ملف الصورة غير صالح أو تالف."
@@ -616,9 +580,6 @@
   },
   "Left Center": {
     "Left Center": "يسار المنتصف"
-  },
-  "Left Click": {
-    "Left Click": "النقر الأيسر"
   },
   "Left Click Action": {
     "Left Click Action": ""
@@ -664,9 +625,6 @@
   },
   "Microphone Device": {
     "Microphone Device": "جهاز الميكروفون"
-  },
-  "Middle Click": {
-    "Middle Click": "النقر بزر الفأرة الأوسط"
   },
   "Middle Click Action": {
     "Middle Click Action": "إجراء النقر بزر الفأرة الأوسط"
@@ -766,9 +724,6 @@
   },
   "Open Image": {
     "Open Image": "فتح الصورة"
-  },
-  "Open folder": {
-    "Open folder": "فتح المجلد"
   },
   "Open the Quick Capture menu popout.": {
     "Open the Quick Capture menu popout.": ""
@@ -971,9 +926,6 @@
   "Right Center": {
     "Right Center": "يمين المنتصف"
   },
-  "Right Click": {
-    "Right Click": "نقرة يمين"
-  },
   "Right Click Action": {
     "Right Click Action": "إجراء النقر بالزر الأيمن"
   },
@@ -1082,17 +1034,8 @@
   "Select one or more installed Tesseract language packs for OCR text recognition.": {
     "Select one or more installed Tesseract language packs for OCR text recognition.": "حدد حزمة لغة Tesseract مثبتة واحدة أو أكثر للتعرف على النصوص عبر تقنية OCR."
   },
-  "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": {
-    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": "حدد خلفية تسجيل الشاشة. يحاول الوضع التلقائي استخدام وحدة معالجة الرسومات (GPU) أولاً، ثم يعود إلى وحدة المعالجة المركزية (CPU) (%1)."
-  },
-  "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": {
-    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": "حدد نظام تسجيل الشاشة. يحاول الوضع التلقائي استخدام وحدة معالجة الرسومات أولاً ثم ينتقل إلى وحدة المعالجة المركزية (%1). ملاحظة: %1 لا يدعم الإيقاف المؤقت."
-  },
   "Selected Tool / Action": {
     "Selected Tool / Action": "الأداة / الإجراء المحدد"
-  },
-  "Settings": {
-    "Settings": "الإعدادات"
   },
   "Shadow Strength": {
     "Shadow Strength": "قوة الظل الافتراضية"
@@ -1105,9 +1048,6 @@
   },
   "Show Annotations": {
     "Show Annotations": "إظهار التعليقات التوضيحية"
-  },
-  "Show Control Center": {
-    "Show Control Center": "إظهار مركز التحكم"
   },
   "Show Keyboard Shortcut Hints": {
     "Show Keyboard Shortcut Hints": "إظهار تلميحات اختصارات لوحة المفاتيح"
@@ -1162,6 +1102,9 @@
   },
   "Solid Line": {
     "Solid Line": "خط مستقيم"
+  },
+  "Spacebar Action": {
+    "Spacebar Action": ""
   },
   "Spawn Position": {
     "Spawn Position": "موقع الظهور"
@@ -1238,6 +1181,9 @@
   "Toggle Menu (IPC)": {
     "Toggle Menu (IPC)": ""
   },
+  "Toggle Pan": {
+    "Toggle Pan": ""
+  },
   "Toggle Start / Stop": {
     "Toggle Start / Stop": "تبديل البدء / الإيقاف"
   },
@@ -1301,9 +1247,6 @@
   "Undo": {
     "Undo": "تراجع"
   },
-  "Usage Guide": {
-    "Usage Guide": "دليل الاستخدام"
-  },
   "Use Existing Custom": {
     "Use Existing Custom": "استخدم مخصص موجود"
   },
@@ -1333,9 +1276,6 @@
   },
   "WebP Quality": {
     "WebP Quality": "جودة WebP"
-  },
-  "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": {
-    "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": "عند التفعيل، يتقلص المحرر ليتناسب مع المنطقة الملتقطة بدلاً من ملء %1% من الشاشة."
   },
   "Where recording status and controls appear. Auto prefers DankBar.": {
     "Where recording status and controls appear. Auto prefers DankBar.": ""

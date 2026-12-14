@@ -11,9 +11,6 @@
   "2 Connecting Lines": {
     "2 Connecting Lines": "2 条连接线"
   },
-  "Action": {
-    "Action": "操作"
-  },
   "Action on %1": {
     "Action on %1": ""
   },
@@ -52,9 +49,6 @@
   },
   "Audio": {
     "Audio": "音频"
-  },
-  "Audio & Overlay": {
-    "Audio & Overlay": "音频与悬浮层"
   },
   "Audio Codec": {
     "Audio Codec": "音频编解码器"
@@ -121,9 +115,6 @@
   },
   "Balanced": {
     "Balanced": "平衡"
-  },
-  "Bar Interactions": {
-    "Bar Interactions": "状态栏交互"
   },
   "Blink Recording Dot": {
     "Blink Recording Dot": "录制红点闪烁"
@@ -200,12 +191,6 @@
   "Choose the editor shape for portrait or landscape screens.": {
     "Choose the editor shape for portrait or landscape screens.": "为竖屏或横屏屏幕选择编辑器形状。"
   },
-  "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": {
-    "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": ""
-  },
-  "Choose whether the editor opens as a modal overlay or a movable floating window.": {
-    "Choose whether the editor opens as a modal overlay or a movable floating window.": "选择编辑器以模态覆盖层还是可移动的悬浮窗口打开。"
-  },
   "Choose which monitor to capture during full screen recording.": {
     "Choose which monitor to capture during full screen recording.": "选择全屏录制期间要截取的显示器。"
   },
@@ -220,9 +205,6 @@
   },
   "Close": {
     "Close": "关闭"
-  },
-  "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": {
-    "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": "在控制中心面板中触发截图操作时，先关闭控制中心。通过快捷键或 IPC 进行的截图操作不受此影响。"
   },
   "Close Control Center before panel-triggered captures.": {
     "Close Control Center before panel-triggered captures.": ""
@@ -356,9 +338,6 @@
   "Drop an image onto the bar icon to annotate it.": {
     "Drop an image onto the bar icon to annotate it.": ""
   },
-  "Drop image onto bar icon to annotate it": {
-    "Drop image onto bar icon to annotate it": "将图像拖放到状态栏图标上进行标注"
-  },
   "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": {
     "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": "每个命令接受的操作：%1（打开编辑器）或 %2（置顶窗口）。"
   },
@@ -461,9 +440,6 @@
   "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": {
     "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": ""
   },
-  "Format: %1 (%2 FPS)": {
-    "Format: %1 (%2 FPS)": "格式：%1（%2 帧）"
-  },
   "Framerate": {
     "Framerate": "帧率"
   },
@@ -511,12 +487,6 @@
   },
   "Hide Annotations": {
     "Hide Annotations": ""
-  },
-  "Hide Control Center": {
-    "Hide Control Center": "隐藏控制中心"
-  },
-  "Hide Control Center by Default": {
-    "Hide Control Center by Default": "默认隐藏控制中心"
   },
   "Hide Control Center on Capture": {
     "Hide Control Center on Capture": "在截图中隐藏控制中心"
@@ -575,9 +545,6 @@
   "Initial Width": {
     "Initial Width": "初始宽度"
   },
-  "Initial state for the Control Center toggle.": {
-    "Initial state for the Control Center toggle.": "控制中心开关的初始状态。"
-  },
   "Inline": {
     "Inline": ""
   },
@@ -586,9 +553,6 @@
   },
   "Insert Image": {
     "Insert Image": "插入图像"
-  },
-  "Interaction / Result": {
-    "Interaction / Result": "交互 / 结果"
   },
   "Invalid or corrupted image file.": {
     "Invalid or corrupted image file.": ""
@@ -616,9 +580,6 @@
   },
   "Left Center": {
     "Left Center": "左侧中部"
-  },
-  "Left Click": {
-    "Left Click": "左键单击"
   },
   "Left Click Action": {
     "Left Click Action": ""
@@ -664,9 +625,6 @@
   },
   "Microphone Device": {
     "Microphone Device": "麦克风设备"
-  },
-  "Middle Click": {
-    "Middle Click": "中键单击"
   },
   "Middle Click Action": {
     "Middle Click Action": "中键单击操作"
@@ -766,9 +724,6 @@
   },
   "Open Image": {
     "Open Image": "打开图像"
-  },
-  "Open folder": {
-    "Open folder": "打开文件夹"
   },
   "Open the Quick Capture menu popout.": {
     "Open the Quick Capture menu popout.": ""
@@ -971,9 +926,6 @@
   "Right Center": {
     "Right Center": "右侧中部"
   },
-  "Right Click": {
-    "Right Click": "右键单击"
-  },
   "Right Click Action": {
     "Right Click Action": "右键单击操作"
   },
@@ -1082,17 +1034,8 @@
   "Select one or more installed Tesseract language packs for OCR text recognition.": {
     "Select one or more installed Tesseract language packs for OCR text recognition.": ""
   },
-  "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": {
-    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": "选择屏幕录制后端。自动模式优先尝试 GPU，失败时回退至 CPU（%1）。"
-  },
-  "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": {
-    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": ""
-  },
   "Selected Tool / Action": {
     "Selected Tool / Action": "所选工具 / 操作"
-  },
-  "Settings": {
-    "Settings": "设置"
   },
   "Shadow Strength": {
     "Shadow Strength": "默认阴影强度"
@@ -1105,9 +1048,6 @@
   },
   "Show Annotations": {
     "Show Annotations": ""
-  },
-  "Show Control Center": {
-    "Show Control Center": "显示控制中心"
   },
   "Show Keyboard Shortcut Hints": {
     "Show Keyboard Shortcut Hints": "显示快捷键提示"
@@ -1162,6 +1102,9 @@
   },
   "Solid Line": {
     "Solid Line": "实线"
+  },
+  "Spacebar Action": {
+    "Spacebar Action": ""
   },
   "Spawn Position": {
     "Spawn Position": "生成位置"
@@ -1238,6 +1181,9 @@
   "Toggle Menu (IPC)": {
     "Toggle Menu (IPC)": ""
   },
+  "Toggle Pan": {
+    "Toggle Pan": ""
+  },
   "Toggle Start / Stop": {
     "Toggle Start / Stop": "切换开始 / 停止"
   },
@@ -1301,9 +1247,6 @@
   "Undo": {
     "Undo": "撤销"
   },
-  "Usage Guide": {
-    "Usage Guide": "使用指南"
-  },
   "Use Existing Custom": {
     "Use Existing Custom": "使用现有自定义"
   },
@@ -1333,9 +1276,6 @@
   },
   "WebP Quality": {
     "WebP Quality": "WebP 质量"
-  },
-  "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": {
-    "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": "启用后，编辑器将缩小以匹配截取的区域，而不是占满屏幕的 %1%。"
   },
   "Where recording status and controls appear. Auto prefers DankBar.": {
     "Where recording status and controls appear. Auto prefers DankBar.": ""

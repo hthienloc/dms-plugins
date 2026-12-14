@@ -11,9 +11,6 @@
   "2 Connecting Lines": {
     "2 Connecting Lines": ""
   },
-  "Action": {
-    "Action": "Ago"
-  },
   "Action on %1": {
     "Action on %1": ""
   },
@@ -52,9 +49,6 @@
   },
   "Audio": {
     "Audio": "Sono"
-  },
-  "Audio & Overlay": {
-    "Audio & Overlay": ""
   },
   "Audio Codec": {
     "Audio Codec": "Sona kodeko"
@@ -121,9 +115,6 @@
   },
   "Balanced": {
     "Balanced": "Ekvilibrita"
-  },
-  "Bar Interactions": {
-    "Bar Interactions": ""
   },
   "Blink Recording Dot": {
     "Blink Recording Dot": ""
@@ -200,12 +191,6 @@
   "Choose the editor shape for portrait or landscape screens.": {
     "Choose the editor shape for portrait or landscape screens.": ""
   },
-  "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": {
-    "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": ""
-  },
-  "Choose whether the editor opens as a modal overlay or a movable floating window.": {
-    "Choose whether the editor opens as a modal overlay or a movable floating window.": ""
-  },
   "Choose which monitor to capture during full screen recording.": {
     "Choose which monitor to capture during full screen recording.": ""
   },
@@ -220,9 +205,6 @@
   },
   "Close": {
     "Close": "Fermi"
-  },
-  "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": {
-    "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": ""
   },
   "Close Control Center before panel-triggered captures.": {
     "Close Control Center before panel-triggered captures.": ""
@@ -356,9 +338,6 @@
   "Drop an image onto the bar icon to annotate it.": {
     "Drop an image onto the bar icon to annotate it.": ""
   },
-  "Drop image onto bar icon to annotate it": {
-    "Drop image onto bar icon to annotate it": ""
-  },
   "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": {
     "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": ""
   },
@@ -461,9 +440,6 @@
   "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": {
     "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": ""
   },
-  "Format: %1 (%2 FPS)": {
-    "Format: %1 (%2 FPS)": ""
-  },
   "Framerate": {
     "Framerate": ""
   },
@@ -511,12 +487,6 @@
   },
   "Hide Annotations": {
     "Hide Annotations": ""
-  },
-  "Hide Control Center": {
-    "Hide Control Center": ""
-  },
-  "Hide Control Center by Default": {
-    "Hide Control Center by Default": ""
   },
   "Hide Control Center on Capture": {
     "Hide Control Center on Capture": ""
@@ -575,9 +545,6 @@
   "Initial Width": {
     "Initial Width": ""
   },
-  "Initial state for the Control Center toggle.": {
-    "Initial state for the Control Center toggle.": ""
-  },
   "Inline": {
     "Inline": ""
   },
@@ -586,9 +553,6 @@
   },
   "Insert Image": {
     "Insert Image": ""
-  },
-  "Interaction / Result": {
-    "Interaction / Result": ""
   },
   "Invalid or corrupted image file.": {
     "Invalid or corrupted image file.": ""
@@ -616,9 +580,6 @@
   },
   "Left Center": {
     "Left Center": "Maldekstre centre"
-  },
-  "Left Click": {
-    "Left Click": ""
   },
   "Left Click Action": {
     "Left Click Action": ""
@@ -664,9 +625,6 @@
   },
   "Microphone Device": {
     "Microphone Device": ""
-  },
-  "Middle Click": {
-    "Middle Click": ""
   },
   "Middle Click Action": {
     "Middle Click Action": ""
@@ -766,9 +724,6 @@
   },
   "Open Image": {
     "Open Image": ""
-  },
-  "Open folder": {
-    "Open folder": "Malfermi dosierujon"
   },
   "Open the Quick Capture menu popout.": {
     "Open the Quick Capture menu popout.": ""
@@ -971,9 +926,6 @@
   "Right Center": {
     "Right Center": "Dekstre centre"
   },
-  "Right Click": {
-    "Right Click": ""
-  },
   "Right Click Action": {
     "Right Click Action": ""
   },
@@ -1082,17 +1034,8 @@
   "Select one or more installed Tesseract language packs for OCR text recognition.": {
     "Select one or more installed Tesseract language packs for OCR text recognition.": ""
   },
-  "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": {
-    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": ""
-  },
-  "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": {
-    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": ""
-  },
   "Selected Tool / Action": {
     "Selected Tool / Action": ""
-  },
-  "Settings": {
-    "Settings": "Agordoj"
   },
   "Shadow Strength": {
     "Shadow Strength": ""
@@ -1105,9 +1048,6 @@
   },
   "Show Annotations": {
     "Show Annotations": ""
-  },
-  "Show Control Center": {
-    "Show Control Center": ""
   },
   "Show Keyboard Shortcut Hints": {
     "Show Keyboard Shortcut Hints": ""
@@ -1162,6 +1102,9 @@
   },
   "Solid Line": {
     "Solid Line": ""
+  },
+  "Spacebar Action": {
+    "Spacebar Action": ""
   },
   "Spawn Position": {
     "Spawn Position": ""
@@ -1238,6 +1181,9 @@
   "Toggle Menu (IPC)": {
     "Toggle Menu (IPC)": ""
   },
+  "Toggle Pan": {
+    "Toggle Pan": ""
+  },
   "Toggle Start / Stop": {
     "Toggle Start / Stop": ""
   },
@@ -1301,9 +1247,6 @@
   "Undo": {
     "Undo": ""
   },
-  "Usage Guide": {
-    "Usage Guide": ""
-  },
   "Use Existing Custom": {
     "Use Existing Custom": ""
   },
@@ -1333,9 +1276,6 @@
   },
   "WebP Quality": {
     "WebP Quality": ""
-  },
-  "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": {
-    "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": ""
   },
   "Where recording status and controls appear. Auto prefers DankBar.": {
     "Where recording status and controls appear. Auto prefers DankBar.": ""

@@ -11,9 +11,6 @@
   "2 Connecting Lines": {
     "2 Connecting Lines": "2 verbindingslijnen"
   },
-  "Action": {
-    "Action": "Actie"
-  },
   "Action on %1": {
     "Action on %1": "Actie bij %1"
   },
@@ -52,9 +49,6 @@
   },
   "Audio": {
     "Audio": "Audio"
-  },
-  "Audio & Overlay": {
-    "Audio & Overlay": "Audio & overlay"
   },
   "Audio Codec": {
     "Audio Codec": "Audio-codec"
@@ -121,9 +115,6 @@
   },
   "Balanced": {
     "Balanced": "Gebalanceerd"
-  },
-  "Bar Interactions": {
-    "Bar Interactions": "Balkinteracties"
   },
   "Blink Recording Dot": {
     "Blink Recording Dot": "Opnamestip laten knipperen"
@@ -200,12 +191,6 @@
   "Choose the editor shape for portrait or landscape screens.": {
     "Choose the editor shape for portrait or landscape screens.": "Kies de vorm van de editor voor staande of liggende schermen."
   },
-  "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": {
-    "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": "Kies waar de opnamestatus en bediening verschijnen: Auto (DankBar indien aanwezig, anders Zwevende pil), DankBar, Zwevende pil of Beide."
-  },
-  "Choose whether the editor opens as a modal overlay or a movable floating window.": {
-    "Choose whether the editor opens as a modal overlay or a movable floating window.": "Kies of de editor opent als modale overlay of als verplaatsbaar zwevend venster."
-  },
   "Choose which monitor to capture during full screen recording.": {
     "Choose which monitor to capture during full screen recording.": "Kies welke monitor wordt opgenomen bij een opname van het volledige scherm."
   },
@@ -220,9 +205,6 @@
   },
   "Close": {
     "Close": "Sluiten"
-  },
-  "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": {
-    "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": "Bedieningscentrum sluiten voor het vastleggen wanneer dit vanuit het paneel van het bedieningscentrum wordt gestart. Sneltoetsen en IPC-opnamen worden niet beïnvloed."
   },
   "Close Control Center before panel-triggered captures.": {
     "Close Control Center before panel-triggered captures.": ""
@@ -356,9 +338,6 @@
   "Drop an image onto the bar icon to annotate it.": {
     "Drop an image onto the bar icon to annotate it.": ""
   },
-  "Drop image onto bar icon to annotate it": {
-    "Drop image onto bar icon to annotate it": "Zet een afbeelding neer op het balkpictogram om deze te annoteren"
-  },
   "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": {
     "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": "Elke opdracht accepteert action: %1 (editor openen) of %2 (venster dat altijd bovenaan blijft)."
   },
@@ -461,9 +440,6 @@
   "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": {
     "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": "Opmaaktokens: {user} (gebruikersnaam), \\n (nieuwe regel), %Y (jaar), %y (jaar in 2 cijfers), %m (maand), %d (dag), %H (uur), %M (minuut), %S (seconde)"
   },
-  "Format: %1 (%2 FPS)": {
-    "Format: %1 (%2 FPS)": "Formaat: %1 (%2 FPS)"
-  },
   "Framerate": {
     "Framerate": "Framerate"
   },
@@ -511,12 +487,6 @@
   },
   "Hide Annotations": {
     "Hide Annotations": "Annotaties verbergen"
-  },
-  "Hide Control Center": {
-    "Hide Control Center": "Bedieningscentrum verbergen"
-  },
-  "Hide Control Center by Default": {
-    "Hide Control Center by Default": "Bedieningscentrum standaard verbergen"
   },
   "Hide Control Center on Capture": {
     "Hide Control Center on Capture": "Bedieningscentrum verbergen bij vastleggen"
@@ -575,9 +545,6 @@
   "Initial Width": {
     "Initial Width": "Beginbreedte"
   },
-  "Initial state for the Control Center toggle.": {
-    "Initial state for the Control Center toggle.": "Beginstatus van de schakelaar voor het bedieningscentrum."
-  },
   "Inline": {
     "Inline": "Inline"
   },
@@ -586,9 +553,6 @@
   },
   "Insert Image": {
     "Insert Image": "Afbeelding invoegen"
-  },
-  "Interaction / Result": {
-    "Interaction / Result": "Interactie / resultaat"
   },
   "Invalid or corrupted image file.": {
     "Invalid or corrupted image file.": "Ongeldig of beschadigd afbeeldingsbestand."
@@ -616,9 +580,6 @@
   },
   "Left Center": {
     "Left Center": "Middenlinks"
-  },
-  "Left Click": {
-    "Left Click": "Linksklik"
   },
   "Left Click Action": {
     "Left Click Action": ""
@@ -664,9 +625,6 @@
   },
   "Microphone Device": {
     "Microphone Device": "Microfoonapparaat"
-  },
-  "Middle Click": {
-    "Middle Click": "Middelklik"
   },
   "Middle Click Action": {
     "Middle Click Action": "Actie bij middelklik"
@@ -766,9 +724,6 @@
   },
   "Open Image": {
     "Open Image": "Afbeelding openen"
-  },
-  "Open folder": {
-    "Open folder": "Map openen"
   },
   "Open the Quick Capture menu popout.": {
     "Open the Quick Capture menu popout.": ""
@@ -971,9 +926,6 @@
   "Right Center": {
     "Right Center": "Middenrechts"
   },
-  "Right Click": {
-    "Right Click": "Rechtsklik"
-  },
   "Right Click Action": {
     "Right Click Action": "Actie bij rechtsklik"
   },
@@ -1082,17 +1034,8 @@
   "Select one or more installed Tesseract language packs for OCR text recognition.": {
     "Select one or more installed Tesseract language packs for OCR text recognition.": "Selecteer een of meer geïnstalleerde Tesseract-taalpakketten voor OCR-tekstherkenning."
   },
-  "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": {
-    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": "Selecteer de backend voor schermopname. Automatisch probeert eerst de GPU en valt terug op de CPU (%1)."
-  },
-  "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": {
-    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": "Selecteer de backend voor schermopname. Automatisch probeert eerst de GPU en valt terug op de CPU (%1). Let op: %1 ondersteunt geen pauzeren."
-  },
   "Selected Tool / Action": {
     "Selected Tool / Action": "Geselecteerd hulpmiddel / actie"
-  },
-  "Settings": {
-    "Settings": "Instellingen"
   },
   "Shadow Strength": {
     "Shadow Strength": "Schaduwsterkte"
@@ -1105,9 +1048,6 @@
   },
   "Show Annotations": {
     "Show Annotations": "Annotaties tonen"
-  },
-  "Show Control Center": {
-    "Show Control Center": "Bedieningscentrum tonen"
   },
   "Show Keyboard Shortcut Hints": {
     "Show Keyboard Shortcut Hints": "Sneltoetstips tonen"
@@ -1162,6 +1102,9 @@
   },
   "Solid Line": {
     "Solid Line": "Doorgetrokken lijn"
+  },
+  "Spacebar Action": {
+    "Spacebar Action": ""
   },
   "Spawn Position": {
     "Spawn Position": "Startpositie"
@@ -1238,6 +1181,9 @@
   "Toggle Menu (IPC)": {
     "Toggle Menu (IPC)": ""
   },
+  "Toggle Pan": {
+    "Toggle Pan": ""
+  },
   "Toggle Start / Stop": {
     "Toggle Start / Stop": "Starten / stoppen"
   },
@@ -1301,9 +1247,6 @@
   "Undo": {
     "Undo": "Ongedaan maken"
   },
-  "Usage Guide": {
-    "Usage Guide": "Gebruikshandleiding"
-  },
   "Use Existing Custom": {
     "Use Existing Custom": "Bestaand aangepast palet gebruiken"
   },
@@ -1333,9 +1276,6 @@
   },
   "WebP Quality": {
     "WebP Quality": "WebP-kwaliteit"
-  },
-  "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": {
-    "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": "Indien ingeschakeld, krimpt de editor tot de vastgelegde regio in plaats van %1% van het scherm te vullen."
   },
   "Where recording status and controls appear. Auto prefers DankBar.": {
     "Where recording status and controls appear. Auto prefers DankBar.": ""

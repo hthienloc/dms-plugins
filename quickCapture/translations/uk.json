@@ -11,9 +11,6 @@
   "2 Connecting Lines": {
     "2 Connecting Lines": "2 з'єднувальні лінії"
   },
-  "Action": {
-    "Action": "Дія"
-  },
   "Action on %1": {
     "Action on %1": "Дія для %1"
   },
@@ -52,9 +49,6 @@
   },
   "Audio": {
     "Audio": "Аудіо"
-  },
-  "Audio & Overlay": {
-    "Audio & Overlay": "Аудіо та оверлей"
   },
   "Audio Codec": {
     "Audio Codec": "Аудіокодек"
@@ -121,9 +115,6 @@
   },
   "Balanced": {
     "Balanced": "Збалансований"
-  },
-  "Bar Interactions": {
-    "Bar Interactions": "Взаємодія з панеллю"
   },
   "Blink Recording Dot": {
     "Blink Recording Dot": "Блимання індикатора запису"
@@ -200,12 +191,6 @@
   "Choose the editor shape for portrait or landscape screens.": {
     "Choose the editor shape for portrait or landscape screens.": "Виберіть форму редактора для портретного або альбомного екрана"
   },
-  "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": {
-    "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": "Виберіть, де відображати статус запису та елементи керування: Авто (DankBar, якщо є, інакше Floating Pill), DankBar, Floating Pill або Обидва"
-  },
-  "Choose whether the editor opens as a modal overlay or a movable floating window.": {
-    "Choose whether the editor opens as a modal overlay or a movable floating window.": "Виберіть, чи відкривати редактор як модальне вікно чи як рухоме плаваюче вікно"
-  },
   "Choose which monitor to capture during full screen recording.": {
     "Choose which monitor to capture during full screen recording.": "Виберіть монітор для запису під час повноекранного запису"
   },
@@ -220,9 +205,6 @@
   },
   "Close": {
     "Close": "Закрити"
-  },
-  "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": {
-    "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": "Закрийте Центр керування перед захопленням, якщо він запущений із панелі Центру керування. Гарячі клавіші та IPC-захоплення не зачіпаються"
   },
   "Close Control Center before panel-triggered captures.": {
     "Close Control Center before panel-triggered captures.": ""
@@ -356,9 +338,6 @@
   "Drop an image onto the bar icon to annotate it.": {
     "Drop an image onto the bar icon to annotate it.": ""
   },
-  "Drop image onto bar icon to annotate it": {
-    "Drop image onto bar icon to annotate it": "Перетягніть зображення на іконку панелі, щоб анотувати його"
-  },
   "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": {
     "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": "Кожна команда приймає дію: %1 (відкрити редактор) або %2 (вікно поверх усіх вікон)"
   },
@@ -461,9 +440,6 @@
   "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": {
     "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": "Токени формату: {user} (Ім'я користувача), \\n (Новий рядок), %Y (Рік), %y (рік з 2 цифр), %m (Місяць), %d (День), %H (Година), %M (Хвилина), %S (Секунда)"
   },
-  "Format: %1 (%2 FPS)": {
-    "Format: %1 (%2 FPS)": "Формат: %1 (%2 FPS)"
-  },
   "Framerate": {
     "Framerate": "Частота кадрів"
   },
@@ -511,12 +487,6 @@
   },
   "Hide Annotations": {
     "Hide Annotations": "Приховати анотації"
-  },
-  "Hide Control Center": {
-    "Hide Control Center": "Приховати центр керування"
-  },
-  "Hide Control Center by Default": {
-    "Hide Control Center by Default": "Приховувати центр керування за замовчуванням"
   },
   "Hide Control Center on Capture": {
     "Hide Control Center on Capture": "Приховати Центр керування під час захоплення"
@@ -575,9 +545,6 @@
   "Initial Width": {
     "Initial Width": "Початкова ширина"
   },
-  "Initial state for the Control Center toggle.": {
-    "Initial state for the Control Center toggle.": "Початковий стан перемикача центру керування"
-  },
   "Inline": {
     "Inline": "Вбудовано"
   },
@@ -586,9 +553,6 @@
   },
   "Insert Image": {
     "Insert Image": "Вставити зображення"
-  },
-  "Interaction / Result": {
-    "Interaction / Result": "Взаємодія / Результат"
   },
   "Invalid or corrupted image file.": {
     "Invalid or corrupted image file.": "Недійсний або пошкоджений файл зображення"
@@ -616,9 +580,6 @@
   },
   "Left Center": {
     "Left Center": "Зліва по центру"
-  },
-  "Left Click": {
-    "Left Click": "Лівий клік"
   },
   "Left Click Action": {
     "Left Click Action": ""
@@ -664,9 +625,6 @@
   },
   "Microphone Device": {
     "Microphone Device": "Пристрій мікрофона"
-  },
-  "Middle Click": {
-    "Middle Click": "Середній клік"
   },
   "Middle Click Action": {
     "Middle Click Action": "Дія середнього кліку"
@@ -766,9 +724,6 @@
   },
   "Open Image": {
     "Open Image": "Відкрити зображення"
-  },
-  "Open folder": {
-    "Open folder": "Відкрити папку"
   },
   "Open the Quick Capture menu popout.": {
     "Open the Quick Capture menu popout.": ""
@@ -971,9 +926,6 @@
   "Right Center": {
     "Right Center": "Справа по центру"
   },
-  "Right Click": {
-    "Right Click": "Правий клік"
-  },
   "Right Click Action": {
     "Right Click Action": "Дія правого кліку"
   },
@@ -1082,17 +1034,8 @@
   "Select one or more installed Tesseract language packs for OCR text recognition.": {
     "Select one or more installed Tesseract language packs for OCR text recognition.": "Виберіть один або кілька встановлених мовних пакетів Tesseract для оптичного розпізнавання тексту"
   },
-  "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": {
-    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": "Виберіть пристрій запису екрана. «Авто» спочатку пробує GPU, а потім перемикається на CPU (%1)"
-  },
-  "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": {
-    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": "Виберіть пристрій запису екрана. «Авто» спочатку пробує GPU, а потім перемикається на CPU (%1). Примітка: %1 не підтримує паузу"
-  },
   "Selected Tool / Action": {
     "Selected Tool / Action": "Вибраний інструмент / дія"
-  },
-  "Settings": {
-    "Settings": "Налаштування"
   },
   "Shadow Strength": {
     "Shadow Strength": "Інтенсивність тіні"
@@ -1105,9 +1048,6 @@
   },
   "Show Annotations": {
     "Show Annotations": "Показати анотації"
-  },
-  "Show Control Center": {
-    "Show Control Center": "Показати центр керування"
   },
   "Show Keyboard Shortcut Hints": {
     "Show Keyboard Shortcut Hints": "Показати підказки щодо гарячих клавіш"
@@ -1162,6 +1102,9 @@
   },
   "Solid Line": {
     "Solid Line": "Суцільна лінія"
+  },
+  "Spacebar Action": {
+    "Spacebar Action": ""
   },
   "Spawn Position": {
     "Spawn Position": "Позиція появи"
@@ -1238,6 +1181,9 @@
   "Toggle Menu (IPC)": {
     "Toggle Menu (IPC)": ""
   },
+  "Toggle Pan": {
+    "Toggle Pan": ""
+  },
   "Toggle Start / Stop": {
     "Toggle Start / Stop": "Перемикання Старт / Стоп"
   },
@@ -1301,9 +1247,6 @@
   "Undo": {
     "Undo": "Скасувати"
   },
-  "Usage Guide": {
-    "Usage Guide": "Посібник з використання"
-  },
   "Use Existing Custom": {
     "Use Existing Custom": "Використовувати існуючий власний"
   },
@@ -1333,9 +1276,6 @@
   },
   "WebP Quality": {
     "WebP Quality": "Якість WebP"
-  },
-  "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": {
-    "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": "Якщо увімкнено, редактор звужується відповідно до захопленої ділянки замість того, щоб заповнювати %1% екрана"
   },
   "Where recording status and controls appear. Auto prefers DankBar.": {
     "Where recording status and controls appear. Auto prefers DankBar.": ""

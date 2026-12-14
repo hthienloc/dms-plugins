@@ -11,9 +11,6 @@
   "2 Connecting Lines": {
     "2 Connecting Lines": "2 összekötő vonal"
   },
-  "Action": {
-    "Action": "Művelet"
-  },
   "Action on %1": {
     "Action on %1": "Művelet ezen: %1"
   },
@@ -52,9 +49,6 @@
   },
   "Audio": {
     "Audio": "Hang"
-  },
-  "Audio & Overlay": {
-    "Audio & Overlay": "Hang és átfedés"
   },
   "Audio Codec": {
     "Audio Codec": "Hangkodek"
@@ -121,9 +115,6 @@
   },
   "Balanced": {
     "Balanced": "Kiegyensúlyozott"
-  },
-  "Bar Interactions": {
-    "Bar Interactions": "Sáv interakciók"
   },
   "Blink Recording Dot": {
     "Blink Recording Dot": "Villogó felvételjelző pont"
@@ -200,12 +191,6 @@
   "Choose the editor shape for portrait or landscape screens.": {
     "Choose the editor shape for portrait or landscape screens.": "Válaszd ki a szerkesztő elrendezését álló vagy fekvő képernyőkhöz."
   },
-  "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": {
-    "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": "Válaszd ki, hol jelenjen meg a felvétel állapota és a vezérlők: Automatikus (DankBar, ha van, egyébként Lebegő kapszula), DankBar, Lebegő kapszula vagy Mindkettő."
-  },
-  "Choose whether the editor opens as a modal overlay or a movable floating window.": {
-    "Choose whether the editor opens as a modal overlay or a movable floating window.": "Válaszd ki, hogy a szerkesztő modális rétegként vagy mozgatható lebegő ablakként nyíljon meg."
-  },
   "Choose which monitor to capture during full screen recording.": {
     "Choose which monitor to capture during full screen recording.": "Válaszd ki a rögzíteni kívánt monitort a teljes képernyős felvétel során."
   },
@@ -220,9 +205,6 @@
   },
   "Close": {
     "Close": "Bezárás"
-  },
-  "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": {
-    "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": "Vezérlőközpont bezárása a rögzítés előtt, ha a Vezérlőközpont panelről indítják. A gyorsbillentyűket és az IPC-rögzítéseket nem érinti."
   },
   "Close Control Center before panel-triggered captures.": {
     "Close Control Center before panel-triggered captures.": ""
@@ -356,9 +338,6 @@
   "Drop an image onto the bar icon to annotate it.": {
     "Drop an image onto the bar icon to annotate it.": ""
   },
-  "Drop image onto bar icon to annotate it": {
-    "Drop image onto bar icon to annotate it": "Húzd a képet a tálcaikonra a jegyzetek készítéséhez"
-  },
   "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": {
     "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": "Minden parancs a következő műveleteket fogadja el: %1 (szerkesztő megnyitása) vagy %2 (mindig elöl lévő ablak)."
   },
@@ -461,9 +440,6 @@
   "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": {
     "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": "Formátumjelek: {user} (Felhasználónév), \\n (Új sor), %Y (Év), %y (2 jegyű év), %m (Hónap), %d (Nap), %H (Óra), %M (Perc), %S (Másodperc)"
   },
-  "Format: %1 (%2 FPS)": {
-    "Format: %1 (%2 FPS)": "Formátum: %1 (%2 FPS)"
-  },
   "Framerate": {
     "Framerate": "Képkockasebesség"
   },
@@ -511,12 +487,6 @@
   },
   "Hide Annotations": {
     "Hide Annotations": "Megjegyzések elrejtése"
-  },
-  "Hide Control Center": {
-    "Hide Control Center": "Vezérlőközpont elrejtése"
-  },
-  "Hide Control Center by Default": {
-    "Hide Control Center by Default": "Vezérlőközpont elrejtése alapértelmezés szerint"
   },
   "Hide Control Center on Capture": {
     "Hide Control Center on Capture": "Vezérlőközpont elrejtése rögzítéskor"
@@ -575,9 +545,6 @@
   "Initial Width": {
     "Initial Width": "Kezdeti szélesség"
   },
-  "Initial state for the Control Center toggle.": {
-    "Initial state for the Control Center toggle.": "A Vezérlőközpont kapcsolójának kezdőállapota."
-  },
   "Inline": {
     "Inline": "Soron belül"
   },
@@ -586,9 +553,6 @@
   },
   "Insert Image": {
     "Insert Image": "Kép beszúrása"
-  },
-  "Interaction / Result": {
-    "Interaction / Result": "Interakció / Eredmény"
   },
   "Invalid or corrupted image file.": {
     "Invalid or corrupted image file.": "Érvénytelen vagy sérült képfájl."
@@ -616,9 +580,6 @@
   },
   "Left Center": {
     "Left Center": "Bal középen"
-  },
-  "Left Click": {
-    "Left Click": "Bal klikk"
   },
   "Left Click Action": {
     "Left Click Action": ""
@@ -664,9 +625,6 @@
   },
   "Microphone Device": {
     "Microphone Device": "Mikrofoneszköz"
-  },
-  "Middle Click": {
-    "Middle Click": "Középső kattintás"
   },
   "Middle Click Action": {
     "Middle Click Action": "Középső kattintás művelete"
@@ -766,9 +724,6 @@
   },
   "Open Image": {
     "Open Image": "Kép megnyitása"
-  },
-  "Open folder": {
-    "Open folder": "Mappa megnyitása"
   },
   "Open the Quick Capture menu popout.": {
     "Open the Quick Capture menu popout.": ""
@@ -971,9 +926,6 @@
   "Right Center": {
     "Right Center": "Jobb középen"
   },
-  "Right Click": {
-    "Right Click": "Jobb klikk"
-  },
   "Right Click Action": {
     "Right Click Action": "Jobbklikk-művelet"
   },
@@ -1082,17 +1034,8 @@
   "Select one or more installed Tesseract language packs for OCR text recognition.": {
     "Select one or more installed Tesseract language packs for OCR text recognition.": "Válassz ki egy vagy több telepített Tesseract nyelvi csomagot az OCR-szövegfelismeréshez."
   },
-  "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": {
-    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": "Válaszd ki a képernyőfelvétel háttérprogramját. Az „Automatikus” beállítás először a GPU-t próbálja meg, majd CPU-ra vált (%1)."
-  },
-  "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": {
-    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": "Válaszd ki a képernyőfelvétel háttérprogramját. Az „Automatikus” beállítás először a GPU-t próbálja meg, majd CPU-ra vált (%1). Megjegyzés: A(z) %1 nem támogatja a szüneteltetést."
-  },
   "Selected Tool / Action": {
     "Selected Tool / Action": "Kiválasztott eszköz / művelet"
-  },
-  "Settings": {
-    "Settings": "Beállítások"
   },
   "Shadow Strength": {
     "Shadow Strength": "Árnyékereje"
@@ -1105,9 +1048,6 @@
   },
   "Show Annotations": {
     "Show Annotations": "Megjegyzések megjelenítése"
-  },
-  "Show Control Center": {
-    "Show Control Center": "Vezérlőközpont megjelenítése"
   },
   "Show Keyboard Shortcut Hints": {
     "Show Keyboard Shortcut Hints": "Gyorsbillentyű-tippek megjelenítése"
@@ -1162,6 +1102,9 @@
   },
   "Solid Line": {
     "Solid Line": "Folytonos vonal"
+  },
+  "Spacebar Action": {
+    "Spacebar Action": ""
   },
   "Spawn Position": {
     "Spawn Position": "Megjelenési pozíció"
@@ -1238,6 +1181,9 @@
   "Toggle Menu (IPC)": {
     "Toggle Menu (IPC)": ""
   },
+  "Toggle Pan": {
+    "Toggle Pan": ""
+  },
   "Toggle Start / Stop": {
     "Toggle Start / Stop": "Indítás / Leállítás váltása"
   },
@@ -1301,9 +1247,6 @@
   "Undo": {
     "Undo": "Visszavonás"
   },
-  "Usage Guide": {
-    "Usage Guide": "Használati útmutató"
-  },
   "Use Existing Custom": {
     "Use Existing Custom": "Meglévő egyéni használata"
   },
@@ -1333,9 +1276,6 @@
   },
   "WebP Quality": {
     "WebP Quality": "WebP-minőség"
-  },
-  "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": {
-    "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": "Ha ez az opció engedélyezve van, a szerkesztő nem a képernyő %1%-át tölti ki, hanem a kijelölt terület méretére zsugorodik."
   },
   "Where recording status and controls appear. Auto prefers DankBar.": {
     "Where recording status and controls appear. Auto prefers DankBar.": ""

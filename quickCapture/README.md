@@ -61,30 +61,30 @@ Translations are crowdsourced and managed online via **POEditor**:
 👉 **[Contribute translations on POEditor (Project #839330)](https://poeditor.com/projects/view?id=839330)**
 
 <!-- TRANSLATIONS_TABLE_START -->
-| Language | Locale | Progress | Coverage | Status | Contributors |
-| :--- | :--- | :---: | :---: | :---: | :--- |
-| Arabic | `ar` | 465/491 | 94.7% | 🟡 In Progress | — |
-| Bulgarian | `bg` | 68/491 | 13.8% | 🟡 In Progress | — |
-| German | `de` | 83/491 | 16.9% | 🟡 In Progress | — |
-| Esperanto | `eo` | 63/491 | 12.8% | 🟡 In Progress | — |
-| Spanish | `es` | 82/491 | 16.7% | 🟡 In Progress | — |
-| Persian | `fa` | 58/491 | 11.8% | 🟡 In Progress | — |
-| French | `fr` | 70/491 | 14.3% | 🟡 In Progress | — |
-| Hebrew | `he` | 67/491 | 13.6% | 🟡 In Progress | — |
-| Hungarian | `hu` | 68/491 | 13.8% | 🟡 In Progress | — |
-| Italian | `it` | 465/491 | 94.7% | 🟡 In Progress | — |
-| Japanese | `ja` | 80/491 | 16.3% | 🟡 In Progress | — |
-| Korean | `ko` | 80/491 | 16.3% | 🟡 In Progress | — |
-| Dutch | `nl` | 67/491 | 13.6% | 🟡 In Progress | — |
-| Polish | `pl` | 64/491 | 13.0% | 🟡 In Progress | — |
-| Portuguese | `pt` | 67/491 | 13.6% | 🟡 In Progress | — |
-| Russian | `ru` | 82/491 | 16.7% | 🟡 In Progress | — |
-| Swedish | `sv` | 55/491 | 11.2% | 🟡 In Progress | — |
-| Turkish | `tr` | 43/491 | 8.8% | 🟡 In Progress | — |
-| Ukrainian | `uk` | 68/491 | 13.8% | 🟡 In Progress | — |
-| Vietnamese | `vi` | 82/491 | 16.7% | 🟡 In Progress | — |
-| Chinese (Simplified) | `zh-CN` | 491/491 | 100.0% | 🟢 Complete | [@Lemon-mon-254](https://github.com/Lemon-mon-254) |
-| Chinese (Traditional) | `zh-TW` | 62/491 | 12.6% | 🟡 In Progress | — |
+| Language | Locale | Progress | Coverage | Status |
+| :--- | :--- | :---: | :---: | :---: |
+| Arabic | `ar` | 392/429 | 91.4% | 🟡 Usable |
+| Bulgarian | `bg` | 84/429 | 19.6% | 🟠 In Progress |
+| German | `de` | 396/429 | 92.3% | 🟡 Usable |
+| Esperanto | `eo` | 79/429 | 18.4% | 🟠 In Progress |
+| Spanish | `es` | 392/429 | 91.4% | 🟡 Usable |
+| Persian | `fa` | 74/429 | 17.2% | 🟠 In Progress |
+| French | `fr` | 78/429 | 18.2% | 🟠 In Progress |
+| Hebrew | `he` | 396/429 | 92.3% | 🟡 Usable |
+| Hungarian | `hu` | 392/429 | 91.4% | 🟡 Usable |
+| Italian | `it` | 396/429 | 92.3% | 🟡 Usable |
+| Japanese | `ja` | 91/429 | 21.2% | 🟠 In Progress |
+| Korean | `ko` | 91/429 | 21.2% | 🟠 In Progress |
+| Dutch | `nl` | 396/429 | 92.3% | 🟡 Usable |
+| Polish | `pl` | 80/429 | 18.6% | 🟠 In Progress |
+| Portuguese | `pt` | 392/429 | 91.4% | 🟡 Usable |
+| Russian | `ru` | 93/429 | 21.7% | 🟠 In Progress |
+| Swedish | `sv` | 68/429 | 15.9% | 🟠 In Progress |
+| Turkish | `tr` | 50/429 | 11.7% | 🟠 In Progress |
+| Ukrainian | `uk` | 396/429 | 92.3% | 🟡 Usable |
+| Vietnamese | `vi` | 392/429 | 91.4% | 🟡 Usable |
+| Chinese (Simplified) | `zh_CN` | 360/429 | 83.9% | 🟡 Usable |
+| Chinese (Traditional) | `zh_TW` | 78/429 | 18.2% | 🟠 In Progress |
 <!-- TRANSLATIONS_TABLE_END -->
 
 ### Contributing Translations

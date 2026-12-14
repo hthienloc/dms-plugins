@@ -11,9 +11,6 @@
   "2 Connecting Lines": {
     "2 Connecting Lines": "2 đường nối"
   },
-  "Action": {
-    "Action": "Thao tác"
-  },
   "Action on %1": {
     "Action on %1": "Hành động khi %1"
   },
@@ -52,9 +49,6 @@
   },
   "Audio": {
     "Audio": "Âm thanh"
-  },
-  "Audio & Overlay": {
-    "Audio & Overlay": "Âm thanh & lớp phủ"
   },
   "Audio Codec": {
     "Audio Codec": "Codec âm thanh"
@@ -121,9 +115,6 @@
   },
   "Balanced": {
     "Balanced": "Cân bằng"
-  },
-  "Bar Interactions": {
-    "Bar Interactions": "Tương tác với thanh"
   },
   "Blink Recording Dot": {
     "Blink Recording Dot": "Nhấp nháy chấm ghi hình"
@@ -200,12 +191,6 @@
   "Choose the editor shape for portrait or landscape screens.": {
     "Choose the editor shape for portrait or landscape screens.": "Chọn hình dạng trình chỉnh sửa cho màn hình dọc hoặc ngang."
   },
-  "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": {
-    "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": "Chọn nơi hiển thị trạng thái và nút điều khiển ghi hình: Tự động (DankBar nếu có, nếu không thì Pill nổi), DankBar, Pill nổi, hoặc Cả hai."
-  },
-  "Choose whether the editor opens as a modal overlay or a movable floating window.": {
-    "Choose whether the editor opens as a modal overlay or a movable floating window.": "Chọn mở trình chỉnh sửa dưới dạng lớp phủ modal hay cửa sổ nổi có thể di chuyển."
-  },
   "Choose which monitor to capture during full screen recording.": {
     "Choose which monitor to capture during full screen recording.": "Chọn màn hình sẽ được ghi khi quay toàn màn hình."
   },
@@ -220,9 +205,6 @@
   },
   "Close": {
     "Close": "Đóng"
-  },
-  "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": {
-    "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": "Đóng Trung tâm điều khiển trước khi chụp nếu thao tác được kích hoạt từ bảng Trung tâm điều khiển. Phím tắt và chụp qua IPC không bị ảnh hưởng."
   },
   "Close Control Center before panel-triggered captures.": {
     "Close Control Center before panel-triggered captures.": ""
@@ -356,9 +338,6 @@
   "Drop an image onto the bar icon to annotate it.": {
     "Drop an image onto the bar icon to annotate it.": ""
   },
-  "Drop image onto bar icon to annotate it": {
-    "Drop image onto bar icon to annotate it": "Thả ảnh lên biểu tượng trên thanh để chú thích"
-  },
   "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": {
     "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": "Mỗi lệnh nhận tham số action: %1 (mở trình chỉnh sửa) hoặc %2 (cửa sổ luôn nằm trên cùng)."
   },
@@ -461,9 +440,6 @@
   "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": {
     "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": "Các token định dạng: {user} (tên người dùng), \\n (xuống dòng), %Y (năm), %y (năm 2 chữ số), %m (tháng), %d (ngày), %H (giờ), %M (phút), %S (giây)"
   },
-  "Format: %1 (%2 FPS)": {
-    "Format: %1 (%2 FPS)": "Định dạng: %1 (%2 FPS)"
-  },
   "Framerate": {
     "Framerate": "Tốc độ khung hình"
   },
@@ -511,12 +487,6 @@
   },
   "Hide Annotations": {
     "Hide Annotations": "Ẩn chú thích"
-  },
-  "Hide Control Center": {
-    "Hide Control Center": "Ẩn Trung tâm điều khiển"
-  },
-  "Hide Control Center by Default": {
-    "Hide Control Center by Default": "Mặc định ẩn Trung tâm điều khiển"
   },
   "Hide Control Center on Capture": {
     "Hide Control Center on Capture": "Ẩn Trung tâm điều khiển khi chụp"
@@ -575,9 +545,6 @@
   "Initial Width": {
     "Initial Width": "Chiều rộng ban đầu"
   },
-  "Initial state for the Control Center toggle.": {
-    "Initial state for the Control Center toggle.": "Trạng thái ban đầu của nút bật/tắt Trung tâm điều khiển."
-  },
   "Inline": {
     "Inline": "Nội tuyến"
   },
@@ -586,9 +553,6 @@
   },
   "Insert Image": {
     "Insert Image": "Chèn ảnh"
-  },
-  "Interaction / Result": {
-    "Interaction / Result": "Tương tác / Kết quả"
   },
   "Invalid or corrupted image file.": {
     "Invalid or corrupted image file.": "Tệp ảnh không hợp lệ hoặc bị hỏng."
@@ -616,9 +580,6 @@
   },
   "Left Center": {
     "Left Center": "Trái giữa"
-  },
-  "Left Click": {
-    "Left Click": "Nhấp chuột trái"
   },
   "Left Click Action": {
     "Left Click Action": ""
@@ -664,9 +625,6 @@
   },
   "Microphone Device": {
     "Microphone Device": "Thiết bị micro"
-  },
-  "Middle Click": {
-    "Middle Click": "Nhấp chuột giữa"
   },
   "Middle Click Action": {
     "Middle Click Action": "Hành động khi nhấp chuột giữa"
@@ -766,9 +724,6 @@
   },
   "Open Image": {
     "Open Image": "Mở ảnh"
-  },
-  "Open folder": {
-    "Open folder": "Mở thư mục"
   },
   "Open the Quick Capture menu popout.": {
     "Open the Quick Capture menu popout.": ""
@@ -971,9 +926,6 @@
   "Right Center": {
     "Right Center": "Phải giữa"
   },
-  "Right Click": {
-    "Right Click": "Nhấp chuột phải"
-  },
   "Right Click Action": {
     "Right Click Action": "Hành động khi nhấp chuột phải"
   },
@@ -1082,17 +1034,8 @@
   "Select one or more installed Tesseract language packs for OCR text recognition.": {
     "Select one or more installed Tesseract language packs for OCR text recognition.": "Chọn một hoặc nhiều gói ngôn ngữ Tesseract đã cài để nhận dạng văn bản OCR."
   },
-  "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": {
-    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": "Chọn backend quay màn hình. Chế độ Tự động sẽ thử GPU trước rồi chuyển sang CPU (%1) nếu thất bại."
-  },
-  "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": {
-    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": "Chọn backend quay màn hình. Chế độ Tự động sẽ thử GPU trước rồi chuyển sang CPU (%1) nếu thất bại. Lưu ý: %1 không hỗ trợ tạm dừng."
-  },
   "Selected Tool / Action": {
     "Selected Tool / Action": "Công cụ / Hành động đã chọn"
-  },
-  "Settings": {
-    "Settings": "Cài đặt"
   },
   "Shadow Strength": {
     "Shadow Strength": "Độ đậm bóng đổ"
@@ -1105,9 +1048,6 @@
   },
   "Show Annotations": {
     "Show Annotations": "Hiện chú thích"
-  },
-  "Show Control Center": {
-    "Show Control Center": "Hiện Trung tâm điều khiển"
   },
   "Show Keyboard Shortcut Hints": {
     "Show Keyboard Shortcut Hints": "Hiện gợi ý phím tắt"
@@ -1162,6 +1102,9 @@
   },
   "Solid Line": {
     "Solid Line": "Nét liền"
+  },
+  "Spacebar Action": {
+    "Spacebar Action": ""
   },
   "Spawn Position": {
     "Spawn Position": "Vị trí xuất hiện"
@@ -1238,6 +1181,9 @@
   "Toggle Menu (IPC)": {
     "Toggle Menu (IPC)": ""
   },
+  "Toggle Pan": {
+    "Toggle Pan": ""
+  },
   "Toggle Start / Stop": {
     "Toggle Start / Stop": "Bắt đầu / Dừng"
   },
@@ -1301,9 +1247,6 @@
   "Undo": {
     "Undo": "Hoàn tác"
   },
-  "Usage Guide": {
-    "Usage Guide": "Hướng dẫn sử dụng"
-  },
   "Use Existing Custom": {
     "Use Existing Custom": "Dùng bản tùy chỉnh hiện có"
   },
@@ -1333,9 +1276,6 @@
   },
   "WebP Quality": {
     "WebP Quality": "Chất lượng WebP"
-  },
-  "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": {
-    "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": "Khi bật, trình chỉnh sửa sẽ thu nhỏ vừa với vùng đã chụp thay vì chiếm %1% màn hình."
   },
   "Where recording status and controls appear. Auto prefers DankBar.": {
     "Where recording status and controls appear. Auto prefers DankBar.": ""

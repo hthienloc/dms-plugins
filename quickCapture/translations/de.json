@@ -11,9 +11,6 @@
   "2 Connecting Lines": {
     "2 Connecting Lines": "2 Verbindungslinien"
   },
-  "Action": {
-    "Action": "Aktion"
-  },
   "Action on %1": {
     "Action on %1": "Aktion bei %1"
   },
@@ -52,9 +49,6 @@
   },
   "Audio": {
     "Audio": "Audio"
-  },
-  "Audio & Overlay": {
-    "Audio & Overlay": "Audio & Overlay"
   },
   "Audio Codec": {
     "Audio Codec": "Audiocodec"
@@ -121,9 +115,6 @@
   },
   "Balanced": {
     "Balanced": "Ausgewogen"
-  },
-  "Bar Interactions": {
-    "Bar Interactions": "Leisten-Interaktionen"
   },
   "Blink Recording Dot": {
     "Blink Recording Dot": "Aufnahme-Dot blinken"
@@ -200,12 +191,6 @@
   "Choose the editor shape for portrait or landscape screens.": {
     "Choose the editor shape for portrait or landscape screens.": "Wählen Sie die Editor-Form für Hoch- oder Querformat-Bildschirme."
   },
-  "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": {
-    "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": "Wählen Sie, wo der Aufnahmestatus und die Steuerungen erscheinen sollen: \"Auto\" (\"DankBar\", falls vorhanden, andernfalls \"Floating Pill\"), \"DankBar\", \"Floating Pill\" oder \"Beides\"."
-  },
-  "Choose whether the editor opens as a modal overlay or a movable floating window.": {
-    "Choose whether the editor opens as a modal overlay or a movable floating window.": "Wählen Sie, ob der Editor als modales Overlay oder als verschiebbares, schwebendes Fenster geöffnet werden soll."
-  },
   "Choose which monitor to capture during full screen recording.": {
     "Choose which monitor to capture during full screen recording.": "Wählen Sie, welcher Monitor während der Vollbildaufnahme erfasst werden soll."
   },
@@ -220,9 +205,6 @@
   },
   "Close": {
     "Close": "Schließen"
-  },
-  "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": {
-    "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": "Kontrollzentrum vor Erfassung schließen, wenn diese über das Kontrollzentrum-Panel ausgelöst wird. Shortcuts und IPC-Captures sind nicht betroffen."
   },
   "Close Control Center before panel-triggered captures.": {
     "Close Control Center before panel-triggered captures.": ""
@@ -356,9 +338,6 @@
   "Drop an image onto the bar icon to annotate it.": {
     "Drop an image onto the bar icon to annotate it.": ""
   },
-  "Drop image onto bar icon to annotate it": {
-    "Drop image onto bar icon to annotate it": "Bild auf dem Leisten-Icon ablegen, um es zu annotieren"
-  },
   "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": {
     "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": "Jeder Befehl akzeptiert die Aktion: %1 (Editor öffnen) oder %2 (Immer-im-Vordergrund-Fenster)."
   },
@@ -461,9 +440,6 @@
   "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": {
     "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": "Format-Token: {user} (Benutzername), \\n (Zeilenumbruch), %Y (Jahr), %y (2-stelliges Jahr), %m (Monat), %d (Tag), %H (Stunde), %M (Minute), %S (Sekunde)"
   },
-  "Format: %1 (%2 FPS)": {
-    "Format: %1 (%2 FPS)": "Format: %1 (%2 FPS)"
-  },
   "Framerate": {
     "Framerate": "Framerate"
   },
@@ -511,12 +487,6 @@
   },
   "Hide Annotations": {
     "Hide Annotations": "Annotationen ausblenden"
-  },
-  "Hide Control Center": {
-    "Hide Control Center": "Kontrollzentrum ausblenden"
-  },
-  "Hide Control Center by Default": {
-    "Hide Control Center by Default": "Kontrollzentrum vorgabemäßig ausblenden"
   },
   "Hide Control Center on Capture": {
     "Hide Control Center on Capture": "Kontrollzentrum beim Erfassen ausblenden"
@@ -575,9 +545,6 @@
   "Initial Width": {
     "Initial Width": "Initiale Breite"
   },
-  "Initial state for the Control Center toggle.": {
-    "Initial state for the Control Center toggle.": "Initialzustand für den Kontrollzentrum-Umschalter."
-  },
   "Inline": {
     "Inline": "Inline"
   },
@@ -586,9 +553,6 @@
   },
   "Insert Image": {
     "Insert Image": "Bild einfügen"
-  },
-  "Interaction / Result": {
-    "Interaction / Result": "Interaktion / Ergebnis"
   },
   "Invalid or corrupted image file.": {
     "Invalid or corrupted image file.": "Ungültige oder beschädigte Bilddatei."
@@ -616,9 +580,6 @@
   },
   "Left Center": {
     "Left Center": "Zentrum links"
-  },
-  "Left Click": {
-    "Left Click": "Linksklick"
   },
   "Left Click Action": {
     "Left Click Action": ""
@@ -664,9 +625,6 @@
   },
   "Microphone Device": {
     "Microphone Device": "Mikrofon-Gerät"
-  },
-  "Middle Click": {
-    "Middle Click": "Mittelklick"
   },
   "Middle Click Action": {
     "Middle Click Action": "Mittelklick-Aktion"
@@ -766,9 +724,6 @@
   },
   "Open Image": {
     "Open Image": "Bild öffnen"
-  },
-  "Open folder": {
-    "Open folder": "Ordner öffnen"
   },
   "Open the Quick Capture menu popout.": {
     "Open the Quick Capture menu popout.": ""
@@ -971,9 +926,6 @@
   "Right Center": {
     "Right Center": "Zentrum rechts"
   },
-  "Right Click": {
-    "Right Click": "Rechtsklick"
-  },
   "Right Click Action": {
     "Right Click Action": "Rechtsklick-Aktion"
   },
@@ -1082,17 +1034,8 @@
   "Select one or more installed Tesseract language packs for OCR text recognition.": {
     "Select one or more installed Tesseract language packs for OCR text recognition.": "Wählen Sie ein oder mehrere installierte Tesseract-Sprachpakete für die OCR-Texterkennung aus."
   },
-  "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": {
-    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": "Bildschirmaufnahme-Backend auswählen. \"Auto\" versucht zunächst, die GPU zu nutzen, und greift andernfalls auf die CPU (%1) zurück."
-  },
-  "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": {
-    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": "Bildschirmaufnahme-Backend auswählen. \"Auto\" versucht zunächst, die GPU zu nutzen, und greift andernfalls auf die CPU (%1) zurück. Hinweis: %1 unterstützt kein Pausieren."
-  },
   "Selected Tool / Action": {
     "Selected Tool / Action": "Ausgewähltes Werkzeug / Aktion"
-  },
-  "Settings": {
-    "Settings": "Einstellungen"
   },
   "Shadow Strength": {
     "Shadow Strength": "Schattenstärke"
@@ -1105,9 +1048,6 @@
   },
   "Show Annotations": {
     "Show Annotations": "Annotationen zeigen"
-  },
-  "Show Control Center": {
-    "Show Control Center": "Kontrollzentrum zeigen"
   },
   "Show Keyboard Shortcut Hints": {
     "Show Keyboard Shortcut Hints": "Tipps zu Tastatur-Shortcuts zeigen"
@@ -1162,6 +1102,9 @@
   },
   "Solid Line": {
     "Solid Line": "Durchgezogene Linie"
+  },
+  "Spacebar Action": {
+    "Spacebar Action": ""
   },
   "Spawn Position": {
     "Spawn Position": "Spawn-Position"
@@ -1238,6 +1181,9 @@
   "Toggle Menu (IPC)": {
     "Toggle Menu (IPC)": ""
   },
+  "Toggle Pan": {
+    "Toggle Pan": ""
+  },
   "Toggle Start / Stop": {
     "Toggle Start / Stop": "Start / Stopp umschalten"
   },
@@ -1301,9 +1247,6 @@
   "Undo": {
     "Undo": "Rückgängig machen"
   },
-  "Usage Guide": {
-    "Usage Guide": "Gebrauchsanleitung"
-  },
   "Use Existing Custom": {
     "Use Existing Custom": "Vorhandene benutzerdefinierte verwenden"
   },
@@ -1333,9 +1276,6 @@
   },
   "WebP Quality": {
     "WebP Quality": "WebP-Qualität"
-  },
-  "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": {
-    "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": "Wenn aktiviert, wird der Editor so verkleinert, dass er mit dem erfassten Bereich übereinstimmt, anstatt %1% des Bildschirms auszufüllen."
   },
   "Where recording status and controls appear. Auto prefers DankBar.": {
     "Where recording status and controls appear. Auto prefers DankBar.": ""
