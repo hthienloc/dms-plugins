@@ -130,7 +130,7 @@ def load_annotation_xml(cldr_locale, offline=False):
     annotations = {}
 
     for directory, path in zip(CLDR_ANNOTATION_DIRS, cached_annotation_files(cldr_locale)):
-        if not path.exists():
+        if not path.exists() or path.stat().st_size == 0:
             if offline:
                 print(f"  skipping uncached CLDR file: {directory}/{cldr_locale}.xml")
                 continue

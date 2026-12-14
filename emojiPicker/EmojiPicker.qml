@@ -178,7 +178,7 @@ PluginComponent {
         if (!cleaned)
             return [];
         const lower = cleaned.toLowerCase();
-        if (lower.startsWith("zh_hans") || lower === "zh_sg" || lower === "zh_cn")
+        if (lower === "zh" || lower.startsWith("zh_hans") || lower === "zh_sg" || lower === "zh_cn")
             return ["zh_CN"];
         if (lower.startsWith("zh_hant") || lower === "zh_hk" || lower === "zh_mo" || lower === "zh_tw")
             return ["zh_TW"];
