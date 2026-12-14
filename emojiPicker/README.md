@@ -25,11 +25,11 @@ dms ipc call emojiPicker close
 
 ## Multilingual search
 
-Search is not limited to English. Emoji names and tags from [Unicode CLDR](https://github.com/unicode-org/cldr/tree/main/common/annotations) (`common/annotations` plus `common/annotationsDerived`, which supplies localized flag names) are indexed for every locale below, and all locales are searched at once — the query language does not need to match the UI language:
+Search is not limited to English. Emoji names and tags from [Unicode CLDR](https://github.com/unicode-org/cldr/tree/main/common/annotations) (`common/annotations` plus `common/annotationsDerived`, which supplies localized flag names) are bundled as per-locale JSON files under `i18n/` for the locales below:
 
 `ar` · `bg` · `de` · `es` · `fa` · `fr` · `he` · `hu` · `it` · `ja` · `ko` · `nl` · `pl` · `pt` · `ru` · `sv` · `tr` · `uk` · `vi` · `zh_CN` · `zh_TW`
 
-For example, each of these queries finds 😀:
+English is always searchable. In **Settings → Search Language**, you can choose **Auto (UI / System)** (default, loads only your active UI or system locale), **English only**, a specific language, or **All Languages**. For example, each of these queries finds 😀:
 
 | Query | Language |
 | :--- | :--- |
@@ -83,6 +83,7 @@ Esperanto (`eo`) has no CLDR annotation data, so that locale falls back to the E
 Open Dux Shell Settings → Plugins → Emoji Picker to change:
 
 - Default category
+- Search language (`Auto (UI / System)` by default, `English only`, a specific locale, or `All Languages`)
 - Picker size
 - Recent history size
 - Emojis per row
@@ -95,6 +96,7 @@ Set **Default Action** to *Paste at cursor* to make left click and Enter paste, 
 
 - [Emote](https://github.com/tom-james-watson/emote) for the emoji catalog and inspiration
 - [OpenMoji](https://openmoji.org/) for the emoji metadata credited by Emote
+- [Unicode CLDR](https://github.com/unicode-org/cldr/tree/main/common/annotations) for multilingual emoji search annotations (Unicode-3.0)
 
 See [ATTRIBUTION.txt](ATTRIBUTION.txt), [LICENSE-EMOTE.md](LICENSE-EMOTE.md), and [LICENSE-UNICODE.txt](LICENSE-UNICODE.txt) for attribution and licensing details.
 
@@ -107,26 +109,26 @@ GPL-3.0-or-later.
 <!-- TRANSLATIONS_TABLE_START -->
 | Language | Locale | Progress | Coverage | Status |
 | :--- | :--- | :---: | :---: | :---: |
-| Arabic | `ar` | 48/48 | 100.0% | 🟢 Complete |
-| Bulgarian | `bg` | 48/48 | 100.0% | 🟢 Complete |
-| German | `de` | 48/48 | 100.0% | 🟢 Complete |
-| Esperanto | `eo` | 48/48 | 100.0% | 🟢 Complete |
-| Spanish | `es` | 48/48 | 100.0% | 🟢 Complete |
-| Persian | `fa` | 48/48 | 100.0% | 🟢 Complete |
-| French | `fr` | 48/48 | 100.0% | 🟢 Complete |
-| Hebrew | `he` | 48/48 | 100.0% | 🟢 Complete |
-| Hungarian | `hu` | 48/48 | 100.0% | 🟢 Complete |
-| Italian | `it` | 48/48 | 100.0% | 🟢 Complete |
-| Japanese | `ja` | 48/48 | 100.0% | 🟢 Complete |
-| Korean | `ko` | 48/48 | 100.0% | 🟢 Complete |
-| Dutch | `nl` | 48/48 | 100.0% | 🟢 Complete |
-| Polish | `pl` | 48/48 | 100.0% | 🟢 Complete |
-| Portuguese | `pt` | 48/48 | 100.0% | 🟢 Complete |
-| Russian | `ru` | 48/48 | 100.0% | 🟢 Complete |
-| Swedish | `sv` | 48/48 | 100.0% | 🟢 Complete |
-| Turkish | `tr` | 48/48 | 100.0% | 🟢 Complete |
-| Ukrainian | `uk` | 48/48 | 100.0% | 🟢 Complete |
-| Vietnamese | `vi` | 48/48 | 100.0% | 🟢 Complete |
-| Chinese (Simplified) | `zh_CN` | 48/48 | 100.0% | 🟢 Complete |
-| Chinese (Traditional) | `zh_TW` | 48/48 | 100.0% | 🟢 Complete |
+| Arabic | `ar` | 37/81 | 45.7% | 🟠 In Progress |
+| Bulgarian | `bg` | 37/81 | 45.7% | 🟠 In Progress |
+| German | `de` | 37/81 | 45.7% | 🟠 In Progress |
+| Esperanto | `eo` | 37/81 | 45.7% | 🟠 In Progress |
+| Spanish | `es` | 37/81 | 45.7% | 🟠 In Progress |
+| Persian | `fa` | 37/81 | 45.7% | 🟠 In Progress |
+| French | `fr` | 37/81 | 45.7% | 🟠 In Progress |
+| Hebrew | `he` | 37/81 | 45.7% | 🟠 In Progress |
+| Hungarian | `hu` | 37/81 | 45.7% | 🟠 In Progress |
+| Italian | `it` | 37/81 | 45.7% | 🟠 In Progress |
+| Japanese | `ja` | 37/81 | 45.7% | 🟠 In Progress |
+| Korean | `ko` | 37/81 | 45.7% | 🟠 In Progress |
+| Dutch | `nl` | 37/81 | 45.7% | 🟠 In Progress |
+| Polish | `pl` | 37/81 | 45.7% | 🟠 In Progress |
+| Portuguese | `pt` | 37/81 | 45.7% | 🟠 In Progress |
+| Russian | `ru` | 37/81 | 45.7% | 🟠 In Progress |
+| Swedish | `sv` | 37/81 | 45.7% | 🟠 In Progress |
+| Turkish | `tr` | 37/81 | 45.7% | 🟠 In Progress |
+| Ukrainian | `uk` | 37/81 | 45.7% | 🟠 In Progress |
+| Vietnamese | `vi` | 37/81 | 45.7% | 🟠 In Progress |
+| Chinese (Simplified) | `zh_CN` | 37/81 | 45.7% | 🟠 In Progress |
+| Chinese (Traditional) | `zh_TW` | 37/81 | 45.7% | 🟠 In Progress |
 <!-- TRANSLATIONS_TABLE_END -->
