@@ -96,7 +96,7 @@ Hold <kbd>Shift</kbd> while drawing to constrain shapes: Pen draws straight line
 | Key | Action |
 | --- | --- |
 | <kbd>Enter</kbd> | Done; save or copy according to settings (or commit text when typing) |
-| <kbd>Space</kbd> | Toggle Pan (or Done if configured in Editor settings) |
+| <kbd>Space</kbd> | Toggle Pan (or Done / Copy / Save if configured in Editor settings) |
 | <kbd>Shift</kbd> + <kbd>Enter</kbd> / <kbd>Ctrl</kbd> + <kbd>Enter</kbd> | Insert newline when typing text |
 | <kbd>Esc</kbd> | Discard and close (or cancel text input when typing) |
 | <kbd>Ctrl</kbd> + <kbd>Z</kbd> | Undo |

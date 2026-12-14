@@ -209,9 +209,11 @@ Column {
                 text: I18n.trFor("quickCapture", "Spacebar Action")
                 options: [
                     I18n.trFor("quickCapture", "Toggle Pan"),
-                    I18n.trFor("quickCapture", "Done")
+                    I18n.trFor("quickCapture", "Done"),
+                    I18n.trFor("quickCapture", "Copy"),
+                    I18n.trFor("quickCapture", "Save")
                 ]
-                optionValues: ["pan", "done"]
+                optionValues: ["pan", "done", "copy", "save"]
                 currentValue: root.spacebarAction
                 modified: root.spacebarAction !== Defaults.values.spacebarAction
                 resetByKeys: false

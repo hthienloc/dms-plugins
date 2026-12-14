@@ -2549,7 +2549,7 @@ Item {
     property point lastPanMouse: Qt.point(0, 0)
     readonly property string spacebarAction: String(window.parentWidget?.pluginData?.spacebarAction ?? "pan")
     onSpacebarActionChanged: {
-        if (spacebarAction === "done") {
+        if (spacebarAction !== "pan") {
             isPanSpacePressed = false;
             lastPanMouse = Qt.point(0, 0);
         }
@@ -3608,13 +3608,26 @@ Item {
             captureActions.performCopyOnly();
             return window.acceptKeyEvent(event);
         }
-        if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter
-            || (event.key === Qt.Key_Space && window.spacebarAction === "done" && !event.isAutoRepeat && event.modifiers === Qt.NoModifier)) {
+        if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
             if (window.currentTool === "crop") {
                 window.applyCrop();
                 return window.acceptKeyEvent(event);
             }
             captureActions.performDoneAction();
+            return window.acceptKeyEvent(event);
+        }
+        if (event.key === Qt.Key_Space && window.spacebarAction !== "pan" && !event.isAutoRepeat && event.modifiers === Qt.NoModifier) {
+            if (window.currentTool === "crop") {
+                window.applyCrop();
+                return window.acceptKeyEvent(event);
+            }
+            if (window.spacebarAction === "copy") {
+                captureActions.performCopyOnly();
+            } else if (window.spacebarAction === "save") {
+                captureActions.performSaveOnly();
+            } else {
+                captureActions.performDoneAction();
+            }
             return window.acceptKeyEvent(event);
         }
         if (hasCtrl && (event.modifiers & Qt.ShiftModifier) && token === "S") {
@@ -3858,7 +3871,7 @@ Item {
 
     function handleZoomKeyPressed(event) {
         if (event.key === Qt.Key_Space && !window.isTyping) {
-            if (window.spacebarAction === "done")
+            if (window.spacebarAction !== "pan")
                 return false;
             if (!event.isAutoRepeat) {
                 window.isPanSpacePressed = !window.isPanSpacePressed;
@@ -3900,7 +3913,7 @@ Item {
 
     function handleZoomKeyReleased(event) {
         if (event.key === Qt.Key_Space) {
-            if (window.spacebarAction === "done" && !window.isPanSpacePressed)
+            if (window.spacebarAction !== "pan" && !window.isPanSpacePressed)
                 return false;
             return window.acceptKeyEvent(event);
         }
