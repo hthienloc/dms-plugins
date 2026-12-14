@@ -4,6 +4,7 @@ import qs.DCommon.Widgets
 import qs.Modules.Plugins
 import qs.Modules.Settings.Widgets
 import "./shared"
+import "emoji-data.js" as EmojiData
 
 PluginSettings {
     id: root
@@ -17,6 +18,8 @@ PluginSettings {
     readonly property string defaultDefaultSkinTone: "default"
     readonly property int defaultEmojisPerRow: 8
     readonly property bool defaultShowCopyToast: true
+    readonly property string defaultSearchLanguage: "auto"
+    readonly property var searchLocaleItems: EmojiData.getSearchLocales()
 
     property string defaultAction: defaultDefaultAction
     property string defaultCategory: defaultDefaultCategory
@@ -25,6 +28,7 @@ PluginSettings {
     property string defaultSkinTone: defaultDefaultSkinTone
     property int emojisPerRow: defaultEmojisPerRow
     property bool showCopyToast: defaultShowCopyToast
+    property string searchLanguage: defaultSearchLanguage
 
     function loadSettings() {
         if (!pluginService)
@@ -36,6 +40,7 @@ PluginSettings {
         defaultSkinTone = loadValue("defaultSkinTone", defaultDefaultSkinTone);
         emojisPerRow = loadValue("emojisPerRow", defaultEmojisPerRow);
         showCopyToast = loadValue("showCopyToast", defaultShowCopyToast);
+        searchLanguage = loadValue("searchLanguage", defaultSearchLanguage);
         ipcSection.expanded = loadValue("ipcCommandsExpanded", true);
     }
 
@@ -101,6 +106,31 @@ PluginSettings {
                 onValueChanged: val => {
                     root.defaultCategory = val;
                     root.saveValue("defaultCategory", val);
+                }
+            }
+
+            SettingsDropdownRow {
+                text: I18n.trFor("emojiPicker", "Search Language")
+                description: I18n.trFor("emojiPicker", "English is always searchable. Auto also loads your current UI or system language.")
+                options: [
+                    I18n.trFor("emojiPicker", "Auto (UI / System)"),
+                    I18n.trFor("emojiPicker", "English only")
+                ].concat(root.searchLocaleItems.map(item => item.label)).concat([
+                    I18n.trFor("emojiPicker", "All Languages")
+                ])
+                optionValues: ["auto", "en"]
+                    .concat(root.searchLocaleItems.map(item => item.code))
+                    .concat(["all"])
+                currentValue: root.searchLanguage
+                modified: root.searchLanguage !== root.defaultSearchLanguage
+                resetByKeys: false
+                onResetRequested: {
+                    root.searchLanguage = root.defaultSearchLanguage;
+                    root.saveValue("searchLanguage", root.defaultSearchLanguage);
+                }
+                onValueChanged: val => {
+                    root.searchLanguage = val;
+                    root.saveValue("searchLanguage", val);
                 }
             }
 
@@ -380,6 +410,12 @@ PluginSettings {
                 url: "https://openmoji.org/",
                 role: I18n.trFor("emojiPicker", "Emoji metadata."),
                 icon: "palette"
+            },
+            {
+                author: "Unicode CLDR",
+                url: "https://github.com/unicode-org/cldr/tree/main/common/annotations",
+                role: I18n.trFor("emojiPicker", "Multilingual emoji search annotations (Unicode-3.0)."),
+                icon: "translate"
             }
         ]
     }

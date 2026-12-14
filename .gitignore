@@ -8,3 +8,6 @@ __pycache__/
 *~
 .bump-summary.txt
 .bump-release-notes.md
+
+# Emoji Picker CLDR annotation cache
+emojiPicker/scripts/.cldr-cache/

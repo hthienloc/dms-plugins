@@ -2,6 +2,9 @@
   "Activities": {
     "Activities": "活动"
   },
+  "All Languages": {
+    "All Languages": ""
+  },
   "Animals & Nature": {
     "Animals & Nature": "动物与自然"
   },
@@ -11,11 +14,11 @@
   "Auto": {
     "Auto": "汽车"
   },
+  "Auto (UI / System)": {
+    "Auto (UI / System)": ""
+  },
   "Choose the modal size that best fits your display.": {
     "Choose the modal size that best fits your display.": "选择最适合您的显示器的模态尺寸。"
-  },
-  "Clear": {
-    "Clear": ""
   },
   "Clear All": {
     "Clear All": "全部清除"
@@ -26,8 +29,8 @@
   "Clear Recent History": {
     "Clear Recent History": "清除最近的历史记录"
   },
-  "Close": {
-    "Close": "关闭"
+  "Clear Search": {
+    "Clear Search": ""
   },
   "Close Picker": {
     "Close Picker": "关闭选择器"
@@ -38,6 +41,9 @@
   "Compact (500 px)": {
     "Compact (500 px)": "紧凑（500 像素）"
   },
+  "Confirm Queue": {
+    "Confirm Queue": ""
+  },
   "Copied %1 to clipboard": {
     "Copied %1 to clipboard": "已将 %1 复制到剪贴板"
   },
@@ -46,6 +52,12 @@
   },
   "Copy Confirmation": {
     "Copy Confirmation": "复制确认"
+  },
+  "Copy and paste the selected emoji, or press Ctrl+Enter.": {
+    "Copy and paste the selected emoji, or press Ctrl+Enter.": ""
+  },
+  "Copy the selected emoji when the queue is empty.": {
+    "Copy the selected emoji when the queue is empty.": ""
   },
   "Copy to clipboard": {
     "Copy to clipboard": ""
@@ -68,6 +80,9 @@
   "Default skin tone modifier for people and hand emojis.": {
     "Default skin tone modifier for people and hand emojis.": ""
   },
+  "Discard the queue, or close the picker when the queue is empty.": {
+    "Discard the queue, or close the picker when the queue is empty.": ""
+  },
   "Emoji catalog and inspiration.": {
     "Emoji catalog and inspiration.": ""
   },
@@ -76,6 +91,15 @@
   },
   "Emojis Per Row": {
     "Emojis Per Row": ""
+  },
+  "English is always searchable. Auto also loads your current UI or system language.": {
+    "English is always searchable. Auto also loads your current UI or system language.": ""
+  },
+  "English only": {
+    "English only": ""
+  },
+  "Escape": {
+    "Escape": ""
   },
   "Failed to copy emoji": {
     "Failed to copy emoji": "复制表情符号失败"
@@ -86,32 +110,32 @@
   "Flags": {
     "Flags": "旗帜"
   },
+  "Focus Grid": {
+    "Focus Grid": ""
+  },
   "Food & Drink": {
     "Food & Drink": "食品和饮料"
   },
-  "General": {
-    "General": "一般的"
+  "Grid Navigation": {
+    "Grid Navigation": ""
   },
-  "Hold <b>Shift</b> while left-clicking or pressing <b>Enter</b> to add emojis to a queue.": {
-    "Hold <b>Shift</b> while left-clicking or pressing <b>Enter</b> to add emojis to a queue.": "按住 <b>Shift</b> 的同时左键单击或按 <b>Enter</b> 可将表情符号添加到队列中。"
+  "Hold Shift while clicking or pressing Enter to add emojis to the queue.": {
+    "Hold Shift while clicking or pressing Enter to add emojis to the queue.": ""
+  },
+  "How to Use": {
+    "How to Use": ""
   },
   "IPC Commands": {
     "IPC Commands": "工控机命令"
-  },
-  "In the grid, press <b>Backspace</b> or <b>Delete</b> with an empty queue to clear the search and return to it.": {
-    "In the grid, press <b>Backspace</b> or <b>Delete</b> with an empty queue to clear the search and return to it.": ""
-  },
-  "In the grid, use <b>Ctrl+H/J/K/L</b> for Vim-style left/down/up/right navigation.": {
-    "In the grid, use <b>Ctrl+H/J/K/L</b> for Vim-style left/down/up/right navigation.": ""
-  },
-  "Keyboard Hints": {
-    "Keyboard Hints": ""
   },
   "Large (620 px)": {
     "Large (620 px)": "大（620 像素）"
   },
   "Left click and Enter use this action; right click and Ctrl+Enter use the other one.": {
     "Left click and Enter use this action; right click and Ctrl+Enter use the other one.": ""
+  },
+  "Left-click / Enter": {
+    "Left-click / Enter": ""
   },
   "Light": {
     "Light": ""
@@ -124,6 +148,9 @@
   },
   "Medium-Light": {
     "Medium-Light": ""
+  },
+  "Multilingual emoji search annotations (Unicode-3.0).": {
+    "Multilingual emoji search annotations (Unicode-3.0).": ""
   },
   "No emoji found": {
     "No emoji found": "没有找到表情符号"
@@ -143,20 +170,26 @@
   "Paste at cursor": {
     "Paste at cursor": ""
   },
+  "Picker": {
+    "Picker": ""
+  },
   "Picker Size": {
     "Picker Size": "拾取器尺寸"
   },
-  "Press <b>Backspace</b> to remove the last queued emoji.": {
-    "Press <b>Backspace</b> to remove the last queued emoji.": "按<b>退格键</b>删除最后一个排队的表情符号。"
+  "Press Backspace or Delete in the grid with an empty queue to reset search.": {
+    "Press Backspace or Delete in the grid with an empty queue to reset search.": ""
   },
-  "Press <b>Down</b> or <b>Tab</b> to move from search to the first emoji.": {
-    "Press <b>Down</b> or <b>Tab</b> to move from search to the first emoji.": ""
+  "Press Backspace to remove the last queued emoji.": {
+    "Press Backspace to remove the last queued emoji.": ""
   },
-  "Press <b>Escape</b> to discard the queue, or close the picker when the queue is empty.": {
-    "Press <b>Escape</b> to discard the queue, or close the picker when the queue is empty.": "按<b>Escape</b> 放弃队列，或在队列为空时关闭选取器。"
+  "Press Down or Tab to move from the search box to the first emoji.": {
+    "Press Down or Tab to move from the search box to the first emoji.": ""
   },
-  "Queue": {
-    "Queue": ""
+  "Press Enter to copy the queued sequence or Ctrl+Enter to paste it.": {
+    "Press Enter to copy the queued sequence or Ctrl+Enter to paste it.": ""
+  },
+  "Queue Emojis": {
+    "Queue Emojis": ""
   },
   "Recent History": {
     "Recent History": "近代历史"
@@ -170,8 +203,14 @@
   "Recently Used": {
     "Recently Used": "最近使用过"
   },
-  "Remove": {
-    "Remove": ""
+  "Remove Queued": {
+    "Remove Queued": ""
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Search Language": {
+    "Search Language": ""
   },
   "Search emoji": {
     "Search emoji": "搜索表情符号"
@@ -184,9 +223,6 @@
   },
   "Show a toast containing the emoji after copying it.": {
     "Show a toast containing the emoji after copying it.": "复制后显示包含表情符号的吐司。"
-  },
-  "Show keyboard navigation hints at the bottom of the picker.": {
-    "Show keyboard navigation hints at the bottom of the picker.": ""
   },
   "Skin Tone": {
     "Skin Tone": ""
@@ -203,19 +239,7 @@
   "Travel & Places": {
     "Travel & Places": "旅行与地点"
   },
-  "Usage Guide": {
-    "Usage Guide": "使用指南"
-  },
-  "With an empty queue, <b>left-click</b> or <b>Enter</b> copies the selected emoji.": {
-    "With an empty queue, <b>left-click</b> or <b>Enter</b> copies the selected emoji.": "对于空队列，<b>左键单击</b>或<b>Enter</b>复制选定的表情符号。"
-  },
-  "With an empty queue, <b>right-click</b> or <b>Ctrl+Enter</b> copies and pastes the selected emoji.": {
-    "With an empty queue, <b>right-click</b> or <b>Ctrl+Enter</b> copies and pastes the selected emoji.": "对于空队列，<b>右键单击</b>或<b>Ctrl+Enter</b>复制并粘贴选定的表情符号。"
-  },
-  "With emojis queued, <b>Enter</b> copies the sequence and <b>Ctrl+Enter</b> pastes it.": {
-    "With emojis queued, <b>Enter</b> copies the sequence and <b>Ctrl+Enter</b> pastes it.": "当表情符号排队时，<b>Enter</b> 复制序列并 <b>Ctrl+Enter</b> 粘贴它。"
-  },
-  "nav": {
-    "nav": ""
+  "Use Ctrl+H/J/K/L for Vim-style navigation across the grid.": {
+    "Use Ctrl+H/J/K/L for Vim-style navigation across the grid.": ""
   }
 }

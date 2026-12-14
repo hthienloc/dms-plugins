@@ -34,6 +34,23 @@ PluginComponent {
     }
     readonly property bool pasteByDefault: (root.pluginData?.defaultAction ?? "copy") === "paste"
     readonly property bool showCopyToast: root.pluginData?.showCopyToast ?? true
+    readonly property string searchLanguage: String(root.pluginData?.searchLanguage ?? "auto")
+    readonly property var supportedSearchLocales: EmojiData.getSearchLocales().map(item => item.code)
+    property var localeKeywordCache: ({})
+    property string activeSearchLocalesKey: ""
+
+    onSearchLanguageChanged: {
+        if (root.allEntries.length > 0 && pickerModal.shouldBeVisible)
+            root.applySearchKeywords();
+    }
+
+    FileView {
+        id: i18nFileView
+        path: ""
+        watchChanges: false
+        blockLoading: true
+        printErrors: false
+    }
 
     function getStoredSkinTone() {
         const stored = String(root.pluginData?.defaultSkinTone ?? "default");
@@ -116,6 +133,7 @@ PluginComponent {
     }
 
     readonly property var visibleEntries: {
+        void root.activeSearchLocalesKey;
         const q = root.query.trim().toLowerCase();
         let source = root.allEntries;
         if (!q && root.selectedCategory === "recent") {
@@ -146,6 +164,92 @@ PluginComponent {
         return emoji.indexOf("\u200D") >= 0 ? emoji.replace(/\uFE0F/g, "") : emoji;
     }
 
+    function resolveSearchLocales() {
+        const mode = root.searchLanguage;
+        if (mode === "en")
+            return [];
+        if (mode === "all")
+            return root.supportedSearchLocales;
+        if (mode !== "auto")
+            return root.supportedSearchLocales.includes(mode) ? [mode] : [];
+
+        const raw = ((typeof SessionData !== "undefined" && SessionData.locale) ? SessionData.locale : Qt.locale().name) || "";
+        const cleaned = raw.split(/[.@]/)[0].replace(/-/g, "_");
+        if (!cleaned)
+            return [];
+        const lower = cleaned.toLowerCase();
+        if (lower === "zh" || lower.startsWith("zh_hans") || lower === "zh_sg" || lower === "zh_cn")
+            return ["zh_CN"];
+        if (lower.startsWith("zh_hant") || lower === "zh_hk" || lower === "zh_mo" || lower === "zh_tw")
+            return ["zh_TW"];
+
+        for (const candidate of root.supportedSearchLocales) {
+            if (candidate.toLowerCase() === lower)
+                return [candidate];
+        }
+        const base = lower.split("_")[0];
+        if (root.supportedSearchLocales.includes(base))
+            return [base];
+        return [];
+    }
+
+    function loadLocaleKeywords(locale) {
+        if (Object.prototype.hasOwnProperty.call(root.localeKeywordCache, locale))
+            return root.localeKeywordCache[locale];
+        const filePath = decodeURIComponent(
+            Qt.resolvedUrl("i18n/" + locale + ".json").toString().replace(/^file:\/\//, "")
+        );
+        i18nFileView.path = filePath;
+        const raw = i18nFileView.text();
+        i18nFileView.path = "";
+        if (!raw) {
+            root.localeKeywordCache[locale] = {};
+            return {};
+        }
+        try {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+                root.localeKeywordCache[locale] = parsed;
+                return parsed;
+            }
+        } catch (e) {
+            console.warn("EmojiPicker: Failed to parse i18n keywords for", locale, e);
+        }
+        root.localeKeywordCache[locale] = {};
+        return {};
+    }
+
+    function applySearchKeywords() {
+        if (root.allEntries.length === 0)
+            return;
+        const locales = root.resolveSearchLocales();
+        const key = locales.join(",");
+        if (root.activeSearchLocalesKey === key)
+            return;
+
+        // Evict cached locales no longer selected so switching away from "all" frees memory.
+        for (const cachedLocale of Object.keys(root.localeKeywordCache)) {
+            if (!locales.includes(cachedLocale))
+                delete root.localeKeywordCache[cachedLocale];
+        }
+
+        const maps = locales.map(locale => root.loadLocaleKeywords(locale));
+        for (const entry of root.allEntries) {
+            if (maps.length === 0) {
+                entry.searchText = entry.baseSearchText;
+                continue;
+            }
+            const extra = [];
+            for (const map of maps) {
+                const words = map[entry.emoji];
+                if (words)
+                    extra.push(words);
+            }
+            entry.searchText = extra.length > 0 ? (entry.baseSearchText + " " + extra.join(" ")) : entry.baseSearchText;
+        }
+        root.activeSearchLocalesKey = key;
+    }
+
     function loadData() {
         if (root.allEntries.length === 0) {
             const entries = EmojiData.getEntries();
@@ -153,7 +257,8 @@ PluginComponent {
             const byEmoji = {};
 
             for (const entry of entries) {
-                entry.searchText = [entry.name, entry.emoji].concat(entry.keywords || []).join(" ").toLowerCase();
+                entry.baseSearchText = [entry.name, entry.emoji].concat(entry.keywords || []).join(" ").toLowerCase();
+                entry.searchText = entry.baseSearchText;
                 if (!byCategory[entry.category])
                     byCategory[entry.category] = [];
                 byCategory[entry.category].push(entry);
@@ -186,6 +291,7 @@ PluginComponent {
         if (!screen)
             return "No active screen";
         root.loadData();
+        root.applySearchKeywords();
         root.activeSkinTone = root.getStoredSkinTone();
         root.clearQueue();
         pickerModal.targetScreen = screen;

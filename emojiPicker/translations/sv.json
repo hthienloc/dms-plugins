@@ -2,6 +2,9 @@
   "Activities": {
     "Activities": "Aktiviteter"
   },
+  "All Languages": {
+    "All Languages": ""
+  },
   "Animals & Nature": {
     "Animals & Nature": "Djur & Natur"
   },
@@ -11,11 +14,11 @@
   "Auto": {
     "Auto": "Bil"
   },
+  "Auto (UI / System)": {
+    "Auto (UI / System)": ""
+  },
   "Choose the modal size that best fits your display.": {
     "Choose the modal size that best fits your display.": "Välj den modala storlek som bäst passar din skärm."
-  },
-  "Clear": {
-    "Clear": ""
   },
   "Clear All": {
     "Clear All": "Rensa alla"
@@ -26,8 +29,8 @@
   "Clear Recent History": {
     "Clear Recent History": "Rensa senaste historik"
   },
-  "Close": {
-    "Close": "Nära"
+  "Clear Search": {
+    "Clear Search": ""
   },
   "Close Picker": {
     "Close Picker": "Stäng väljaren"
@@ -38,6 +41,9 @@
   "Compact (500 px)": {
     "Compact (500 px)": "Kompakt (500 px)"
   },
+  "Confirm Queue": {
+    "Confirm Queue": ""
+  },
   "Copied %1 to clipboard": {
     "Copied %1 to clipboard": "Kopierade %1 till urklipp"
   },
@@ -46,6 +52,12 @@
   },
   "Copy Confirmation": {
     "Copy Confirmation": "Kopiera bekräftelse"
+  },
+  "Copy and paste the selected emoji, or press Ctrl+Enter.": {
+    "Copy and paste the selected emoji, or press Ctrl+Enter.": ""
+  },
+  "Copy the selected emoji when the queue is empty.": {
+    "Copy the selected emoji when the queue is empty.": ""
   },
   "Copy to clipboard": {
     "Copy to clipboard": ""
@@ -68,6 +80,9 @@
   "Default skin tone modifier for people and hand emojis.": {
     "Default skin tone modifier for people and hand emojis.": ""
   },
+  "Discard the queue, or close the picker when the queue is empty.": {
+    "Discard the queue, or close the picker when the queue is empty.": ""
+  },
   "Emoji catalog and inspiration.": {
     "Emoji catalog and inspiration.": ""
   },
@@ -76,6 +91,15 @@
   },
   "Emojis Per Row": {
     "Emojis Per Row": ""
+  },
+  "English is always searchable. Auto also loads your current UI or system language.": {
+    "English is always searchable. Auto also loads your current UI or system language.": ""
+  },
+  "English only": {
+    "English only": ""
+  },
+  "Escape": {
+    "Escape": ""
   },
   "Failed to copy emoji": {
     "Failed to copy emoji": "Det gick inte att kopiera emoji"
@@ -86,32 +110,32 @@
   "Flags": {
     "Flags": "Flaggor"
   },
+  "Focus Grid": {
+    "Focus Grid": ""
+  },
   "Food & Drink": {
     "Food & Drink": "Mat & Dryck"
   },
-  "General": {
-    "General": "Allmän"
+  "Grid Navigation": {
+    "Grid Navigation": ""
   },
-  "Hold <b>Shift</b> while left-clicking or pressing <b>Enter</b> to add emojis to a queue.": {
-    "Hold <b>Shift</b> while left-clicking or pressing <b>Enter</b> to add emojis to a queue.": "Håll ned <b>Skift</b> medan du vänsterklickar eller trycker på <b>Retur</b> för att lägga till emojis i en kö."
+  "Hold Shift while clicking or pressing Enter to add emojis to the queue.": {
+    "Hold Shift while clicking or pressing Enter to add emojis to the queue.": ""
+  },
+  "How to Use": {
+    "How to Use": ""
   },
   "IPC Commands": {
     "IPC Commands": "IPC-kommandon"
-  },
-  "In the grid, press <b>Backspace</b> or <b>Delete</b> with an empty queue to clear the search and return to it.": {
-    "In the grid, press <b>Backspace</b> or <b>Delete</b> with an empty queue to clear the search and return to it.": ""
-  },
-  "In the grid, use <b>Ctrl+H/J/K/L</b> for Vim-style left/down/up/right navigation.": {
-    "In the grid, use <b>Ctrl+H/J/K/L</b> for Vim-style left/down/up/right navigation.": ""
-  },
-  "Keyboard Hints": {
-    "Keyboard Hints": ""
   },
   "Large (620 px)": {
     "Large (620 px)": "Large (620 px)"
   },
   "Left click and Enter use this action; right click and Ctrl+Enter use the other one.": {
     "Left click and Enter use this action; right click and Ctrl+Enter use the other one.": ""
+  },
+  "Left-click / Enter": {
+    "Left-click / Enter": ""
   },
   "Light": {
     "Light": ""
@@ -124,6 +148,9 @@
   },
   "Medium-Light": {
     "Medium-Light": ""
+  },
+  "Multilingual emoji search annotations (Unicode-3.0).": {
+    "Multilingual emoji search annotations (Unicode-3.0).": ""
   },
   "No emoji found": {
     "No emoji found": "Ingen emoji hittades"
@@ -143,20 +170,26 @@
   "Paste at cursor": {
     "Paste at cursor": ""
   },
+  "Picker": {
+    "Picker": ""
+  },
   "Picker Size": {
     "Picker Size": "Väljarens storlek"
   },
-  "Press <b>Backspace</b> to remove the last queued emoji.": {
-    "Press <b>Backspace</b> to remove the last queued emoji.": "Tryck på <b>Backsteg</b> för att ta bort den senast köade emojin."
+  "Press Backspace or Delete in the grid with an empty queue to reset search.": {
+    "Press Backspace or Delete in the grid with an empty queue to reset search.": ""
   },
-  "Press <b>Down</b> or <b>Tab</b> to move from search to the first emoji.": {
-    "Press <b>Down</b> or <b>Tab</b> to move from search to the first emoji.": ""
+  "Press Backspace to remove the last queued emoji.": {
+    "Press Backspace to remove the last queued emoji.": ""
   },
-  "Press <b>Escape</b> to discard the queue, or close the picker when the queue is empty.": {
-    "Press <b>Escape</b> to discard the queue, or close the picker when the queue is empty.": "Tryck på <b>Escape</b> för att ta bort kön, eller stäng väljaren när kön är tom."
+  "Press Down or Tab to move from the search box to the first emoji.": {
+    "Press Down or Tab to move from the search box to the first emoji.": ""
   },
-  "Queue": {
-    "Queue": ""
+  "Press Enter to copy the queued sequence or Ctrl+Enter to paste it.": {
+    "Press Enter to copy the queued sequence or Ctrl+Enter to paste it.": ""
+  },
+  "Queue Emojis": {
+    "Queue Emojis": ""
   },
   "Recent History": {
     "Recent History": "Senaste historien"
@@ -170,8 +203,14 @@
   "Recently Used": {
     "Recently Used": "Nyligen använd"
   },
-  "Remove": {
-    "Remove": ""
+  "Remove Queued": {
+    "Remove Queued": ""
+  },
+  "Right-click": {
+    "Right-click": ""
+  },
+  "Search Language": {
+    "Search Language": ""
   },
   "Search emoji": {
     "Search emoji": "Sök emoji"
@@ -184,9 +223,6 @@
   },
   "Show a toast containing the emoji after copying it.": {
     "Show a toast containing the emoji after copying it.": "Visa en skål som innehåller emojin efter att ha kopierat den."
-  },
-  "Show keyboard navigation hints at the bottom of the picker.": {
-    "Show keyboard navigation hints at the bottom of the picker.": ""
   },
   "Skin Tone": {
     "Skin Tone": ""
@@ -203,19 +239,7 @@
   "Travel & Places": {
     "Travel & Places": "Resor & platser"
   },
-  "Usage Guide": {
-    "Usage Guide": "Användningsguide"
-  },
-  "With an empty queue, <b>left-click</b> or <b>Enter</b> copies the selected emoji.": {
-    "With an empty queue, <b>left-click</b> or <b>Enter</b> copies the selected emoji.": "Med en tom kö, <b>vänsterklicka</b> eller <b>Enter</b> kopierar den valda emojin."
-  },
-  "With an empty queue, <b>right-click</b> or <b>Ctrl+Enter</b> copies and pastes the selected emoji.": {
-    "With an empty queue, <b>right-click</b> or <b>Ctrl+Enter</b> copies and pastes the selected emoji.": "Med en tom kö, <b>högerklicka</b> eller <b>Ctrl+Enter</b> kopierar och klistrar in den valda emojin."
-  },
-  "With emojis queued, <b>Enter</b> copies the sequence and <b>Ctrl+Enter</b> pastes it.": {
-    "With emojis queued, <b>Enter</b> copies the sequence and <b>Ctrl+Enter</b> pastes it.": "Med emojis i kö kopierar <b>Enter</b> sekvensen och <b>Ctrl+Enter</b> klistrar in den."
-  },
-  "nav": {
-    "nav": ""
+  "Use Ctrl+H/J/K/L for Vim-style navigation across the grid.": {
+    "Use Ctrl+H/J/K/L for Vim-style navigation across the grid.": ""
   }
 }
