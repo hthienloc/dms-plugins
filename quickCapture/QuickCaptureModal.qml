@@ -2547,6 +2547,13 @@ Item {
     }
     property bool isPanSpacePressed: false
     property point lastPanMouse: Qt.point(0, 0)
+    readonly property string spacebarAction: String(window.parentWidget?.pluginData?.spacebarAction ?? "pan")
+    onSpacebarActionChanged: {
+        if (spacebarAction === "done") {
+            isPanSpacePressed = false;
+            lastPanMouse = Qt.point(0, 0);
+        }
+    }
 
     function zoomToPoint(targetZoom, focusPt) {
         const oldZoom = window._targetZoomScale;
@@ -3601,7 +3608,8 @@ Item {
             captureActions.performCopyOnly();
             return window.acceptKeyEvent(event);
         }
-        if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
+        if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter
+            || (event.key === Qt.Key_Space && window.spacebarAction === "done" && !event.isAutoRepeat && event.modifiers === Qt.NoModifier)) {
             if (window.currentTool === "crop") {
                 window.applyCrop();
                 return window.acceptKeyEvent(event);
@@ -3850,6 +3858,8 @@ Item {
 
     function handleZoomKeyPressed(event) {
         if (event.key === Qt.Key_Space && !window.isTyping) {
+            if (window.spacebarAction === "done")
+                return false;
             if (!event.isAutoRepeat) {
                 window.isPanSpacePressed = !window.isPanSpacePressed;
                 window.lastPanMouse = Qt.point(0, 0);
@@ -3890,6 +3900,8 @@ Item {
 
     function handleZoomKeyReleased(event) {
         if (event.key === Qt.Key_Space) {
+            if (window.spacebarAction === "done" && !window.isPanSpacePressed)
+                return false;
             return window.acceptKeyEvent(event);
         }
         if (event.key !== Qt.Key_G || window.isTyping)
