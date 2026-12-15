@@ -101,12 +101,8 @@ Translations are crowdsourced and managed online via **POEditor**:
 
 ## Credits
 
-- **Quick Capture toolbar**
-    - Version 1: ![Quick Capture toolbar version 1](assets/quick_capture_toolbar_v1.png)
-    - Version 5: ![Quick Capture toolbar version 5](assets/quick_capture_toolbar_v5.png)
-- **[Gradia Capture](https://github.com/AlexanderVanhee/gradia-capture)** and **[Noctalia](https://github.com/noctalia-dev/noctalia)** — Inspiration for the toolbar layout and background algorithms
+- **[Gradia Capture](https://github.com/AlexanderVanhee/gradia-capture)** — Inspiration for the toolbar layout and background algorithms
     - ![Gradia Capture toolbar](assets/gradia_capture_toolbar.png)
-    - ![Noctalia toolbar](assets/noctalia_toolbar.png)
 - **[Flameshot](https://github.com/flameshot-org/flameshot)** — Inspiration for the radial menu and tool interaction patterns
 - **[Snapzy](https://github.com/duongductrong/Snapzy)** — Inspiration for the float image / continue-editing workflow
 - **vky** and **bodify** (Discord) — Bug reports and feedback that helped polish the plugin
