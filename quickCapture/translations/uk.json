@@ -11,11 +11,14 @@
   "2 Connecting Lines": {
     "2 Connecting Lines": "2 з'єднувальні лінії"
   },
+  "Action": {
+    "Action": "Дія"
+  },
   "Action on %1": {
     "Action on %1": "Дія для %1"
   },
   "Active": {
-    "Active": ""
+    "Active": "Активно"
   },
   "Adaptive": {
     "Adaptive": "Адаптивний"
@@ -53,6 +56,9 @@
   "Audio": {
     "Audio": "Аудіо"
   },
+  "Audio & Overlay": {
+    "Audio & Overlay": "Аудіо та оверлей"
+  },
   "Audio Codec": {
     "Audio Codec": "Аудіокодек"
   },
@@ -72,10 +78,13 @@
     "Auto prefers DankBar.": ""
   },
   "Auto prefers GPU and falls back to %1 (no pause support).": {
-    "Auto prefers GPU and falls back to %1 (no pause support).": ""
+    "Auto prefers GPU and falls back to %1 (no pause support).": "Автоматично віддає перевагу GPU та перемикається на %1 (підтримка паузи відсутня)"
   },
   "Auto-apply background defaults": {
     "Auto-apply background defaults": "Автоматично застосовувати значення фону за замовчуванням"
+  },
+  "Auto-close the loop when ending near the start point.": {
+    "Auto-close the loop when ending near the start point.": "Автоматично закривати цикл при завершенні поблизу початкової точки"
   },
   "Auto-minimize": {
     "Auto-minimize": "Автозгортання"
@@ -86,8 +95,14 @@
   "Auto-tiling": {
     "Auto-tiling": "Автоплитка"
   },
+  "Automatically minimize the float window after a delay": {
+    "Automatically minimize the float window after a delay": "Автоматично згортати плаваюче вікно з певною затримкою"
+  },
+  "Automatically stack windows to avoid overlap": {
+    "Automatically stack windows to avoid overlap": "Автоматично штабелювати вікна, щоб уникнути перекриття"
+  },
   "Back": {
-    "Back": ""
+    "Back": "Назад"
   },
   "Back to Annotation": {
     "Back to Annotation": "Назад до анотацій"
@@ -112,6 +127,9 @@
   },
   "Balanced": {
     "Balanced": "Збалансований"
+  },
+  "Bar Interactions": {
+    "Bar Interactions": "Взаємодія з панеллю"
   },
   "Blink Recording Dot": {
     "Blink Recording Dot": "Блимання індикатора запису"
@@ -144,7 +162,7 @@
     "Bottom Right": "Нижній правий"
   },
   "Browse": {
-    "Browse": ""
+    "Browse": "Перегляд"
   },
   "Callout": {
     "Callout": "Виноска"
@@ -182,14 +200,38 @@
   "Choose Color": {
     "Choose Color": "Вибрати колір"
   },
+  "Choose notifications shown after copy or save.": {
+    "Choose notifications shown after copy or save.": "Виберіть сповіщення, що відображаються після копіювання або збереження"
+  },
+  "Choose the editor shape for portrait or landscape screens.": {
+    "Choose the editor shape for portrait or landscape screens.": "Виберіть форму редактора для портретного або альбомного екрана"
+  },
+  "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": {
+    "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": "Виберіть, де відображати статус запису та елементи керування: Авто (DankBar, якщо є, інакше Floating Pill), DankBar, Floating Pill або Обидва"
+  },
+  "Choose whether the editor opens as a modal overlay or a movable floating window.": {
+    "Choose whether the editor opens as a modal overlay or a movable floating window.": "Виберіть, чи відкривати редактор як модальне вікно чи як рухоме плаваюче вікно"
+  },
+  "Choose which monitor to capture during full screen recording.": {
+    "Choose which monitor to capture during full screen recording.": "Виберіть монітор для запису під час повноекранного запису"
+  },
   "Clean Text Eraser": {
     "Clean Text Eraser": "Очищення тексту"
+  },
+  "Clear saved region selection before each capture": {
+    "Clear saved region selection before each capture": "Очищати виділену область перед кожним захопленням"
   },
   "Clipboard": {
     "Clipboard": "Буфер обміну"
   },
   "Close": {
     "Close": "Закрити"
+  },
+  "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": {
+    "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": "Закрийте Центр керування перед захопленням, якщо він запущений із панелі Центру керування. Гарячі клавіші та IPC-захоплення не зачіпаються"
+  },
+  "Close Control Center before panel-triggered captures.": {
+    "Close Control Center before panel-triggered captures.": "Закрити Центр керування перед захопленням, ініційованим панеллю"
   },
   "Color": {
     "Color": "Колір"
@@ -204,7 +246,7 @@
     "Color Picker": "Вибір кольору"
   },
   "Compact Bottom Toolbar": {
-    "Compact Bottom Toolbar": ""
+    "Compact Bottom Toolbar": "Компактна нижня панель інструментів"
   },
   "Configure up to %1 quick-access tool presets. Right-click during capture to open the radial menu.": {
     "Configure up to %1 quick-access tool presets. Right-click during capture to open the radial menu.": "Налаштуйте до %1 наборів налаштувань інструментів швидкого доступу. Клацніть правою кнопкою миші під час захоплення, щоб відкрити радіальне меню"
@@ -269,6 +311,9 @@
   "Dark": {
     "Dark": "Темний"
   },
+  "Darken the image to improve foreground contrast": {
+    "Darken the image to improve foreground contrast": "Затемнити зображення для покращення контрастності переднього плану"
+  },
   "Dashed Line": {
     "Dashed Line": "Штрихова лінія"
   },
@@ -291,7 +336,7 @@
     "Dim Intensity": "Інтенсивність приглушення"
   },
   "Dim Pill When Unhovered": {
-    "Dim Pill When Unhovered": ""
+    "Dim Pill When Unhovered": "Зменшити яскравість індикатора, коли курсор не наведено"
   },
   "Discard & Close": {
     "Discard & Close": "Відкинути та закрити"
@@ -315,7 +360,10 @@
     "Draw an outer ring using the stamp number color": "Намалювати зовнішнє кільце, використовуючи колір штампа"
   },
   "Drop an image onto the bar icon to annotate it.": {
-    "Drop an image onto the bar icon to annotate it.": ""
+    "Drop an image onto the bar icon to annotate it.": "Перетягніть зображення на іконку панелі, щоб додати анотації"
+  },
+  "Drop image onto bar icon to annotate it": {
+    "Drop image onto bar icon to annotate it": "Перетягніть зображення на іконку панелі, щоб анотувати його"
   },
   "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": {
     "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": "Кожна команда приймає дію: %1 (відкрити редактор) або %2 (вікно поверх усіх вікон)"
@@ -338,8 +386,14 @@
   "Ellipse": {
     "Ellipse": "Еліпс"
   },
+  "Enable background automatically when opening the editor": {
+    "Enable background automatically when opening the editor": "Автоматично вмикати фон при відкритті редактора"
+  },
   "Eraser": {
     "Eraser": "Ластик"
+  },
+  "Fade the floating pill when not hovered.": {
+    "Fade the floating pill when not hovered.": "Зменшити яскравість плаваючого індикатора, коли курсор не наведено"
   },
   "Failed to convert recording to GIF.": {
     "Failed to convert recording to GIF.": "Не вдалося конвертувати запис у GIF"
@@ -363,7 +417,7 @@
     "Failed to save screenshot": "Не вдалося зберегти знімок екрану"
   },
   "Fallback if no DankBar": {
-    "Fallback if no DankBar": ""
+    "Fallback if no DankBar": "Резервний варіант, якщо DankBar відсутній"
   },
   "File": {
     "File": "Файл"
@@ -404,11 +458,17 @@
   "Font Size": {
     "Font Size": "Розмір шрифту"
   },
+  "Font family used for number stamp labels": {
+    "Font family used for number stamp labels": "Сімейство шрифтів для міток штампа"
+  },
   "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": {
     "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": "Токени формату: %Y (Рік), %y (рік з 2 цифр), %m (Місяць), %d (День), %H (Година), %M (Хвилина), %S (Секунда), {zzz} (Мс)"
   },
   "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": {
     "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": "Токени формату: {user} (Ім'я користувача), \\n (Новий рядок), %Y (Рік), %y (рік з 2 цифр), %m (Місяць), %d (День), %H (Година), %M (Хвилина), %S (Секунда)"
+  },
+  "Format: %1 (%2 FPS)": {
+    "Format: %1 (%2 FPS)": "Формат: %1 (%2 FPS)"
   },
   "Framerate": {
     "Framerate": "Частота кадрів"
@@ -420,7 +480,7 @@
     "From Clipboard": "Із буфера обміну"
   },
   "Full": {
-    "Full": ""
+    "Full": "Повний"
   },
   "Fullscreen": {
     "Fullscreen": "Повный екран"
@@ -435,7 +495,7 @@
     "GPU encoder failed. Retrying with %1...": "Помилка GPU-енкодера. Повторна спроба за допомогою %1..."
   },
   "General": {
-    "General": ""
+    "General": "Загальні"
   },
   "General Shortcuts": {
     "General Shortcuts": "Загальні гарячі клавіші"
@@ -453,10 +513,16 @@
     "Help": "Допомога"
   },
   "Hidden": {
-    "Hidden": ""
+    "Hidden": "Приховано"
   },
   "Hide Annotations": {
     "Hide Annotations": "Приховати анотації"
+  },
+  "Hide Control Center": {
+    "Hide Control Center": "Приховати центр керування"
+  },
+  "Hide Control Center by Default": {
+    "Hide Control Center by Default": "Приховувати центр керування за замовчуванням"
   },
   "Hide Control Center on Capture": {
     "Hide Control Center on Capture": "Приховати Центр керування під час захоплення"
@@ -477,13 +543,13 @@
     "Hover Trigger Delay": "Затримка спрацювання при наведенні"
   },
   "How to Use": {
-    "How to Use": ""
+    "How to Use": "Як користуватися"
   },
   "IPC Commands": {
     "IPC Commands": "Команди IPC"
   },
   "Icon only": {
-    "Icon only": ""
+    "Icon only": "Тільки іконка"
   },
   "Image": {
     "Image": "Зображення"
@@ -515,6 +581,9 @@
   "Initial Width": {
     "Initial Width": "Початкова ширина"
   },
+  "Initial state for the Control Center toggle.": {
+    "Initial state for the Control Center toggle.": "Початковий стан перемикача центру керування"
+  },
   "Inline": {
     "Inline": "Вбудовано"
   },
@@ -523,6 +592,9 @@
   },
   "Insert Image": {
     "Insert Image": "Вставити зображення"
+  },
+  "Interaction / Result": {
+    "Interaction / Result": "Взаємодія / Результат"
   },
   "Invalid or corrupted image file.": {
     "Invalid or corrupted image file.": "Недійсний або пошкоджений файл зображення"
@@ -551,11 +623,14 @@
   "Left Center": {
     "Left Center": "Зліва по центру"
   },
+  "Left Click": {
+    "Left Click": "Лівий клік"
+  },
   "Left Click Action": {
-    "Left Click Action": ""
+    "Left Click Action": "Дія лівої кнопки миші"
   },
   "Left-click": {
-    "Left-click": ""
+    "Left-click": "Лівий клік"
   },
   "Light": {
     "Light": "Світлий"
@@ -588,7 +663,7 @@
     "Merging audio tracks...": "Об'єднання аудіодоріжок..."
   },
   "Mic": {
-    "Mic": ""
+    "Mic": "Мікрофон"
   },
   "Microphone": {
     "Microphone": "Мікрофон"
@@ -596,11 +671,14 @@
   "Microphone Device": {
     "Microphone Device": "Пристрій мікрофона"
   },
+  "Middle Click": {
+    "Middle Click": "Середній клік"
+  },
   "Middle Click Action": {
     "Middle Click Action": "Дія середнього кліку"
   },
   "Middle-click": {
-    "Middle-click": ""
+    "Middle-click": "Середній клік"
   },
   "Minimize Delay": {
     "Minimize Delay": "Затримка згортання"
@@ -695,8 +773,11 @@
   "Open Image": {
     "Open Image": "Відкрити зображення"
   },
+  "Open folder": {
+    "Open folder": "Відкрити папку"
+  },
   "Open the Quick Capture menu popout.": {
-    "Open the Quick Capture menu popout.": ""
+    "Open the Quick Capture menu popout.": "Відкрити спливаюче меню швидкого захоплення"
   },
   "Outline Variant": {
     "Outline Variant": "Варіант контуру"
@@ -750,7 +831,7 @@
     "Pixelate Intensity": "Інтенсивність пікселізації"
   },
   "Popout Menu": {
-    "Popout Menu": ""
+    "Popout Menu": "Спливаюче меню"
   },
   "Popup": {
     "Popup": "Спливаюче вікно"
@@ -822,7 +903,7 @@
     "Recent History": "Недавня історія"
   },
   "Record": {
-    "Record": ""
+    "Record": "Запис"
   },
   "Record Fullscreen": {
     "Record Fullscreen": "Записати весь екран"
@@ -849,7 +930,7 @@
     "Recording Folder": "Тека записів"
   },
   "Recording Interface": {
-    "Recording Interface": ""
+    "Recording Interface": "Інтерфейс запису"
   },
   "Recording Paused": {
     "Recording Paused": "Запис на паузі"
@@ -896,11 +977,14 @@
   "Right Center": {
     "Right Center": "Справа по центру"
   },
+  "Right Click": {
+    "Right Click": "Правий клік"
+  },
   "Right Click Action": {
     "Right Click Action": "Дія правого кліку"
   },
   "Right-click": {
-    "Right-click": ""
+    "Right-click": "Правий клік"
   },
   "Rotate Left": {
     "Rotate Left": "Повернути вліво"
@@ -978,7 +1062,7 @@
     "Screenshot saved to %1": "Знімок екрану збережено у %1"
   },
   "Scroll": {
-    "Scroll": ""
+    "Scroll": "Прокрутка"
   },
   "Scroll Interval": {
     "Scroll Interval": "Інтервал прокрутки"
@@ -1004,8 +1088,17 @@
   "Select one or more installed Tesseract language packs for OCR text recognition.": {
     "Select one or more installed Tesseract language packs for OCR text recognition.": "Виберіть один або кілька встановлених мовних пакетів Tesseract для оптичного розпізнавання тексту"
   },
+  "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": {
+    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": "Виберіть пристрій запису екрана. «Авто» спочатку пробує GPU, а потім перемикається на CPU (%1)"
+  },
+  "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": {
+    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": "Виберіть пристрій запису екрана. «Авто» спочатку пробує GPU, а потім перемикається на CPU (%1). Примітка: %1 не підтримує паузу"
+  },
   "Selected Tool / Action": {
     "Selected Tool / Action": "Вибраний інструмент / дія"
+  },
+  "Settings": {
+    "Settings": "Налаштування"
   },
   "Shadow Strength": {
     "Shadow Strength": "Інтенсивність тіні"
@@ -1018,6 +1111,9 @@
   },
   "Show Annotations": {
     "Show Annotations": "Показати анотації"
+  },
+  "Show Control Center": {
+    "Show Control Center": "Показати центр керування"
   },
   "Show Keyboard Shortcut Hints": {
     "Show Keyboard Shortcut Hints": "Показати підказки щодо гарячих клавіш"
@@ -1046,14 +1142,23 @@
   "Show Toolbar Border": {
     "Show Toolbar Border": "Показати межу панелі інструментів"
   },
+  "Show only the image on a transparent background": {
+    "Show only the image on a transparent background": "Показати лише зображення на прозорому фоні"
+  },
+  "Shrink editor to match the captured region.": {
+    "Shrink editor to match the captured region.": "Зменшити редактор до розміру захопленої області"
+  },
   "Size": {
-    "Size": ""
+    "Size": "Розмір"
   },
   "Skip confirmation": {
     "Skip confirmation": "Пропустити підтвердження"
   },
   "Slot %1": {
     "Slot %1": "Слот %1"
+  },
+  "Soften image details so screenshot content stands out": {
+    "Soften image details so screenshot content stands out": "Пом'якшити деталі зображення, щоб вміст знімка екрану виділявся"
   },
   "Solid Color": {
     "Solid Color": "Однотонний колір"
@@ -1140,7 +1245,7 @@
     "Toggle Annotations": "Перемикати анотації"
   },
   "Toggle Menu (IPC)": {
-    "Toggle Menu (IPC)": ""
+    "Toggle Menu (IPC)": "Перемикач меню (IPC)"
   },
   "Toggle Pan": {
     "Toggle Pan": ""
@@ -1194,10 +1299,10 @@
     "Trigger on Hover": "Спрацювання при наведенні"
   },
   "Trigger the configured middle-click capture action.": {
-    "Trigger the configured middle-click capture action.": ""
+    "Trigger the configured middle-click capture action.": "Запустити налаштовану дію захоплення для середнього кліку"
   },
   "Trigger the configured right-click capture action.": {
-    "Trigger the configured right-click capture action.": ""
+    "Trigger the configured right-click capture action.": "Запустити налаштовану дію захоплення для правого кліку"
   },
   "Type note...": {
     "Type note...": "Введіть примітку..."
@@ -1207,6 +1312,9 @@
   },
   "Undo": {
     "Undo": "Скасувати"
+  },
+  "Usage Guide": {
+    "Usage Guide": "Посібник з використання"
   },
   "Use Existing Custom": {
     "Use Existing Custom": "Використовувати існуючий власний"
@@ -1237,6 +1345,12 @@
   },
   "WebP Quality": {
     "WebP Quality": "Якість WebP"
+  },
+  "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": {
+    "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": "Якщо увімкнено, редактор звужується відповідно до захопленої ділянки замість того, щоб заповнювати %1% екрана"
+  },
+  "Where recording status and controls appear. Auto prefers DankBar.": {
+    "Where recording status and controls appear. Auto prefers DankBar.": "Місце, де відображається статус запису та елементи керування. Автоматично віддає перевагу DankBar"
   },
   "Window": {
     "Window": "Вікно"

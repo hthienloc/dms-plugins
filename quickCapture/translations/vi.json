@@ -11,6 +11,9 @@
   "2 Connecting Lines": {
     "2 Connecting Lines": "2 đường nối"
   },
+  "Action": {
+    "Action": "Thao tác"
+  },
   "Action on %1": {
     "Action on %1": "Hành động khi %1"
   },
@@ -53,6 +56,9 @@
   "Audio": {
     "Audio": "Âm thanh"
   },
+  "Audio & Overlay": {
+    "Audio & Overlay": "Âm thanh & lớp phủ"
+  },
   "Audio Codec": {
     "Audio Codec": "Codec âm thanh"
   },
@@ -77,6 +83,9 @@
   "Auto-apply background defaults": {
     "Auto-apply background defaults": "Tự áp dụng nền mặc định"
   },
+  "Auto-close the loop when ending near the start point.": {
+    "Auto-close the loop when ending near the start point.": "Tự đóng vòng khi điểm kết thúc nằm gần điểm bắt đầu."
+  },
   "Auto-minimize": {
     "Auto-minimize": "Tự thu nhỏ"
   },
@@ -85,6 +94,12 @@
   },
   "Auto-tiling": {
     "Auto-tiling": "Tự xếp lát"
+  },
+  "Automatically minimize the float window after a delay": {
+    "Automatically minimize the float window after a delay": "Tự thu nhỏ cửa sổ nổi sau một khoảng trễ"
+  },
+  "Automatically stack windows to avoid overlap": {
+    "Automatically stack windows to avoid overlap": "Tự xếp chồng các cửa sổ để tránh chồng lấn"
   },
   "Back": {
     "Back": ""
@@ -112,6 +127,9 @@
   },
   "Balanced": {
     "Balanced": "Cân bằng"
+  },
+  "Bar Interactions": {
+    "Bar Interactions": "Tương tác với thanh"
   },
   "Blink Recording Dot": {
     "Blink Recording Dot": "Nhấp nháy chấm ghi hình"
@@ -182,14 +200,38 @@
   "Choose Color": {
     "Choose Color": "Chọn màu"
   },
+  "Choose notifications shown after copy or save.": {
+    "Choose notifications shown after copy or save.": "Chọn thông báo hiển thị sau khi sao chép hoặc lưu."
+  },
+  "Choose the editor shape for portrait or landscape screens.": {
+    "Choose the editor shape for portrait or landscape screens.": "Chọn hình dạng trình chỉnh sửa cho màn hình dọc hoặc ngang."
+  },
+  "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": {
+    "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": "Chọn nơi hiển thị trạng thái và nút điều khiển ghi hình: Tự động (DankBar nếu có, nếu không thì Pill nổi), DankBar, Pill nổi, hoặc Cả hai."
+  },
+  "Choose whether the editor opens as a modal overlay or a movable floating window.": {
+    "Choose whether the editor opens as a modal overlay or a movable floating window.": "Chọn mở trình chỉnh sửa dưới dạng lớp phủ modal hay cửa sổ nổi có thể di chuyển."
+  },
+  "Choose which monitor to capture during full screen recording.": {
+    "Choose which monitor to capture during full screen recording.": "Chọn màn hình sẽ được ghi khi quay toàn màn hình."
+  },
   "Clean Text Eraser": {
     "Clean Text Eraser": "Tẩy chữ sạch"
+  },
+  "Clear saved region selection before each capture": {
+    "Clear saved region selection before each capture": "Xóa vùng chọn đã lưu trước mỗi lần chụp"
   },
   "Clipboard": {
     "Clipboard": "Bảng nhớ tạm"
   },
   "Close": {
     "Close": "Đóng"
+  },
+  "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": {
+    "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": "Đóng Trung tâm điều khiển trước khi chụp nếu thao tác được kích hoạt từ bảng Trung tâm điều khiển. Phím tắt và chụp qua IPC không bị ảnh hưởng."
+  },
+  "Close Control Center before panel-triggered captures.": {
+    "Close Control Center before panel-triggered captures.": ""
   },
   "Color": {
     "Color": "Màu sắc"
@@ -269,6 +311,9 @@
   "Dark": {
     "Dark": "Tối"
   },
+  "Darken the image to improve foreground contrast": {
+    "Darken the image to improve foreground contrast": "Làm tối ảnh để tăng độ tương phản của phần tiền cảnh"
+  },
   "Dashed Line": {
     "Dashed Line": "Nét đứt"
   },
@@ -317,6 +362,9 @@
   "Drop an image onto the bar icon to annotate it.": {
     "Drop an image onto the bar icon to annotate it.": ""
   },
+  "Drop image onto bar icon to annotate it": {
+    "Drop image onto bar icon to annotate it": "Thả ảnh lên biểu tượng trên thanh để chú thích"
+  },
   "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": {
     "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": "Mỗi lệnh nhận tham số action: %1 (mở trình chỉnh sửa) hoặc %2 (cửa sổ luôn nằm trên cùng)."
   },
@@ -338,8 +386,14 @@
   "Ellipse": {
     "Ellipse": "Hình elip / hình tròn"
   },
+  "Enable background automatically when opening the editor": {
+    "Enable background automatically when opening the editor": "Tự bật nền khi mở trình chỉnh sửa"
+  },
   "Eraser": {
     "Eraser": "Cục tẩy"
+  },
+  "Fade the floating pill when not hovered.": {
+    "Fade the floating pill when not hovered.": ""
   },
   "Failed to convert recording to GIF.": {
     "Failed to convert recording to GIF.": "Không thể chuyển bản ghi sang GIF."
@@ -404,11 +458,17 @@
   "Font Size": {
     "Font Size": "Kích thước phông chữ"
   },
+  "Font family used for number stamp labels": {
+    "Font family used for number stamp labels": "Phông chữ dùng cho nhãn dấu đánh số"
+  },
   "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": {
     "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": "Các token định dạng: %Y (năm), %y (năm 2 chữ số), %m (tháng), %d (ngày), %H (giờ), %M (phút), %S (giây), {zzz} (mili giây)"
   },
   "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": {
     "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": "Các token định dạng: {user} (tên người dùng), \\n (xuống dòng), %Y (năm), %y (năm 2 chữ số), %m (tháng), %d (ngày), %H (giờ), %M (phút), %S (giây)"
+  },
+  "Format: %1 (%2 FPS)": {
+    "Format: %1 (%2 FPS)": "Định dạng: %1 (%2 FPS)"
   },
   "Framerate": {
     "Framerate": "Tốc độ khung hình"
@@ -457,6 +517,12 @@
   },
   "Hide Annotations": {
     "Hide Annotations": "Ẩn chú thích"
+  },
+  "Hide Control Center": {
+    "Hide Control Center": "Ẩn Trung tâm điều khiển"
+  },
+  "Hide Control Center by Default": {
+    "Hide Control Center by Default": "Mặc định ẩn Trung tâm điều khiển"
   },
   "Hide Control Center on Capture": {
     "Hide Control Center on Capture": "Ẩn Trung tâm điều khiển khi chụp"
@@ -515,6 +581,9 @@
   "Initial Width": {
     "Initial Width": "Chiều rộng ban đầu"
   },
+  "Initial state for the Control Center toggle.": {
+    "Initial state for the Control Center toggle.": "Trạng thái ban đầu của nút bật/tắt Trung tâm điều khiển."
+  },
   "Inline": {
     "Inline": "Nội tuyến"
   },
@@ -523,6 +592,9 @@
   },
   "Insert Image": {
     "Insert Image": "Chèn ảnh"
+  },
+  "Interaction / Result": {
+    "Interaction / Result": "Tương tác / Kết quả"
   },
   "Invalid or corrupted image file.": {
     "Invalid or corrupted image file.": "Tệp ảnh không hợp lệ hoặc bị hỏng."
@@ -550,6 +622,9 @@
   },
   "Left Center": {
     "Left Center": "Trái giữa"
+  },
+  "Left Click": {
+    "Left Click": "Nhấp chuột trái"
   },
   "Left Click Action": {
     "Left Click Action": ""
@@ -595,6 +670,9 @@
   },
   "Microphone Device": {
     "Microphone Device": "Thiết bị micro"
+  },
+  "Middle Click": {
+    "Middle Click": "Nhấp chuột giữa"
   },
   "Middle Click Action": {
     "Middle Click Action": "Hành động khi nhấp chuột giữa"
@@ -694,6 +772,9 @@
   },
   "Open Image": {
     "Open Image": "Mở ảnh"
+  },
+  "Open folder": {
+    "Open folder": "Mở thư mục"
   },
   "Open the Quick Capture menu popout.": {
     "Open the Quick Capture menu popout.": ""
@@ -896,6 +977,9 @@
   "Right Center": {
     "Right Center": "Phải giữa"
   },
+  "Right Click": {
+    "Right Click": "Nhấp chuột phải"
+  },
   "Right Click Action": {
     "Right Click Action": "Hành động khi nhấp chuột phải"
   },
@@ -1004,8 +1088,17 @@
   "Select one or more installed Tesseract language packs for OCR text recognition.": {
     "Select one or more installed Tesseract language packs for OCR text recognition.": "Chọn một hoặc nhiều gói ngôn ngữ Tesseract đã cài để nhận dạng văn bản OCR."
   },
+  "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": {
+    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": "Chọn backend quay màn hình. Chế độ Tự động sẽ thử GPU trước rồi chuyển sang CPU (%1) nếu thất bại."
+  },
+  "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": {
+    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": "Chọn backend quay màn hình. Chế độ Tự động sẽ thử GPU trước rồi chuyển sang CPU (%1) nếu thất bại. Lưu ý: %1 không hỗ trợ tạm dừng."
+  },
   "Selected Tool / Action": {
     "Selected Tool / Action": "Công cụ / Hành động đã chọn"
+  },
+  "Settings": {
+    "Settings": "Cài đặt"
   },
   "Shadow Strength": {
     "Shadow Strength": "Độ đậm bóng đổ"
@@ -1018,6 +1111,9 @@
   },
   "Show Annotations": {
     "Show Annotations": "Hiện chú thích"
+  },
+  "Show Control Center": {
+    "Show Control Center": "Hiện Trung tâm điều khiển"
   },
   "Show Keyboard Shortcut Hints": {
     "Show Keyboard Shortcut Hints": "Hiện gợi ý phím tắt"
@@ -1046,6 +1142,12 @@
   "Show Toolbar Border": {
     "Show Toolbar Border": "Hiện viền thanh công cụ"
   },
+  "Show only the image on a transparent background": {
+    "Show only the image on a transparent background": "Chỉ hiện ảnh trên nền trong suốt"
+  },
+  "Shrink editor to match the captured region.": {
+    "Shrink editor to match the captured region.": ""
+  },
   "Size": {
     "Size": ""
   },
@@ -1054,6 +1156,9 @@
   },
   "Slot %1": {
     "Slot %1": "Ô %1"
+  },
+  "Soften image details so screenshot content stands out": {
+    "Soften image details so screenshot content stands out": "Làm mềm chi tiết ảnh để nội dung ảnh chụp nổi bật hơn"
   },
   "Solid Color": {
     "Solid Color": "Màu đặc"
@@ -1208,6 +1313,9 @@
   "Undo": {
     "Undo": "Hoàn tác"
   },
+  "Usage Guide": {
+    "Usage Guide": "Hướng dẫn sử dụng"
+  },
   "Use Existing Custom": {
     "Use Existing Custom": "Dùng bản tùy chỉnh hiện có"
   },
@@ -1237,6 +1345,12 @@
   },
   "WebP Quality": {
     "WebP Quality": "Chất lượng WebP"
+  },
+  "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": {
+    "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": "Khi bật, trình chỉnh sửa sẽ thu nhỏ vừa với vùng đã chụp thay vì chiếm %1% màn hình."
+  },
+  "Where recording status and controls appear. Auto prefers DankBar.": {
+    "Where recording status and controls appear. Auto prefers DankBar.": ""
   },
   "Window": {
     "Window": "Cửa sổ"
