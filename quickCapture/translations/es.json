@@ -11,6 +11,9 @@
   "2 Connecting Lines": {
     "2 Connecting Lines": "2 líneas de conexión"
   },
+  "Action": {
+    "Action": "Acción"
+  },
   "Action on %1": {
     "Action on %1": "Acción en %1"
   },
@@ -53,6 +56,9 @@
   "Audio": {
     "Audio": "Audio"
   },
+  "Audio & Overlay": {
+    "Audio & Overlay": "Audio y superposición"
+  },
   "Audio Codec": {
     "Audio Codec": "Códec de audio"
   },
@@ -77,6 +83,9 @@
   "Auto-apply background defaults": {
     "Auto-apply background defaults": "Aplicar automáticamente los valores de fondo por defecto"
   },
+  "Auto-close the loop when ending near the start point.": {
+    "Auto-close the loop when ending near the start point.": "Cerrar el trazo automáticamente al terminar cerca del punto de inicio."
+  },
   "Auto-minimize": {
     "Auto-minimize": "Minimizar automáticamente"
   },
@@ -85,6 +94,12 @@
   },
   "Auto-tiling": {
     "Auto-tiling": "Mosaico automático"
+  },
+  "Automatically minimize the float window after a delay": {
+    "Automatically minimize the float window after a delay": "Minimizar automáticamente la ventana flotante tras un tiempo"
+  },
+  "Automatically stack windows to avoid overlap": {
+    "Automatically stack windows to avoid overlap": "Apilar las ventanas automáticamente para evitar solapamientos"
   },
   "Back": {
     "Back": ""
@@ -112,6 +127,9 @@
   },
   "Balanced": {
     "Balanced": "Equilibrada"
+  },
+  "Bar Interactions": {
+    "Bar Interactions": "Interacciones de la barra"
   },
   "Blink Recording Dot": {
     "Blink Recording Dot": "Parpadeo del punto de grabación"
@@ -182,14 +200,38 @@
   "Choose Color": {
     "Choose Color": "Elegir color"
   },
+  "Choose notifications shown after copy or save.": {
+    "Choose notifications shown after copy or save.": "Elige las notificaciones que se muestran tras copiar o guardar."
+  },
+  "Choose the editor shape for portrait or landscape screens.": {
+    "Choose the editor shape for portrait or landscape screens.": "Elige la forma del editor para pantallas verticales u horizontales."
+  },
+  "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": {
+    "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": "Elige dónde aparecen el estado y los controles de grabación: Auto (DankBar si está presente; si no, píldora flotante), DankBar, píldora flotante o ambos."
+  },
+  "Choose whether the editor opens as a modal overlay or a movable floating window.": {
+    "Choose whether the editor opens as a modal overlay or a movable floating window.": "Elige si el editor se abre como superposición modal o como ventana flotante que se puede mover."
+  },
+  "Choose which monitor to capture during full screen recording.": {
+    "Choose which monitor to capture during full screen recording.": "Elige qué monitor capturar durante la grabación a pantalla completa."
+  },
   "Clean Text Eraser": {
     "Clean Text Eraser": "Borrado limpio de texto"
+  },
+  "Clear saved region selection before each capture": {
+    "Clear saved region selection before each capture": "Borrar la selección de región guardada antes de cada captura"
   },
   "Clipboard": {
     "Clipboard": "Portapapeles"
   },
   "Close": {
     "Close": "Cerrar"
+  },
+  "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": {
+    "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": "Cerrar el centro de control antes de capturar cuando se activa desde el panel del centro de control. Los atajos y las capturas por IPC no se ven afectados."
+  },
+  "Close Control Center before panel-triggered captures.": {
+    "Close Control Center before panel-triggered captures.": ""
   },
   "Color": {
     "Color": "Color"
@@ -269,6 +311,9 @@
   "Dark": {
     "Dark": "Oscuro"
   },
+  "Darken the image to improve foreground contrast": {
+    "Darken the image to improve foreground contrast": "Oscurecer la imagen para mejorar el contraste del primer plano"
+  },
   "Dashed Line": {
     "Dashed Line": "Línea discontinua"
   },
@@ -317,6 +362,9 @@
   "Drop an image onto the bar icon to annotate it.": {
     "Drop an image onto the bar icon to annotate it.": ""
   },
+  "Drop image onto bar icon to annotate it": {
+    "Drop image onto bar icon to annotate it": "Suelta una imagen sobre el icono de la barra para anotarla"
+  },
   "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": {
     "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": "Cada comando admite action: %1 (abrir el editor) o %2 (ventana siempre visible)."
   },
@@ -338,8 +386,14 @@
   "Ellipse": {
     "Ellipse": "Elipse / Círculo"
   },
+  "Enable background automatically when opening the editor": {
+    "Enable background automatically when opening the editor": "Activar el fondo automáticamente al abrir el editor"
+  },
   "Eraser": {
     "Eraser": "Borrador"
+  },
+  "Fade the floating pill when not hovered.": {
+    "Fade the floating pill when not hovered.": ""
   },
   "Failed to convert recording to GIF.": {
     "Failed to convert recording to GIF.": "No se pudo convertir la grabación a GIF."
@@ -404,11 +458,17 @@
   "Font Size": {
     "Font Size": "Tamaño de fuente"
   },
+  "Font family used for number stamp labels": {
+    "Font family used for number stamp labels": "Familia de fuente usada en las etiquetas del sello numérico"
+  },
   "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": {
     "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": "Comodines de formato: %Y (Año), %y (Año de 2 cifras), %m (Mes), %d (Día), %H (Hora), %M (Minuto), %S (Segundo), {zzz} (Ms)"
   },
   "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": {
     "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": "Comodines de formato: {user} (Usuario), \\n (Nueva línea), %Y (Año), %y (Año de 2 cifras), %m (Mes), %d (Día), %H (Hora), %M (Minuto), %S (Segundo)"
+  },
+  "Format: %1 (%2 FPS)": {
+    "Format: %1 (%2 FPS)": "Formato: %1 (%2 FPS)"
   },
   "Framerate": {
     "Framerate": "Fotogramas por segundo"
@@ -457,6 +517,12 @@
   },
   "Hide Annotations": {
     "Hide Annotations": "Ocultar anotaciones"
+  },
+  "Hide Control Center": {
+    "Hide Control Center": "Ocultar el centro de control"
+  },
+  "Hide Control Center by Default": {
+    "Hide Control Center by Default": "Ocultar el centro de control por defecto"
   },
   "Hide Control Center on Capture": {
     "Hide Control Center on Capture": "Ocultar el centro de control al capturar"
@@ -515,6 +581,9 @@
   "Initial Width": {
     "Initial Width": "Ancho inicial"
   },
+  "Initial state for the Control Center toggle.": {
+    "Initial state for the Control Center toggle.": "Estado inicial del interruptor del centro de control."
+  },
   "Inline": {
     "Inline": "Sobre la imagen"
   },
@@ -523,6 +592,9 @@
   },
   "Insert Image": {
     "Insert Image": "Insertar imagen"
+  },
+  "Interaction / Result": {
+    "Interaction / Result": "Interacción / Resultado"
   },
   "Invalid or corrupted image file.": {
     "Invalid or corrupted image file.": "Archivo de imagen no válido o dañado."
@@ -550,6 +622,9 @@
   },
   "Left Center": {
     "Left Center": "Centro izquierdo"
+  },
+  "Left Click": {
+    "Left Click": "Clic izquierdo"
   },
   "Left Click Action": {
     "Left Click Action": ""
@@ -595,6 +670,9 @@
   },
   "Microphone Device": {
     "Microphone Device": "Dispositivo de micrófono"
+  },
+  "Middle Click": {
+    "Middle Click": "Clic central"
   },
   "Middle Click Action": {
     "Middle Click Action": "Acción del clic central"
@@ -694,6 +772,9 @@
   },
   "Open Image": {
     "Open Image": "Abrir imagen"
+  },
+  "Open folder": {
+    "Open folder": "Abrir carpeta"
   },
   "Open the Quick Capture menu popout.": {
     "Open the Quick Capture menu popout.": ""
@@ -896,6 +977,9 @@
   "Right Center": {
     "Right Center": "Centro derecho"
   },
+  "Right Click": {
+    "Right Click": "Clic derecho"
+  },
   "Right Click Action": {
     "Right Click Action": "Acción del clic derecho"
   },
@@ -1004,8 +1088,17 @@
   "Select one or more installed Tesseract language packs for OCR text recognition.": {
     "Select one or more installed Tesseract language packs for OCR text recognition.": "Selecciona uno o más paquetes de idioma de Tesseract instalados para el reconocimiento de texto por OCR."
   },
+  "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": {
+    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": "Selecciona el backend de grabación de pantalla. Auto intenta primero la GPU y recurre a la CPU (%1)."
+  },
+  "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": {
+    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": "Selecciona el backend de grabación de pantalla. Auto intenta primero la GPU y recurre a la CPU (%1). Nota: %1 no admite pausar."
+  },
   "Selected Tool / Action": {
     "Selected Tool / Action": "Herramienta / Acción seleccionada"
+  },
+  "Settings": {
+    "Settings": "Ajustes"
   },
   "Shadow Strength": {
     "Shadow Strength": "Intensidad de la sombra"
@@ -1018,6 +1111,9 @@
   },
   "Show Annotations": {
     "Show Annotations": "Mostrar anotaciones"
+  },
+  "Show Control Center": {
+    "Show Control Center": "Mostrar el centro de control"
   },
   "Show Keyboard Shortcut Hints": {
     "Show Keyboard Shortcut Hints": "Mostrar las pistas de atajos de teclado"
@@ -1046,6 +1142,12 @@
   "Show Toolbar Border": {
     "Show Toolbar Border": "Mostrar el borde de la barra de herramientas"
   },
+  "Show only the image on a transparent background": {
+    "Show only the image on a transparent background": "Mostrar solo la imagen sobre un fondo transparente"
+  },
+  "Shrink editor to match the captured region.": {
+    "Shrink editor to match the captured region.": ""
+  },
   "Size": {
     "Size": ""
   },
@@ -1054,6 +1156,9 @@
   },
   "Slot %1": {
     "Slot %1": "Ranura %1"
+  },
+  "Soften image details so screenshot content stands out": {
+    "Soften image details so screenshot content stands out": "Suavizar los detalles de la imagen para que destaque el contenido de la captura"
   },
   "Solid Color": {
     "Solid Color": "Color sólido"
@@ -1208,6 +1313,9 @@
   "Undo": {
     "Undo": "Deshacer"
   },
+  "Usage Guide": {
+    "Usage Guide": "Guía de uso"
+  },
   "Use Existing Custom": {
     "Use Existing Custom": "Usar la personalizada existente"
   },
@@ -1237,6 +1345,12 @@
   },
   "WebP Quality": {
     "WebP Quality": "Calidad WebP"
+  },
+  "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": {
+    "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": "Si está activado, el editor se encoge para ajustarse a la región capturada en lugar de ocupar el %1% de la pantalla."
+  },
+  "Where recording status and controls appear. Auto prefers DankBar.": {
+    "Where recording status and controls appear. Auto prefers DankBar.": ""
   },
   "Window": {
     "Window": "Ventana"

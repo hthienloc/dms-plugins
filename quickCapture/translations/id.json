@@ -44,6 +44,9 @@
   "Anonymous Copy": {
     "Anonymous Copy": ""
   },
+  "Applies to panel-triggered captures.": {
+    "Applies to panel-triggered captures.": ""
+  },
   "Arrow": {
     "Arrow": ""
   },
@@ -70,6 +73,9 @@
   },
   "Auto Balance": {
     "Auto Balance": ""
+  },
+  "Auto prefers DankBar.": {
+    "Auto prefers DankBar.": ""
   },
   "Auto prefers GPU and falls back to %1 (no pause support).": {
     "Auto prefers GPU and falls back to %1 (no pause support).": ""
@@ -1163,6 +1169,9 @@
   "Solid Line": {
     "Solid Line": ""
   },
+  "Spacebar Action": {
+    "Spacebar Action": ""
+  },
   "Spawn Position": {
     "Spawn Position": ""
   },
@@ -1237,6 +1246,9 @@
   },
   "Toggle Menu (IPC)": {
     "Toggle Menu (IPC)": ""
+  },
+  "Toggle Pan": {
+    "Toggle Pan": ""
   },
   "Toggle Start / Stop": {
     "Toggle Start / Stop": ""

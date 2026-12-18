@@ -11,6 +11,9 @@
   "2 Connecting Lines": {
     "2 Connecting Lines": "2 条连接线"
   },
+  "Action": {
+    "Action": "操作"
+  },
   "Action on %1": {
     "Action on %1": ""
   },
@@ -53,6 +56,9 @@
   "Audio": {
     "Audio": "音频"
   },
+  "Audio & Overlay": {
+    "Audio & Overlay": "音频与悬浮层"
+  },
   "Audio Codec": {
     "Audio Codec": "音频编解码器"
   },
@@ -77,6 +83,9 @@
   "Auto-apply background defaults": {
     "Auto-apply background defaults": "自动应用背景默认值"
   },
+  "Auto-close the loop when ending near the start point.": {
+    "Auto-close the loop when ending near the start point.": "在结束点接近起点时自动闭合环路。"
+  },
   "Auto-minimize": {
     "Auto-minimize": "自动最小化"
   },
@@ -85,6 +94,12 @@
   },
   "Auto-tiling": {
     "Auto-tiling": "自动平铺"
+  },
+  "Automatically minimize the float window after a delay": {
+    "Automatically minimize the float window after a delay": "延迟后自动最小化悬浮窗口"
+  },
+  "Automatically stack windows to avoid overlap": {
+    "Automatically stack windows to avoid overlap": "自动堆叠窗口以避免重叠"
   },
   "Back": {
     "Back": ""
@@ -112,6 +127,9 @@
   },
   "Balanced": {
     "Balanced": "平衡"
+  },
+  "Bar Interactions": {
+    "Bar Interactions": "状态栏交互"
   },
   "Blink Recording Dot": {
     "Blink Recording Dot": "录制红点闪烁"
@@ -182,14 +200,38 @@
   "Choose Color": {
     "Choose Color": "选择颜色"
   },
+  "Choose notifications shown after copy or save.": {
+    "Choose notifications shown after copy or save.": "选择复制或保存后显示的通知。"
+  },
+  "Choose the editor shape for portrait or landscape screens.": {
+    "Choose the editor shape for portrait or landscape screens.": "为竖屏或横屏屏幕选择编辑器形状。"
+  },
+  "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": {
+    "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": ""
+  },
+  "Choose whether the editor opens as a modal overlay or a movable floating window.": {
+    "Choose whether the editor opens as a modal overlay or a movable floating window.": "选择编辑器以模态覆盖层还是可移动的悬浮窗口打开。"
+  },
+  "Choose which monitor to capture during full screen recording.": {
+    "Choose which monitor to capture during full screen recording.": "选择全屏录制期间要截取的显示器。"
+  },
   "Clean Text Eraser": {
     "Clean Text Eraser": "文本擦除工具"
+  },
+  "Clear saved region selection before each capture": {
+    "Clear saved region selection before each capture": "每次截图前清除已保存的区域选择"
   },
   "Clipboard": {
     "Clipboard": "剪贴板"
   },
   "Close": {
     "Close": "关闭"
+  },
+  "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": {
+    "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": "在控制中心面板中触发截图操作时，先关闭控制中心。通过快捷键或 IPC 进行的截图操作不受此影响。"
+  },
+  "Close Control Center before panel-triggered captures.": {
+    "Close Control Center before panel-triggered captures.": ""
   },
   "Color": {
     "Color": "颜色"
@@ -269,6 +311,9 @@
   "Dark": {
     "Dark": "深色"
   },
+  "Darken the image to improve foreground contrast": {
+    "Darken the image to improve foreground contrast": "压暗图像以提高前景对比度"
+  },
   "Dashed Line": {
     "Dashed Line": "虚线"
   },
@@ -317,6 +362,9 @@
   "Drop an image onto the bar icon to annotate it.": {
     "Drop an image onto the bar icon to annotate it.": ""
   },
+  "Drop image onto bar icon to annotate it": {
+    "Drop image onto bar icon to annotate it": "将图像拖放到状态栏图标上进行标注"
+  },
   "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": {
     "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": "每个命令接受的操作：%1（打开编辑器）或 %2（置顶窗口）。"
   },
@@ -338,8 +386,14 @@
   "Ellipse": {
     "Ellipse": "椭圆"
   },
+  "Enable background automatically when opening the editor": {
+    "Enable background automatically when opening the editor": "打开编辑器时自动启用背景"
+  },
   "Eraser": {
     "Eraser": "橡皮"
+  },
+  "Fade the floating pill when not hovered.": {
+    "Fade the floating pill when not hovered.": ""
   },
   "Failed to convert recording to GIF.": {
     "Failed to convert recording to GIF.": "录像转换为 GIF 失败。"
@@ -404,11 +458,17 @@
   "Font Size": {
     "Font Size": "字体大小"
   },
+  "Font family used for number stamp labels": {
+    "Font family used for number stamp labels": "数字印章标签使用的字体族"
+  },
   "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": {
     "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": "格式标记：%Y（年）、%y（两位全年）、%m（月）、%d（日）、%H（时）、%M（分）、%S（秒）、{zzz}（毫秒）"
   },
   "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": {
     "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": ""
+  },
+  "Format: %1 (%2 FPS)": {
+    "Format: %1 (%2 FPS)": "格式：%1（%2 帧）"
   },
   "Framerate": {
     "Framerate": "帧率"
@@ -457,6 +517,12 @@
   },
   "Hide Annotations": {
     "Hide Annotations": ""
+  },
+  "Hide Control Center": {
+    "Hide Control Center": "隐藏控制中心"
+  },
+  "Hide Control Center by Default": {
+    "Hide Control Center by Default": "默认隐藏控制中心"
   },
   "Hide Control Center on Capture": {
     "Hide Control Center on Capture": "在截图中隐藏控制中心"
@@ -515,6 +581,9 @@
   "Initial Width": {
     "Initial Width": "初始宽度"
   },
+  "Initial state for the Control Center toggle.": {
+    "Initial state for the Control Center toggle.": "控制中心开关的初始状态。"
+  },
   "Inline": {
     "Inline": ""
   },
@@ -523,6 +592,9 @@
   },
   "Insert Image": {
     "Insert Image": "插入图像"
+  },
+  "Interaction / Result": {
+    "Interaction / Result": "交互 / 结果"
   },
   "Invalid or corrupted image file.": {
     "Invalid or corrupted image file.": ""
@@ -550,6 +622,9 @@
   },
   "Left Center": {
     "Left Center": "左侧中部"
+  },
+  "Left Click": {
+    "Left Click": "左键单击"
   },
   "Left Click Action": {
     "Left Click Action": ""
@@ -595,6 +670,9 @@
   },
   "Microphone Device": {
     "Microphone Device": "麦克风设备"
+  },
+  "Middle Click": {
+    "Middle Click": "中键单击"
   },
   "Middle Click Action": {
     "Middle Click Action": "中键单击操作"
@@ -694,6 +772,9 @@
   },
   "Open Image": {
     "Open Image": "打开图像"
+  },
+  "Open folder": {
+    "Open folder": "打开文件夹"
   },
   "Open the Quick Capture menu popout.": {
     "Open the Quick Capture menu popout.": ""
@@ -896,6 +977,9 @@
   "Right Center": {
     "Right Center": "右侧中部"
   },
+  "Right Click": {
+    "Right Click": "右键单击"
+  },
   "Right Click Action": {
     "Right Click Action": "右键单击操作"
   },
@@ -1004,8 +1088,17 @@
   "Select one or more installed Tesseract language packs for OCR text recognition.": {
     "Select one or more installed Tesseract language packs for OCR text recognition.": ""
   },
+  "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": {
+    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": "选择屏幕录制后端。自动模式优先尝试 GPU，失败时回退至 CPU（%1）。"
+  },
+  "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": {
+    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": ""
+  },
   "Selected Tool / Action": {
     "Selected Tool / Action": "所选工具 / 操作"
+  },
+  "Settings": {
+    "Settings": "设置"
   },
   "Shadow Strength": {
     "Shadow Strength": "默认阴影强度"
@@ -1018,6 +1111,9 @@
   },
   "Show Annotations": {
     "Show Annotations": ""
+  },
+  "Show Control Center": {
+    "Show Control Center": "显示控制中心"
   },
   "Show Keyboard Shortcut Hints": {
     "Show Keyboard Shortcut Hints": "显示快捷键提示"
@@ -1046,6 +1142,12 @@
   "Show Toolbar Border": {
     "Show Toolbar Border": "显示工具栏边框"
   },
+  "Show only the image on a transparent background": {
+    "Show only the image on a transparent background": "仅在透明背景上显示图像"
+  },
+  "Shrink editor to match the captured region.": {
+    "Shrink editor to match the captured region.": ""
+  },
   "Size": {
     "Size": ""
   },
@@ -1054,6 +1156,9 @@
   },
   "Slot %1": {
     "Slot %1": "槽 %1"
+  },
+  "Soften image details so screenshot content stands out": {
+    "Soften image details so screenshot content stands out": "柔化图像细节，让截图内容更突出"
   },
   "Solid Color": {
     "Solid Color": "纯色"
@@ -1208,6 +1313,9 @@
   "Undo": {
     "Undo": "撤销"
   },
+  "Usage Guide": {
+    "Usage Guide": "使用指南"
+  },
   "Use Existing Custom": {
     "Use Existing Custom": "使用现有自定义"
   },
@@ -1237,6 +1345,12 @@
   },
   "WebP Quality": {
     "WebP Quality": "WebP 质量"
+  },
+  "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": {
+    "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": "启用后，编辑器将缩小以匹配截取的区域，而不是占满屏幕的 %1%。"
+  },
+  "Where recording status and controls appear. Auto prefers DankBar.": {
+    "Where recording status and controls appear. Auto prefers DankBar.": ""
   },
   "Window": {
     "Window": "窗口"
