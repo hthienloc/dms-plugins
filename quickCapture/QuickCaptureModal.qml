@@ -659,7 +659,14 @@ Item {
     property int _lastSampledX: -1
     property int _lastSampledY: -1
     property color _lastSampledColor: "transparent"
-    readonly property real dpr: Screen.devicePixelRatio || 1.0
+    readonly property var _activeScreen: (window.floatingMode && floatingSurface.screen) ? floatingSurface.screen : window.presentationScreen
+    // Match QQuickWindow::effectiveDevicePixelRatio() directly (Qt 6.11+), falling back to live screen scale.
+    readonly property real dpr: {
+        const win = window.contentRootRef ? window.contentRootRef.hostWindow : null;
+        if (win && win.devicePixelRatio > 0)
+            return win.devicePixelRatio;
+        return (window._activeScreen && CompositorService.getScreenScale(window._activeScreen)) || Screen.devicePixelRatio || 1.0;
+    }
     onCurrentToolChanged: {
         window.handleCurrentToolChanged();
     }
@@ -1219,8 +1226,8 @@ Item {
         if (align.endsWith("-left"))
             return 0;
         if (align.endsWith("-right"))
-            return canvasWidth - screenshotWidth;
-        return (canvasWidth - screenshotWidth) / 2;
+            return Math.round(canvasWidth - screenshotWidth);
+        return Math.round((canvasWidth - screenshotWidth) / 2);
     }
     readonly property real screenshotYOffset: {
         if (window.effectiveBackgroundMode === "none")
@@ -1229,8 +1236,8 @@ Item {
         if (align.startsWith("top-"))
             return 0;
         if (align.startsWith("bottom-"))
-            return canvasHeight - screenshotHeight;
-        return (canvasHeight - screenshotHeight) / 2;
+            return Math.round(canvasHeight - screenshotHeight);
+        return Math.round((canvasHeight - screenshotHeight) / 2);
     }
 
     function drawEditorBackground(ctx, w, h) {
@@ -1445,20 +1452,31 @@ Item {
 
     function drawTransformedImage(ctx, imgSource, x, y, rawW, rawH, uncroppedW, uncroppedH) {
         if (window.hasSelection) {
-            ctx.translate(-window.cropRect.x, -window.cropRect.y);
+            ctx.translate(-Math.round(window.cropRect.x), -Math.round(window.cropRect.y));
         }
 
-        ctx.translate(x + uncroppedW / 2, y + uncroppedH / 2);
-        if (window.bgRotation !== 0) {
-            ctx.rotate(window.bgRotation * Math.PI / 180);
+        // Integer corner transforms avoid Qt Canvas half-pixel shifts on odd dimensions.
+        ctx.translate(x, y);
+        if (window.bgRotation === 90) {
+            ctx.translate(rawH, 0);
+            ctx.rotate(Math.PI / 2);
+        } else if (window.bgRotation === 180) {
+            ctx.translate(rawW, rawH);
+            ctx.scale(-1, -1);
+        } else if (window.bgRotation === 270) {
+            ctx.translate(0, rawW);
+            ctx.rotate(-Math.PI / 2);
         }
-        const sx = window.bgFlipH ? -1 : 1;
-        const sy = window.bgFlipV ? -1 : 1;
-        if (sx !== 1 || sy !== 1) {
-            ctx.scale(sx, sy);
+        if (window.bgFlipH) {
+            ctx.translate(rawW, 0);
+            ctx.scale(-1, 1);
+        }
+        if (window.bgFlipV) {
+            ctx.translate(0, rawH);
+            ctx.scale(1, -1);
         }
 
-        ctx.drawImage(imgSource, -rawW / 2, -rawH / 2, rawW, rawH);
+        ctx.drawImage(imgSource, 0, 0, rawW, rawH);
         ctx.restore();
     }
 
@@ -1955,8 +1973,8 @@ Item {
 
     function applyExportAnnotationTransform(ctx, isBackgroundActive) {
         if (isBackgroundActive || window.hasActiveCropSelection) {
-            const cropX = window.hasActiveCropSelection ? window.cropRect.x : 0;
-            const cropY = window.hasActiveCropSelection ? window.cropRect.y : 0;
+            const cropX = window.hasActiveCropSelection ? Math.round(window.cropRect.x) : 0;
+            const cropY = window.hasActiveCropSelection ? Math.round(window.cropRect.y) : 0;
             ctx.translate(window.screenshotXOffset, window.screenshotYOffset);
             ctx.scale(window.backgroundScaleFactor, window.backgroundScaleFactor);
             ctx.translate(-cropX, -cropY);
@@ -2315,16 +2333,17 @@ Item {
     }
 
     function finishExportCanvas(canvas) {
+        if (!window.exportCallback)
+            return;
+
         const tempOut = `/tmp/dms_capture_${Date.now()}.png`;
         canvas.save(tempOut);
 
-        if (window.exportCallback) {
-            const cb = window.exportCallback;
-            window.exportCallback = null;
-            Qt.callLater(() => {
-                cb(tempOut);
-            });
-        }
+        const cb = window.exportCallback;
+        window.exportCallback = null;
+        Qt.callLater(() => {
+            cb(tempOut);
+        });
     }
 
     function renderExportCanvas(canvas, imgSource) {
@@ -2630,7 +2649,7 @@ Item {
         const scaleY = maxH / targetH;
         const scale = Math.min(scaleX, scaleY);
         if (window.hasActiveCropSelection) {
-            return Math.min(scale, 1.0);
+            return Math.min(scale, 1.0 / (window.dpr || 1.0));
         }
         return scale;
     }
@@ -2975,6 +2994,12 @@ Item {
 
     function applyCrop() {
         if (window.cropRect.width >= 16 && window.cropRect.height >= 16) {
+            const imageSize = window.getUncroppedImageSize();
+            const cx = Helpers.clamp(Math.round(window.cropRect.x), 0, Math.max(0, imageSize.width - 16));
+            const cy = Helpers.clamp(Math.round(window.cropRect.y), 0, Math.max(0, imageSize.height - 16));
+            const cw = Helpers.clamp(Math.round(window.cropRect.width), 16, imageSize.width - cx);
+            const ch = Helpers.clamp(Math.round(window.cropRect.height), 16, imageSize.height - cy);
+            window.cropRect = Qt.rect(cx, cy, cw, ch);
             window.hasSelection = true;
         } else {
             window.hasSelection = false;
@@ -3240,7 +3265,8 @@ Item {
             console.warn("exportCanvasItem is not initialized yet");
             return;
         }
-        window.exportCanvasItem.exportDpr = (window.presentationScreen && CompositorService.getScreenScale(window.presentationScreen)) || 1;
+        const canvasWin = window.exportCanvasItem.hostWindow;
+        window.exportCanvasItem.exportDpr = (canvasWin && canvasWin.devicePixelRatio > 0) ? canvasWin.devicePixelRatio : window.dpr;
         const exportWidth = window.hasSelection && window.effectiveBackgroundMode === "none" ? window.cropRect.width : window.canvasWidth;
         const exportHeight = window.hasSelection && window.effectiveBackgroundMode === "none" ? window.cropRect.height : window.canvasHeight;
         window.exportCanvasItem.outputPixelWidth = Math.max(1, Math.round(exportWidth));
@@ -4665,7 +4691,12 @@ Item {
             focus: true
             implicitWidth: window.modalWidth
             implicitHeight: window.modalHeight
+            readonly property var hostWindow: Window.window
             Component.onCompleted: window.contentRootRef = contentRoot
+            Component.onDestruction: {
+                if (window.contentRootRef === contentRoot)
+                    window.contentRootRef = null;
+            }
             Keys.onPressed: event => {
                 if (window.floatingMode)
                     window.handleModalKeyPressed(event);
@@ -5236,6 +5267,7 @@ Item {
 
                 Canvas {
                     id: exportCanvas
+                    readonly property var hostWindow: Window.window
                     property real exportDpr: 1.0
                     property int outputPixelWidth: 1
                     property int outputPixelHeight: 1
@@ -5250,6 +5282,10 @@ Item {
 
                     Component.onCompleted: {
                         window.exportCanvasItem = exportCanvas;
+                    }
+                    Component.onDestruction: {
+                        if (window.exportCanvasItem === exportCanvas)
+                            window.exportCanvasItem = null;
                     }
 
                     onPaint: {
