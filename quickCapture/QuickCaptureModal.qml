@@ -610,6 +610,8 @@ Item {
             if (!window.hasSelection || window.cropRect.width <= 0 || window.cropRect.height <= 0) {
                 window.resetCropRect();
             }
+        } else if (window.hasSelection) {
+            window.normalizeCropRect();
         }
         if (window.currentTool === "select") {
             window.enterSelectTool();
@@ -1957,8 +1959,8 @@ Item {
 
     function applyEditorAnnotationTransform(ctx, isBackgroundActive) {
         if (isBackgroundActive || window.hasActiveCropSelection) {
-            const cropX = window.hasActiveCropSelection ? window.cropRect.x : 0;
-            const cropY = window.hasActiveCropSelection ? window.cropRect.y : 0;
+            const cropX = window.hasActiveCropSelection ? Math.round(window.cropRect.x) : 0;
+            const cropY = window.hasActiveCropSelection ? Math.round(window.cropRect.y) : 0;
             ctx.translate(window.screenshotXOffset, window.screenshotYOffset);
             if (isBackgroundActive) {
                 ctx.scale(window.backgroundScaleFactor, window.backgroundScaleFactor);
@@ -2992,15 +2994,24 @@ Item {
         window.repaintActiveCanvas();
     }
 
+    function normalizeCropRect() {
+        if (!window.hasSelection || window.cropRect.width < 16 || window.cropRect.height < 16)
+            return;
+        const imageSize = window.getUncroppedImageSize();
+        if (imageSize.width < 16 || imageSize.height < 16)
+            return;
+        const cx = Helpers.clamp(Math.round(window.cropRect.x), 0, Math.max(0, imageSize.width - 16));
+        const cy = Helpers.clamp(Math.round(window.cropRect.y), 0, Math.max(0, imageSize.height - 16));
+        const cw = Helpers.clamp(Math.round(window.cropRect.width), 16, imageSize.width - cx);
+        const ch = Helpers.clamp(Math.round(window.cropRect.height), 16, imageSize.height - cy);
+        if (cx !== window.cropRect.x || cy !== window.cropRect.y || cw !== window.cropRect.width || ch !== window.cropRect.height)
+            window.cropRect = Qt.rect(cx, cy, cw, ch);
+    }
+
     function applyCrop() {
         if (window.cropRect.width >= 16 && window.cropRect.height >= 16) {
-            const imageSize = window.getUncroppedImageSize();
-            const cx = Helpers.clamp(Math.round(window.cropRect.x), 0, Math.max(0, imageSize.width - 16));
-            const cy = Helpers.clamp(Math.round(window.cropRect.y), 0, Math.max(0, imageSize.height - 16));
-            const cw = Helpers.clamp(Math.round(window.cropRect.width), 16, imageSize.width - cx);
-            const ch = Helpers.clamp(Math.round(window.cropRect.height), 16, imageSize.height - cy);
-            window.cropRect = Qt.rect(cx, cy, cw, ch);
             window.hasSelection = true;
+            window.normalizeCropRect();
         } else {
             window.hasSelection = false;
             window.cropRect = Qt.rect(0, 0, 0, 0);
