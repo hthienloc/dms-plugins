@@ -11,11 +11,14 @@
   "2 Connecting Lines": {
     "2 Connecting Lines": "2 verbindingslijnen"
   },
+  "Action": {
+    "Action": "Actie"
+  },
   "Action on %1": {
     "Action on %1": "Actie bij %1"
   },
   "Active": {
-    "Active": ""
+    "Active": "Actief"
   },
   "Adaptive": {
     "Adaptive": "Adaptief"
@@ -42,7 +45,7 @@
     "Anonymous Copy": "Anoniem kopiëren"
   },
   "Applies to panel-triggered captures.": {
-    "Applies to panel-triggered captures.": ""
+    "Applies to panel-triggered captures.": "Van toepassing op opnamen die vanuit het paneel worden gestart."
   },
   "Arrow": {
     "Arrow": "Pijl"
@@ -52,6 +55,9 @@
   },
   "Audio": {
     "Audio": "Audio"
+  },
+  "Audio & Overlay": {
+    "Audio & Overlay": "Audio & overlay"
   },
   "Audio Codec": {
     "Audio Codec": "Audio-codec"
@@ -69,13 +75,16 @@
     "Auto Balance": "Automatisch balanceren"
   },
   "Auto prefers DankBar.": {
-    "Auto prefers DankBar.": ""
+    "Auto prefers DankBar.": "Auto geeft de voorkeur aan DankBar."
   },
   "Auto prefers GPU and falls back to %1 (no pause support).": {
-    "Auto prefers GPU and falls back to %1 (no pause support).": ""
+    "Auto prefers GPU and falls back to %1 (no pause support).": "Auto geeft de voorkeur aan GPU en valt terug op %1 (geen ondersteuning voor pauzeren)."
   },
   "Auto-apply background defaults": {
     "Auto-apply background defaults": "Achtergrondstandaarden automatisch toepassen"
+  },
+  "Auto-close the loop when ending near the start point.": {
+    "Auto-close the loop when ending near the start point.": "De lus automatisch sluiten wanneer je eindigt bij het beginpunt."
   },
   "Auto-minimize": {
     "Auto-minimize": "Automatisch minimaliseren"
@@ -86,8 +95,14 @@
   "Auto-tiling": {
     "Auto-tiling": "Automatisch tegelen"
   },
+  "Automatically minimize the float window after a delay": {
+    "Automatically minimize the float window after a delay": "Het zwevende venster na een vertraging automatisch minimaliseren"
+  },
+  "Automatically stack windows to avoid overlap": {
+    "Automatically stack windows to avoid overlap": "Vensters automatisch stapelen om overlap te voorkomen"
+  },
   "Back": {
-    "Back": ""
+    "Back": "Terug"
   },
   "Back to Annotation": {
     "Back to Annotation": "Terug naar annotatie"
@@ -112,6 +127,9 @@
   },
   "Balanced": {
     "Balanced": "Gebalanceerd"
+  },
+  "Bar Interactions": {
+    "Bar Interactions": "Balkinteracties"
   },
   "Blink Recording Dot": {
     "Blink Recording Dot": "Opnamestip laten knipperen"
@@ -144,7 +162,7 @@
     "Bottom Right": "Rechtsonder"
   },
   "Browse": {
-    "Browse": ""
+    "Browse": "Bladeren"
   },
   "Callout": {
     "Callout": "Callout"
@@ -182,14 +200,38 @@
   "Choose Color": {
     "Choose Color": "Kleur kiezen"
   },
+  "Choose notifications shown after copy or save.": {
+    "Choose notifications shown after copy or save.": "Kies welke meldingen worden getoond na kopiëren of opslaan."
+  },
+  "Choose the editor shape for portrait or landscape screens.": {
+    "Choose the editor shape for portrait or landscape screens.": "Kies de vorm van de editor voor staande of liggende schermen."
+  },
+  "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": {
+    "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": "Kies waar de opnamestatus en bediening verschijnen: Auto (DankBar indien aanwezig, anders Zwevende pil), DankBar, Zwevende pil of Beide."
+  },
+  "Choose whether the editor opens as a modal overlay or a movable floating window.": {
+    "Choose whether the editor opens as a modal overlay or a movable floating window.": "Kies of de editor opent als modale overlay of als verplaatsbaar zwevend venster."
+  },
+  "Choose which monitor to capture during full screen recording.": {
+    "Choose which monitor to capture during full screen recording.": "Kies welke monitor wordt opgenomen bij een opname van het volledige scherm."
+  },
   "Clean Text Eraser": {
     "Clean Text Eraser": "Tekst netjes wissen"
+  },
+  "Clear saved region selection before each capture": {
+    "Clear saved region selection before each capture": "Opgeslagen regioselectie wissen voor elke opname"
   },
   "Clipboard": {
     "Clipboard": "Klembord"
   },
   "Close": {
     "Close": "Sluiten"
+  },
+  "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": {
+    "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": "Bedieningscentrum sluiten voor het vastleggen wanneer dit vanuit het paneel van het bedieningscentrum wordt gestart. Sneltoetsen en IPC-opnamen worden niet beïnvloed."
+  },
+  "Close Control Center before panel-triggered captures.": {
+    "Close Control Center before panel-triggered captures.": "Sluit Control Center vóór opnamen die vanuit het paneel worden gestart."
   },
   "Color": {
     "Color": "Kleur"
@@ -204,7 +246,7 @@
     "Color Picker": "Kleurkiezer"
   },
   "Compact Bottom Toolbar": {
-    "Compact Bottom Toolbar": ""
+    "Compact Bottom Toolbar": "Compacte werkbalk onderaan"
   },
   "Configure up to %1 quick-access tool presets. Right-click during capture to open the radial menu.": {
     "Configure up to %1 quick-access tool presets. Right-click during capture to open the radial menu.": "Configureer tot %1 snel toegankelijke hulpmiddelvoorinstellingen. Klik met rechts tijdens het vastleggen om het radiale menu te openen."
@@ -269,6 +311,9 @@
   "Dark": {
     "Dark": "Donker"
   },
+  "Darken the image to improve foreground contrast": {
+    "Darken the image to improve foreground contrast": "De afbeelding verdonkeren om het contrast van de voorgrond te verbeteren"
+  },
   "Dashed Line": {
     "Dashed Line": "Streepjeslijn"
   },
@@ -291,7 +336,7 @@
     "Dim Intensity": "Dimsterkte"
   },
   "Dim Pill When Unhovered": {
-    "Dim Pill When Unhovered": ""
+    "Dim Pill When Unhovered": "Pil dimmen zonder aanwijzer erop"
   },
   "Discard & Close": {
     "Discard & Close": "Verwerpen & sluiten"
@@ -315,7 +360,10 @@
     "Draw an outer ring using the stamp number color": "Een buitenring tekenen in de kleur van het stempelnummer"
   },
   "Drop an image onto the bar icon to annotate it.": {
-    "Drop an image onto the bar icon to annotate it.": ""
+    "Drop an image onto the bar icon to annotate it.": "Sleep een afbeelding naar het balkpictogram om er aantekeningen op te maken."
+  },
+  "Drop image onto bar icon to annotate it": {
+    "Drop image onto bar icon to annotate it": "Zet een afbeelding neer op het balkpictogram om deze te annoteren"
   },
   "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": {
     "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": "Elke opdracht accepteert action: %1 (editor openen) of %2 (venster dat altijd bovenaan blijft)."
@@ -338,8 +386,14 @@
   "Ellipse": {
     "Ellipse": "Ellips"
   },
+  "Enable background automatically when opening the editor": {
+    "Enable background automatically when opening the editor": "Achtergrond automatisch inschakelen bij openen van de editor"
+  },
   "Eraser": {
     "Eraser": "Gum"
+  },
+  "Fade the floating pill when not hovered.": {
+    "Fade the floating pill when not hovered.": "Vervaag de zwevende pil wanneer de aanwijzer er niet op staat."
   },
   "Failed to convert recording to GIF.": {
     "Failed to convert recording to GIF.": "Converteren van opname naar GIF mislukt."
@@ -363,7 +417,7 @@
     "Failed to save screenshot": "Opslaan van schermafbeelding mislukt"
   },
   "Fallback if no DankBar": {
-    "Fallback if no DankBar": ""
+    "Fallback if no DankBar": "Terugval als DankBar ontbreekt"
   },
   "File": {
     "File": "Bestand"
@@ -404,11 +458,17 @@
   "Font Size": {
     "Font Size": "Lettergrootte"
   },
+  "Font family used for number stamp labels": {
+    "Font family used for number stamp labels": "Lettertypefamilie voor labels van nummerstempels"
+  },
   "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": {
     "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": "Opmaaktokens: %Y (jaar), %y (jaar in 2 cijfers), %m (maand), %d (dag), %H (uur), %M (minuut), %S (seconde), {zzz} (ms)"
   },
   "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": {
     "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": "Opmaaktokens: {user} (gebruikersnaam), \\n (nieuwe regel), %Y (jaar), %y (jaar in 2 cijfers), %m (maand), %d (dag), %H (uur), %M (minuut), %S (seconde)"
+  },
+  "Format: %1 (%2 FPS)": {
+    "Format: %1 (%2 FPS)": "Formaat: %1 (%2 FPS)"
   },
   "Framerate": {
     "Framerate": "Framerate"
@@ -420,7 +480,7 @@
     "From Clipboard": "Van klembord"
   },
   "Full": {
-    "Full": ""
+    "Full": "Volledig"
   },
   "Fullscreen": {
     "Fullscreen": "Volledig scherm"
@@ -435,7 +495,7 @@
     "GPU encoder failed. Retrying with %1...": "GPU-encoder mislukt. Opnieuw proberen met %1..."
   },
   "General": {
-    "General": ""
+    "General": "Algemeen"
   },
   "General Shortcuts": {
     "General Shortcuts": "Algemene sneltoetsen"
@@ -453,10 +513,16 @@
     "Help": "Hulp"
   },
   "Hidden": {
-    "Hidden": ""
+    "Hidden": "Verborgen"
   },
   "Hide Annotations": {
     "Hide Annotations": "Annotaties verbergen"
+  },
+  "Hide Control Center": {
+    "Hide Control Center": "Bedieningscentrum verbergen"
+  },
+  "Hide Control Center by Default": {
+    "Hide Control Center by Default": "Bedieningscentrum standaard verbergen"
   },
   "Hide Control Center on Capture": {
     "Hide Control Center on Capture": "Bedieningscentrum verbergen bij vastleggen"
@@ -477,13 +543,13 @@
     "Hover Trigger Delay": "Vertraging bij aanwijzen"
   },
   "How to Use": {
-    "How to Use": ""
+    "How to Use": "Gebruiksaanwijzing"
   },
   "IPC Commands": {
     "IPC Commands": "IPC-opdrachten"
   },
   "Icon only": {
-    "Icon only": ""
+    "Icon only": "Alleen pictogram"
   },
   "Image": {
     "Image": "Afbeelding"
@@ -515,6 +581,9 @@
   "Initial Width": {
     "Initial Width": "Beginbreedte"
   },
+  "Initial state for the Control Center toggle.": {
+    "Initial state for the Control Center toggle.": "Beginstatus van de schakelaar voor het bedieningscentrum."
+  },
   "Inline": {
     "Inline": "Inline"
   },
@@ -523,6 +592,9 @@
   },
   "Insert Image": {
     "Insert Image": "Afbeelding invoegen"
+  },
+  "Interaction / Result": {
+    "Interaction / Result": "Interactie / resultaat"
   },
   "Invalid or corrupted image file.": {
     "Invalid or corrupted image file.": "Ongeldig of beschadigd afbeeldingsbestand."
@@ -551,11 +623,14 @@
   "Left Center": {
     "Left Center": "Middenlinks"
   },
+  "Left Click": {
+    "Left Click": "Linksklik"
+  },
   "Left Click Action": {
-    "Left Click Action": ""
+    "Left Click Action": "Actie bij linksklikken"
   },
   "Left-click": {
-    "Left-click": ""
+    "Left-click": "Linksklikken"
   },
   "Light": {
     "Light": "Licht"
@@ -588,7 +663,7 @@
     "Merging audio tracks...": "Audiosporen samenvoegen..."
   },
   "Mic": {
-    "Mic": ""
+    "Mic": "Microfoon"
   },
   "Microphone": {
     "Microphone": "Microfoon"
@@ -596,11 +671,14 @@
   "Microphone Device": {
     "Microphone Device": "Microfoonapparaat"
   },
+  "Middle Click": {
+    "Middle Click": "Middelklik"
+  },
   "Middle Click Action": {
     "Middle Click Action": "Actie bij middelklik"
   },
   "Middle-click": {
-    "Middle-click": ""
+    "Middle-click": "Middelklikken"
   },
   "Minimize Delay": {
     "Minimize Delay": "Vertraging minimaliseren"
@@ -695,8 +773,11 @@
   "Open Image": {
     "Open Image": "Afbeelding openen"
   },
+  "Open folder": {
+    "Open folder": "Map openen"
+  },
   "Open the Quick Capture menu popout.": {
-    "Open the Quick Capture menu popout.": ""
+    "Open the Quick Capture menu popout.": "Open het pop-upmenu van Quick Capture."
   },
   "Outline Variant": {
     "Outline Variant": "Outline Variant"
@@ -750,7 +831,7 @@
     "Pixelate Intensity": "Sterkte pixelvorming"
   },
   "Popout Menu": {
-    "Popout Menu": ""
+    "Popout Menu": "Pop-upmenu"
   },
   "Popup": {
     "Popup": "Pop-up"
@@ -822,7 +903,7 @@
     "Recent History": "Recente geschiedenis"
   },
   "Record": {
-    "Record": ""
+    "Record": "Opnemen"
   },
   "Record Fullscreen": {
     "Record Fullscreen": "Volledig scherm opnemen"
@@ -849,7 +930,7 @@
     "Recording Folder": "Opnamemap"
   },
   "Recording Interface": {
-    "Recording Interface": ""
+    "Recording Interface": "Opname-interface"
   },
   "Recording Paused": {
     "Recording Paused": "Opname gepauzeerd"
@@ -896,11 +977,14 @@
   "Right Center": {
     "Right Center": "Middenrechts"
   },
+  "Right Click": {
+    "Right Click": "Rechtsklik"
+  },
   "Right Click Action": {
     "Right Click Action": "Actie bij rechtsklik"
   },
   "Right-click": {
-    "Right-click": ""
+    "Right-click": "Rechtsklikken"
   },
   "Rotate Left": {
     "Rotate Left": "Linksom draaien"
@@ -978,7 +1062,7 @@
     "Screenshot saved to %1": "Schermafbeelding opgeslagen in %1"
   },
   "Scroll": {
-    "Scroll": ""
+    "Scroll": "Scrollen"
   },
   "Scroll Interval": {
     "Scroll Interval": "Scrollinterval"
@@ -1004,8 +1088,17 @@
   "Select one or more installed Tesseract language packs for OCR text recognition.": {
     "Select one or more installed Tesseract language packs for OCR text recognition.": "Selecteer een of meer geïnstalleerde Tesseract-taalpakketten voor OCR-tekstherkenning."
   },
+  "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": {
+    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": "Selecteer de backend voor schermopname. Automatisch probeert eerst de GPU en valt terug op de CPU (%1)."
+  },
+  "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": {
+    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": "Selecteer de backend voor schermopname. Automatisch probeert eerst de GPU en valt terug op de CPU (%1). Let op: %1 ondersteunt geen pauzeren."
+  },
   "Selected Tool / Action": {
     "Selected Tool / Action": "Geselecteerd hulpmiddel / actie"
+  },
+  "Settings": {
+    "Settings": "Instellingen"
   },
   "Shadow Strength": {
     "Shadow Strength": "Schaduwsterkte"
@@ -1018,6 +1111,9 @@
   },
   "Show Annotations": {
     "Show Annotations": "Annotaties tonen"
+  },
+  "Show Control Center": {
+    "Show Control Center": "Bedieningscentrum tonen"
   },
   "Show Keyboard Shortcut Hints": {
     "Show Keyboard Shortcut Hints": "Sneltoetstips tonen"
@@ -1046,14 +1142,23 @@
   "Show Toolbar Border": {
     "Show Toolbar Border": "Werkbalkrand tonen"
   },
+  "Show only the image on a transparent background": {
+    "Show only the image on a transparent background": "Alleen de afbeelding tonen op een transparante achtergrond"
+  },
+  "Shrink editor to match the captured region.": {
+    "Shrink editor to match the captured region.": "Verklein de editor tot het formaat van het vastgelegde gebied."
+  },
   "Size": {
-    "Size": ""
+    "Size": "Grootte"
   },
   "Skip confirmation": {
     "Skip confirmation": "Bevestiging overslaan"
   },
   "Slot %1": {
     "Slot %1": "Vak %1"
+  },
+  "Soften image details so screenshot content stands out": {
+    "Soften image details so screenshot content stands out": "Afbeeldingsdetails verzachten zodat de inhoud van de schermafbeelding opvalt"
   },
   "Solid Color": {
     "Solid Color": "Effen kleur"
@@ -1065,7 +1170,7 @@
     "Solid Line": "Doorgetrokken lijn"
   },
   "Spacebar Action": {
-    "Spacebar Action": ""
+    "Spacebar Action": "Actie van spatiebalk"
   },
   "Spawn Position": {
     "Spawn Position": "Startpositie"
@@ -1140,10 +1245,10 @@
     "Toggle Annotations": "Annotaties aan/uit"
   },
   "Toggle Menu (IPC)": {
-    "Toggle Menu (IPC)": ""
+    "Toggle Menu (IPC)": "Menu in-/uitschakelen (IPC)"
   },
   "Toggle Pan": {
-    "Toggle Pan": ""
+    "Toggle Pan": "Pannen in-/uitschakelen"
   },
   "Toggle Start / Stop": {
     "Toggle Start / Stop": "Starten / stoppen"
@@ -1194,10 +1299,10 @@
     "Trigger on Hover": "Activeren bij aanwijzen"
   },
   "Trigger the configured middle-click capture action.": {
-    "Trigger the configured middle-click capture action.": ""
+    "Trigger the configured middle-click capture action.": "Voer de ingestelde opnameactie voor middelklikken uit."
   },
   "Trigger the configured right-click capture action.": {
-    "Trigger the configured right-click capture action.": ""
+    "Trigger the configured right-click capture action.": "Voer de ingestelde opnameactie voor rechtsklikken uit."
   },
   "Type note...": {
     "Type note...": "Typ notitie..."
@@ -1207,6 +1312,9 @@
   },
   "Undo": {
     "Undo": "Ongedaan maken"
+  },
+  "Usage Guide": {
+    "Usage Guide": "Gebruikshandleiding"
   },
   "Use Existing Custom": {
     "Use Existing Custom": "Bestaand aangepast palet gebruiken"
@@ -1237,6 +1345,12 @@
   },
   "WebP Quality": {
     "WebP Quality": "WebP-kwaliteit"
+  },
+  "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": {
+    "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": "Indien ingeschakeld, krimpt de editor tot de vastgelegde regio in plaats van %1% van het scherm te vullen."
+  },
+  "Where recording status and controls appear. Auto prefers DankBar.": {
+    "Where recording status and controls appear. Auto prefers DankBar.": "Waar de opnamestatus en -bediening verschijnen. Auto geeft de voorkeur aan DankBar."
   },
   "Window": {
     "Window": "Venster"
