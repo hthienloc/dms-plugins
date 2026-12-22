@@ -1445,14 +1445,11 @@ Item {
 
         const rawW = imgSource.sourceSize.width;
         const rawH = imgSource.sourceSize.height;
-        const isRotated90 = (window.bgRotation === 90 || window.bgRotation === 270);
-        const uncroppedW = isRotated90 ? rawH : rawW;
-        const uncroppedH = isRotated90 ? rawW : rawH;
 
-        drawTransformedImage(ctx, imgSource, x, y, rawW, rawH, uncroppedW, uncroppedH);
+        drawTransformedImage(ctx, imgSource, x, y, rawW, rawH);
     }
 
-    function drawTransformedImage(ctx, imgSource, x, y, rawW, rawH, uncroppedW, uncroppedH) {
+    function drawTransformedImage(ctx, imgSource, x, y, rawW, rawH) {
         if (window.hasSelection) {
             ctx.translate(-Math.round(window.cropRect.x), -Math.round(window.cropRect.y));
         }
@@ -1968,7 +1965,7 @@ Item {
             ctx.translate(-cropX, -cropY);
         } else if (window.hasSelection) {
             ctx.beginPath();
-            ctx.rect(window.cropRect.x, window.cropRect.y, window.cropRect.width, window.cropRect.height);
+            ctx.rect(Math.round(window.cropRect.x), Math.round(window.cropRect.y), Math.round(window.cropRect.width), Math.round(window.cropRect.height));
             ctx.clip();
         }
     }
@@ -2294,11 +2291,8 @@ Item {
         ctx.save();
         const rawW = imgSource.sourceSize.width;
         const rawH = imgSource.sourceSize.height;
-        const isRotated90 = (window.bgRotation === 90 || window.bgRotation === 270);
-        const uncroppedW = isRotated90 ? rawH : rawW;
-        const uncroppedH = isRotated90 ? rawW : rawH;
 
-        drawTransformedImage(ctx, imgSource, 0, 0, rawW, rawH, uncroppedW, uncroppedH);
+        drawTransformedImage(ctx, imgSource, 0, 0, rawW, rawH);
     }
 
     function renderBakedCanvas(canvas, imgSource) {
@@ -2995,8 +2989,13 @@ Item {
     }
 
     function normalizeCropRect() {
-        if (!window.hasSelection || window.cropRect.width < 16 || window.cropRect.height < 16)
+        if (!window.hasSelection)
             return;
+        if (window.cropRect.width < 16 || window.cropRect.height < 16) {
+            window.hasSelection = false;
+            window.cropRect = Qt.rect(0, 0, 0, 0);
+            return;
+        }
         const imageSize = window.getUncroppedImageSize();
         if (imageSize.width < 16 || imageSize.height < 16)
             return;
@@ -3011,7 +3010,6 @@ Item {
     function applyCrop() {
         if (window.cropRect.width >= 16 && window.cropRect.height >= 16) {
             window.hasSelection = true;
-            window.normalizeCropRect();
         } else {
             window.hasSelection = false;
             window.cropRect = Qt.rect(0, 0, 0, 0);
