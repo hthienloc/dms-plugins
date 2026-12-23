@@ -10,6 +10,7 @@ layout(std140, binding = 0) uniform buf {
     float transparentWater;
     vec4 primaryColor;
     vec4 darkColor;
+    vec4 lightColor;
 };
 
 layout(binding = 1) uniform sampler2D source;
@@ -28,7 +29,7 @@ void main() {
 
     vec3 deep = mix(darkColor.rgb, primaryColor.rgb, 0.28);
     vec3 mid = mix(darkColor.rgb, primaryColor.rgb, 0.68);
-    vec3 bright = mix(primaryColor.rgb, vec3(1.0), 0.48);
+    vec3 bright = mix(primaryColor.rgb, lightColor.rgb, 0.65);
 
     vec3 waterColor = (t < 0.45)
         ? mix(deep, mid, t / 0.45)

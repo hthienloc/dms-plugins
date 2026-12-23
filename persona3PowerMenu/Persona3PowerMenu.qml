@@ -22,6 +22,7 @@ PluginComponent {
     readonly property bool transparentWater: root.pluginData?.transparentWater ?? true
     readonly property bool showKeyHints: root.pluginData?.showKeyHints ?? true
     readonly property bool showShortcutBadges: root.pluginData?.showShortcutBadges ?? true
+    readonly property bool showUptime: root.pluginData?.showUptime ?? true
 
     function clearPendingAction() {
         root.pendingAction = "";
@@ -104,6 +105,7 @@ PluginComponent {
             transparentWater: root.transparentWater
             showKeyHints: root.showKeyHints
             showShortcutBadges: root.showShortcutBadges
+            showUptime: root.showUptime
             onActionTriggered: action => {
                 root.pendingAction = action;
                 root.overlayVisible = false;

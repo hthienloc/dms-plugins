@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtMultimedia
 import Quickshell
+import Quickshell.Io
 import Quickshell.Wayland
 import qs.Common
 import qs.Services
@@ -17,6 +18,8 @@ PanelWindow {
     property bool transparentWater: true
     property bool showKeyHints: true
     property bool showShortcutBadges: true
+    property bool showUptime: true
+    property string uptimeText: "--"
 
     signal actionTriggered(string action)
     signal closeRequested()
@@ -178,6 +181,34 @@ PanelWindow {
         return win.visibleActions.find(action => win.getActionData(action).key === key) ?? "";
     }
 
+    function formatUptime(rawText) {
+        const secs = parseFloat(String(rawText || "").trim().split(/\s+/)[0]);
+        if (!Number.isFinite(secs) || secs < 0)
+            return "--";
+        const totalMins = Math.floor(secs / 60);
+        const days = Math.floor(totalMins / 1440);
+        const hours = Math.floor((totalMins % 1440) / 60);
+        const mins = totalMins % 60;
+        const pad = n => String(n).padStart(2, "0");
+        return days > 0 ? (days + "d " + pad(hours) + "h " + pad(mins) + "m") : (pad(hours) + "h " + pad(mins) + "m");
+    }
+
+    FileView {
+        id: uptimeFile
+        path: win.showUptime ? "/proc/uptime" : ""
+        watchChanges: false
+        printErrors: false
+        onLoaded: win.uptimeText = win.formatUptime(uptimeFile.text())
+    }
+
+    Timer {
+        id: uptimeTimer
+        interval: 60000
+        repeat: true
+        running: win.showUptime && !win.closing
+        onTriggered: uptimeFile.reload()
+    }
+
     Component.onCompleted: {
         win.refreshActions();
         win.beginStageFlow();
@@ -210,6 +241,7 @@ PanelWindow {
                 property real transparentWater: win.transparentWater ? 1.0 : 0.0
                 property color primaryColor: Theme.primary
                 property color darkColor: Theme.surfaceContainerLowest
+                property color lightColor: Theme.onPrimaryContainer
                 fragmentShader: Qt.resolvedUrl("assets/shaders/p3r_recolor.frag.qsb")
             }
 
@@ -494,7 +526,7 @@ PanelWindow {
                                     : (cardRoot.isSelected
                                         ? Theme.surfaceContainerLowest
                                         : (cardRoot.index % 2 === 0
-                                            ? Qt.lighter(Theme.primary, 1.55)
+                                            ? Theme.onPrimaryContainer
                                             : Theme.primary))
                                 font.pixelSize: actionsStage.baseFontSize
                                 font.weight: Font.Black
@@ -556,6 +588,59 @@ PanelWindow {
                             win.selectedIndex = cardRoot.index;
                             win.handleActionPress(cardRoot.modelData);
                         }
+                    }
+                }
+            }
+
+            // Top-left slanted P3R uptime readout (horizontal, indented parallel to the accent bar)
+            Row {
+                visible: win.showUptime
+                anchors.left: parent.left
+                anchors.top: parent.top
+                anchors.leftMargin: Math.round(win.width * 0.035)
+                anchors.topMargin: Math.round(win.height * 0.045)
+                spacing: Theme.spacingM
+
+                Rectangle {
+                    width: 6
+                    height: uptimeCol.implicitHeight
+                    anchors.verticalCenter: parent.verticalCenter
+                    color: Theme.primary
+                    transform: Matrix4x4 {
+                        matrix: Qt.matrix4x4(
+                            1, -0.22, 0, 0,
+                            0, 1,     0, 0,
+                            0, 0,     1, 0,
+                            0, 0,     0, 1
+                        )
+                    }
+                }
+
+                Column {
+                    id: uptimeCol
+                    anchors.verticalCenter: parent.verticalCenter
+                    spacing: -4
+
+                    StyledText {
+                        id: uptimeLabel
+                        x: Math.round(uptimeValue.implicitHeight * 0.22)
+                        text: I18n.trFor("persona3PowerMenu", "UPTIME")
+                        color: Theme.primary
+                        font.pixelSize: Theme.fontSizeSmall
+                        font.weight: Font.Black
+                        font.italic: true
+                        font.letterSpacing: 1.6
+                    }
+
+                    StyledText {
+                        id: uptimeValue
+                        x: 0
+                        text: win.uptimeText
+                        color: Theme.surfaceContainerLowest
+                        font.pixelSize: Math.max(30, Math.round(win.height * 0.036))
+                        font.weight: Font.Black
+                        font.italic: true
+                        font.letterSpacing: 0.8
                     }
                 }
             }
