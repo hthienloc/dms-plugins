@@ -21,7 +21,7 @@ dms ipc call persona3PowerMenu close
 ## Keys
 
 - `↑↓` / `J` / `K` / `Tab`: Navigate
-- `Enter` / `Space` / Click: Run (`reboot`, `logout`, `poweroff` press twice to confirm)
+- `Enter` / `Space` / Click: Run (press twice for reboot, firmware, boot entry, logout, power off)
 - `P` `R` `X` `L` `S` `H` `D` `F` `1-9`: Action shortcuts
 - `Esc` / Click outside: Cancel / Close
 

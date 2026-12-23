@@ -28,10 +28,11 @@ PluginComponent {
     }
 
     function openMenu() {
-        if (Quickshell.screens.length === 0)
+        const focused = CompositorService.getFocusedScreen() ?? (Quickshell.screens.length > 0 ? Quickshell.screens[0] : null);
+        if (!focused)
             return "no-screen";
         root.clearPendingAction();
-        root.targetScreen = Quickshell.screens[0];
+        root.targetScreen = focused;
         if (root.overlayVisible && overlayLoader.item) {
             overlayLoader.item.cancelDismiss();
             return "opened";
@@ -62,7 +63,7 @@ PluginComponent {
         if (!action)
             return;
         if (action === "lock") {
-            Quickshell.execDetached(["dms", "ipc", "call", "lock", "lock"]);
+            IdleService.interactiveLockRequested();
             return;
         }
         if (action === "switchuser") {

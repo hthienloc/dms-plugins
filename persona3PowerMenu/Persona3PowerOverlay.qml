@@ -62,7 +62,12 @@ PanelWindow {
     }
 
     function actionNeedsConfirm(action) {
-        return action === "reboot" || action === "logout" || action === "poweroff";
+        return action === "reboot"
+            || action === "softreboot"
+            || action === "firmwaresetup"
+            || action.startsWith("bootnext:")
+            || action === "logout"
+            || action === "poweroff";
     }
 
     function handleActionPress(action) {
