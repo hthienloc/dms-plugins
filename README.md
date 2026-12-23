@@ -21,6 +21,7 @@ A collection of plugins for [Dux Shell](https://github.com/duxlabs-dev/dux-shell
 | [Media Downloader](mediaDownloader) | DankBar Widget / Popout | Download media via yt-dlp right from the shell. |
 | [Niri Display Settings](niriDS) | Composite (Daemon / Control Center) | Manage display scaling, resolution, and monitor profile layout for Niri. |
 | [OCR Scanner](ocrScanner) | DankBar Widget / Popout | Extract text from screen regions or clipboard images using Tesseract OCR. |
+| [Persona 3 Power Menu](persona3PowerMenu) | Daemon (IPC) | Fullscreen Persona 3 Reload style power menu. |
 | [Persona 5 Calendar](persona5Calendar) | Desktop Widget | Layered Persona 5 / Royal desktop calendar HUD with animated weather. |
 | [Quick Capture](quickCapture) | Composite (Daemon / Widget / Control Center) | Screenshot annotation, editor, and screen recording tool. |
 | [Screenkey](screenkey) | Composite (Daemon / Control Center) | On-screen keystroke and click visualizer with Control Center toggle. |

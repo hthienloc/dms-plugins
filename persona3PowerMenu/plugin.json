@@ -1,0 +1,20 @@
+{
+  "id": "persona3PowerMenu",
+  "name": "Persona 3 Power Menu",
+  "description": "Fullscreen Persona 3 Reload style power menu",
+  "version": "1.0.0",
+  "author": "Loc Huynh",
+  "license": "MIT",
+  "icon": "power_settings_new",
+  "type": "daemon",
+  "capabilities": [
+    "ipc"
+  ],
+  "component": "./Persona3PowerMenu.qml",
+  "settings": "./Persona3PowerMenuSettings.qml",
+  "requires_dms": ">=2.0.0",
+  "permissions": [
+    "settings_read",
+    "settings_write"
+  ]
+}

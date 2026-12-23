@@ -30,6 +30,7 @@ body:
         - mediaDownloader
         - niriDS
         - ocrScanner
+        - persona3PowerMenu
         - persona5Calendar
         - quickCapture
         - screenkey
