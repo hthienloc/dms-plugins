@@ -35,7 +35,8 @@ PanelWindow {
 
     property int stage: 0
     property bool closing: false
-    property int selectedIndex: 0
+    property bool part3Ready: false
+    property int selectedIndex: -1
     property string armedAction: ""
     property var visibleActions: []
 
@@ -90,6 +91,7 @@ PanelWindow {
 
     function stopMedia() {
         frameTimer.stop();
+        part3PrewarmTimer.stop();
         part2Video.stop();
         part3Video.stop();
     }
@@ -122,6 +124,7 @@ PanelWindow {
             win.stage = 1;
             part2Video.visible = true;
             part2Video.play();
+            part3PrewarmTimer.restart();
         } else {
             pngSequence.visible = false;
             win.stage = 2;
@@ -131,18 +134,32 @@ PanelWindow {
     function advanceToLoopVideo() {
         if (win.stage >= 2)
             return;
+        part3PrewarmTimer.stop();
         if (win.enableBackgroundVideo) {
+            win.part3Ready = true;
             part3Video.visible = true;
             part3Video.play();
         }
         win.stage = 2;
     }
 
+    Timer {
+        id: part3PrewarmTimer
+        interval: 500
+        repeat: false
+        onTriggered: {
+            if (!win.closing && win.enableBackgroundVideo && win.stage === 1) {
+                win.part3Ready = true;
+                win.prewarmVideo(part3Video);
+            }
+        }
+    }
+
     function beginStageFlow() {
         win.stage = 0;
+        win.part3Ready = false;
         if (win.enableBackgroundVideo) {
-            // Pre-warm both videos so handoffs never flash black
-            win.prewarmVideo(part3Video);
+            // Only pre-warm part2Video up front; part3Video warms 500ms later to avoid open stutter
             win.prewarmVideo(part2Video);
         }
         if (win.enableIntroSequence) {
@@ -279,7 +296,7 @@ PanelWindow {
             Video {
                 id: part3Video
                 anchors.fill: parent
-                source: win.enableBackgroundVideo ? Qt.resolvedUrl("assets/part3_optimized.mp4") : ""
+                source: (win.enableBackgroundVideo && win.part3Ready) ? Qt.resolvedUrl("assets/part3_optimized.mp4") : ""
                 fillMode: VideoOutput.PreserveAspectCrop
                 loops: MediaPlayer.Infinite
                 volume: 0
@@ -327,16 +344,14 @@ PanelWindow {
         Item {
             id: actionsStage
             anchors.fill: parent
-            visible: win.stage >= 1
-            opacity: win.stage >= 1 ? 1 : 0
-            z: 10
-
-            Behavior on opacity {
-                NumberAnimation {
-                    duration: 220
-                    easing.type: Easing.OutCubic
-                }
+            property bool layoutReady: false
+            // Wait for Wayland configure (100x100 -> real size) and intro handoff
+            visible: win.width > 100 && win.height > 100 && win.stage >= 1 && !pngSequence.visible
+            onVisibleChanged: {
+                if (visible && !layoutReady)
+                    Qt.callLater(() => actionsStage.layoutReady = true);
             }
+            z: 10
 
             readonly property int count: win.visibleActions.length
             readonly property real maxRotationStart: 2.5
@@ -383,14 +398,16 @@ PanelWindow {
                     transformOrigin: Item.Left
 
                     Behavior on scale {
+                        enabled: actionsStage.layoutReady
                         NumberAnimation {
                             duration: 180
                             easing.type: Easing.OutCubic
                         }
                     }
                     Behavior on x {
+                        enabled: actionsStage.layoutReady
                         NumberAnimation {
-                            duration: 200
+                            duration: 160
                             easing.type: Easing.OutCubic
                         }
                     }
@@ -425,6 +442,7 @@ PanelWindow {
                             font.letterSpacing: 1.5
 
                             Behavior on color {
+                                enabled: actionsStage.layoutReady
                                 ColorAnimation {
                                     duration: 160
                                 }
