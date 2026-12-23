@@ -376,35 +376,65 @@ PanelWindow {
                     Canvas {
                         id: slashWedge
                         visible: cardRoot.isSelected
-                        readonly property real shadowPad: 8
-                        x: labelRow.x + labelBox.tipLeftX
-                        y: labelRow.y + labelBox.y - labelBox.padV
-                        width: labelBox.width + labelBox.padL + labelBox.padR + shadowPad
+                        readonly property real shadowPad: 32
+                        x: labelRow.x + labelBox.tipLeftX - shadowPad * 0.5
+                        y: labelRow.y + labelBox.y - labelBox.padV - shadowPad * 0.5
+                        width: labelBox.width + labelBox.padL + labelBox.padR + shadowPad * 1.5
                         height: labelBox.height + labelBox.padV * 2 + shadowPad
+                        property real pulse: 0
                         property color wedgeColor: cardRoot.isArmed ? Theme.surfaceContainerLowest : Theme.surfaceText
                         property color accentColor: cardRoot.isArmed ? Theme.warning : Theme.primary
+                        onPulseChanged: if (visible) requestPaint()
                         onWedgeColorChanged: if (visible) requestPaint()
                         onAccentColorChanged: if (visible) requestPaint()
                         onWidthChanged: if (visible) requestPaint()
                         onHeightChanged: if (visible) requestPaint()
-                        onVisibleChanged: if (visible) requestPaint()
+                        onVisibleChanged: {
+                            if (visible) {
+                                requestPaint();
+                            } else {
+                                pulse = 0;
+                            }
+                        }
+
+                        // Punchy P3R-style bouncing pulse on the outer accent shard
+                        SequentialAnimation on pulse {
+                            running: cardRoot.isSelected && win.stage >= 1 && !win.closing
+                            loops: Animation.Infinite
+                            NumberAnimation { from: 0.0; to: 1.0; duration: 130; easing.type: Easing.OutBack; easing.overshoot: 2.2 }
+                            NumberAnimation { from: 1.0; to: -0.18; duration: 180; easing.type: Easing.InOutQuad }
+                            NumberAnimation { from: -0.18; to: 0.0; duration: 140; easing.type: Easing.OutQuad }
+                            PauseAnimation { duration: 900 }
+                        }
 
                         onPaint: {
                             const ctx = getContext("2d");
                             ctx.clearRect(0, 0, width, height);
 
-                            const x0 = 0;
-                            const y0 = labelBox.padV + labelBox.tipLeftY;
-                            const x1 = labelBox.padL + labelBox.tipRightX;
-                            const y1 = labelBox.padV + labelBox.tipRightY;
-                            const x2 = labelBox.padL + labelBox.width + labelBox.padR * 0.28;
-                            const y2 = labelBox.padV + labelBox.height * 0.98;
+                            const halfPad = shadowPad * 0.5;
+                            const x0 = halfPad;
+                            const y0 = halfPad + labelBox.padV + labelBox.tipLeftY;
+                            const x1 = halfPad + labelBox.padL + labelBox.tipRightX;
+                            const y1 = halfPad + labelBox.padV + labelBox.tipRightY;
+                            const x2 = halfPad + labelBox.padL + labelBox.width + labelBox.padR * 0.08;
+                            const y2 = halfPad + labelBox.padV + labelBox.height * 0.92;
+                            // Base resting accent shard tucked closely behind the white wedge
+                            const ax0 = x0 - 6;
+                            const ay0 = y0 + 2;
+                            const ax1 = x1 + 5;
+                            const ay1 = y1 - 2;
+                            const ax2 = x2 + 4;
+                            const ay2 = y2 - 4;
 
-                            // Outer offset accent shard (pink/accent edge in P3R)
+                            // Expand symmetrically outward from the shard centroid
+                            const cx = (ax0 + ax1 + ax2) / 3;
+                            const cy = (ay0 + ay1 + ay2) / 3;
+                            const s = 1.0 + pulse * 0.085;
+
                             ctx.beginPath();
-                            ctx.moveTo(x0 + 5, y0 + 4);
-                            ctx.lineTo(x1 + 6, y1 + 6);
-                            ctx.lineTo(x2 + 6, y2 + 5);
+                            ctx.moveTo(cx + (ax0 - cx) * s, cy + (ay0 - cy) * s);
+                            ctx.lineTo(cx + (ax1 - cx) * s, cy + (ay1 - cy) * s);
+                            ctx.lineTo(cx + (ax2 - cx) * s, cy + (ay2 - cy) * s);
                             ctx.closePath();
                             ctx.fillStyle = accentColor;
                             ctx.fill();
@@ -445,13 +475,13 @@ PanelWindow {
                             anchors.verticalCenter: parent.verticalCenter
 
                             // Single source of truth for slash wedge and diagonal text clip geometry
-                            readonly property real padL: Math.max(48, width * 0.18)
-                            readonly property real padR: Math.max(64, width * 0.24)
-                            readonly property real padV: height * 0.28
+                            readonly property real padL: Math.max(40, width * 0.14)
+                            readonly property real padR: Math.max(36, width * 0.12)
+                            readonly property real padV: height * 0.26
                             readonly property real tipLeftX: -padL
                             readonly property real tipLeftY: height * 0.80
                             readonly property real tipRightX: width + padR
-                            readonly property real tipRightY: -height * 0.06
+                            readonly property real tipRightY: -height * 0.04
                             readonly property real slashDeg: Math.atan2(tipRightY - tipLeftY, tipRightX - tipLeftX) * 180 / Math.PI
                             readonly property real slashLen: Math.hypot(tipRightX - tipLeftX, tipRightY - tipLeftY)
 
