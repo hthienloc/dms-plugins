@@ -14,6 +14,7 @@ PanelWindow {
     property bool enableIntroSequence: true
     property bool enableBackgroundVideo: true
     property bool matchShellPalette: true
+    property bool transparentWater: false
     property bool showKeyHints: true
     property bool showShortcutBadges: true
 
@@ -191,10 +192,11 @@ PanelWindow {
         id: overlay
         anchors.fill: parent
 
-        // Fallback themed backdrop when video is disabled or still fading in
+        // Fallback themed backdrop when video is disabled or unavailable (keeps translucent water clear)
         Rectangle {
             anchors.fill: parent
-            color: Theme.withAlpha(Theme.surfaceContainerLowest, win.enableBackgroundVideo ? 0.65 : 0.88)
+            visible: !win.enableBackgroundVideo || (!pngSequence.visible && !part2Video.visible && !part3Video.visible)
+            color: Theme.withAlpha(Theme.surfaceContainerLowest, 0.88)
             z: 0
         }
 
@@ -202,8 +204,10 @@ PanelWindow {
             id: mediaLayer
             anchors.fill: parent
             z: 1
-            layer.enabled: win.matchShellPalette
+            layer.enabled: (win.matchShellPalette || win.transparentWater) && (win.enableBackgroundVideo || win.enableIntroSequence)
             layer.effect: ShaderEffect {
+                property real recolorAmount: win.matchShellPalette ? 1.0 : 0.0
+                property real transparentWater: win.transparentWater ? 1.0 : 0.0
                 property color primaryColor: Theme.primary
                 property color darkColor: Theme.surfaceContainerLowest
                 fragmentShader: Qt.resolvedUrl("assets/shaders/p3r_recolor.frag.qsb")
@@ -294,28 +298,6 @@ PanelWindow {
                     }
                 }
             }
-        }
-
-        // Subtle Dux Shell theme tint over the video when matching shell palette
-        Rectangle {
-            anchors.fill: parent
-            visible: win.matchShellPalette && win.enableBackgroundVideo && win.stage >= 1
-            gradient: Gradient {
-                orientation: Gradient.Horizontal
-                GradientStop {
-                    position: 0.0
-                    color: Theme.withAlpha(Theme.primaryContainer, 0.28)
-                }
-                GradientStop {
-                    position: 0.55
-                    color: Theme.withAlpha(Theme.surfaceContainerLowest, 0.42)
-                }
-                GradientStop {
-                    position: 1.0
-                    color: Theme.withAlpha(Theme.surfaceContainerLowest, 0.18)
-                }
-            }
-            z: 3
         }
 
         Item {

@@ -6,6 +6,8 @@ layout(location = 0) out vec4 fragColor;
 layout(std140, binding = 0) uniform buf {
     mat4 qt_Matrix;
     float qt_Opacity;
+    float recolorAmount;
+    float transparentWater;
     vec4 primaryColor;
     vec4 darkColor;
 };
@@ -32,6 +34,11 @@ void main() {
         ? mix(deep, mid, t / 0.45)
         : mix(mid, bright, (t - 0.45) / 0.55);
 
-    vec3 outRgb = mix(rgb, waterColor, waterMask);
-    fragColor = vec4(outRgb * c.a, c.a) * qt_Opacity;
+    vec3 outRgb = mix(rgb, waterColor, waterMask * recolorAmount);
+
+    // Optional P3R in-game pause menu effect: solid white/black character, subtle translucent water & hair
+    float waterAlpha = mix(1.0, mix(0.92, 0.84, t), transparentWater);
+    float outAlpha = c.a * mix(1.0, waterAlpha, waterMask);
+
+    fragColor = vec4(outRgb * outAlpha, outAlpha) * qt_Opacity;
 }

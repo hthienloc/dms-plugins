@@ -19,6 +19,7 @@ PluginComponent {
     readonly property bool enableIntroSequence: root.pluginData?.enableIntroSequence ?? true
     readonly property bool enableBackgroundVideo: root.pluginData?.enableBackgroundVideo ?? true
     readonly property bool matchShellPalette: root.pluginData?.matchShellPalette ?? true
+    readonly property bool transparentWater: root.pluginData?.transparentWater ?? false
     readonly property bool showKeyHints: root.pluginData?.showKeyHints ?? true
     readonly property bool showShortcutBadges: root.pluginData?.showShortcutBadges ?? true
 
@@ -100,6 +101,7 @@ PluginComponent {
             enableIntroSequence: root.enableIntroSequence
             enableBackgroundVideo: root.enableBackgroundVideo
             matchShellPalette: root.matchShellPalette
+            transparentWater: root.transparentWater
             showKeyHints: root.showKeyHints
             showShortcutBadges: root.showShortcutBadges
             onActionTriggered: action => {

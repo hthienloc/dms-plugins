@@ -14,12 +14,14 @@ PluginSettings {
     readonly property bool defaultEnableIntroSequence: true
     readonly property bool defaultEnableBackgroundVideo: true
     readonly property bool defaultMatchShellPalette: true
+    readonly property bool defaultTransparentWater: false
     readonly property bool defaultShowKeyHints: true
     readonly property bool defaultShowShortcutBadges: true
 
     property bool enableIntroSequence: defaultEnableIntroSequence
     property bool enableBackgroundVideo: defaultEnableBackgroundVideo
     property bool matchShellPalette: defaultMatchShellPalette
+    property bool transparentWater: defaultTransparentWater
     property bool showKeyHints: defaultShowKeyHints
     property bool showShortcutBadges: defaultShowShortcutBadges
 
@@ -29,6 +31,7 @@ PluginSettings {
         enableIntroSequence = loadValue("enableIntroSequence", defaultEnableIntroSequence);
         enableBackgroundVideo = loadValue("enableBackgroundVideo", defaultEnableBackgroundVideo);
         matchShellPalette = loadValue("matchShellPalette", defaultMatchShellPalette);
+        transparentWater = loadValue("transparentWater", defaultTransparentWater);
         showKeyHints = loadValue("showKeyHints", defaultShowKeyHints);
         showShortcutBadges = loadValue("showShortcutBadges", defaultShowShortcutBadges);
     }
@@ -73,6 +76,15 @@ PluginSettings {
                 onToggled: checked => {
                     root.matchShellPalette = checked;
                     root.saveValue("matchShellPalette", checked);
+                }
+            }
+
+            SettingsToggleRow {
+                text: I18n.trFor("persona3PowerMenu", "Transparent Water")
+                checked: root.transparentWater
+                onToggled: checked => {
+                    root.transparentWater = checked;
+                    root.saveValue("transparentWater", checked);
                 }
             }
         }
