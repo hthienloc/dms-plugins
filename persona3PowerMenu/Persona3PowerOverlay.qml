@@ -101,16 +101,8 @@ PanelWindow {
             return;
         win.armedAction = "";
         win.closing = true;
-        hideAnimation.start();
-    }
-
-    function cancelDismiss() {
-        if (!win.closing)
-            return;
-        hideAnimation.stop();
-        win.closing = false;
-        overlay.opacity = 1;
-        focusScope.forceActiveFocus();
+        win.stopMedia();
+        win.closeRequested();
     }
 
     function prewarmVideo(video) {
@@ -198,21 +190,6 @@ PanelWindow {
     Item {
         id: overlay
         anchors.fill: parent
-        opacity: 1
-
-        NumberAnimation {
-            id: hideAnimation
-            target: overlay
-            property: "opacity"
-            from: 1
-            to: 0
-            duration: 240
-            easing.type: Easing.InCubic
-            onFinished: {
-                win.stopMedia();
-                win.closeRequested();
-            }
-        }
 
         // Fallback themed backdrop when video is disabled or still fading in
         Rectangle {

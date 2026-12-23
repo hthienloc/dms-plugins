@@ -33,30 +33,18 @@ PluginComponent {
             return "no-screen";
         root.clearPendingAction();
         root.targetScreen = focused;
-        if (root.overlayVisible && overlayLoader.item) {
-            overlayLoader.item.cancelDismiss();
-            return "opened";
-        }
         root.overlayVisible = true;
         return "opened";
     }
 
     function closeMenu() {
         root.clearPendingAction();
-        if (!root.overlayVisible)
-            return "closed";
-        if (overlayLoader.item) {
-            overlayLoader.item.dismiss();
-        } else {
-            root.overlayVisible = false;
-        }
+        root.overlayVisible = false;
         return "closed";
     }
 
     function toggleMenu() {
-        if (root.overlayVisible && !overlayLoader.item?.closing)
-            return root.closeMenu();
-        return root.openMenu();
+        return root.overlayVisible ? root.closeMenu() : root.openMenu();
     }
 
     function executeAction(action) {
