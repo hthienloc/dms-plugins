@@ -123,5 +123,24 @@ PluginSettings {
                 }
             ]
         }
+
+        CreditsSection {
+            settingsRoot: root
+            title: I18n.trFor("persona3PowerMenu", "Credits")
+            items: [
+                {
+                    author: "ATLUS / SEGA",
+                    url: "https://atlus.com",
+                    role: I18n.trFor("persona3PowerMenu", "Persona 3 Reload IP, UI design, and visual assets (©ATLUS. ©SEGA.)"),
+                    icon: "info"
+                },
+                {
+                    author: "Yujonpradhananga",
+                    url: "https://github.com/Yujonpradhananga/Persona-Quickshell",
+                    role: I18n.trFor("persona3PowerMenu", "Original Quickshell layout and optimized transition/loop video assets"),
+                    icon: "code"
+                }
+            ]
+        }
     }
 }
