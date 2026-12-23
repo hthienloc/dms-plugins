@@ -26,9 +26,9 @@ void main() {
     // Green/red carry the actual depth gradient across the blue water in P3R assets
     float t = clamp(rgb.g * 0.85 + rgb.r * 0.15, 0.0, 1.0);
 
-    vec3 deep = mix(darkColor.rgb, primaryColor.rgb, 0.38);
-    vec3 mid = primaryColor.rgb;
-    vec3 bright = mix(primaryColor.rgb, vec3(1.0), 0.55);
+    vec3 deep = mix(darkColor.rgb, primaryColor.rgb, 0.28);
+    vec3 mid = mix(darkColor.rgb, primaryColor.rgb, 0.68);
+    vec3 bright = mix(primaryColor.rgb, vec3(1.0), 0.48);
 
     vec3 waterColor = (t < 0.45)
         ? mix(deep, mid, t / 0.45)

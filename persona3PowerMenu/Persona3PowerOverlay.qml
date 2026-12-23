@@ -456,7 +456,7 @@ PanelWindow {
                         x: labelRow.x + 4
                         y: labelRow.y + 4
                         text: cardRoot.displayText
-                        color: Theme.withAlpha(Theme.surfaceContainerLowest, 0.30)
+                        color: Theme.withAlpha(Theme.surfaceContainerLowest, 0.55)
                         font.pixelSize: actionsStage.baseFontSize
                         font.weight: Font.Black
                         font.italic: true
@@ -493,7 +493,9 @@ PanelWindow {
                                     ? Theme.warning
                                     : (cardRoot.isSelected
                                         ? Theme.surfaceContainerLowest
-                                        : Theme.withAlpha(Theme.primary, 0.85))
+                                        : (cardRoot.index % 2 === 0
+                                            ? Qt.lighter(Theme.primary, 1.55)
+                                            : Theme.primary))
                                 font.pixelSize: actionsStage.baseFontSize
                                 font.weight: Font.Black
                                 font.italic: true
