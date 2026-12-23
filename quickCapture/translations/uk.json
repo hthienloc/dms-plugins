@@ -45,7 +45,7 @@
     "Anonymous Copy": "Анонімна копія"
   },
   "Applies to panel-triggered captures.": {
-    "Applies to panel-triggered captures.": ""
+    "Applies to panel-triggered captures.": "Застосовується до захоплень, активованих панеллю"
   },
   "Arrow": {
     "Arrow": "Стрілка"
@@ -75,7 +75,7 @@
     "Auto Balance": "Автобаланс"
   },
   "Auto prefers DankBar.": {
-    "Auto prefers DankBar.": ""
+    "Auto prefers DankBar.": "Автоматично віддає перевагу DankBar"
   },
   "Auto prefers GPU and falls back to %1 (no pause support).": {
     "Auto prefers GPU and falls back to %1 (no pause support).": "Автоматично віддає перевагу GPU та перемикається на %1 (підтримка паузи відсутня)"
@@ -391,6 +391,12 @@
   },
   "Eraser": {
     "Eraser": "Ластик"
+  },
+  "Experimental": {
+    "Experimental": ""
+  },
+  "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.": {
+    "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.": ""
   },
   "Fade the floating pill when not hovered.": {
     "Fade the floating pill when not hovered.": "Зменшити яскравість плаваючого індикатора, коли курсор не наведено"
@@ -1170,7 +1176,7 @@
     "Solid Line": "Суцільна лінія"
   },
   "Spacebar Action": {
-    "Spacebar Action": ""
+    "Spacebar Action": "Дія пробілу"
   },
   "Spawn Position": {
     "Spawn Position": "Позиція появи"
@@ -1248,7 +1254,7 @@
     "Toggle Menu (IPC)": "Перемикач меню (IPC)"
   },
   "Toggle Pan": {
-    "Toggle Pan": ""
+    "Toggle Pan": "Перемикання панорамування"
   },
   "Toggle Start / Stop": {
     "Toggle Start / Stop": "Перемикання Старт / Стоп"
@@ -1325,6 +1331,9 @@
   "Use Modal Editor": {
     "Use Modal Editor": "Використовувати модальний редактор"
   },
+  "Use dux-annotate": {
+    "Use dux-annotate": ""
+  },
   "Variant": {
     "Variant": "Варіант"
   },
@@ -1357,5 +1366,17 @@
   },
   "Window / Portal": {
     "Window / Portal": "Вікно / Портал"
+  },
+  "built-in editor": {
+    "built-in editor": ""
+  },
+  "built-in floating window": {
+    "built-in floating window": ""
+  },
+  "dux-annotate failed (exit %1). Falling back to %2.": {
+    "dux-annotate failed (exit %1). Falling back to %2.": ""
+  },
+  "dux-annotate repository": {
+    "dux-annotate repository": ""
   }
 }

@@ -1,156 +1,156 @@
 {
   "%1 Font": {
-    "%1 Font": ""
+    "%1 Font": "%1 のフォント"
   },
   "%1 is not installed": {
-    "%1 is not installed": ""
+    "%1 is not installed": "%1 がインストールされていません"
   },
   "1 Connecting Line": {
-    "1 Connecting Line": ""
+    "1 Connecting Line": "接続線 1 本"
   },
   "2 Connecting Lines": {
-    "2 Connecting Lines": ""
+    "2 Connecting Lines": "接続線 2 本"
   },
   "Action": {
     "Action": "アクション"
   },
   "Action on %1": {
-    "Action on %1": ""
+    "Action on %1": "%1 キーのアクション"
   },
   "Active": {
-    "Active": ""
+    "Active": "アクティブ"
   },
   "Adaptive": {
-    "Adaptive": ""
+    "Adaptive": "配色に合わせる"
   },
   "Add": {
     "Add": "追加"
   },
   "Add Text Note": {
-    "Add Text Note": ""
+    "Add Text Note": "テキストメモを追加"
   },
   "Alignment": {
-    "Alignment": ""
+    "Alignment": "配置"
   },
   "All Outputs": {
-    "All Outputs": ""
+    "All Outputs": "すべての画面"
   },
   "Annotating": {
-    "Annotating": ""
+    "Annotating": "注釈の編集中"
   },
   "Annotation Tools": {
-    "Annotation Tools": ""
+    "Annotation Tools": "注釈ツール"
   },
   "Anonymous Copy": {
-    "Anonymous Copy": ""
+    "Anonymous Copy": "匿名コピー"
   },
   "Applies to panel-triggered captures.": {
-    "Applies to panel-triggered captures.": ""
+    "Applies to panel-triggered captures.": "パネルからのキャプチャーに適用されます。"
   },
   "Arrow": {
-    "Arrow": "矢印ベクトル"
+    "Arrow": "矢印"
   },
   "Aspect Ratio": {
-    "Aspect Ratio": ""
+    "Aspect Ratio": "アスペクト比"
   },
   "Audio": {
-    "Audio": "オーディオ"
+    "Audio": "音声"
   },
   "Audio & Overlay": {
-    "Audio & Overlay": ""
+    "Audio & Overlay": "オーディオとオーバーレイ"
   },
   "Audio Codec": {
     "Audio Codec": "オーディオコーデック"
   },
   "Audio recording is disabled when using the %1 backend.": {
-    "Audio recording is disabled when using the %1 backend.": ""
+    "Audio recording is disabled when using the %1 backend.": "%1 バックエンドを使用している場合、音声の録音は無効になります。"
   },
   "Auto": {
     "Auto": "自動"
   },
   "Auto (Screen Scale)": {
-    "Auto (Screen Scale)": ""
+    "Auto (Screen Scale)": "自動（画面の拡大率）"
   },
   "Auto Balance": {
-    "Auto Balance": ""
+    "Auto Balance": "配色を自動調整"
   },
   "Auto prefers DankBar.": {
-    "Auto prefers DankBar.": ""
+    "Auto prefers DankBar.": "「自動」は DankBar を優先します。"
   },
   "Auto prefers GPU and falls back to %1 (no pause support).": {
-    "Auto prefers GPU and falls back to %1 (no pause support).": ""
+    "Auto prefers GPU and falls back to %1 (no pause support).": "「自動」は GPU を優先し、利用できない場合は %1 を使用します（一時停止には対応していません）。"
   },
   "Auto-apply background defaults": {
-    "Auto-apply background defaults": ""
+    "Auto-apply background defaults": "背景の既定設定を自動適用"
   },
   "Auto-close the loop when ending near the start point.": {
-    "Auto-close the loop when ending near the start point.": ""
+    "Auto-close the loop when ending near the start point.": "終点が始点に近い場合は自動的に線を閉じます。"
   },
   "Auto-minimize": {
-    "Auto-minimize": ""
+    "Auto-minimize": "自動最小化"
   },
   "Auto-select a tool preset on hover, without releasing the mouse.": {
-    "Auto-select a tool preset on hover, without releasing the mouse.": ""
+    "Auto-select a tool preset on hover, without releasing the mouse.": "マウスボタンを離さず、カーソルを重ねるだけでツールのプリセットを自動選択します。"
   },
   "Auto-tiling": {
-    "Auto-tiling": ""
+    "Auto-tiling": "自動配置"
   },
   "Automatically minimize the float window after a delay": {
-    "Automatically minimize the float window after a delay": ""
+    "Automatically minimize the float window after a delay": "一定時間後にフローティングウィンドウを自動で最小化します"
   },
   "Automatically stack windows to avoid overlap": {
-    "Automatically stack windows to avoid overlap": ""
+    "Automatically stack windows to avoid overlap": "ウィンドウが重ならないように自動配置します"
   },
   "Back": {
-    "Back": ""
+    "Back": "戻る"
   },
   "Back to Annotation": {
-    "Back to Annotation": ""
+    "Back to Annotation": "注釈の編集に戻る"
   },
   "Background": {
     "Background": "背景"
   },
   "Background Defaults": {
-    "Background Defaults": ""
+    "Background Defaults": "背景の既定設定"
   },
   "Background Images": {
-    "Background Images": ""
+    "Background Images": "背景画像"
   },
   "Background Mode": {
-    "Background Mode": ""
+    "Background Mode": "背景モード"
   },
   "Background Presets": {
-    "Background Presets": ""
+    "Background Presets": "背景プリセット"
   },
   "Background image": {
     "Background image": "背景画像"
   },
   "Balanced": {
-    "Balanced": "バランス"
+    "Balanced": "標準"
   },
   "Bar Interactions": {
-    "Bar Interactions": ""
+    "Bar Interactions": "バーの操作"
   },
   "Blink Recording Dot": {
-    "Blink Recording Dot": ""
+    "Blink Recording Dot": "録画インジケーターを点滅"
   },
   "Blur Background Image": {
-    "Blur Background Image": ""
+    "Blur Background Image": "背景画像をぼかす"
   },
   "Bold": {
-    "Bold": "ボールド"
+    "Bold": "太字"
   },
   "Border Color": {
-    "Border Color": "ボーダーの色"
+    "Border Color": "枠線の色"
   },
   "Border Width": {
     "Border Width": "枠線の幅"
   },
   "Both": {
-    "Both": ""
+    "Both": "両方"
   },
   "Bottom": {
-    "Bottom": "ボトム"
+    "Bottom": "下"
   },
   "Bottom Center": {
     "Bottom Center": "下中央"
@@ -162,64 +162,64 @@
     "Bottom Right": "右下"
   },
   "Browse": {
-    "Browse": ""
+    "Browse": "参照"
   },
   "Callout": {
-    "Callout": ""
+    "Callout": "部分拡大"
   },
   "Callout Zoom": {
-    "Callout Zoom": ""
+    "Callout Zoom": "部分拡大の倍率"
   },
   "Cancel": {
     "Cancel": "キャンセル"
   },
   "Capture": {
-    "Capture": ""
+    "Capture": "キャプチャー"
   },
   "Capture Actions": {
-    "Capture Actions": ""
+    "Capture Actions": "キャプチャー操作"
   },
   "Capture Fullscreen": {
-    "Capture Fullscreen": ""
+    "Capture Fullscreen": "全画面をキャプチャー"
   },
   "Capture Options": {
-    "Capture Options": ""
+    "Capture Options": "キャプチャーオプション"
   },
   "Capture Region": {
-    "Capture Region": ""
+    "Capture Region": "範囲をキャプチャー"
   },
   "Capture Window": {
-    "Capture Window": ""
+    "Capture Window": "ウィンドウをキャプチャー"
   },
   "Capturing...": {
-    "Capturing...": ""
+    "Capturing...": "キャプチャー中…"
   },
   "Center": {
-    "Center": ""
+    "Center": "中央"
   },
   "Choose Color": {
-    "Choose Color": "色を選んでください"
+    "Choose Color": "色を選択"
   },
   "Choose notifications shown after copy or save.": {
-    "Choose notifications shown after copy or save.": ""
+    "Choose notifications shown after copy or save.": "コピーまたは保存の後に表示する通知を選択します。"
   },
   "Choose the editor shape for portrait or landscape screens.": {
-    "Choose the editor shape for portrait or landscape screens.": ""
+    "Choose the editor shape for portrait or landscape screens.": "縦長または横長の画面に合わせてエディターの形状を選択します。"
   },
   "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": {
-    "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": ""
+    "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": "録画の状態と操作ボタンの表示場所を選択します。「自動」（DankBar があれば DankBar、なければフローティングピル）、DankBar、フローティングピル、両方から選べます。"
   },
   "Choose whether the editor opens as a modal overlay or a movable floating window.": {
-    "Choose whether the editor opens as a modal overlay or a movable floating window.": ""
+    "Choose whether the editor opens as a modal overlay or a movable floating window.": "エディターをモーダル表示または移動可能なフローティングウィンドウとして開くか選択します。"
   },
   "Choose which monitor to capture during full screen recording.": {
-    "Choose which monitor to capture during full screen recording.": ""
+    "Choose which monitor to capture during full screen recording.": "全画面録画で録画するモニターを選択します。"
   },
   "Clean Text Eraser": {
-    "Clean Text Eraser": ""
+    "Clean Text Eraser": "テキスト除去"
   },
   "Clear saved region selection before each capture": {
-    "Clear saved region selection before each capture": ""
+    "Clear saved region selection before each capture": "キャプチャーのたびに前回の選択範囲をリセット"
   },
   "Clipboard": {
     "Clipboard": "クリップボード"
@@ -228,43 +228,43 @@
     "Close": "閉じる"
   },
   "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": {
-    "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": ""
+    "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": "コントロールセンターパネルから実行した場合は、キャプチャー前にコントロールセンターを閉じます。ショートカットや IPC からのキャプチャーには影響しません。"
   },
   "Close Control Center before panel-triggered captures.": {
-    "Close Control Center before panel-triggered captures.": ""
+    "Close Control Center before panel-triggered captures.": "パネルからキャプチャーする前にコントロールセンターを閉じます。"
   },
   "Color": {
     "Color": "色"
   },
   "Color %1 copied": {
-    "Color %1 copied": "色 %1 がコピーされました"
+    "Color %1 copied": "色 %1 をコピーしました"
   },
   "Color Palette": {
-    "Color Palette": ""
+    "Color Palette": "カラーパレット"
   },
   "Color Picker": {
     "Color Picker": "カラーピッカー"
   },
   "Compact Bottom Toolbar": {
-    "Compact Bottom Toolbar": ""
+    "Compact Bottom Toolbar": "コンパクトな下部ツールバー"
   },
   "Configure up to %1 quick-access tool presets. Right-click during capture to open the radial menu.": {
-    "Configure up to %1 quick-access tool presets. Right-click during capture to open the radial menu.": ""
+    "Configure up to %1 quick-access tool presets. Right-click during capture to open the radial menu.": "最大 %1 個のツールプリセットを設定できます。キャプチャー中に右クリックするとラジアルメニューが開きます。"
   },
   "Conic Gradient": {
-    "Conic Gradient": ""
+    "Conic Gradient": "円錐グラデーション"
   },
   "Container Format": {
-    "Container Format": ""
+    "Container Format": "コンテナ形式"
   },
   "Controls the preview pixel budget while editing. Lower it if you experience lag. Does not affect the final saved image quality.": {
-    "Controls the preview pixel budget while editing. Lower it if you experience lag. Does not affect the final saved image quality.": ""
+    "Controls the preview pixel budget while editing. Lower it if you experience lag. Does not affect the final saved image quality.": "編集中のプレビューの最大画素数を調整します。動作が重い場合は値を下げてください。保存される画像の品質には影響しません。"
   },
   "Converting recording to GIF...": {
-    "Converting recording to GIF...": ""
+    "Converting recording to GIF...": "録画を GIF に変換中…"
   },
   "Copied Anonymously": {
-    "Copied Anonymously": ""
+    "Copied Anonymously": "匿名コピーしました"
   },
   "Copied to clipboard": {
     "Copied to clipboard": "クリップボードにコピーしました"
@@ -276,97 +276,97 @@
     "Copy": "コピー"
   },
   "Copy & Save": {
-    "Copy & Save": ""
+    "Copy & Save": "コピーして保存"
   },
   "Copy Color": {
-    "Copy Color": ""
+    "Copy Color": "色をコピー"
   },
   "Copy Current Palette": {
-    "Copy Current Palette": ""
+    "Copy Current Palette": "現在のパレットをコピー"
   },
   "Copy and customize this preset": {
-    "Copy and customize this preset": ""
+    "Copy and customize this preset": "このプリセットをコピーしてカスタマイズ"
   },
   "Copy vector / Paste / Duplicate": {
-    "Copy vector / Paste / Duplicate": ""
+    "Copy vector / Paste / Duplicate": "ベクターのコピー／貼り付け／複製"
   },
   "Corner Radius": {
-    "Corner Radius": "角丸半径"
+    "Corner Radius": "角の半径"
   },
   "Could not crop image": {
-    "Could not crop image": ""
+    "Could not crop image": "画像をトリミングできませんでした"
   },
   "Credits": {
-    "Credits": ""
+    "Credits": "クレジット"
   },
   "Crop / Resize": {
-    "Crop / Resize": "トリミング/サイズ変更"
+    "Crop / Resize": "トリミング／大きさの変更"
   },
   "Custom": {
     "Custom": "カスタム"
   },
   "DankBar": {
-    "DankBar": ""
+    "DankBar": "DankBar"
   },
   "Dark": {
-    "Dark": ""
+    "Dark": "ダーク"
   },
   "Darken the image to improve foreground contrast": {
-    "Darken the image to improve foreground contrast": ""
+    "Darken the image to improve foreground contrast": "画像を暗くして前景のコントラストを高めます"
   },
   "Dashed Line": {
-    "Dashed Line": ""
+    "Dashed Line": "破線"
   },
   "Default Microphone": {
-    "Default Microphone": ""
+    "Default Microphone": "既定のマイク"
   },
   "Default Output": {
-    "Default Output": ""
+    "Default Output": "既定のオーディオ出力"
   },
   "Default Watermark": {
-    "Default Watermark": ""
+    "Default Watermark": "透かしを既定で有効にする"
   },
   "Delete": {
     "Delete": "削除"
   },
   "Dim Background Image": {
-    "Dim Background Image": ""
+    "Dim Background Image": "背景画像を暗くする"
   },
   "Dim Intensity": {
-    "Dim Intensity": ""
+    "Dim Intensity": "暗さ"
   },
   "Dim Pill When Unhovered": {
-    "Dim Pill When Unhovered": ""
+    "Dim Pill When Unhovered": "カーソルが離れるとピルを薄く表示"
   },
   "Discard & Close": {
-    "Discard & Close": ""
+    "Discard & Close": "破棄して閉じる"
   },
   "Display": {
-    "Display": "表示"
+    "Display": "画面"
   },
   "Display Mode": {
-    "Display Mode": ""
+    "Display Mode": "表示モード"
   },
   "Done": {
-    "Done": ""
+    "Done": "完了"
   },
   "Dotted Line": {
-    "Dotted Line": ""
+    "Dotted Line": "点線"
   },
   "Drag Image": {
-    "Drag Image": ""
+    "Drag Image": "画像をドラッグ"
   },
   "Draw an outer ring using the stamp number color": {
-    "Draw an outer ring using the stamp number color": ""
+    "Draw an outer ring using the stamp number color": "スタンプの数字と同じ色で外周にリングを描きます"
   },
   "Drop an image onto the bar icon to annotate it.": {
-    "Drop an image onto the bar icon to annotate it.": ""
+    "Drop an image onto the bar icon to annotate it.": "バーのアイコンに画像をドロップして注釈を追加します。"
   },
   "Drop image onto bar icon to annotate it": {
-    "Drop image onto bar icon to annotate it": ""
+    "Drop image onto bar icon to annotate it": "バーのアイコンに画像をドロップして注釈を追加"
   },
   "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": {
-    "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": ""
+    "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": "各コマンドではアクション %1（エディターを開く）または %2（常に最前面に表示）を指定できます。"
   },
   "Edge Spacing": {
     "Edge Spacing": "端の余白"
@@ -375,157 +375,163 @@
     "Edit": "編集"
   },
   "Edit Color Palette": {
-    "Edit Color Palette": ""
+    "Edit Color Palette": "カラーパレットを編集"
   },
   "Edit Text Note": {
-    "Edit Text Note": ""
+    "Edit Text Note": "テキストメモを編集"
   },
   "Editor": {
-    "Editor": ""
+    "Editor": "エディター"
   },
   "Ellipse": {
-    "Ellipse": "楕円・円"
+    "Ellipse": "楕円"
   },
   "Enable background automatically when opening the editor": {
-    "Enable background automatically when opening the editor": ""
+    "Enable background automatically when opening the editor": "エディターを開いたときに背景を自動で有効にする"
   },
   "Eraser": {
     "Eraser": "消しゴム"
   },
+  "Experimental": {
+    "Experimental": ""
+  },
+  "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.": {
+    "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.": ""
+  },
   "Fade the floating pill when not hovered.": {
-    "Fade the floating pill when not hovered.": ""
+    "Fade the floating pill when not hovered.": "カーソルが離れるとフローティングピルを薄く表示します。"
   },
   "Failed to convert recording to GIF.": {
-    "Failed to convert recording to GIF.": ""
+    "Failed to convert recording to GIF.": "録画を GIF に変換できませんでした。"
   },
   "Failed to copy screenshot": {
-    "Failed to copy screenshot": ""
+    "Failed to copy screenshot": "スクリーンショットをコピーできませんでした"
   },
   "Failed to create float window.": {
-    "Failed to create float window.": ""
+    "Failed to create float window.": "フローティングウィンドウを作成できませんでした。"
   },
   "Failed to download image.": {
-    "Failed to download image.": ""
+    "Failed to download image.": "画像をダウンロードできませんでした。"
   },
   "Failed to generate blurred background image": {
-    "Failed to generate blurred background image": ""
+    "Failed to generate blurred background image": "ぼかした背景画像を生成できませんでした"
   },
   "Failed to load image: %1": {
-    "Failed to load image: %1": ""
+    "Failed to load image: %1": "画像を読み込めませんでした：%1"
   },
   "Failed to save screenshot": {
-    "Failed to save screenshot": ""
+    "Failed to save screenshot": "スクリーンショットを保存できませんでした"
   },
   "Fallback if no DankBar": {
-    "Fallback if no DankBar": ""
+    "Fallback if no DankBar": "DankBar がない場合の代替表示"
   },
   "File": {
     "File": "ファイル"
   },
   "Filename Pattern": {
-    "Filename Pattern": ""
+    "Filename Pattern": "ファイル名のパターン"
   },
   "Flip Horizontal": {
-    "Flip Horizontal": ""
+    "Flip Horizontal": "左右反転"
   },
   "Flip Vertical": {
-    "Flip Vertical": ""
+    "Flip Vertical": "上下反転"
   },
   "Float": {
-    "Float": "フロート"
+    "Float": "フローティング表示"
   },
   "Float Window": {
-    "Float Window": ""
+    "Float Window": "フローティングウィンドウ"
   },
   "Float service not available.": {
-    "Float service not available.": ""
+    "Float service not available.": "フローティング表示サービスを利用できません。"
   },
   "Floating": {
     "Floating": "フローティング"
   },
   "Floating Pill": {
-    "Floating Pill": ""
+    "Floating Pill": "フローティングピル"
   },
   "Floating window and continuous editing workflow.": {
-    "Floating window and continuous editing workflow.": ""
+    "Floating window and continuous editing workflow.": "フローティングウィンドウと継続編集のワークフロー。"
   },
   "Focused Screen": {
-    "Focused Screen": ""
+    "Focused Screen": "フォーカスのある画面"
   },
   "Folder": {
-    "Folder": ""
+    "Folder": "フォルダー"
   },
   "Font Size": {
     "Font Size": "フォントサイズ"
   },
   "Font family used for number stamp labels": {
-    "Font family used for number stamp labels": ""
+    "Font family used for number stamp labels": "ナンバースタンプのラベルに使用するフォントファミリー"
   },
   "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": {
-    "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": ""
+    "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": "書式指定子：%Y（年）、%y（年の下 2 桁）、%m（月）、%d（日）、%H（時）、%M（分）、%S（秒）、{zzz}（ミリ秒）"
   },
   "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": {
-    "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": ""
+    "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": "書式指定子：{user}（ユーザー名）、\\n（改行）、%Y（年）、%y（年の下 2 桁）、%m（月）、%d（日）、%H（時）、%M（分）、%S（秒）"
   },
   "Format: %1 (%2 FPS)": {
-    "Format: %1 (%2 FPS)": ""
+    "Format: %1 (%2 FPS)": "形式：%1（%2 FPS）"
   },
   "Framerate": {
-    "Framerate": ""
+    "Framerate": "フレームレート"
   },
   "Free": {
-    "Free": ""
+    "Free": "自由"
   },
   "From Clipboard": {
-    "From Clipboard": ""
+    "From Clipboard": "クリップボードから"
   },
   "Full": {
-    "Full": ""
+    "Full": "全表示"
   },
   "Fullscreen": {
-    "Fullscreen": "フルスクリーン"
+    "Fullscreen": "全画面"
   },
   "Fullscreen Target": {
-    "Fullscreen Target": ""
+    "Fullscreen Target": "全画面録画の対象"
   },
   "GIF Framerate": {
-    "GIF Framerate": ""
+    "GIF Framerate": "GIF のフレームレート"
   },
   "GPU encoder failed. Retrying with %1...": {
-    "GPU encoder failed. Retrying with %1...": ""
+    "GPU encoder failed. Retrying with %1...": "GPU エンコーダーで失敗しました。%1 で再試行中…"
   },
   "General": {
-    "General": ""
+    "General": "一般"
   },
   "General Shortcuts": {
-    "General Shortcuts": ""
+    "General Shortcuts": "一般ショートカット"
   },
   "Gradient Angle": {
-    "Gradient Angle": ""
+    "Gradient Angle": "グラデーションの角度"
   },
   "Gradient End": {
-    "Gradient End": ""
+    "Gradient End": "グラデーションの終了色"
   },
   "Gradient Start": {
-    "Gradient Start": ""
+    "Gradient Start": "グラデーションの開始色"
   },
   "Help": {
     "Help": "ヘルプ"
   },
   "Hidden": {
-    "Hidden": ""
+    "Hidden": "非表示"
   },
   "Hide Annotations": {
-    "Hide Annotations": ""
+    "Hide Annotations": "注釈を非表示"
   },
   "Hide Control Center": {
-    "Hide Control Center": ""
+    "Hide Control Center": "コントロールセンターを非表示"
   },
   "Hide Control Center by Default": {
-    "Hide Control Center by Default": ""
+    "Hide Control Center by Default": "既定でコントロールセンターを非表示"
   },
   "Hide Control Center on Capture": {
-    "Hide Control Center on Capture": ""
+    "Hide Control Center on Capture": "キャプチャー時にコントロールセンターを非表示"
   },
   "High": {
     "High": "高"
@@ -537,85 +543,85 @@
     "History": "履歴"
   },
   "Hold %1 for Loupe": {
-    "Hold %1 for Loupe": ""
+    "Hold %1 for Loupe": "%1 長押しでルーペを表示"
   },
   "Hover Trigger Delay": {
-    "Hover Trigger Delay": ""
+    "Hover Trigger Delay": "ホバー時の実行遅延"
   },
   "How to Use": {
-    "How to Use": ""
+    "How to Use": "使い方"
   },
   "IPC Commands": {
-    "IPC Commands": ""
+    "IPC Commands": "IPC コマンド"
   },
   "Icon only": {
-    "Icon only": ""
+    "Icon only": "アイコンのみ"
   },
   "Image": {
     "Image": "画像"
   },
   "Image + Text": {
-    "Image + Text": ""
+    "Image + Text": "画像とテキスト"
   },
   "Image Background": {
-    "Image Background": ""
+    "Image Background": "画像背景"
   },
   "Image Error": {
-    "Image Error": ""
+    "Image Error": "画像エラー"
   },
   "Image Folder": {
-    "Image Folder": ""
+    "Image Folder": "画像フォルダー"
   },
   "Image Size": {
-    "Image Size": ""
+    "Image Size": "画像の大きさ"
   },
   "Image is too small (%1×%2). Minimum: %3px": {
-    "Image is too small (%1×%2). Minimum: %3px": ""
+    "Image is too small (%1×%2). Minimum: %3px": "画像が小さすぎます（%1×%2）。最小の大きさ：%3 px"
   },
   "Image selected automatically when using Image Background mode": {
-    "Image selected automatically when using Image Background mode": ""
+    "Image selected automatically when using Image Background mode": "「画像背景」モードでは、画像が自動選択されます"
   },
   "Include Cursor": {
-    "Include Cursor": ""
+    "Include Cursor": "カーソルを含める"
   },
   "Initial Width": {
-    "Initial Width": ""
+    "Initial Width": "初期幅"
   },
   "Initial state for the Control Center toggle.": {
-    "Initial state for the Control Center toggle.": ""
+    "Initial state for the Control Center toggle.": "コントロールセンターの切り替えスイッチの初期状態です。"
   },
   "Inline": {
-    "Inline": ""
+    "Inline": "インライン"
   },
   "Input Mode": {
-    "Input Mode": ""
+    "Input Mode": "入力モード"
   },
   "Insert Image": {
-    "Insert Image": ""
+    "Insert Image": "画像を挿入"
   },
   "Interaction / Result": {
-    "Interaction / Result": ""
+    "Interaction / Result": "操作／結果"
   },
   "Invalid or corrupted image file.": {
-    "Invalid or corrupted image file.": ""
+    "Invalid or corrupted image file.": "無効または破損した画像ファイルです。"
   },
   "Italic": {
-    "Italic": ""
+    "Italic": "斜体"
   },
   "JPEG Quality": {
-    "JPEG Quality": ""
+    "JPEG Quality": "JPEG の品質"
   },
   "Key": {
     "Key": "キー"
   },
   "Keybinding overlay size in interactive region selector.": {
-    "Keybinding overlay size in interactive region selector.": ""
+    "Keybinding overlay size in interactive region selector.": "対話型の範囲選択画面に表示されるキーバインドのヒントの大きさ。"
   },
   "Landscape": {
-    "Landscape": ""
+    "Landscape": "横長"
   },
   "Last Region": {
-    "Last Region": ""
+    "Last Region": "前回の選択範囲"
   },
   "Left": {
     "Left": "左"
@@ -624,112 +630,112 @@
     "Left Center": "左中央"
   },
   "Left Click": {
-    "Left Click": ""
+    "Left Click": "左クリック"
   },
   "Left Click Action": {
-    "Left Click Action": ""
+    "Left Click Action": "左クリック時のアクション"
   },
   "Left-click": {
-    "Left-click": ""
+    "Left-click": "左クリック"
   },
   "Light": {
     "Light": "ライト"
   },
   "Line": {
-    "Line": "行"
+    "Line": "直線"
   },
   "Linear Gradient": {
-    "Linear Gradient": ""
+    "Linear Gradient": "線形グラデーション"
   },
   "Live Preview": {
-    "Live Preview": ""
+    "Live Preview": "ライブプレビュー"
   },
   "Low": {
     "Low": "低"
   },
   "Magnifier Loupe": {
-    "Magnifier Loupe": ""
+    "Magnifier Loupe": "拡大ルーペ"
   },
   "Max Height (%1 = no limit)": {
-    "Max Height (%1 = no limit)": ""
+    "Max Height (%1 = no limit)": "最大高さ（%1 = 制限なし）"
   },
   "Medium": {
     "Medium": "中"
   },
   "Menu Item Right Click": {
-    "Menu Item Right Click": ""
+    "Menu Item Right Click": "メニュー項目の右クリック"
   },
   "Merging audio tracks...": {
-    "Merging audio tracks...": ""
+    "Merging audio tracks...": "音声トラックを結合中…"
   },
   "Mic": {
-    "Mic": ""
+    "Mic": "マイク"
   },
   "Microphone": {
     "Microphone": "マイク"
   },
   "Microphone Device": {
-    "Microphone Device": ""
+    "Microphone Device": "マイクデバイス"
   },
   "Middle Click": {
-    "Middle Click": ""
+    "Middle Click": "中クリック"
   },
   "Middle Click Action": {
-    "Middle Click Action": ""
+    "Middle Click Action": "中クリック時のアクション"
   },
   "Middle-click": {
-    "Middle-click": ""
+    "Middle-click": "中クリック"
   },
   "Minimize Delay": {
-    "Minimize Delay": ""
+    "Minimize Delay": "最小化までの時間"
   },
   "Modal": {
-    "Modal": ""
+    "Modal": "モーダル"
   },
   "More Options": {
-    "More Options": ""
+    "More Options": "その他のオプション"
   },
   "More Tools": {
-    "More Tools": ""
+    "More Tools": "その他のツール"
   },
   "Niri Binding Example": {
-    "Niri Binding Example": ""
+    "Niri Binding Example": "Niri のキーバインド例"
   },
   "No Background": {
     "No Background": "背景なし"
   },
   "No Image Specified": {
-    "No Image Specified": ""
+    "No Image Specified": "画像が指定されていません"
   },
   "No QR code detected": {
-    "No QR code detected": ""
+    "No QR code detected": "QR コードが検出されませんでした"
   },
   "No Tesseract language packs found. Ensure tesseract is installed and has language data packages.": {
-    "No Tesseract language packs found. Ensure tesseract is installed and has language data packages.": ""
+    "No Tesseract language packs found. Ensure tesseract is installed and has language data packages.": "Tesseract の言語パックが見つかりません。tesseract と言語データパッケージがインストールされていることを確認してください。"
   },
   "No output available": {
-    "No output available": ""
+    "No output available": "利用できる画面がありません"
   },
   "No saved images yet": {
-    "No saved images yet": ""
+    "No saved images yet": "保存済みの画像はまだありません"
   },
   "No supported images found": {
-    "No supported images found": ""
+    "No supported images found": "対応する画像が見つかりません"
   },
   "No text detected": {
-    "No text detected": ""
+    "No text detected": "テキストが検出されませんでした"
   },
   "No valid image file or URL found in drop.": {
-    "No valid image file or URL found in drop.": ""
+    "No valid image file or URL found in drop.": "ドロップされたデータに有効な画像ファイルまたは URL がありません。"
   },
   "No valid image, URL, or path in clipboard.": {
-    "No valid image, URL, or path in clipboard.": ""
+    "No valid image, URL, or path in clipboard.": "クリップボードに有効な画像、URL、またはパスがありません。"
   },
   "None": {
     "None": "なし"
   },
   "Note: Starting tool mode overrides tool thickness and color defaults if the starting tool matches it.": {
-    "Note: Starting tool mode overrides tool thickness and color defaults if the starting tool matches it.": ""
+    "Note: Starting tool mode overrides tool thickness and color defaults if the starting tool matches it.": "起動時のツールに該当する場合、起動時のツールモードの設定がツールの既定の太さと色より優先されます。"
   },
   "Notification": {
     "Notification": "通知"
@@ -738,238 +744,238 @@
     "Notifications": "通知"
   },
   "OCR": {
-    "OCR": ""
+    "OCR": "OCR"
   },
   "OCR Result": {
-    "OCR Result": ""
+    "OCR Result": "OCR の結果"
   },
   "OCR failed": {
-    "OCR failed": ""
+    "OCR failed": "OCR に失敗しました"
   },
   "Off": {
     "Off": "オフ"
   },
   "Off (Hidden)": {
-    "Off (Hidden)": ""
+    "Off (Hidden)": "オフ（非表示）"
   },
   "On": {
-    "On": ""
+    "On": "オン"
   },
   "Opacity": {
     "Opacity": "不透明度"
   },
   "Open": {
-    "Open": "開ける"
+    "Open": "開く"
   },
   "Open %1 menu (Popout)": {
-    "Open %1 menu (Popout)": ""
+    "Open %1 menu (Popout)": "%1 のポップアウトメニューを開く"
   },
   "Open Captures Folder": {
-    "Open Captures Folder": ""
+    "Open Captures Folder": "キャプチャーの保存先フォルダーを開く"
   },
   "Open Folder": {
-    "Open Folder": ""
+    "Open Folder": "フォルダーを開く"
   },
   "Open Image": {
-    "Open Image": ""
+    "Open Image": "画像を開く"
   },
   "Open folder": {
     "Open folder": "フォルダーを開く"
   },
   "Open the Quick Capture menu popout.": {
-    "Open the Quick Capture menu popout.": ""
+    "Open the Quick Capture menu popout.": "Quick Capture のポップアウトメニューを開きます。"
   },
   "Outline Variant": {
-    "Outline Variant": ""
+    "Outline Variant": "アウトラインバリアント"
   },
   "Output Format": {
-    "Output Format": ""
+    "Output Format": "出力形式"
   },
   "Output format applies only to disk saves. Clipboard copies are always PNG.": {
-    "Output format applies only to disk saves. Clipboard copies are always PNG.": ""
+    "Output format applies only to disk saves. Clipboard copies are always PNG.": "出力形式はファイルへの保存時にのみ適用されます。クリップボードへのコピーは常に PNG 形式です。"
   },
   "Overlay Opacity": {
-    "Overlay Opacity": ""
+    "Overlay Opacity": "オーバーレイの不透明度"
   },
   "Padding": {
-    "Padding": "パディング"
+    "Padding": "余白"
   },
   "Palette Preset": {
-    "Palette Preset": ""
+    "Palette Preset": "パレットプリセット"
   },
   "Paste from Clipboard": {
-    "Paste from Clipboard": ""
+    "Paste from Clipboard": "クリップボードから貼り付け"
   },
   "Pause": {
     "Pause": "一時停止"
   },
   "Pause / Resume": {
-    "Pause / Resume": ""
+    "Pause / Resume": "一時停止／再開"
   },
   "Paused": {
-    "Paused": "一時停止"
+    "Paused": "一時停止中"
   },
   "Pausing is not supported with %1.": {
-    "Pausing is not supported with %1.": ""
+    "Pausing is not supported with %1.": "%1 は一時停止に対応していません。"
   },
   "Pen": {
     "Pen": "フリーハンドペン"
   },
   "Pen Auto-Close": {
-    "Pen Auto-Close": ""
+    "Pen Auto-Close": "ペンの線を自動で閉じる"
   },
   "Pick Color": {
-    "Pick Color": ""
+    "Pick Color": "色を取得"
   },
   "Pick a palette preset or customize individual color slots.": {
-    "Pick a palette preset or customize individual color slots.": ""
+    "Pick a palette preset or customize individual color slots.": "パレットプリセットを選ぶか、個々のカラースロットをカスタマイズします。"
   },
   "Pixelate": {
-    "Pixelate": "ピクセル化"
+    "Pixelate": "モザイク"
   },
   "Pixelate Intensity": {
-    "Pixelate Intensity": ""
+    "Pixelate Intensity": "モザイクの強さ"
   },
   "Popout Menu": {
-    "Popout Menu": ""
+    "Popout Menu": "ポップアウトメニュー"
   },
   "Popup": {
-    "Popup": ""
+    "Popup": "ポップアップ"
   },
   "Portrait": {
-    "Portrait": ""
+    "Portrait": "縦長"
   },
   "Position": {
     "Position": "位置"
   },
   "Post-Capture Notification": {
-    "Post-Capture Notification": ""
+    "Post-Capture Notification": "キャプチャー後の通知"
   },
   "Preset": {
-    "Preset": ""
+    "Preset": "プリセット"
   },
   "Preset %1": {
-    "Preset %1": ""
+    "Preset %1": "プリセット %1"
   },
   "Presets": {
-    "Presets": ""
+    "Presets": "プリセット"
   },
   "Preview": {
     "Preview": "プレビュー"
   },
   "Preview Quality": {
-    "Preview Quality": ""
+    "Preview Quality": "プレビューの品質"
   },
   "Primary": {
-    "Primary": "プライマリー"
+    "Primary": "プライマリ"
   },
   "Primary Screen": {
-    "Primary Screen": ""
+    "Primary Screen": "プライマリ画面"
   },
   "QR Result": {
-    "QR Result": ""
+    "QR Result": "QR コードの読み取り結果"
   },
   "QR scan failed": {
-    "QR scan failed": ""
+    "QR scan failed": "QR コードの読み取りに失敗しました"
   },
   "Quality": {
     "Quality": "品質"
   },
   "Quick Capture": {
-    "Quick Capture": ""
+    "Quick Capture": "Quick Capture"
   },
   "Quick Capture Error": {
-    "Quick Capture Error": ""
+    "Quick Capture Error": "Quick Capture のエラー"
   },
   "Radial Gradient": {
-    "Radial Gradient": ""
+    "Radial Gradient": "放射状グラデーション"
   },
   "Radial Menu": {
-    "Radial Menu": ""
+    "Radial Menu": "ラジアルメニュー"
   },
   "Radial menu and tool interaction patterns.": {
-    "Radial menu and tool interaction patterns.": ""
+    "Radial menu and tool interaction patterns.": "ラジアルメニューとツールの操作方法。"
   },
   "Ratio": {
-    "Ratio": ""
+    "Ratio": "比率"
   },
   "Ready": {
-    "Ready": ""
+    "Ready": "準備完了"
   },
   "Recent Edits": {
-    "Recent Edits": ""
+    "Recent Edits": "最近の編集"
   },
   "Recent History": {
-    "Recent History": ""
+    "Recent History": "最近の履歴"
   },
   "Record": {
-    "Record": ""
+    "Record": "録画"
   },
   "Record Fullscreen": {
-    "Record Fullscreen": ""
+    "Record Fullscreen": "全画面を録画"
   },
   "Record Microphone": {
-    "Record Microphone": ""
+    "Record Microphone": "マイク音声を録音"
   },
   "Record Region": {
-    "Record Region": ""
+    "Record Region": "範囲を録画"
   },
   "Record Screen": {
-    "Record Screen": ""
+    "Record Screen": "画面を録画"
   },
   "Record System Audio": {
-    "Record System Audio": ""
+    "Record System Audio": "システム音声を録音"
   },
   "Recording": {
-    "Recording": ""
+    "Recording": "録画"
   },
   "Recording Backend": {
-    "Recording Backend": ""
+    "Recording Backend": "録画バックエンド"
   },
   "Recording Folder": {
-    "Recording Folder": ""
+    "Recording Folder": "録画の保存先フォルダー"
   },
   "Recording Interface": {
-    "Recording Interface": ""
+    "Recording Interface": "録画インターフェース"
   },
   "Recording Paused": {
-    "Recording Paused": ""
+    "Recording Paused": "録画一時停止中"
   },
   "Recording Status Location": {
-    "Recording Status Location": ""
+    "Recording Status Location": "録画状態の表示場所"
   },
   "Recording ended with error code %1.": {
-    "Recording ended with error code %1.": ""
+    "Recording ended with error code %1.": "録画がエラーコード %1 で終了しました。"
   },
   "Recording...": {
-    "Recording...": ""
+    "Recording...": "録画中…"
   },
   "Rectangle": {
-    "Rectangle": "長方形の輪郭"
+    "Rectangle": "長方形"
   },
   "Redact": {
-    "Redact": ""
+    "Redact": "目隠し"
   },
   "Redo": {
-    "Redo": ""
+    "Redo": "やり直す"
   },
   "Refresh": {
     "Refresh": "更新"
   },
   "Region": {
-    "Region": ""
+    "Region": "範囲"
   },
   "Region HUD Scale": {
-    "Region HUD Scale": ""
+    "Region HUD Scale": "範囲選択の操作ヒントの拡大率"
   },
   "Reset": {
     "Reset": "リセット"
   },
   "Reset Last Region": {
-    "Reset Last Region": ""
+    "Reset Last Region": "前回の選択範囲をリセット"
   },
   "Resume": {
-    "Resume": "レジュメ"
+    "Resume": "再開"
   },
   "Right": {
     "Right": "右"
@@ -978,307 +984,307 @@
     "Right Center": "右中央"
   },
   "Right Click": {
-    "Right Click": ""
+    "Right Click": "右クリック"
   },
   "Right Click Action": {
-    "Right Click Action": ""
+    "Right Click Action": "右クリック時のアクション"
   },
   "Right-click": {
-    "Right-click": ""
+    "Right-click": "右クリック"
   },
   "Rotate Left": {
-    "Rotate Left": ""
+    "Rotate Left": "左に回転"
   },
   "Rotate Right": {
-    "Rotate Right": ""
+    "Rotate Right": "右に回転"
   },
   "Round Highlighter Tips": {
-    "Round Highlighter Tips": ""
+    "Round Highlighter Tips": "ハイライターの先端を丸くする"
   },
   "Round Rectangle Corners": {
-    "Round Rectangle Corners": ""
+    "Round Rectangle Corners": "長方形の角を丸くする"
   },
   "Rounded Rectangle": {
-    "Rounded Rectangle": ""
+    "Rounded Rectangle": "角丸長方形"
   },
   "Save": {
     "Save": "保存"
   },
   "Save As": {
-    "Save As": ""
+    "Save As": "名前を付けて保存"
   },
   "Save Screenshot As": {
-    "Save Screenshot As": ""
+    "Save Screenshot As": "スクリーンショットに名前を付けて保存"
   },
   "Saved %1 (%2)": {
-    "Saved %1 (%2)": ""
+    "Saved %1 (%2)": "%1 を保存しました（%2）"
   },
   "Scale Editor to Screenshot Size": {
-    "Scale Editor to Screenshot Size": ""
+    "Scale Editor to Screenshot Size": "エディターをスクリーンショットの大きさに合わせる"
   },
   "Scan QR": {
-    "Scan QR": ""
+    "Scan QR": "QR コードを読み取る"
   },
   "Screen Recording": {
-    "Screen Recording": ""
+    "Screen Recording": "画面録画"
   },
   "Screen Recording Error": {
-    "Screen Recording Error": ""
+    "Screen Recording Error": "画面録画エラー"
   },
   "Screen Recording Saved": {
-    "Screen Recording Saved": ""
+    "Screen Recording Saved": "画面録画を保存しました"
   },
   "Screen recording timed out or was cancelled.": {
-    "Screen recording timed out or was cancelled.": ""
+    "Screen recording timed out or was cancelled.": "画面録画がタイムアウトしたか、キャンセルされました。"
   },
   "Screenshot": {
-    "Screenshot": ""
+    "Screenshot": "スクリーンショット"
   },
   "Screenshot Copied": {
-    "Screenshot Copied": ""
+    "Screenshot Copied": "スクリーンショットをコピーしました"
   },
   "Screenshot Folder": {
-    "Screenshot Folder": "ディレクトリの保存"
+    "Screenshot Folder": "スクリーンショットの保存先フォルダー"
   },
   "Screenshot Saved": {
-    "Screenshot Saved": ""
+    "Screenshot Saved": "スクリーンショットを保存しました"
   },
   "Screenshot copied anonymously with randomized name and stripped metadata.": {
-    "Screenshot copied anonymously with randomized name and stripped metadata.": ""
+    "Screenshot copied anonymously with randomized name and stripped metadata.": "スクリーンショットの名前をランダムに変更し、メタデータを削除して匿名コピーしました。"
   },
   "Screenshot copied to clipboard and saved to %1": {
-    "Screenshot copied to clipboard and saved to %1": ""
+    "Screenshot copied to clipboard and saved to %1": "スクリーンショットをクリップボードにコピーし、%1 に保存しました"
   },
   "Screenshot copied to clipboard but failed to save file: %1": {
-    "Screenshot copied to clipboard but failed to save file: %1": ""
+    "Screenshot copied to clipboard but failed to save file: %1": "スクリーンショットをクリップボードにコピーしましたが、ファイルの保存に失敗しました：%1"
   },
   "Screenshot copied with randomized name.": {
-    "Screenshot copied with randomized name.": ""
+    "Screenshot copied with randomized name.": "スクリーンショットの名前をランダムに変更してコピーしました。"
   },
   "Screenshot failed (mode: %1).": {
-    "Screenshot failed (mode: %1).": ""
+    "Screenshot failed (mode: %1).": "スクリーンショットの撮影に失敗しました（モード：%1）。"
   },
   "Screenshot saved to %1": {
-    "Screenshot saved to %1": ""
+    "Screenshot saved to %1": "スクリーンショットを %1 に保存しました"
   },
   "Scroll": {
-    "Scroll": ""
+    "Scroll": "スクロール"
   },
   "Scroll Interval": {
-    "Scroll Interval": ""
+    "Scroll Interval": "スクロール間隔"
   },
   "Scroll capture: select a region, scroll content, then press %1 to finish.": {
-    "Scroll capture: select a region, scroll content, then press %1 to finish.": ""
+    "Scroll capture: select a region, scroll content, then press %1 to finish.": "スクロールキャプチャー：範囲を選択し、内容をスクロールしてから %1 を押すと完了します。"
   },
   "Scrolling": {
-    "Scrolling": "スクロール"
+    "Scrolling": "スクロールキャプチャー"
   },
   "Select": {
     "Select": "選択"
   },
   "Select Color Slots %1": {
-    "Select Color Slots %1": ""
+    "Select Color Slots %1": "カラースロット %1 を選択"
   },
   "Select Image File": {
-    "Select Image File": ""
+    "Select Image File": "画像ファイルを選択"
   },
   "Select Image to Annotate": {
-    "Select Image to Annotate": ""
+    "Select Image to Annotate": "注釈を追加する画像を選択"
   },
   "Select one or more installed Tesseract language packs for OCR text recognition.": {
-    "Select one or more installed Tesseract language packs for OCR text recognition.": ""
+    "Select one or more installed Tesseract language packs for OCR text recognition.": "OCR による文字認識に使用するインストール済みの Tesseract 言語パックを 1 つ以上選択します。"
   },
   "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": {
-    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": ""
+    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": "画面録画のバックエンドを選択します。「自動」はまず GPU を使用し、利用できない場合は CPU（%1）を使用します。"
   },
   "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": {
-    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": ""
+    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": "画面録画のバックエンドを選択します。「自動」はまず GPU を使用し、利用できない場合は CPU（%1）を使用します。%1 は一時停止に対応していません。"
   },
   "Selected Tool / Action": {
-    "Selected Tool / Action": ""
+    "Selected Tool / Action": "選択されたツール／アクション"
   },
   "Settings": {
     "Settings": "設定"
   },
   "Shadow Strength": {
-    "Shadow Strength": ""
+    "Shadow Strength": "影の強さ"
   },
   "Shapes": {
-    "Shapes": ""
+    "Shapes": "図形"
   },
   "Shortcut Action": {
-    "Shortcut Action": ""
+    "Shortcut Action": "ショートカットのアクション"
   },
   "Show Annotations": {
-    "Show Annotations": ""
+    "Show Annotations": "注釈を表示"
   },
   "Show Control Center": {
-    "Show Control Center": ""
+    "Show Control Center": "コントロールセンターを表示"
   },
   "Show Keyboard Shortcut Hints": {
-    "Show Keyboard Shortcut Hints": ""
+    "Show Keyboard Shortcut Hints": "キーボードショートカットのヒントを表示"
   },
   "Show Pill Border": {
-    "Show Pill Border": ""
+    "Show Pill Border": "ピルの枠線を表示"
   },
   "Show Recording Controls": {
-    "Show Recording Controls": ""
+    "Show Recording Controls": "録画の操作ボタンを表示"
   },
   "Show Recording Dot": {
-    "Show Recording Dot": ""
+    "Show Recording Dot": "録画インジケーターを表示"
   },
   "Show Recording Timer": {
-    "Show Recording Timer": ""
+    "Show Recording Timer": "録画タイマーを表示"
   },
   "Show Region Border": {
-    "Show Region Border": ""
+    "Show Region Border": "選択範囲の枠線を表示"
   },
   "Show Screenshot Border": {
-    "Show Screenshot Border": ""
+    "Show Screenshot Border": "スクリーンショットの枠線を表示"
   },
   "Show Toolbar": {
-    "Show Toolbar": ""
+    "Show Toolbar": "ツールバーを表示"
   },
   "Show Toolbar Border": {
-    "Show Toolbar Border": ""
+    "Show Toolbar Border": "ツールバーの枠線を表示"
   },
   "Show only the image on a transparent background": {
-    "Show only the image on a transparent background": ""
+    "Show only the image on a transparent background": "透過背景に画像のみを表示します"
   },
   "Shrink editor to match the captured region.": {
-    "Shrink editor to match the captured region.": ""
+    "Shrink editor to match the captured region.": "キャプチャー範囲に合わせてエディターを縮小します。"
   },
   "Size": {
-    "Size": ""
+    "Size": "大きさ"
   },
   "Skip confirmation": {
     "Skip confirmation": "確認をスキップ"
   },
   "Slot %1": {
-    "Slot %1": ""
+    "Slot %1": "スロット %1"
   },
   "Soften image details so screenshot content stands out": {
-    "Soften image details so screenshot content stands out": ""
+    "Soften image details so screenshot content stands out": "画像の細部をぼかしてスクリーンショットの内容を目立たせます"
   },
   "Solid Color": {
-    "Solid Color": ""
+    "Solid Color": "単色"
   },
   "Solid Fill": {
-    "Solid Fill": ""
+    "Solid Fill": "塗りつぶし"
   },
   "Solid Line": {
-    "Solid Line": ""
+    "Solid Line": "実線"
   },
   "Spacebar Action": {
-    "Spacebar Action": ""
+    "Spacebar Action": "スペースキーのアクション"
   },
   "Spawn Position": {
-    "Spawn Position": ""
+    "Spawn Position": "表示位置"
   },
   "Specific Output": {
-    "Specific Output": ""
+    "Specific Output": "指定した画面"
   },
   "Spotlight": {
     "Spotlight": "スポットライト"
   },
   "Spotlight Opacity": {
-    "Spotlight Opacity": ""
+    "Spotlight Opacity": "スポットライトの不透明度"
   },
   "Stamp": {
     "Stamp": "ナンバースタンプ"
   },
   "Stamp Contrast Ring": {
-    "Stamp Contrast Ring": ""
+    "Stamp Contrast Ring": "スタンプのコントラストリング"
   },
   "Stamp Size": {
-    "Stamp Size": ""
+    "Stamp Size": "スタンプの大きさ"
   },
   "Starting Preset": {
-    "Starting Preset": ""
+    "Starting Preset": "起動時のプリセット"
   },
   "Starting Tool": {
-    "Starting Tool": "起動ツール"
+    "Starting Tool": "起動時のツール"
   },
   "Starting Tool Mode": {
-    "Starting Tool Mode": ""
+    "Starting Tool Mode": "起動時のツールモード"
   },
   "Stop & Save": {
-    "Stop & Save": ""
+    "Stop & Save": "停止して保存"
   },
   "Stop Recording": {
-    "Stop Recording": ""
+    "Stop Recording": "録画を停止"
   },
   "Surface Container Highest": {
-    "Surface Container Highest": ""
+    "Surface Container Highest": "サーフェスコンテナ（最高）"
   },
   "Switch to your custom preset": {
-    "Switch to your custom preset": ""
+    "Switch to your custom preset": "カスタムプリセットに切り替える"
   },
   "System Audio Device": {
-    "System Audio Device": ""
+    "System Audio Device": "システム音声デバイス"
   },
   "Target Output Name": {
-    "Target Output Name": ""
+    "Target Output Name": "対象の画面出力名"
   },
   "Text": {
     "Text": "テキスト"
   },
   "Text Background": {
-    "Text Background": ""
+    "Text Background": "テキストの背景"
   },
   "Text Background Roundness": {
-    "Text Background Roundness": ""
+    "Text Background Roundness": "テキスト背景の角の丸み"
   },
   "Text Size": {
-    "Text Size": ""
+    "Text Size": "テキストサイズ"
   },
   "Thickness": {
     "Thickness": "太さ"
   },
   "This palette preset is read-only. Select one of the options below to switch to the Custom Palette and edit colors:": {
-    "This palette preset is read-only. Select one of the options below to switch to the Custom Palette and edit colors:": ""
+    "This palette preset is read-only. Select one of the options below to switch to the Custom Palette and edit colors:": "このパレットプリセットは読み取り専用です。以下のオプションからカスタムパレットに切り替え、色を編集してください。"
   },
   "Toast": {
     "Toast": "トースト"
   },
   "Toggle Annotations": {
-    "Toggle Annotations": ""
+    "Toggle Annotations": "注釈の表示を切り替える"
   },
   "Toggle Menu (IPC)": {
-    "Toggle Menu (IPC)": ""
+    "Toggle Menu (IPC)": "メニューの表示を切り替える（IPC）"
   },
   "Toggle Pan": {
-    "Toggle Pan": ""
+    "Toggle Pan": "パン操作を切り替える"
   },
   "Toggle Start / Stop": {
-    "Toggle Start / Stop": ""
+    "Toggle Start / Stop": "開始／停止を切り替える"
   },
   "Toggle between %1 latest presets": {
-    "Toggle between %1 latest presets": ""
+    "Toggle between %1 latest presets": "直近 %1 個のプリセットを切り替える"
   },
   "Tool": {
-    "Tool": ""
+    "Tool": "ツール"
   },
   "Tool Defaults": {
-    "Tool Defaults": ""
+    "Tool Defaults": "ツールの既定設定"
   },
   "Toolbar": {
-    "Toolbar": ""
+    "Toolbar": "ツールバー"
   },
   "Toolbar Palette": {
-    "Toolbar Palette": ""
+    "Toolbar Palette": "ツールバーのパレット"
   },
   "Toolbar Position": {
-    "Toolbar Position": ""
+    "Toolbar Position": "ツールバーの位置"
   },
   "Toolbar design and layout inspiration.": {
-    "Toolbar design and layout inspiration.": ""
+    "Toolbar design and layout inspiration.": "ツールバーのデザインとレイアウトの参考。"
   },
   "Tools": {
     "Tools": "ツール"
   },
   "Top": {
-    "Top": "トップ"
+    "Top": "上"
   },
   "Top Center": {
     "Top Center": "上中央"
@@ -1290,72 +1296,87 @@
     "Top Right": "右上"
   },
   "Transparent": {
-    "Transparent": ""
+    "Transparent": "透過"
   },
   "Transparent Background": {
-    "Transparent Background": ""
+    "Transparent Background": "透明な背景"
   },
   "Trigger on Hover": {
-    "Trigger on Hover": ""
+    "Trigger on Hover": "ホバーで実行"
   },
   "Trigger the configured middle-click capture action.": {
-    "Trigger the configured middle-click capture action.": ""
+    "Trigger the configured middle-click capture action.": "設定された中クリックのキャプチャー操作を実行します。"
   },
   "Trigger the configured right-click capture action.": {
-    "Trigger the configured right-click capture action.": ""
+    "Trigger the configured right-click capture action.": "設定された右クリックのキャプチャー操作を実行します。"
   },
   "Type note...": {
-    "Type note...": ""
+    "Type note...": "メモを入力…"
   },
   "Underline": {
-    "Underline": ""
+    "Underline": "下線"
   },
   "Undo": {
-    "Undo": ""
+    "Undo": "元に戻す"
   },
   "Usage Guide": {
-    "Usage Guide": ""
+    "Usage Guide": "使い方ガイド"
   },
   "Use Existing Custom": {
-    "Use Existing Custom": ""
+    "Use Existing Custom": "既存のカスタム設定を使用"
   },
   "Use Floating Editor": {
-    "Use Floating Editor": ""
+    "Use Floating Editor": "フローティングエディターを使用"
   },
   "Use Modal Editor": {
-    "Use Modal Editor": ""
+    "Use Modal Editor": "モーダルエディターを使用"
+  },
+  "Use dux-annotate": {
+    "Use dux-annotate": ""
   },
   "Variant": {
-    "Variant": ""
+    "Variant": "バリアント"
   },
   "Very High": {
     "Very High": "最高"
   },
   "Video": {
-    "Video": ""
+    "Video": "動画"
   },
   "Video Codec": {
-    "Video Codec": ""
+    "Video Codec": "動画コーデック"
   },
   "Watermark": {
-    "Watermark": ""
+    "Watermark": "透かし"
   },
   "Watermark Type": {
-    "Watermark Type": ""
+    "Watermark Type": "透かしの種類"
   },
   "WebP Quality": {
-    "WebP Quality": ""
+    "WebP Quality": "WebP の品質"
   },
   "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": {
-    "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": ""
+    "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": "有効にすると画面の %1% を占める代わりに、キャプチャー範囲に合わせてエディターを縮小します。"
   },
   "Where recording status and controls appear. Auto prefers DankBar.": {
-    "Where recording status and controls appear. Auto prefers DankBar.": ""
+    "Where recording status and controls appear. Auto prefers DankBar.": "録画の状態と操作ボタンを表示する場所です。「自動」は DankBar を優先します。"
   },
   "Window": {
-    "Window": ""
+    "Window": "ウィンドウ"
   },
   "Window / Portal": {
-    "Window / Portal": ""
+    "Window / Portal": "ウィンドウ／ポータル"
+  },
+  "built-in editor": {
+    "built-in editor": ""
+  },
+  "built-in floating window": {
+    "built-in floating window": ""
+  },
+  "dux-annotate failed (exit %1). Falling back to %2.": {
+    "dux-annotate failed (exit %1). Falling back to %2.": ""
+  },
+  "dux-annotate repository": {
+    "dux-annotate repository": ""
   }
 }

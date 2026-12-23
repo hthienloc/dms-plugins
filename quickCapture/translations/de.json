@@ -75,10 +75,10 @@
     "Auto Balance": "Auto-Balance"
   },
   "Auto prefers DankBar.": {
-    "Auto prefers DankBar.": "Auto bevorzugt DankBar."
+    "Auto prefers DankBar.": "\"Auto\" bevorzugt \"DankBar\"."
   },
   "Auto prefers GPU and falls back to %1 (no pause support).": {
-    "Auto prefers GPU and falls back to %1 (no pause support).": "Auto bevorzugt GPU und nutzt %1 als Ausweichlösung (keine Pausenunterstützung)."
+    "Auto prefers GPU and falls back to %1 (no pause support).": "\"Auto\" bevorzugt die GPU und greift andernfalls auf %1 zurück (keine Unterstützung für Pausen)."
   },
   "Auto-apply background defaults": {
     "Auto-apply background defaults": "Hintergrund-Vorgaben automatisch anwenden"
@@ -90,13 +90,13 @@
     "Auto-minimize": "Automatisch minimieren"
   },
   "Auto-select a tool preset on hover, without releasing the mouse.": {
-    "Auto-select a tool preset on hover, without releasing the mouse.": "Ein Werkzeug-Preset beim Darüberfahren (Hover) automatisch auswählen, ohne die Maus loszulassen."
+    "Auto-select a tool preset on hover, without releasing the mouse.": "Ein Werkzeug-Preset bei Hover automatisch auswählen, ohne die Maustaste loszulassen."
   },
   "Auto-tiling": {
     "Auto-tiling": "Automatische Kachelung"
   },
   "Automatically minimize the float window after a delay": {
-    "Automatically minimize the float window after a delay": "Das schwebende Fenster nach einer Verzögerung automatisch minimieren"
+    "Automatically minimize the float window after a delay": "Das Schwebefenster nach einer Verzögerung automatisch minimieren"
   },
   "Automatically stack windows to avoid overlap": {
     "Automatically stack windows to avoid overlap": "Fenster automatisch stapeln, um Überlappungen zu vermeiden"
@@ -153,7 +153,7 @@
     "Bottom": "Unten"
   },
   "Bottom Center": {
-    "Bottom Center": "Zentrum unten"
+    "Bottom Center": "Unten zentriert"
   },
   "Bottom Left": {
     "Bottom Left": "Unten links"
@@ -213,7 +213,7 @@
     "Choose whether the editor opens as a modal overlay or a movable floating window.": "Wählen Sie, ob der Editor als modales Overlay oder als verschiebbares, schwebendes Fenster geöffnet werden soll."
   },
   "Choose which monitor to capture during full screen recording.": {
-    "Choose which monitor to capture during full screen recording.": "Wählen Sie, welcher Monitor während der Vollbildaufnahme erfasst werden soll."
+    "Choose which monitor to capture during full screen recording.": "Wählen Sie, welcher Monitor während der Vollbildaufzeichnung erfasst werden soll."
   },
   "Clean Text Eraser": {
     "Clean Text Eraser": "Sauberer Text-Radierer"
@@ -336,7 +336,7 @@
     "Dim Intensity": "Dimm-Intensität"
   },
   "Dim Pill When Unhovered": {
-    "Dim Pill When Unhovered": "Pill dimmen, wenn nicht-darübergefahren (Unhover)"
+    "Dim Pill When Unhovered": "Pill dimmen, sobald der Cursor sie verlässt"
   },
   "Discard & Close": {
     "Discard & Close": "Verwerfen & Schließen"
@@ -392,8 +392,14 @@
   "Eraser": {
     "Eraser": "Radierer"
   },
+  "Experimental": {
+    "Experimental": ""
+  },
+  "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.": {
+    "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.": ""
+  },
   "Fade the floating pill when not hovered.": {
-    "Fade the floating pill when not hovered.": "Das schwebende Pill ausblenden, wenn nicht darüber gefahren wird."
+    "Fade the floating pill when not hovered.": "Ausblenden der \"Floating Pill\", wenn der Cursor nicht darüber schwebt."
   },
   "Failed to convert recording to GIF.": {
     "Failed to convert recording to GIF.": "Aufnahme konnte nicht in GIF konvertiert werden."
@@ -402,7 +408,7 @@
     "Failed to copy screenshot": "Screenshot konnte nicht kopiert werden"
   },
   "Failed to create float window.": {
-    "Failed to create float window.": "Schwebendes Fenster konnte nicht erstellt werden."
+    "Failed to create float window.": "Schwebefenster konnte nicht erstellt werden."
   },
   "Failed to download image.": {
     "Failed to download image.": "Bild konnte nicht heruntergeladen werden."
@@ -435,10 +441,10 @@
     "Float": "Schweben"
   },
   "Float Window": {
-    "Float Window": "Fenster schweben"
+    "Float Window": "Schwebefenster"
   },
   "Float service not available.": {
-    "Float service not available.": "Schwebe-Dienst nicht verfügbar."
+    "Float service not available.": "Schwebe-Dienst (Float) nicht verfügbar."
   },
   "Floating": {
     "Floating": "Schwebend"
@@ -462,10 +468,10 @@
     "Font family used for number stamp labels": "Für Nummernstempel-Labels verwendete Schriftfamilie"
   },
   "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": {
-    "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": "Format-Token: %Y (Jahr), %y (2-stelliges Jahr), %m (Monat), %d (Tag), %H (Stunde), %M (Minute), %S (Sekunde), {zzz} (Ms)"
+    "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": "Format-Tokens: %Y (Jahr), %y (2-stelliges Jahr), %m (Monat), %d (Tag), %H (Stunde), %M (Minute), %S (Sekunde), {zzz} (Ms)"
   },
   "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": {
-    "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": "Format-Token: {user} (Benutzername), \\n (Zeilenumbruch), %Y (Jahr), %y (2-stelliges Jahr), %m (Monat), %d (Tag), %H (Stunde), %M (Minute), %S (Sekunde)"
+    "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": "Format-Tokens: {user} (Benutzername), \\n (Neue Zeile), %Y (Jahr), %y (2-stelliges Jahr), %m (Monat), %d (Tag), %H (Stunde), %M (Minute), %S (Sekunde)"
   },
   "Format: %1 (%2 FPS)": {
     "Format: %1 (%2 FPS)": "Format: %1 (%2 FPS)"
@@ -540,7 +546,7 @@
     "Hold %1 for Loupe": "%1 für Lupe gedrückt halten"
   },
   "Hover Trigger Delay": {
-    "Hover Trigger Delay": "Verzögerung beim Hover-Trigger"
+    "Hover Trigger Delay": "Trigger-Verzögerung bei Hover"
   },
   "How to Use": {
     "How to Use": "Anwendung"
@@ -621,7 +627,7 @@
     "Left": "Links"
   },
   "Left Center": {
-    "Left Center": "Zentrum links"
+    "Left Center": "Links zentriert"
   },
   "Left Click": {
     "Left Click": "Linksklick"
@@ -681,7 +687,7 @@
     "Middle-click": "Mittelklick"
   },
   "Minimize Delay": {
-    "Minimize Delay": "Verzögerung minimieren"
+    "Minimize Delay": "Verzögerung beim Minimieren"
   },
   "Modal": {
     "Modal": "Modal"
@@ -729,7 +735,7 @@
     "None": "Keine"
   },
   "Note: Starting tool mode overrides tool thickness and color defaults if the starting tool matches it.": {
-    "Note: Starting tool mode overrides tool thickness and color defaults if the starting tool matches it.": "Hinweis: Der Startwerkzeugmodus setzt die Vorgaben für Werkzeugdicke und -farbe außer Kraft, sofern das Startwerkzeug mit diesen übereinstimmt."
+    "Note: Starting tool mode overrides tool thickness and color defaults if the starting tool matches it.": "Hinweis: Der Startwerkzeugmodus setzt die Vorgaben für Werkzeugdicke und -farbe außer Kraft, sofern das Startwerkzeug damit übereinstimmt."
   },
   "Notification": {
     "Notification": "Benachrichtigung"
@@ -777,7 +783,7 @@
     "Open folder": "Ordner öffnen"
   },
   "Open the Quick Capture menu popout.": {
-    "Open the Quick Capture menu popout.": "Das Quick Capture-Menü öffnen."
+    "Open the Quick Capture menu popout.": "Popout für das Quick-Capture-Menü öffnen."
   },
   "Outline Variant": {
     "Outline Variant": "Umrissvariante"
@@ -786,7 +792,7 @@
     "Output Format": "Ausgabeformat"
   },
   "Output format applies only to disk saves. Clipboard copies are always PNG.": {
-    "Output format applies only to disk saves. Clipboard copies are always PNG.": "Das Ausgabeformat gilt nur für das Speichern auf Festplatte. Kopien in die Zwischenablage sind immer PNG."
+    "Output format applies only to disk saves. Clipboard copies are always PNG.": "Das Ausgabeformat gilt nur für das Speichern auf Datenträgern. Kopien in die Zwischenablage sind immer PNG."
   },
   "Overlay Opacity": {
     "Overlay Opacity": "Overlay-Opazität"
@@ -834,7 +840,7 @@
     "Popout Menu": "Popout-Menü"
   },
   "Popup": {
-    "Popup": "Popup"
+    "Popup": "Pop-up"
   },
   "Portrait": {
     "Portrait": "Porträt"
@@ -936,7 +942,7 @@
     "Recording Paused": "Aufnahme pausiert"
   },
   "Recording Status Location": {
-    "Recording Status Location": "Position des Aufnahmestatus"
+    "Recording Status Location": "Ort für Aufnahmestatus"
   },
   "Recording ended with error code %1.": {
     "Recording ended with error code %1.": "Aufnahme mit Fehlercode %1 beendet."
@@ -975,7 +981,7 @@
     "Right": "Rechts"
   },
   "Right Center": {
-    "Right Center": "Zentrum rechts"
+    "Right Center": "Rechts zentriert"
   },
   "Right Click": {
     "Right Click": "Rechtsklick"
@@ -1020,16 +1026,16 @@
     "Scan QR": "QR scannen"
   },
   "Screen Recording": {
-    "Screen Recording": "Bildschirmaufnahme"
+    "Screen Recording": "Bildschirmaufzeichnung"
   },
   "Screen Recording Error": {
-    "Screen Recording Error": "Fehler bei Bildschirmaufnahme"
+    "Screen Recording Error": "Fehler bei Bildschirmaufzeichnung"
   },
   "Screen Recording Saved": {
-    "Screen Recording Saved": "Bildschirmaufnahme gespeichert"
+    "Screen Recording Saved": "Bildschirmaufzeichnung gespeichert"
   },
   "Screen recording timed out or was cancelled.": {
-    "Screen recording timed out or was cancelled.": "Bildschirmaufnahme zeitlich abgelaufen oder wurde abgebrochen."
+    "Screen recording timed out or was cancelled.": "Bildschirmaufzeichnung zeitlich abgelaufen oder wurde abgebrochen."
   },
   "Screenshot": {
     "Screenshot": "Screenshot"
@@ -1044,7 +1050,7 @@
     "Screenshot Saved": "Screenshot gespeichert"
   },
   "Screenshot copied anonymously with randomized name and stripped metadata.": {
-    "Screenshot copied anonymously with randomized name and stripped metadata.": "Screenshot anonym mit randomisiertem Name und ohne Metadaten kopiert."
+    "Screenshot copied anonymously with randomized name and stripped metadata.": "Screenshot anonym mit randomisiertem Namen und ohne Metadaten kopiert."
   },
   "Screenshot copied to clipboard and saved to %1": {
     "Screenshot copied to clipboard and saved to %1": "Screenshot in die Zwischenablage kopiert und unter %1 gespeichert"
@@ -1053,7 +1059,7 @@
     "Screenshot copied to clipboard but failed to save file: %1": "Screenshot in Zwischenablage kopiert, aber Datei konnte nicht gespeichert werden: %1"
   },
   "Screenshot copied with randomized name.": {
-    "Screenshot copied with randomized name.": "Screenshot mit randomisiertem Name kopiert."
+    "Screenshot copied with randomized name.": "Screenshot mit randomisiertem Namen kopiert."
   },
   "Screenshot failed (mode: %1).": {
     "Screenshot failed (mode: %1).": "Screenshot fehlgeschlagen (Modus: %1)."
@@ -1089,10 +1095,10 @@
     "Select one or more installed Tesseract language packs for OCR text recognition.": "Wählen Sie ein oder mehrere installierte Tesseract-Sprachpakete für die OCR-Texterkennung aus."
   },
   "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": {
-    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": "Bildschirmaufnahme-Backend auswählen. \"Auto\" versucht zunächst, die GPU zu nutzen, und greift andernfalls auf die CPU (%1) zurück."
+    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": "Bildschirmaufzeichnung-Backend auswählen. \"Auto\" versucht zunächst, die GPU zu nutzen, und greift andernfalls auf die CPU (%1) zurück."
   },
   "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": {
-    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": "Bildschirmaufnahme-Backend auswählen. \"Auto\" versucht zunächst, die GPU zu nutzen, und greift andernfalls auf die CPU (%1) zurück. Hinweis: %1 unterstützt kein Pausieren."
+    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": "Bildschirmaufzeichnung-Backend auswählen. \"Auto\" versucht zunächst, die GPU zu nutzen, und greift andernfalls auf die CPU (%1) zurück. Hinweis: %1 unterstützt kein Pausieren."
   },
   "Selected Tool / Action": {
     "Selected Tool / Action": "Ausgewähltes Werkzeug / Aktion"
@@ -1113,10 +1119,10 @@
     "Show Annotations": "Annotationen zeigen"
   },
   "Show Control Center": {
-    "Show Control Center": "Kontrollzentrum zeigen"
+    "Show Control Center": "Kontrollzentrum einblenden"
   },
   "Show Keyboard Shortcut Hints": {
-    "Show Keyboard Shortcut Hints": "Tipps zu Tastatur-Shortcuts zeigen"
+    "Show Keyboard Shortcut Hints": "Hinweise zu Tastatur-Shortcuts zeigen"
   },
   "Show Pill Border": {
     "Show Pill Border": "Pill-Umrandung zeigen"
@@ -1209,7 +1215,7 @@
     "Stop Recording": "Aufnahme stoppen"
   },
   "Surface Container Highest": {
-    "Surface Container Highest": "Oberflächencontainer Am höchsten"
+    "Surface Container Highest": "Flächencontainer Am höchsten"
   },
   "Switch to your custom preset": {
     "Switch to your custom preset": "Zu Ihrem benutzerdef. Preset wechseln"
@@ -1281,7 +1287,7 @@
     "Top": "Oben"
   },
   "Top Center": {
-    "Top Center": "Zentrum oben"
+    "Top Center": "Oben zentriert"
   },
   "Top Left": {
     "Top Left": "Oben links"
@@ -1296,7 +1302,7 @@
     "Transparent Background": "Transparenter Hintergrund"
   },
   "Trigger on Hover": {
-    "Trigger on Hover": "Beim Darüberfahren auslösen"
+    "Trigger on Hover": "Bei Hover auslösen"
   },
   "Trigger the configured middle-click capture action.": {
     "Trigger the configured middle-click capture action.": "Die konfigurierte Mittelklick-Erfassungsaktion auslösen."
@@ -1308,7 +1314,7 @@
     "Type note...": "Notiz eintippen ..."
   },
   "Underline": {
-    "Underline": "Unterstrichen"
+    "Underline": "Unterstreichen"
   },
   "Undo": {
     "Undo": "Rückgängig machen"
@@ -1325,6 +1331,9 @@
   "Use Modal Editor": {
     "Use Modal Editor": "Modalen Editor verwenden"
   },
+  "Use dux-annotate": {
+    "Use dux-annotate": ""
+  },
   "Variant": {
     "Variant": "Variante"
   },
@@ -1335,7 +1344,7 @@
     "Video": "Video"
   },
   "Video Codec": {
-    "Video Codec": "Video-Codec"
+    "Video Codec": "Videocodec"
   },
   "Watermark": {
     "Watermark": "Wasserzeichen"
@@ -1357,5 +1366,17 @@
   },
   "Window / Portal": {
     "Window / Portal": "Fenster / Portal"
+  },
+  "built-in editor": {
+    "built-in editor": ""
+  },
+  "built-in floating window": {
+    "built-in floating window": ""
+  },
+  "dux-annotate failed (exit %1). Falling back to %2.": {
+    "dux-annotate failed (exit %1). Falling back to %2.": ""
+  },
+  "dux-annotate repository": {
+    "dux-annotate repository": ""
   }
 }

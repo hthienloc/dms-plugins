@@ -18,7 +18,7 @@
     "Action on %1": "Acción en %1"
   },
   "Active": {
-    "Active": ""
+    "Active": "Activo"
   },
   "Adaptive": {
     "Adaptive": "Adaptativo"
@@ -45,7 +45,7 @@
     "Anonymous Copy": "Copia anónima"
   },
   "Applies to panel-triggered captures.": {
-    "Applies to panel-triggered captures.": ""
+    "Applies to panel-triggered captures.": "Se aplica a las capturas activadas desde el panel."
   },
   "Arrow": {
     "Arrow": "Vector de flecha"
@@ -75,10 +75,10 @@
     "Auto Balance": "Equilibrio automático"
   },
   "Auto prefers DankBar.": {
-    "Auto prefers DankBar.": ""
+    "Auto prefers DankBar.": "Auto prefiere DankBar."
   },
   "Auto prefers GPU and falls back to %1 (no pause support).": {
-    "Auto prefers GPU and falls back to %1 (no pause support).": ""
+    "Auto prefers GPU and falls back to %1 (no pause support).": "Automático prefiere la GPU y recurre a %1 (no admite pausas)."
   },
   "Auto-apply background defaults": {
     "Auto-apply background defaults": "Aplicar automáticamente los valores de fondo por defecto"
@@ -102,7 +102,7 @@
     "Automatically stack windows to avoid overlap": "Apilar las ventanas automáticamente para evitar solapamientos"
   },
   "Back": {
-    "Back": ""
+    "Back": "Atrás"
   },
   "Back to Annotation": {
     "Back to Annotation": "Volver a la anotación"
@@ -162,7 +162,7 @@
     "Bottom Right": "Abajo a la derecha"
   },
   "Browse": {
-    "Browse": ""
+    "Browse": "Examinar"
   },
   "Callout": {
     "Callout": "Ampliación"
@@ -231,7 +231,7 @@
     "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": "Cerrar el centro de control antes de capturar cuando se activa desde el panel del centro de control. Los atajos y las capturas por IPC no se ven afectados."
   },
   "Close Control Center before panel-triggered captures.": {
-    "Close Control Center before panel-triggered captures.": ""
+    "Close Control Center before panel-triggered captures.": "Cerrar el Centro de control antes de las capturas activadas desde el panel."
   },
   "Color": {
     "Color": "Color"
@@ -246,7 +246,7 @@
     "Color Picker": "Selector de color"
   },
   "Compact Bottom Toolbar": {
-    "Compact Bottom Toolbar": ""
+    "Compact Bottom Toolbar": "Barra de herramientas inferior compacta"
   },
   "Configure up to %1 quick-access tool presets. Right-click during capture to open the radial menu.": {
     "Configure up to %1 quick-access tool presets. Right-click during capture to open the radial menu.": "Configura hasta %1 preajustes de herramienta de acceso rápido. Haz clic derecho durante la captura para abrir el menú radial."
@@ -336,7 +336,7 @@
     "Dim Intensity": "Intensidad de atenuación"
   },
   "Dim Pill When Unhovered": {
-    "Dim Pill When Unhovered": ""
+    "Dim Pill When Unhovered": "Atenuar la píldora al quitar el cursor"
   },
   "Discard & Close": {
     "Discard & Close": "Descartar y cerrar"
@@ -360,7 +360,7 @@
     "Draw an outer ring using the stamp number color": "Dibujar un anillo exterior con el color del sello numérico"
   },
   "Drop an image onto the bar icon to annotate it.": {
-    "Drop an image onto the bar icon to annotate it.": ""
+    "Drop an image onto the bar icon to annotate it.": "Arrastra una imagen sobre el icono de la barra para anotarla."
   },
   "Drop image onto bar icon to annotate it": {
     "Drop image onto bar icon to annotate it": "Suelta una imagen sobre el icono de la barra para anotarla"
@@ -392,8 +392,14 @@
   "Eraser": {
     "Eraser": "Borrador"
   },
+  "Experimental": {
+    "Experimental": ""
+  },
+  "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.": {
+    "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.": ""
+  },
   "Fade the floating pill when not hovered.": {
-    "Fade the floating pill when not hovered.": ""
+    "Fade the floating pill when not hovered.": "Desvanecer la píldora flotante cuando no se pasa el cursor sobre ella."
   },
   "Failed to convert recording to GIF.": {
     "Failed to convert recording to GIF.": "No se pudo convertir la grabación a GIF."
@@ -417,7 +423,7 @@
     "Failed to save screenshot": "No se pudo guardar la captura"
   },
   "Fallback if no DankBar": {
-    "Fallback if no DankBar": ""
+    "Fallback if no DankBar": "Alternativa si no hay DankBar"
   },
   "File": {
     "File": "Archivo"
@@ -480,7 +486,7 @@
     "From Clipboard": "Desde el portapapeles"
   },
   "Full": {
-    "Full": ""
+    "Full": "Completa"
   },
   "Fullscreen": {
     "Fullscreen": "Pantalla completa"
@@ -495,7 +501,7 @@
     "GPU encoder failed. Retrying with %1...": "El codificador por GPU falló. Reintentando con %1..."
   },
   "General": {
-    "General": ""
+    "General": "General"
   },
   "General Shortcuts": {
     "General Shortcuts": "Atajos generales"
@@ -513,7 +519,7 @@
     "Help": "Ayuda"
   },
   "Hidden": {
-    "Hidden": ""
+    "Hidden": "Oculto"
   },
   "Hide Annotations": {
     "Hide Annotations": "Ocultar anotaciones"
@@ -543,13 +549,13 @@
     "Hover Trigger Delay": "Retardo de activación al pasar el ratón"
   },
   "How to Use": {
-    "How to Use": ""
+    "How to Use": "Modo de uso"
   },
   "IPC Commands": {
     "IPC Commands": "Comandos IPC"
   },
   "Icon only": {
-    "Icon only": ""
+    "Icon only": "Solo iconos"
   },
   "Image": {
     "Image": "Imagen"
@@ -627,10 +633,10 @@
     "Left Click": "Clic izquierdo"
   },
   "Left Click Action": {
-    "Left Click Action": ""
+    "Left Click Action": "Acción de Click izquierdo"
   },
   "Left-click": {
-    "Left-click": ""
+    "Left-click": "Click izquierdo"
   },
   "Light": {
     "Light": "Claro"
@@ -663,7 +669,7 @@
     "Merging audio tracks...": "Combinando pistas de audio..."
   },
   "Mic": {
-    "Mic": ""
+    "Mic": "Micrófono"
   },
   "Microphone": {
     "Microphone": "Micrófono"
@@ -678,7 +684,7 @@
     "Middle Click Action": "Acción del clic central"
   },
   "Middle-click": {
-    "Middle-click": ""
+    "Middle-click": "Click central"
   },
   "Minimize Delay": {
     "Minimize Delay": "Retardo de minimización"
@@ -768,7 +774,7 @@
     "Open Captures Folder": "Abrir la carpeta de capturas"
   },
   "Open Folder": {
-    "Open Folder": ""
+    "Open Folder": "Abrir carpeta"
   },
   "Open Image": {
     "Open Image": "Abrir imagen"
@@ -777,7 +783,7 @@
     "Open folder": "Abrir carpeta"
   },
   "Open the Quick Capture menu popout.": {
-    "Open the Quick Capture menu popout.": ""
+    "Open the Quick Capture menu popout.": "Abrir el menú desplegable de Captura rápida."
   },
   "Outline Variant": {
     "Outline Variant": "Variante de contorno"
@@ -831,7 +837,7 @@
     "Pixelate Intensity": "Intensidad del pixelado"
   },
   "Popout Menu": {
-    "Popout Menu": ""
+    "Popout Menu": "Menú emergente"
   },
   "Popup": {
     "Popup": "Ventana emergente"
@@ -903,7 +909,7 @@
     "Recent History": "Historial reciente"
   },
   "Record": {
-    "Record": ""
+    "Record": "Grabar"
   },
   "Record Fullscreen": {
     "Record Fullscreen": "Grabar a pantalla completa"
@@ -930,7 +936,7 @@
     "Recording Folder": "Carpeta de grabaciones"
   },
   "Recording Interface": {
-    "Recording Interface": ""
+    "Recording Interface": "Interfaz de grabación"
   },
   "Recording Paused": {
     "Recording Paused": "Grabación en pausa"
@@ -984,7 +990,7 @@
     "Right Click Action": "Acción del clic derecho"
   },
   "Right-click": {
-    "Right-click": ""
+    "Right-click": "Click derecho"
   },
   "Rotate Left": {
     "Rotate Left": "Girar a la izquierda"
@@ -1062,7 +1068,7 @@
     "Screenshot saved to %1": "Captura guardada en %1"
   },
   "Scroll": {
-    "Scroll": ""
+    "Scroll": "Desplazamiento"
   },
   "Scroll Interval": {
     "Scroll Interval": "Intervalo de desplazamiento"
@@ -1122,13 +1128,13 @@
     "Show Pill Border": "Mostrar el borde de la píldora"
   },
   "Show Recording Controls": {
-    "Show Recording Controls": ""
+    "Show Recording Controls": "Mostrar los controles de grabación"
   },
   "Show Recording Dot": {
-    "Show Recording Dot": ""
+    "Show Recording Dot": "Mostrar punto de grabación"
   },
   "Show Recording Timer": {
-    "Show Recording Timer": ""
+    "Show Recording Timer": "Mostrar temporizador de grabación"
   },
   "Show Region Border": {
     "Show Region Border": "Mostrar el borde de la región"
@@ -1146,10 +1152,10 @@
     "Show only the image on a transparent background": "Mostrar solo la imagen sobre un fondo transparente"
   },
   "Shrink editor to match the captured region.": {
-    "Shrink editor to match the captured region.": ""
+    "Shrink editor to match the captured region.": "Reducir el editor para que coincida con la región capturada."
   },
   "Size": {
-    "Size": ""
+    "Size": "Tamaño"
   },
   "Skip confirmation": {
     "Skip confirmation": "Omitir confirmación"
@@ -1170,7 +1176,7 @@
     "Solid Line": "Línea continua"
   },
   "Spacebar Action": {
-    "Spacebar Action": ""
+    "Spacebar Action": "Acción de la Barra espaciadora"
   },
   "Spawn Position": {
     "Spawn Position": "Posición de aparición"
@@ -1245,10 +1251,10 @@
     "Toggle Annotations": "Alternar anotaciones"
   },
   "Toggle Menu (IPC)": {
-    "Toggle Menu (IPC)": ""
+    "Toggle Menu (IPC)": "Conmutar menú (IPC)"
   },
   "Toggle Pan": {
-    "Toggle Pan": ""
+    "Toggle Pan": "Alternar movimiento panorámico"
   },
   "Toggle Start / Stop": {
     "Toggle Start / Stop": "Alternar iniciar / detener"
@@ -1299,10 +1305,10 @@
     "Trigger on Hover": "Activar al pasar el ratón"
   },
   "Trigger the configured middle-click capture action.": {
-    "Trigger the configured middle-click capture action.": ""
+    "Trigger the configured middle-click capture action.": "Activar la acción de captura configurada para el clic central."
   },
   "Trigger the configured right-click capture action.": {
-    "Trigger the configured right-click capture action.": ""
+    "Trigger the configured right-click capture action.": "Activar la acción de captura configurada para el clic derecho."
   },
   "Type note...": {
     "Type note...": "Escribe una nota..."
@@ -1324,6 +1330,9 @@
   },
   "Use Modal Editor": {
     "Use Modal Editor": "Usar el editor modal"
+  },
+  "Use dux-annotate": {
+    "Use dux-annotate": ""
   },
   "Variant": {
     "Variant": "Variante"
@@ -1350,12 +1359,24 @@
     "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": "Si está activado, el editor se encoge para ajustarse a la región capturada en lugar de ocupar el %1% de la pantalla."
   },
   "Where recording status and controls appear. Auto prefers DankBar.": {
-    "Where recording status and controls appear. Auto prefers DankBar.": ""
+    "Where recording status and controls appear. Auto prefers DankBar.": "Lugar donde aparecen el estado y los controles de grabación. Automático prefiere DankBar."
   },
   "Window": {
     "Window": "Ventana"
   },
   "Window / Portal": {
     "Window / Portal": "Ventana / Portal"
+  },
+  "built-in editor": {
+    "built-in editor": ""
+  },
+  "built-in floating window": {
+    "built-in floating window": ""
+  },
+  "dux-annotate failed (exit %1). Falling back to %2.": {
+    "dux-annotate failed (exit %1). Falling back to %2.": ""
+  },
+  "dux-annotate repository": {
+    "dux-annotate repository": ""
   }
 }

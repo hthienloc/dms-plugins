@@ -1,159 +1,159 @@
 {
   "%1 Font": {
-    "%1 Font": ""
+    "%1 Font": "%1 Yazı Tipi"
   },
   "%1 is not installed": {
-    "%1 is not installed": ""
+    "%1 is not installed": "%1 yüklü değil"
   },
   "1 Connecting Line": {
-    "1 Connecting Line": ""
+    "1 Connecting Line": "1 Bağlantı Çizgisi"
   },
   "2 Connecting Lines": {
-    "2 Connecting Lines": ""
+    "2 Connecting Lines": "2 Bağlantı Çizgisi"
   },
   "Action": {
     "Action": "Eylem"
   },
   "Action on %1": {
-    "Action on %1": ""
+    "Action on %1": "%1 Eylemi"
   },
   "Active": {
-    "Active": ""
+    "Active": "Etkin"
   },
   "Adaptive": {
-    "Adaptive": ""
+    "Adaptive": "Uyarlanabilir"
   },
   "Add": {
     "Add": "Ekle"
   },
   "Add Text Note": {
-    "Add Text Note": ""
+    "Add Text Note": "Metin Notu Ekle"
   },
   "Alignment": {
-    "Alignment": ""
+    "Alignment": "Hizalama"
   },
   "All Outputs": {
-    "All Outputs": ""
+    "All Outputs": "Tüm Çıktılar"
   },
   "Annotating": {
-    "Annotating": ""
+    "Annotating": "Not Ekleniyor"
   },
   "Annotation Tools": {
-    "Annotation Tools": ""
+    "Annotation Tools": "Açıklama Araçları"
   },
   "Anonymous Copy": {
-    "Anonymous Copy": ""
+    "Anonymous Copy": "Anonim Kopyala"
   },
   "Applies to panel-triggered captures.": {
-    "Applies to panel-triggered captures.": ""
+    "Applies to panel-triggered captures.": "Panelden tetiklenen yakalamalar için geçerlidir."
   },
   "Arrow": {
-    "Arrow": ""
+    "Arrow": "Ok"
   },
   "Aspect Ratio": {
-    "Aspect Ratio": ""
+    "Aspect Ratio": "En Boy Oranı"
   },
   "Audio": {
     "Audio": "Ses"
   },
   "Audio & Overlay": {
-    "Audio & Overlay": ""
+    "Audio & Overlay": "Ses ve Katman"
   },
   "Audio Codec": {
     "Audio Codec": "Ses Codec'i"
   },
   "Audio recording is disabled when using the %1 backend.": {
-    "Audio recording is disabled when using the %1 backend.": ""
+    "Audio recording is disabled when using the %1 backend.": "%1 arka ucu kullanılırken ses kaydı devre dışıdır."
   },
   "Auto": {
     "Auto": "Oto"
   },
   "Auto (Screen Scale)": {
-    "Auto (Screen Scale)": ""
+    "Auto (Screen Scale)": "Otomatik (Ekran Ölçeği)"
   },
   "Auto Balance": {
-    "Auto Balance": ""
+    "Auto Balance": "Otomatik Dengele"
   },
   "Auto prefers DankBar.": {
-    "Auto prefers DankBar.": ""
+    "Auto prefers DankBar.": "Otomatik, DankBar'ı tercih eder."
   },
   "Auto prefers GPU and falls back to %1 (no pause support).": {
-    "Auto prefers GPU and falls back to %1 (no pause support).": ""
+    "Auto prefers GPU and falls back to %1 (no pause support).": "Otomatik, GPU'yu tercih eder ve %1 arka ucuna geri döner (duraklatma desteği yok)."
   },
   "Auto-apply background defaults": {
-    "Auto-apply background defaults": ""
+    "Auto-apply background defaults": "Varsayılan arka plan ayarlarını otomatik uygula"
   },
   "Auto-close the loop when ending near the start point.": {
-    "Auto-close the loop when ending near the start point.": ""
+    "Auto-close the loop when ending near the start point.": "Başlangıç noktasının yakınında bittiğinde döngüyü otomatik kapatır."
   },
   "Auto-minimize": {
-    "Auto-minimize": ""
+    "Auto-minimize": "Otomatik Küçült"
   },
   "Auto-select a tool preset on hover, without releasing the mouse.": {
-    "Auto-select a tool preset on hover, without releasing the mouse.": ""
+    "Auto-select a tool preset on hover, without releasing the mouse.": "Fareyi bırakmadan üzerine gelindiğinde araç ön ayarını otomatik seçer."
   },
   "Auto-tiling": {
-    "Auto-tiling": ""
+    "Auto-tiling": "Otomatik Döşeme"
   },
   "Automatically minimize the float window after a delay": {
-    "Automatically minimize the float window after a delay": ""
+    "Automatically minimize the float window after a delay": "Belirli bir gecikmeden sonra yüzen pencereyi otomatik olarak küçült"
   },
   "Automatically stack windows to avoid overlap": {
-    "Automatically stack windows to avoid overlap": ""
+    "Automatically stack windows to avoid overlap": "Çakışmayı önlemek için pencereleri otomatik olarak istifle"
   },
   "Back": {
-    "Back": ""
+    "Back": "Geri"
   },
   "Back to Annotation": {
-    "Back to Annotation": ""
+    "Back to Annotation": "Not Eklemeye Dön"
   },
   "Background": {
-    "Background": ""
+    "Background": "Arka Plan"
   },
   "Background Defaults": {
-    "Background Defaults": ""
+    "Background Defaults": "Arka Plan Varsayılanları"
   },
   "Background Images": {
-    "Background Images": ""
+    "Background Images": "Arka Plan Görselleri"
   },
   "Background Mode": {
-    "Background Mode": ""
+    "Background Mode": "Arka Plan Modu"
   },
   "Background Presets": {
-    "Background Presets": ""
+    "Background Presets": "Arka Plan Ön Ayarları"
   },
   "Background image": {
-    "Background image": ""
+    "Background image": "Arka plan görseli"
   },
   "Balanced": {
-    "Balanced": ""
+    "Balanced": "Dengeli"
   },
   "Bar Interactions": {
-    "Bar Interactions": ""
+    "Bar Interactions": "Bar Etkileşimleri"
   },
   "Blink Recording Dot": {
-    "Blink Recording Dot": ""
+    "Blink Recording Dot": "Kayıt Noktasını Yanıp Söndür"
   },
   "Blur Background Image": {
-    "Blur Background Image": ""
+    "Blur Background Image": "Arka Plan Görselini Bulanıklaştır"
   },
   "Bold": {
-    "Bold": ""
+    "Bold": "Kalın"
   },
   "Border Color": {
     "Border Color": "Kenarlık Rengi"
   },
   "Border Width": {
-    "Border Width": ""
+    "Border Width": "Kenarlık Genişliği"
   },
   "Both": {
-    "Both": ""
+    "Both": "İkisi de"
   },
   "Bottom": {
     "Bottom": "Alt"
   },
   "Bottom Center": {
-    "Bottom Center": ""
+    "Bottom Center": "Alt Orta"
   },
   "Bottom Left": {
     "Bottom Left": "Alt Sol"
@@ -162,64 +162,64 @@
     "Bottom Right": "Alt Sağ"
   },
   "Browse": {
-    "Browse": ""
+    "Browse": "Göz at"
   },
   "Callout": {
-    "Callout": ""
+    "Callout": "Açıklama Balonu"
   },
   "Callout Zoom": {
-    "Callout Zoom": ""
+    "Callout Zoom": "Balon Yakınlaştırma"
   },
   "Cancel": {
     "Cancel": "İptal"
   },
   "Capture": {
-    "Capture": ""
+    "Capture": "Yakala"
   },
   "Capture Actions": {
-    "Capture Actions": ""
+    "Capture Actions": "Yakalama Eylemleri"
   },
   "Capture Fullscreen": {
-    "Capture Fullscreen": ""
+    "Capture Fullscreen": "Tam Ekran Yakala"
   },
   "Capture Options": {
-    "Capture Options": ""
+    "Capture Options": "Yakalama Seçenekleri"
   },
   "Capture Region": {
-    "Capture Region": ""
+    "Capture Region": "Bölge Yakala"
   },
   "Capture Window": {
-    "Capture Window": ""
+    "Capture Window": "Pencere Yakala"
   },
   "Capturing...": {
-    "Capturing...": ""
+    "Capturing...": "Yakalanıyor..."
   },
   "Center": {
-    "Center": ""
+    "Center": "Orta"
   },
   "Choose Color": {
     "Choose Color": "Renk Seç"
   },
   "Choose notifications shown after copy or save.": {
-    "Choose notifications shown after copy or save.": ""
+    "Choose notifications shown after copy or save.": "Kopyalama veya kaydetmeden sonra gösterilecek bildirimleri seçin."
   },
   "Choose the editor shape for portrait or landscape screens.": {
-    "Choose the editor shape for portrait or landscape screens.": ""
+    "Choose the editor shape for portrait or landscape screens.": "Dikey veya yatay ekranlar için düzenleyici şeklini seçin."
   },
   "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": {
-    "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": ""
+    "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": "Kayıt durumunun ve denetimlerinin nerede görüneceğini seçin: Otomatik (varsa DankBar, yoksa Yüzen Kapsül), DankBar, Yüzen Kapsül veya İkisi de."
   },
   "Choose whether the editor opens as a modal overlay or a movable floating window.": {
-    "Choose whether the editor opens as a modal overlay or a movable floating window.": ""
+    "Choose whether the editor opens as a modal overlay or a movable floating window.": "Düzenleyicinin modal katman olarak mı yoksa taşınabilir yüzen pencere olarak mı açılacağını seçin."
   },
   "Choose which monitor to capture during full screen recording.": {
-    "Choose which monitor to capture during full screen recording.": ""
+    "Choose which monitor to capture during full screen recording.": "Tam ekran kaydı sırasında yakalanacak monitörü seçin."
   },
   "Clean Text Eraser": {
-    "Clean Text Eraser": ""
+    "Clean Text Eraser": "Temiz Metin Silgisi"
   },
   "Clear saved region selection before each capture": {
-    "Clear saved region selection before each capture": ""
+    "Clear saved region selection before each capture": "Her yakalamadan önce kayıtlı bölge seçimini temizle"
   },
   "Clipboard": {
     "Clipboard": "Pano"
@@ -228,43 +228,43 @@
     "Close": "Kapat"
   },
   "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": {
-    "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": ""
+    "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": "Denetim Merkezi panelinden tetiklendiğinde yakalamadan önce Denetim Merkezini kapatın. Kısayollar ve IPC yakalamaları etkilenmez."
   },
   "Close Control Center before panel-triggered captures.": {
-    "Close Control Center before panel-triggered captures.": ""
+    "Close Control Center before panel-triggered captures.": "Panelden tetiklenen yakalamalardan önce Denetim Merkezini kapatır."
   },
   "Color": {
     "Color": "Renk"
   },
   "Color %1 copied": {
-    "Color %1 copied": ""
+    "Color %1 copied": "%1 rengi kopyalandı"
   },
   "Color Palette": {
-    "Color Palette": ""
+    "Color Palette": "Renk Paleti"
   },
   "Color Picker": {
     "Color Picker": "Renk Seçici"
   },
   "Compact Bottom Toolbar": {
-    "Compact Bottom Toolbar": ""
+    "Compact Bottom Toolbar": "Kompakt Alt Araç Çubuğu"
   },
   "Configure up to %1 quick-access tool presets. Right-click during capture to open the radial menu.": {
-    "Configure up to %1 quick-access tool presets. Right-click during capture to open the radial menu.": ""
+    "Configure up to %1 quick-access tool presets. Right-click during capture to open the radial menu.": "En fazla %1 hızlı erişim araç ön ayarı yapılandırın. Dairesel menüyü açmak için yakalama sırasında sağ tıklayın."
   },
   "Conic Gradient": {
-    "Conic Gradient": ""
+    "Conic Gradient": "Konik Gradyan"
   },
   "Container Format": {
-    "Container Format": ""
+    "Container Format": "Kapsayıcı Biçimi"
   },
   "Controls the preview pixel budget while editing. Lower it if you experience lag. Does not affect the final saved image quality.": {
-    "Controls the preview pixel budget while editing. Lower it if you experience lag. Does not affect the final saved image quality.": ""
+    "Controls the preview pixel budget while editing. Lower it if you experience lag. Does not affect the final saved image quality.": "Düzenleme sırasında önizleme piksel bütçesini kontrol eder. Gecikme yaşıyorsanız düşürün. Kaydedilen son görsel kalitesini etkilemez."
   },
   "Converting recording to GIF...": {
-    "Converting recording to GIF...": ""
+    "Converting recording to GIF...": "Kayıt GIF'e dönüştürülüyor..."
   },
   "Copied Anonymously": {
-    "Copied Anonymously": ""
+    "Copied Anonymously": "Anonim Olarak Kopyalandı"
   },
   "Copied to clipboard": {
     "Copied to clipboard": "Panoya kopyalandı"
@@ -273,487 +273,493 @@
     "Copied!": "Kopyalandı!"
   },
   "Copy": {
-    "Copy": ""
+    "Copy": "Kopyala"
   },
   "Copy & Save": {
-    "Copy & Save": ""
+    "Copy & Save": "Kopyala ve Kaydet"
   },
   "Copy Color": {
-    "Copy Color": ""
+    "Copy Color": "Rengi Kopyala"
   },
   "Copy Current Palette": {
-    "Copy Current Palette": ""
+    "Copy Current Palette": "Geçerli Paleti Kopyala"
   },
   "Copy and customize this preset": {
-    "Copy and customize this preset": ""
+    "Copy and customize this preset": "Bu ön ayarı kopyala ve özelleştir"
   },
   "Copy vector / Paste / Duplicate": {
-    "Copy vector / Paste / Duplicate": ""
+    "Copy vector / Paste / Duplicate": "Vektörü Kopyala / Yapıştır / Çoğalt"
   },
   "Corner Radius": {
     "Corner Radius": "Köşe Yarıçapı"
   },
   "Could not crop image": {
-    "Could not crop image": ""
+    "Could not crop image": "Görsel kırpılamadı"
   },
   "Credits": {
-    "Credits": ""
+    "Credits": "Emeği Geçenler"
   },
   "Crop / Resize": {
-    "Crop / Resize": ""
+    "Crop / Resize": "Kırp / Yeniden Boyutlandır"
   },
   "Custom": {
     "Custom": "Özel"
   },
   "DankBar": {
-    "DankBar": ""
+    "DankBar": "DankBar"
   },
   "Dark": {
-    "Dark": ""
+    "Dark": "Koyu"
   },
   "Darken the image to improve foreground contrast": {
-    "Darken the image to improve foreground contrast": ""
+    "Darken the image to improve foreground contrast": "Ön plan kontrastını artırmak için görseli karartın"
   },
   "Dashed Line": {
-    "Dashed Line": ""
+    "Dashed Line": "Kesikli Çizgi"
   },
   "Default Microphone": {
-    "Default Microphone": ""
+    "Default Microphone": "Varsayılan Mikrofon"
   },
   "Default Output": {
-    "Default Output": ""
+    "Default Output": "Varsayılan Çıktı"
   },
   "Default Watermark": {
-    "Default Watermark": ""
+    "Default Watermark": "Varsayılan Filigran"
   },
   "Delete": {
     "Delete": "Sil"
   },
   "Dim Background Image": {
-    "Dim Background Image": ""
+    "Dim Background Image": "Arka Plan Görselini Karart"
   },
   "Dim Intensity": {
-    "Dim Intensity": ""
+    "Dim Intensity": "Karartma Yoğunluğu"
   },
   "Dim Pill When Unhovered": {
-    "Dim Pill When Unhovered": ""
+    "Dim Pill When Unhovered": "Üzerine Gelinmediğinde Kapsülü Soldur"
   },
   "Discard & Close": {
-    "Discard & Close": ""
+    "Discard & Close": "At ve Kapat"
   },
   "Display": {
-    "Display": ""
+    "Display": "Ekran"
   },
   "Display Mode": {
-    "Display Mode": ""
+    "Display Mode": "Görünüm Modu"
   },
   "Done": {
-    "Done": ""
+    "Done": "Bitti"
   },
   "Dotted Line": {
-    "Dotted Line": ""
+    "Dotted Line": "Noktalı Çizgi"
   },
   "Drag Image": {
-    "Drag Image": ""
+    "Drag Image": "Görseli Sürükle"
   },
   "Draw an outer ring using the stamp number color": {
-    "Draw an outer ring using the stamp number color": ""
+    "Draw an outer ring using the stamp number color": "Damga numarası renginde bir dış halka çizin"
   },
   "Drop an image onto the bar icon to annotate it.": {
-    "Drop an image onto the bar icon to annotate it.": ""
+    "Drop an image onto the bar icon to annotate it.": "Not eklemek için bir görseli bar simgesine sürükleyin."
   },
   "Drop image onto bar icon to annotate it": {
-    "Drop image onto bar icon to annotate it": ""
+    "Drop image onto bar icon to annotate it": "Not eklemek için görseli bar simgesine sürükleyin"
   },
   "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": {
-    "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": ""
+    "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": "Her komut şu eylemi kabul eder: %1 (düzenleyiciyi aç) veya %2 (her zaman üstte pencere)."
   },
   "Edge Spacing": {
     "Edge Spacing": "Kenar Aralığı"
   },
   "Edit": {
-    "Edit": ""
+    "Edit": "Düzenle"
   },
   "Edit Color Palette": {
-    "Edit Color Palette": ""
+    "Edit Color Palette": "Renk Paletini Düzenle"
   },
   "Edit Text Note": {
-    "Edit Text Note": ""
+    "Edit Text Note": "Metin Notunu Düzenle"
   },
   "Editor": {
-    "Editor": ""
+    "Editor": "Düzenleyici"
   },
   "Ellipse": {
-    "Ellipse": ""
+    "Ellipse": "Elips"
   },
   "Enable background automatically when opening the editor": {
-    "Enable background automatically when opening the editor": ""
+    "Enable background automatically when opening the editor": "Düzenleyici açıldığında arka planı otomatik etkinleştir"
   },
   "Eraser": {
-    "Eraser": ""
+    "Eraser": "Silgi"
+  },
+  "Experimental": {
+    "Experimental": ""
+  },
+  "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.": {
+    "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.": ""
   },
   "Fade the floating pill when not hovered.": {
-    "Fade the floating pill when not hovered.": ""
+    "Fade the floating pill when not hovered.": "Üzerine gelinmediğinde yüzen kapsülü soldurur."
   },
   "Failed to convert recording to GIF.": {
-    "Failed to convert recording to GIF.": ""
+    "Failed to convert recording to GIF.": "Kayıt GIF'e dönüştürülemedi."
   },
   "Failed to copy screenshot": {
-    "Failed to copy screenshot": ""
+    "Failed to copy screenshot": "Ekran görüntüsü kopyalanamadı"
   },
   "Failed to create float window.": {
-    "Failed to create float window.": ""
+    "Failed to create float window.": "Yüzen pencere oluşturulamadı."
   },
   "Failed to download image.": {
-    "Failed to download image.": ""
+    "Failed to download image.": "Görsel indirilemedi."
   },
   "Failed to generate blurred background image": {
-    "Failed to generate blurred background image": ""
+    "Failed to generate blurred background image": "Bulanık arka plan görseli oluşturulamadı"
   },
   "Failed to load image: %1": {
-    "Failed to load image: %1": ""
+    "Failed to load image: %1": "Görsel yüklenemedi: %1"
   },
   "Failed to save screenshot": {
-    "Failed to save screenshot": ""
+    "Failed to save screenshot": "Ekran görüntüsü kaydedilemedi"
   },
   "Fallback if no DankBar": {
-    "Fallback if no DankBar": ""
+    "Fallback if no DankBar": "DankBar yoksa yedek"
   },
   "File": {
     "File": "Dosya"
   },
   "Filename Pattern": {
-    "Filename Pattern": ""
+    "Filename Pattern": "Dosya Adı Şablonu"
   },
   "Flip Horizontal": {
-    "Flip Horizontal": ""
+    "Flip Horizontal": "Yatay Çevir"
   },
   "Flip Vertical": {
-    "Flip Vertical": ""
+    "Flip Vertical": "Dikey Çevir"
   },
   "Float": {
-    "Float": ""
+    "Float": "Yüzdür"
   },
   "Float Window": {
-    "Float Window": ""
+    "Float Window": "Yüzen Pencere"
   },
   "Float service not available.": {
-    "Float service not available.": ""
+    "Float service not available.": "Yüzen pencere hizmeti kullanılamıyor."
   },
   "Floating": {
-    "Floating": ""
+    "Floating": "Yüzen"
   },
   "Floating Pill": {
-    "Floating Pill": ""
+    "Floating Pill": "Yüzen Kapsül"
   },
   "Floating window and continuous editing workflow.": {
-    "Floating window and continuous editing workflow.": ""
+    "Floating window and continuous editing workflow.": "Yüzen pencere ve kesintisiz düzenleme iş akışı."
   },
   "Focused Screen": {
-    "Focused Screen": ""
+    "Focused Screen": "Odaklanılan Ekran"
   },
   "Folder": {
-    "Folder": ""
+    "Folder": "Klasör"
   },
   "Font Size": {
     "Font Size": "Yazı Tipi Boyutu"
   },
   "Font family used for number stamp labels": {
-    "Font family used for number stamp labels": ""
+    "Font family used for number stamp labels": "Numara damgası etiketlerinde kullanılan yazı tipi ailesi"
   },
   "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": {
-    "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": ""
+    "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": "Biçim belirteçleri: %Y (Yıl), %y (2 haneli yıl), %m (Ay), %d (Gün), %H (Saat), %M (Dakika), %S (Saniye), {zzz} (Ms)"
   },
   "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": {
-    "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": ""
+    "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": "Biçim belirteçleri: {user} (Kullanıcı Adı), \\n (Yeni Satır), %Y (Yıl), %y (2 haneli yıl), %m (Ay), %d (Gün), %H (Saat), %M (Dakika), %S (Saniye)"
   },
   "Format: %1 (%2 FPS)": {
-    "Format: %1 (%2 FPS)": ""
+    "Format: %1 (%2 FPS)": "Biçim: %1 (%2 FPS)"
   },
   "Framerate": {
-    "Framerate": ""
+    "Framerate": "Kare Hızı"
   },
   "Free": {
-    "Free": ""
+    "Free": "Serbest"
   },
   "From Clipboard": {
-    "From Clipboard": ""
+    "From Clipboard": "Panodan"
   },
   "Full": {
-    "Full": ""
+    "Full": "Tam"
   },
   "Fullscreen": {
-    "Fullscreen": ""
+    "Fullscreen": "Tam Ekran"
   },
   "Fullscreen Target": {
-    "Fullscreen Target": ""
+    "Fullscreen Target": "Tam Ekran Hedefi"
   },
   "GIF Framerate": {
-    "GIF Framerate": ""
+    "GIF Framerate": "GIF Kare Hızı"
   },
   "GPU encoder failed. Retrying with %1...": {
-    "GPU encoder failed. Retrying with %1...": ""
+    "GPU encoder failed. Retrying with %1...": "GPU kodlayıcı başarısız oldu. %1 ile yeniden deneniyor..."
   },
   "General": {
-    "General": ""
+    "General": "Genel"
   },
   "General Shortcuts": {
-    "General Shortcuts": ""
+    "General Shortcuts": "Genel Kısayollar"
   },
   "Gradient Angle": {
-    "Gradient Angle": ""
+    "Gradient Angle": "Gradyan Açısı"
   },
   "Gradient End": {
-    "Gradient End": ""
+    "Gradient End": "Gradyan Bitişi"
   },
   "Gradient Start": {
-    "Gradient Start": ""
+    "Gradient Start": "Gradyan Başlangıcı"
   },
   "Help": {
     "Help": "Yardım"
   },
   "Hidden": {
-    "Hidden": ""
+    "Hidden": "Gizli"
   },
   "Hide Annotations": {
-    "Hide Annotations": ""
+    "Hide Annotations": "Notları Gizle"
   },
   "Hide Control Center": {
-    "Hide Control Center": ""
+    "Hide Control Center": "Denetim Merkezini Gizle"
   },
   "Hide Control Center by Default": {
-    "Hide Control Center by Default": ""
+    "Hide Control Center by Default": "Denetim Merkezini Varsayılan Olarak Gizle"
   },
   "Hide Control Center on Capture": {
-    "Hide Control Center on Capture": ""
+    "Hide Control Center on Capture": "Yakalamada Denetim Merkezini Gizle"
   },
   "High": {
-    "High": ""
+    "High": "Yüksek"
   },
   "Highlighter": {
-    "Highlighter": ""
+    "Highlighter": "Vurgulayıcı"
   },
   "History": {
-    "History": ""
+    "History": "Geçmiş"
   },
   "Hold %1 for Loupe": {
-    "Hold %1 for Loupe": ""
+    "Hold %1 for Loupe": "Büyüteç için %1 tuşunu basılı tutun"
   },
   "Hover Trigger Delay": {
-    "Hover Trigger Delay": ""
+    "Hover Trigger Delay": "Üzerine Gelme Tetikleme Gecikmesi"
   },
   "How to Use": {
-    "How to Use": ""
+    "How to Use": "Nasıl Kullanılır"
   },
   "IPC Commands": {
-    "IPC Commands": ""
+    "IPC Commands": "IPC Komutları"
   },
   "Icon only": {
-    "Icon only": ""
+    "Icon only": "Yalnızca simge"
   },
   "Image": {
     "Image": "Resim"
   },
   "Image + Text": {
-    "Image + Text": ""
+    "Image + Text": "Görsel + Metin"
   },
   "Image Background": {
-    "Image Background": ""
+    "Image Background": "Görsel Arka Plan"
   },
   "Image Error": {
-    "Image Error": ""
+    "Image Error": "Görsel Hatası"
   },
   "Image Folder": {
-    "Image Folder": ""
+    "Image Folder": "Görsel Klasörü"
   },
   "Image Size": {
-    "Image Size": ""
+    "Image Size": "Görsel Boyutu"
   },
   "Image is too small (%1×%2). Minimum: %3px": {
-    "Image is too small (%1×%2). Minimum: %3px": ""
+    "Image is too small (%1×%2). Minimum: %3px": "Görsel çok küçük (%1×%2). En az: %3px"
   },
   "Image selected automatically when using Image Background mode": {
-    "Image selected automatically when using Image Background mode": ""
+    "Image selected automatically when using Image Background mode": "Görsel Arka Plan modu kullanılırken otomatik seçilen görsel"
   },
   "Include Cursor": {
-    "Include Cursor": ""
+    "Include Cursor": "İmleci Dahil Et"
   },
   "Initial Width": {
-    "Initial Width": ""
+    "Initial Width": "Başlangıç Genişliği"
   },
   "Initial state for the Control Center toggle.": {
-    "Initial state for the Control Center toggle.": ""
+    "Initial state for the Control Center toggle.": "Denetim Merkezi anahtarının başlangıç durumu."
   },
   "Inline": {
-    "Inline": ""
+    "Inline": "Satır İçi"
   },
   "Input Mode": {
-    "Input Mode": ""
+    "Input Mode": "Giriş Modu"
   },
   "Insert Image": {
-    "Insert Image": ""
+    "Insert Image": "Görsel Ekle"
   },
   "Interaction / Result": {
-    "Interaction / Result": ""
+    "Interaction / Result": "Etkileşim / Sonuç"
   },
   "Invalid or corrupted image file.": {
-    "Invalid or corrupted image file.": ""
+    "Invalid or corrupted image file.": "Geçersiz veya bozuk görsel dosyası."
   },
   "Italic": {
-    "Italic": ""
+    "Italic": "Eğik"
   },
   "JPEG Quality": {
-    "JPEG Quality": ""
+    "JPEG Quality": "JPEG Kalitesi"
   },
   "Key": {
     "Key": "Tuş"
   },
   "Keybinding overlay size in interactive region selector.": {
-    "Keybinding overlay size in interactive region selector.": ""
+    "Keybinding overlay size in interactive region selector.": "Etkileşimli bölge seçicideki kısayol katmanı boyutu."
   },
   "Landscape": {
-    "Landscape": ""
+    "Landscape": "Yatay"
   },
   "Last Region": {
-    "Last Region": ""
+    "Last Region": "Son Bölge"
   },
   "Left": {
     "Left": "Sol"
   },
   "Left Center": {
-    "Left Center": ""
+    "Left Center": "Sol Orta"
   },
   "Left Click": {
-    "Left Click": ""
+    "Left Click": "Sol Tık"
   },
   "Left Click Action": {
-    "Left Click Action": ""
+    "Left Click Action": "Sol Tık Eylemi"
   },
   "Left-click": {
-    "Left-click": ""
+    "Left-click": "Sol tık"
   },
   "Light": {
-    "Light": ""
+    "Light": "Açık"
   },
   "Line": {
-    "Line": ""
+    "Line": "Çizgi"
   },
   "Linear Gradient": {
-    "Linear Gradient": ""
+    "Linear Gradient": "Doğrusal Gradyan"
   },
   "Live Preview": {
-    "Live Preview": ""
+    "Live Preview": "Canlı Önizleme"
   },
   "Low": {
-    "Low": ""
+    "Low": "Düşük"
   },
   "Magnifier Loupe": {
-    "Magnifier Loupe": ""
+    "Magnifier Loupe": "Büyüteç"
   },
   "Max Height (%1 = no limit)": {
-    "Max Height (%1 = no limit)": ""
+    "Max Height (%1 = no limit)": "En Yüksek Yükseklik (%1 = sınırsız)"
   },
   "Medium": {
     "Medium": "Orta"
   },
   "Menu Item Right Click": {
-    "Menu Item Right Click": ""
+    "Menu Item Right Click": "Menü Ögesine Sağ Tık"
   },
   "Merging audio tracks...": {
-    "Merging audio tracks...": ""
+    "Merging audio tracks...": "Ses izleri birleştiriliyor..."
   },
   "Mic": {
-    "Mic": ""
+    "Mic": "Mikrofon"
   },
   "Microphone": {
     "Microphone": "Mikrofon"
   },
   "Microphone Device": {
-    "Microphone Device": ""
+    "Microphone Device": "Mikrofon Cihazı"
   },
   "Middle Click": {
-    "Middle Click": ""
+    "Middle Click": "Orta Tık"
   },
   "Middle Click Action": {
-    "Middle Click Action": ""
+    "Middle Click Action": "Orta Tık Eylemi"
   },
   "Middle-click": {
-    "Middle-click": ""
+    "Middle-click": "Orta tık"
   },
   "Minimize Delay": {
-    "Minimize Delay": ""
+    "Minimize Delay": "Küçültme Gecikmesi"
   },
   "Modal": {
-    "Modal": ""
+    "Modal": "Modal"
   },
   "More Options": {
-    "More Options": ""
+    "More Options": "Daha Fazla Seçenek"
   },
   "More Tools": {
-    "More Tools": ""
+    "More Tools": "Daha Fazla Araç"
   },
   "Niri Binding Example": {
-    "Niri Binding Example": ""
+    "Niri Binding Example": "Niri Kısayol Örneği"
   },
   "No Background": {
     "No Background": "Arkaplan Yok"
   },
   "No Image Specified": {
-    "No Image Specified": ""
+    "No Image Specified": "Görsel Belirtilmedi"
   },
   "No QR code detected": {
-    "No QR code detected": ""
+    "No QR code detected": "QR kod algılanmadı"
   },
   "No Tesseract language packs found. Ensure tesseract is installed and has language data packages.": {
-    "No Tesseract language packs found. Ensure tesseract is installed and has language data packages.": ""
+    "No Tesseract language packs found. Ensure tesseract is installed and has language data packages.": "Tesseract dil paketi bulunamadı. tesseract'ın kurulu olduğundan ve dil veri paketlerinin bulunduğundan emin olun."
   },
   "No output available": {
-    "No output available": ""
+    "No output available": "Kullanılabilir çıktı yok"
   },
   "No saved images yet": {
-    "No saved images yet": ""
+    "No saved images yet": "Henüz kayıtlı görsel yok"
   },
   "No supported images found": {
-    "No supported images found": ""
+    "No supported images found": "Desteklenen görsel bulunamadı"
   },
   "No text detected": {
-    "No text detected": ""
+    "No text detected": "Metin algılanmadı"
   },
   "No valid image file or URL found in drop.": {
-    "No valid image file or URL found in drop.": ""
+    "No valid image file or URL found in drop.": "Bırakılan ögede geçerli görsel dosyası veya URL bulunamadı."
   },
   "No valid image, URL, or path in clipboard.": {
-    "No valid image, URL, or path in clipboard.": ""
+    "No valid image, URL, or path in clipboard.": "Panoda geçerli görsel, URL veya yol yok."
   },
   "None": {
     "None": "Hiçbiri"
   },
   "Note: Starting tool mode overrides tool thickness and color defaults if the starting tool matches it.": {
-    "Note: Starting tool mode overrides tool thickness and color defaults if the starting tool matches it.": ""
+    "Note: Starting tool mode overrides tool thickness and color defaults if the starting tool matches it.": "Not: Başlangıç aracı eşleşiyorsa, başlangıç aracı modu varsayılan kalınlık ve renk ayarlarını geçersiz kılar."
   },
   "Notification": {
-    "Notification": ""
+    "Notification": "Bildirim"
   },
   "Notifications": {
     "Notifications": "Bildirimler"
   },
   "OCR": {
-    "OCR": ""
+    "OCR": "OCR"
   },
   "OCR Result": {
-    "OCR Result": ""
+    "OCR Result": "OCR Sonucu"
   },
   "OCR failed": {
-    "OCR failed": ""
+    "OCR failed": "OCR başarısız oldu"
   },
   "Off": {
     "Off": "Kapalı"
   },
   "Off (Hidden)": {
-    "Off (Hidden)": ""
+    "Off (Hidden)": "Kapalı (Gizli)"
   },
   "On": {
-    "On": ""
+    "On": "Açık"
   },
   "Opacity": {
     "Opacity": "Opaklık"
@@ -762,211 +768,211 @@
     "Open": "Aç"
   },
   "Open %1 menu (Popout)": {
-    "Open %1 menu (Popout)": ""
+    "Open %1 menu (Popout)": "%1 menüsünü aç (Açılır Menü)"
   },
   "Open Captures Folder": {
-    "Open Captures Folder": ""
+    "Open Captures Folder": "Yakalama Klasörünü Aç"
   },
   "Open Folder": {
-    "Open Folder": ""
+    "Open Folder": "Klasörü Aç"
   },
   "Open Image": {
-    "Open Image": ""
+    "Open Image": "Görsel Aç"
   },
   "Open folder": {
-    "Open folder": ""
+    "Open folder": "Klasörü aç"
   },
   "Open the Quick Capture menu popout.": {
-    "Open the Quick Capture menu popout.": ""
+    "Open the Quick Capture menu popout.": "Quick Capture açılır menüsünü açar."
   },
   "Outline Variant": {
-    "Outline Variant": ""
+    "Outline Variant": "Dış Çizgi Varyantı"
   },
   "Output Format": {
-    "Output Format": ""
+    "Output Format": "Çıktı Biçimi"
   },
   "Output format applies only to disk saves. Clipboard copies are always PNG.": {
-    "Output format applies only to disk saves. Clipboard copies are always PNG.": ""
+    "Output format applies only to disk saves. Clipboard copies are always PNG.": "Çıktı biçimi yalnızca diske kaydetme için geçerlidir. Panoya kopyalamalar her zaman PNG olur."
   },
   "Overlay Opacity": {
-    "Overlay Opacity": ""
+    "Overlay Opacity": "Katman Opaklığı"
   },
   "Padding": {
     "Padding": "Dolgu"
   },
   "Palette Preset": {
-    "Palette Preset": ""
+    "Palette Preset": "Palet Ön Ayarı"
   },
   "Paste from Clipboard": {
-    "Paste from Clipboard": ""
+    "Paste from Clipboard": "Panodan Yapıştır"
   },
   "Pause": {
     "Pause": "Duraklat"
   },
   "Pause / Resume": {
-    "Pause / Resume": ""
+    "Pause / Resume": "Duraklat / Sürdür"
   },
   "Paused": {
     "Paused": "Duraklatıldı"
   },
   "Pausing is not supported with %1.": {
-    "Pausing is not supported with %1.": ""
+    "Pausing is not supported with %1.": "%1 ile duraklatma desteklenmiyor."
   },
   "Pen": {
-    "Pen": ""
+    "Pen": "Kalem"
   },
   "Pen Auto-Close": {
-    "Pen Auto-Close": ""
+    "Pen Auto-Close": "Kalem Otomatik Kapatma"
   },
   "Pick Color": {
-    "Pick Color": ""
+    "Pick Color": "Renk Seç"
   },
   "Pick a palette preset or customize individual color slots.": {
-    "Pick a palette preset or customize individual color slots.": ""
+    "Pick a palette preset or customize individual color slots.": "Bir palet ön ayarı seçin veya tekil renk yuvalarını özelleştirin."
   },
   "Pixelate": {
-    "Pixelate": ""
+    "Pixelate": "Pikselleştir"
   },
   "Pixelate Intensity": {
-    "Pixelate Intensity": ""
+    "Pixelate Intensity": "Pikselleştirme Yoğunluğu"
   },
   "Popout Menu": {
-    "Popout Menu": ""
+    "Popout Menu": "Açılır Menü"
   },
   "Popup": {
-    "Popup": ""
+    "Popup": "Açılır Pencere"
   },
   "Portrait": {
-    "Portrait": ""
+    "Portrait": "Dikey"
   },
   "Position": {
     "Position": "Pozisyon"
   },
   "Post-Capture Notification": {
-    "Post-Capture Notification": ""
+    "Post-Capture Notification": "Yakalama Sonrası Bildirim"
   },
   "Preset": {
-    "Preset": ""
+    "Preset": "Ön Ayar"
   },
   "Preset %1": {
-    "Preset %1": ""
+    "Preset %1": "Ön Ayar %1"
   },
   "Presets": {
-    "Presets": ""
+    "Presets": "Ön Ayarlar"
   },
   "Preview": {
-    "Preview": ""
+    "Preview": "Önizleme"
   },
   "Preview Quality": {
-    "Preview Quality": ""
+    "Preview Quality": "Önizleme Kalitesi"
   },
   "Primary": {
     "Primary": "Birincil"
   },
   "Primary Screen": {
-    "Primary Screen": ""
+    "Primary Screen": "Birincil Ekran"
   },
   "QR Result": {
-    "QR Result": ""
+    "QR Result": "QR Sonucu"
   },
   "QR scan failed": {
-    "QR scan failed": ""
+    "QR scan failed": "QR taraması başarısız oldu"
   },
   "Quality": {
-    "Quality": ""
+    "Quality": "Kalite"
   },
   "Quick Capture": {
-    "Quick Capture": ""
+    "Quick Capture": "Quick Capture"
   },
   "Quick Capture Error": {
-    "Quick Capture Error": ""
+    "Quick Capture Error": "Quick Capture Hatası"
   },
   "Radial Gradient": {
-    "Radial Gradient": ""
+    "Radial Gradient": "Radyal Gradyan"
   },
   "Radial Menu": {
-    "Radial Menu": ""
+    "Radial Menu": "Dairesel Menü"
   },
   "Radial menu and tool interaction patterns.": {
-    "Radial menu and tool interaction patterns.": ""
+    "Radial menu and tool interaction patterns.": "Dairesel menü ve araç etkileşim desenleri."
   },
   "Ratio": {
-    "Ratio": ""
+    "Ratio": "Oran"
   },
   "Ready": {
-    "Ready": ""
+    "Ready": "Hazır"
   },
   "Recent Edits": {
-    "Recent Edits": ""
+    "Recent Edits": "Son Düzenlemeler"
   },
   "Recent History": {
-    "Recent History": ""
+    "Recent History": "Son Geçmiş"
   },
   "Record": {
-    "Record": ""
+    "Record": "Kaydet"
   },
   "Record Fullscreen": {
-    "Record Fullscreen": ""
+    "Record Fullscreen": "Tam Ekran Kaydet"
   },
   "Record Microphone": {
-    "Record Microphone": ""
+    "Record Microphone": "Mikrofonu Kaydet"
   },
   "Record Region": {
-    "Record Region": ""
+    "Record Region": "Bölge Kaydet"
   },
   "Record Screen": {
-    "Record Screen": ""
+    "Record Screen": "Ekranı Kaydet"
   },
   "Record System Audio": {
-    "Record System Audio": ""
+    "Record System Audio": "Sistem Sesini Kaydet"
   },
   "Recording": {
-    "Recording": ""
+    "Recording": "Kayıt"
   },
   "Recording Backend": {
-    "Recording Backend": ""
+    "Recording Backend": "Kayıt Arka Ucu"
   },
   "Recording Folder": {
-    "Recording Folder": ""
+    "Recording Folder": "Kayıt Klasörü"
   },
   "Recording Interface": {
-    "Recording Interface": ""
+    "Recording Interface": "Kayıt Arayüzü"
   },
   "Recording Paused": {
-    "Recording Paused": ""
+    "Recording Paused": "Kayıt Duraklatıldı"
   },
   "Recording Status Location": {
-    "Recording Status Location": ""
+    "Recording Status Location": "Kayıt Durumu Konumu"
   },
   "Recording ended with error code %1.": {
-    "Recording ended with error code %1.": ""
+    "Recording ended with error code %1.": "Kayıt %1 hata koduyla sona erdi."
   },
   "Recording...": {
-    "Recording...": ""
+    "Recording...": "Kaydediliyor..."
   },
   "Rectangle": {
-    "Rectangle": ""
+    "Rectangle": "Dikdörtgen"
   },
   "Redact": {
-    "Redact": ""
+    "Redact": "Karala"
   },
   "Redo": {
-    "Redo": ""
+    "Redo": "Yinele"
   },
   "Refresh": {
     "Refresh": "Yenile"
   },
   "Region": {
-    "Region": ""
+    "Region": "Bölge"
   },
   "Region HUD Scale": {
-    "Region HUD Scale": ""
+    "Region HUD Scale": "Bölge HUD Ölçeği"
   },
   "Reset": {
     "Reset": "Sıfırla"
   },
   "Reset Last Region": {
-    "Reset Last Region": ""
+    "Reset Last Region": "Son Bölgeyi Sıfırla"
   },
   "Resume": {
     "Resume": "Sürdür"
@@ -975,313 +981,313 @@
     "Right": "Sağ"
   },
   "Right Center": {
-    "Right Center": ""
+    "Right Center": "Sağ Orta"
   },
   "Right Click": {
-    "Right Click": ""
+    "Right Click": "Sağ Tık"
   },
   "Right Click Action": {
-    "Right Click Action": ""
+    "Right Click Action": "Sağ Tık Eylemi"
   },
   "Right-click": {
-    "Right-click": ""
+    "Right-click": "Sağ tık"
   },
   "Rotate Left": {
-    "Rotate Left": ""
+    "Rotate Left": "Sola Döndür"
   },
   "Rotate Right": {
-    "Rotate Right": ""
+    "Rotate Right": "Sağa Döndür"
   },
   "Round Highlighter Tips": {
-    "Round Highlighter Tips": ""
+    "Round Highlighter Tips": "Yuvarlatılmış Vurgulayıcı Uçları"
   },
   "Round Rectangle Corners": {
-    "Round Rectangle Corners": ""
+    "Round Rectangle Corners": "Dikdörtgen Köşelerini Yuvarla"
   },
   "Rounded Rectangle": {
-    "Rounded Rectangle": ""
+    "Rounded Rectangle": "Yuvarlatılmış Dikdörtgen"
   },
   "Save": {
     "Save": "Kaydet"
   },
   "Save As": {
-    "Save As": ""
+    "Save As": "Farklı Kaydet"
   },
   "Save Screenshot As": {
-    "Save Screenshot As": ""
+    "Save Screenshot As": "Ekran Görüntüsünü Farklı Kaydet"
   },
   "Saved %1 (%2)": {
-    "Saved %1 (%2)": ""
+    "Saved %1 (%2)": "%1 kaydedildi (%2)"
   },
   "Scale Editor to Screenshot Size": {
-    "Scale Editor to Screenshot Size": ""
+    "Scale Editor to Screenshot Size": "Düzenleyiciyi Ekran Görüntüsü Boyutuna Ölçekle"
   },
   "Scan QR": {
-    "Scan QR": ""
+    "Scan QR": "QR Tara"
   },
   "Screen Recording": {
-    "Screen Recording": ""
+    "Screen Recording": "Ekran Kaydı"
   },
   "Screen Recording Error": {
-    "Screen Recording Error": ""
+    "Screen Recording Error": "Ekran Kaydı Hatası"
   },
   "Screen Recording Saved": {
-    "Screen Recording Saved": ""
+    "Screen Recording Saved": "Ekran Kaydı Kaydedildi"
   },
   "Screen recording timed out or was cancelled.": {
-    "Screen recording timed out or was cancelled.": ""
+    "Screen recording timed out or was cancelled.": "Ekran kaydı zaman aşımına uğradı veya iptal edildi."
   },
   "Screenshot": {
-    "Screenshot": ""
+    "Screenshot": "Ekran Görüntüsü"
   },
   "Screenshot Copied": {
-    "Screenshot Copied": ""
+    "Screenshot Copied": "Ekran Görüntüsü Kopyalandı"
   },
   "Screenshot Folder": {
-    "Screenshot Folder": ""
+    "Screenshot Folder": "Ekran Görüntüsü Klasörü"
   },
   "Screenshot Saved": {
-    "Screenshot Saved": ""
+    "Screenshot Saved": "Ekran Görüntüsü Kaydedildi"
   },
   "Screenshot copied anonymously with randomized name and stripped metadata.": {
-    "Screenshot copied anonymously with randomized name and stripped metadata.": ""
+    "Screenshot copied anonymously with randomized name and stripped metadata.": "Ekran görüntüsü rastgele adla ve meta verileri temizlenerek anonim olarak kopyalandı."
   },
   "Screenshot copied to clipboard and saved to %1": {
-    "Screenshot copied to clipboard and saved to %1": ""
+    "Screenshot copied to clipboard and saved to %1": "Ekran görüntüsü panoya kopyalandı ve %1 konumuna kaydedildi"
   },
   "Screenshot copied to clipboard but failed to save file: %1": {
-    "Screenshot copied to clipboard but failed to save file: %1": ""
+    "Screenshot copied to clipboard but failed to save file: %1": "Ekran görüntüsü panoya kopyalandı ancak dosya kaydedilemedi: %1"
   },
   "Screenshot copied with randomized name.": {
-    "Screenshot copied with randomized name.": ""
+    "Screenshot copied with randomized name.": "Ekran görüntüsü rastgele bir adla kopyalandı."
   },
   "Screenshot failed (mode: %1).": {
-    "Screenshot failed (mode: %1).": ""
+    "Screenshot failed (mode: %1).": "Ekran görüntüsü alınamadı (mod: %1)."
   },
   "Screenshot saved to %1": {
-    "Screenshot saved to %1": ""
+    "Screenshot saved to %1": "Ekran görüntüsü %1 konumuna kaydedildi"
   },
   "Scroll": {
-    "Scroll": ""
+    "Scroll": "Kaydırma"
   },
   "Scroll Interval": {
-    "Scroll Interval": ""
+    "Scroll Interval": "Kaydırma Aralığı"
   },
   "Scroll capture: select a region, scroll content, then press %1 to finish.": {
-    "Scroll capture: select a region, scroll content, then press %1 to finish.": ""
+    "Scroll capture: select a region, scroll content, then press %1 to finish.": "Kaydırmalı yakalama: bir bölge seçin, içeriği kaydırın, ardından bitirmek için %1 tuşuna basın."
   },
   "Scrolling": {
     "Scrolling": "Kaydırma"
   },
   "Select": {
-    "Select": ""
+    "Select": "Seç"
   },
   "Select Color Slots %1": {
-    "Select Color Slots %1": ""
+    "Select Color Slots %1": "Renk Yuvalarını Seç %1"
   },
   "Select Image File": {
-    "Select Image File": ""
+    "Select Image File": "Görsel Dosyası Seç"
   },
   "Select Image to Annotate": {
-    "Select Image to Annotate": ""
+    "Select Image to Annotate": "Not Eklenecek Görseli Seç"
   },
   "Select one or more installed Tesseract language packs for OCR text recognition.": {
-    "Select one or more installed Tesseract language packs for OCR text recognition.": ""
+    "Select one or more installed Tesseract language packs for OCR text recognition.": "OCR metin tanıma için kurulu Tesseract dil paketlerinden birini veya birkaçını seçin."
   },
   "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": {
-    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": ""
+    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": "Ekran kaydı arka ucunu seçin. Otomatik önce GPU'yu dener, ardından CPU'ya (%1) geri döner."
   },
   "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": {
-    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": ""
+    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": "Ekran kaydı arka ucunu seçin. Otomatik önce GPU'yu dener, ardından CPU'ya (%1) geri döner. Not: %1 duraklatmayı desteklemez."
   },
   "Selected Tool / Action": {
-    "Selected Tool / Action": ""
+    "Selected Tool / Action": "Seçili Araç / Eylem"
   },
   "Settings": {
     "Settings": "Ayarlar"
   },
   "Shadow Strength": {
-    "Shadow Strength": ""
+    "Shadow Strength": "Gölge Gücü"
   },
   "Shapes": {
-    "Shapes": ""
+    "Shapes": "Şekiller"
   },
   "Shortcut Action": {
-    "Shortcut Action": ""
+    "Shortcut Action": "Kısayol Eylemi"
   },
   "Show Annotations": {
-    "Show Annotations": ""
+    "Show Annotations": "Notları Göster"
   },
   "Show Control Center": {
-    "Show Control Center": ""
+    "Show Control Center": "Denetim Merkezini Göster"
   },
   "Show Keyboard Shortcut Hints": {
-    "Show Keyboard Shortcut Hints": ""
+    "Show Keyboard Shortcut Hints": "Klavye Kısayolu İpuçlarını Göster"
   },
   "Show Pill Border": {
-    "Show Pill Border": ""
+    "Show Pill Border": "Kapsül Kenarlığını Göster"
   },
   "Show Recording Controls": {
-    "Show Recording Controls": ""
+    "Show Recording Controls": "Kayıt Denetimlerini Göster"
   },
   "Show Recording Dot": {
-    "Show Recording Dot": ""
+    "Show Recording Dot": "Kayıt Noktasını Göster"
   },
   "Show Recording Timer": {
-    "Show Recording Timer": ""
+    "Show Recording Timer": "Kayıt Sayacını Göster"
   },
   "Show Region Border": {
-    "Show Region Border": ""
+    "Show Region Border": "Bölge Kenarlığını Göster"
   },
   "Show Screenshot Border": {
-    "Show Screenshot Border": ""
+    "Show Screenshot Border": "Ekran Görüntüsü Kenarlığını Göster"
   },
   "Show Toolbar": {
-    "Show Toolbar": ""
+    "Show Toolbar": "Araç Çubuğunu Göster"
   },
   "Show Toolbar Border": {
-    "Show Toolbar Border": ""
+    "Show Toolbar Border": "Araç Çubuğu Kenarlığını Göster"
   },
   "Show only the image on a transparent background": {
-    "Show only the image on a transparent background": ""
+    "Show only the image on a transparent background": "Yalnızca görseli şeffaf arka plan üzerinde göster"
   },
   "Shrink editor to match the captured region.": {
-    "Shrink editor to match the captured region.": ""
+    "Shrink editor to match the captured region.": "Düzenleyiciyi yakalanan bölgeye göre küçültür."
   },
   "Size": {
-    "Size": ""
+    "Size": "Boyut"
   },
   "Skip confirmation": {
-    "Skip confirmation": ""
+    "Skip confirmation": "Onayı atla"
   },
   "Slot %1": {
-    "Slot %1": ""
+    "Slot %1": "Yuva %1"
   },
   "Soften image details so screenshot content stands out": {
-    "Soften image details so screenshot content stands out": ""
+    "Soften image details so screenshot content stands out": "Ekran görüntüsü içeriğinin öne çıkması için görsel ayrıntılarını yumuşatın"
   },
   "Solid Color": {
-    "Solid Color": ""
+    "Solid Color": "Düz Renk"
   },
   "Solid Fill": {
-    "Solid Fill": ""
+    "Solid Fill": "Düz Dolgu"
   },
   "Solid Line": {
-    "Solid Line": ""
+    "Solid Line": "Düz Çizgi"
   },
   "Spacebar Action": {
-    "Spacebar Action": ""
+    "Spacebar Action": "Boşluk Tuşu Eylemi"
   },
   "Spawn Position": {
-    "Spawn Position": ""
+    "Spawn Position": "Açılma Konumu"
   },
   "Specific Output": {
-    "Specific Output": ""
+    "Specific Output": "Belirli Çıktı"
   },
   "Spotlight": {
-    "Spotlight": ""
+    "Spotlight": "Spotlight"
   },
   "Spotlight Opacity": {
-    "Spotlight Opacity": ""
+    "Spotlight Opacity": "Spotlight Opaklığı"
   },
   "Stamp": {
-    "Stamp": ""
+    "Stamp": "Damga"
   },
   "Stamp Contrast Ring": {
-    "Stamp Contrast Ring": ""
+    "Stamp Contrast Ring": "Damga Kontrast Halkası"
   },
   "Stamp Size": {
-    "Stamp Size": ""
+    "Stamp Size": "Damga Boyutu"
   },
   "Starting Preset": {
-    "Starting Preset": ""
+    "Starting Preset": "Başlangıç Ön Ayarı"
   },
   "Starting Tool": {
-    "Starting Tool": ""
+    "Starting Tool": "Başlangıç Aracı"
   },
   "Starting Tool Mode": {
-    "Starting Tool Mode": ""
+    "Starting Tool Mode": "Başlangıç Araç Modu"
   },
   "Stop & Save": {
-    "Stop & Save": ""
+    "Stop & Save": "Durdur ve Kaydet"
   },
   "Stop Recording": {
-    "Stop Recording": ""
+    "Stop Recording": "Kaydı Durdur"
   },
   "Surface Container Highest": {
-    "Surface Container Highest": ""
+    "Surface Container Highest": "En Yüksek Yüzey Kapsayıcısı"
   },
   "Switch to your custom preset": {
-    "Switch to your custom preset": ""
+    "Switch to your custom preset": "Özel ön ayarınıza geçin"
   },
   "System Audio Device": {
-    "System Audio Device": ""
+    "System Audio Device": "Sistem Ses Cihazı"
   },
   "Target Output Name": {
-    "Target Output Name": ""
+    "Target Output Name": "Hedef Çıktı Adı"
   },
   "Text": {
     "Text": "Metin"
   },
   "Text Background": {
-    "Text Background": ""
+    "Text Background": "Metin Arka Planı"
   },
   "Text Background Roundness": {
-    "Text Background Roundness": ""
+    "Text Background Roundness": "Metin Arka Planı Yuvarlaklığı"
   },
   "Text Size": {
-    "Text Size": ""
+    "Text Size": "Metin Boyutu"
   },
   "Thickness": {
     "Thickness": "Kalınlık"
   },
   "This palette preset is read-only. Select one of the options below to switch to the Custom Palette and edit colors:": {
-    "This palette preset is read-only. Select one of the options below to switch to the Custom Palette and edit colors:": ""
+    "This palette preset is read-only. Select one of the options below to switch to the Custom Palette and edit colors:": "Bu palet ön ayarı salt okunurdur. Özel Palete geçmek ve renkleri düzenlemek için aşağıdaki seçeneklerden birini seçin:"
   },
   "Toast": {
-    "Toast": ""
+    "Toast": "Kısa Bildirim"
   },
   "Toggle Annotations": {
-    "Toggle Annotations": ""
+    "Toggle Annotations": "Notları Aç/Kapat"
   },
   "Toggle Menu (IPC)": {
-    "Toggle Menu (IPC)": ""
+    "Toggle Menu (IPC)": "Menüyü Aç/Kapat (IPC)"
   },
   "Toggle Pan": {
-    "Toggle Pan": ""
+    "Toggle Pan": "Kaydırma Modunu Aç/Kapat"
   },
   "Toggle Start / Stop": {
-    "Toggle Start / Stop": ""
+    "Toggle Start / Stop": "Başlat / Durdur Geçişi"
   },
   "Toggle between %1 latest presets": {
-    "Toggle between %1 latest presets": ""
+    "Toggle between %1 latest presets": "Son %1 ön ayar arasında geçiş yap"
   },
   "Tool": {
-    "Tool": ""
+    "Tool": "Araç"
   },
   "Tool Defaults": {
-    "Tool Defaults": ""
+    "Tool Defaults": "Araç Varsayılanları"
   },
   "Toolbar": {
-    "Toolbar": ""
+    "Toolbar": "Araç Çubuğu"
   },
   "Toolbar Palette": {
-    "Toolbar Palette": ""
+    "Toolbar Palette": "Araç Çubuğu Paleti"
   },
   "Toolbar Position": {
-    "Toolbar Position": ""
+    "Toolbar Position": "Araç Çubuğu Konumu"
   },
   "Toolbar design and layout inspiration.": {
-    "Toolbar design and layout inspiration.": ""
+    "Toolbar design and layout inspiration.": "Araç çubuğu tasarımı ve düzen ilhamı."
   },
   "Tools": {
-    "Tools": ""
+    "Tools": "Araçlar"
   },
   "Top": {
     "Top": "Üst"
   },
   "Top Center": {
-    "Top Center": ""
+    "Top Center": "Üst Orta"
   },
   "Top Left": {
     "Top Left": "Üst Sol"
@@ -1290,72 +1296,87 @@
     "Top Right": "Üst Sağ"
   },
   "Transparent": {
-    "Transparent": ""
+    "Transparent": "Şeffaf"
   },
   "Transparent Background": {
-    "Transparent Background": ""
+    "Transparent Background": "Şeffaf Arka Plan"
   },
   "Trigger on Hover": {
-    "Trigger on Hover": ""
+    "Trigger on Hover": "Üzerine Gelince Tetikle"
   },
   "Trigger the configured middle-click capture action.": {
-    "Trigger the configured middle-click capture action.": ""
+    "Trigger the configured middle-click capture action.": "Yapılandırılan orta tık yakalama eylemini tetikler."
   },
   "Trigger the configured right-click capture action.": {
-    "Trigger the configured right-click capture action.": ""
+    "Trigger the configured right-click capture action.": "Yapılandırılan sağ tık yakalama eylemini tetikler."
   },
   "Type note...": {
-    "Type note...": ""
+    "Type note...": "Not yazın..."
   },
   "Underline": {
-    "Underline": ""
+    "Underline": "Altı Çizili"
   },
   "Undo": {
-    "Undo": ""
+    "Undo": "Geri Al"
   },
   "Usage Guide": {
-    "Usage Guide": ""
+    "Usage Guide": "Kullanım Kılavuzu"
   },
   "Use Existing Custom": {
-    "Use Existing Custom": ""
+    "Use Existing Custom": "Mevcut Özel Paleti Kullan"
   },
   "Use Floating Editor": {
-    "Use Floating Editor": ""
+    "Use Floating Editor": "Yüzen Düzenleyiciyi Kullan"
   },
   "Use Modal Editor": {
-    "Use Modal Editor": ""
+    "Use Modal Editor": "Modal Düzenleyiciyi Kullan"
+  },
+  "Use dux-annotate": {
+    "Use dux-annotate": ""
   },
   "Variant": {
-    "Variant": ""
+    "Variant": "Varyant"
   },
   "Very High": {
-    "Very High": ""
+    "Very High": "Çok Yüksek"
   },
   "Video": {
-    "Video": ""
+    "Video": "Video"
   },
   "Video Codec": {
-    "Video Codec": ""
+    "Video Codec": "Video Kodeği"
   },
   "Watermark": {
-    "Watermark": ""
+    "Watermark": "Filigran"
   },
   "Watermark Type": {
-    "Watermark Type": ""
+    "Watermark Type": "Filigran Türü"
   },
   "WebP Quality": {
-    "WebP Quality": ""
+    "WebP Quality": "WebP Kalitesi"
   },
   "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": {
-    "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": ""
+    "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": "Etkinleştirildiğinde düzenleyici, ekranın %1% kadarını doldurmak yerine yakalanan bölgeye göre küçülür."
   },
   "Where recording status and controls appear. Auto prefers DankBar.": {
-    "Where recording status and controls appear. Auto prefers DankBar.": ""
+    "Where recording status and controls appear. Auto prefers DankBar.": "Kayıt durumunun ve denetimlerinin nerede görüneceği. Otomatik, DankBar'ı tercih eder."
   },
   "Window": {
-    "Window": ""
+    "Window": "Pencere"
   },
   "Window / Portal": {
-    "Window / Portal": ""
+    "Window / Portal": "Pencere / Portal"
+  },
+  "built-in editor": {
+    "built-in editor": ""
+  },
+  "built-in floating window": {
+    "built-in floating window": ""
+  },
+  "dux-annotate failed (exit %1). Falling back to %2.": {
+    "dux-annotate failed (exit %1). Falling back to %2.": ""
+  },
+  "dux-annotate repository": {
+    "dux-annotate repository": ""
   }
 }
