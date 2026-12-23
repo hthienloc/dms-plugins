@@ -14,7 +14,7 @@ PanelWindow {
     property bool enableIntroSequence: true
     property bool enableBackgroundVideo: true
     property bool matchShellPalette: true
-    property bool transparentWater: false
+    property bool transparentWater: true
     property bool showKeyHints: true
     property bool showShortcutBadges: true
 

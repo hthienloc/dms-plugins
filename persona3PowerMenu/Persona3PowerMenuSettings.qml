@@ -14,7 +14,7 @@ PluginSettings {
     readonly property bool defaultEnableIntroSequence: true
     readonly property bool defaultEnableBackgroundVideo: true
     readonly property bool defaultMatchShellPalette: true
-    readonly property bool defaultTransparentWater: false
+    readonly property bool defaultTransparentWater: true
     readonly property bool defaultShowKeyHints: true
     readonly property bool defaultShowShortcutBadges: true
 
