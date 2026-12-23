@@ -486,13 +486,6 @@ PanelWindow {
                                 font.weight: Font.Black
                                 font.italic: true
                                 font.letterSpacing: 1.5
-
-                                Behavior on color {
-                                    enabled: actionsStage.layoutReady
-                                    ColorAnimation {
-                                        duration: 140
-                                    }
-                                }
                             }
 
                             // Lower half clipped strictly along the diagonal slash edge
@@ -520,13 +513,6 @@ PanelWindow {
                                         font.weight: Font.Black
                                         font.italic: true
                                         font.letterSpacing: 1.5
-
-                                        Behavior on color {
-                                            enabled: actionsStage.layoutReady
-                                            ColorAnimation {
-                                                duration: 140
-                                            }
-                                        }
                                     }
                                 }
                             }
