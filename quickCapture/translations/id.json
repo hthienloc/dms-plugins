@@ -1,1361 +1,1382 @@
 {
   "%1 Font": {
-    "%1 Font": ""
+    "%1 Font": "Font %1"
   },
   "%1 is not installed": {
-    "%1 is not installed": ""
+    "%1 is not installed": "%1 tidak terinstal"
   },
   "1 Connecting Line": {
-    "1 Connecting Line": ""
+    "1 Connecting Line": "1 Garis Bersambung"
   },
   "2 Connecting Lines": {
-    "2 Connecting Lines": ""
+    "2 Connecting Lines": "2 Garis Bersambung"
   },
   "Action": {
-    "Action": ""
+    "Action": "Tindakan"
   },
   "Action on %1": {
-    "Action on %1": ""
+    "Action on %1": "Tindakan di %1"
   },
   "Active": {
-    "Active": ""
+    "Active": "Aktif"
   },
   "Adaptive": {
-    "Adaptive": ""
+    "Adaptive": "Adaptif"
   },
   "Add": {
-    "Add": ""
+    "Add": "Tambah"
   },
   "Add Text Note": {
-    "Add Text Note": ""
+    "Add Text Note": "Tambah Catatan Teks"
   },
   "Alignment": {
-    "Alignment": ""
+    "Alignment": "Penyelarasan"
   },
   "All Outputs": {
-    "All Outputs": ""
+    "All Outputs": "Semua Output"
   },
   "Annotating": {
-    "Annotating": ""
+    "Annotating": "Membuat Anotasi"
   },
   "Annotation Tools": {
-    "Annotation Tools": ""
+    "Annotation Tools": "Peralatan Anotasi"
   },
   "Anonymous Copy": {
-    "Anonymous Copy": ""
+    "Anonymous Copy": "Salinan Anonim"
   },
   "Applies to panel-triggered captures.": {
-    "Applies to panel-triggered captures.": ""
+    "Applies to panel-triggered captures.": "Berlaku untuk jepretan/rekaman yang dipicu oleh panel."
   },
   "Arrow": {
-    "Arrow": ""
+    "Arrow": "Panah"
   },
   "Aspect Ratio": {
-    "Aspect Ratio": ""
+    "Aspect Ratio": "Rasio Aspek"
   },
   "Audio": {
-    "Audio": ""
+    "Audio": "Audio"
   },
   "Audio & Overlay": {
-    "Audio & Overlay": ""
+    "Audio & Overlay": "Audio & Overlay"
   },
   "Audio Codec": {
-    "Audio Codec": ""
+    "Audio Codec": "Codec Audio"
   },
   "Audio recording is disabled when using the %1 backend.": {
-    "Audio recording is disabled when using the %1 backend.": ""
+    "Audio recording is disabled when using the %1 backend.": "Perekaman audio dimatikan saat memakai backend %1."
   },
   "Auto": {
-    "Auto": ""
+    "Auto": "Otomatis"
   },
   "Auto (Screen Scale)": {
-    "Auto (Screen Scale)": ""
+    "Auto (Screen Scale)": "Otomatis (Seukuran Layar)"
   },
   "Auto Balance": {
-    "Auto Balance": ""
+    "Auto Balance": "Seimbangkan Otomatis"
   },
   "Auto prefers DankBar.": {
-    "Auto prefers DankBar.": ""
+    "Auto prefers DankBar.": "Pilihan Otomatis akan memilih DankBar."
   },
   "Auto prefers GPU and falls back to %1 (no pause support).": {
-    "Auto prefers GPU and falls back to %1 (no pause support).": ""
+    "Auto prefers GPU and falls back to %1 (no pause support).": "Pilihan Otomatis akan mengutamakan GPU lalu digantikan dgn %1 jika gagal (tdk bisa dijeda saat masih rekaman)."
   },
   "Auto-apply background defaults": {
-    "Auto-apply background defaults": ""
+    "Auto-apply background defaults": "Langsung terapkan background bawaan"
   },
   "Auto-close the loop when ending near the start point.": {
-    "Auto-close the loop when ending near the start point.": ""
+    "Auto-close the loop when ending near the start point.": "Langsung tutup lingkaran ketika bagian ujungnya dekat dengan titik awal."
   },
   "Auto-minimize": {
-    "Auto-minimize": ""
+    "Auto-minimize": "Minimize Otomatis"
   },
   "Auto-select a tool preset on hover, without releasing the mouse.": {
-    "Auto-select a tool preset on hover, without releasing the mouse.": ""
+    "Auto-select a tool preset on hover, without releasing the mouse.": "Langsung pilih preset alat saat di-hover, tanpa melepas klik mouse."
   },
   "Auto-tiling": {
-    "Auto-tiling": ""
+    "Auto-tiling": "Tiling Otomatis"
   },
   "Automatically minimize the float window after a delay": {
-    "Automatically minimize the float window after a delay": ""
+    "Automatically minimize the float window after a delay": "Langsung minimize window ngambang setelah dibiarkan"
   },
   "Automatically stack windows to avoid overlap": {
-    "Automatically stack windows to avoid overlap": ""
+    "Automatically stack windows to avoid overlap": "Langsung tumpukkan window agar jangan tertiban-tiban"
   },
   "Back": {
-    "Back": ""
+    "Back": "Kembali"
   },
   "Back to Annotation": {
-    "Back to Annotation": ""
+    "Back to Annotation": "Kembali Membuat Anotasi"
   },
   "Background": {
-    "Background": ""
+    "Background": "Background"
   },
   "Background Defaults": {
-    "Background Defaults": ""
+    "Background Defaults": "Background Bawaan"
   },
   "Background Images": {
-    "Background Images": ""
+    "Background Images": "Gambar Background"
   },
   "Background Mode": {
-    "Background Mode": ""
+    "Background Mode": "Mode Background"
   },
   "Background Presets": {
-    "Background Presets": ""
+    "Background Presets": "Preset Background"
   },
   "Background image": {
-    "Background image": ""
+    "Background image": "Gambar background"
   },
   "Balanced": {
-    "Balanced": ""
+    "Balanced": "Imbang"
   },
   "Bar Interactions": {
-    "Bar Interactions": ""
+    "Bar Interactions": "Interaksi di Bar"
   },
   "Blink Recording Dot": {
-    "Blink Recording Dot": ""
+    "Blink Recording Dot": "Titik Kedipan Rekaman"
   },
   "Blur Background Image": {
-    "Blur Background Image": ""
+    "Blur Background Image": "Buramkan Gambar Background"
   },
   "Bold": {
-    "Bold": ""
+    "Bold": "Tebal"
   },
   "Border Color": {
-    "Border Color": ""
+    "Border Color": "Warna Border"
   },
   "Border Width": {
-    "Border Width": ""
+    "Border Width": "Ketebalan Border"
   },
   "Both": {
-    "Both": ""
+    "Both": "Dua-duanya"
   },
   "Bottom": {
-    "Bottom": ""
+    "Bottom": "Bawah"
   },
   "Bottom Center": {
-    "Bottom Center": ""
+    "Bottom Center": "Bawah Tengah"
   },
   "Bottom Left": {
-    "Bottom Left": ""
+    "Bottom Left": "Bawah Kiri"
   },
   "Bottom Right": {
-    "Bottom Right": ""
+    "Bottom Right": "Bawah Kanan"
   },
   "Browse": {
-    "Browse": ""
+    "Browse": "Telusuri"
   },
   "Callout": {
-    "Callout": ""
+    "Callout": "Penunjuk"
   },
   "Callout Zoom": {
-    "Callout Zoom": ""
+    "Callout Zoom": "Besaran Penunjuk"
   },
   "Cancel": {
-    "Cancel": ""
+    "Cancel": "Batal"
   },
   "Capture": {
-    "Capture": ""
+    "Capture": "Jepret"
   },
   "Capture Actions": {
-    "Capture Actions": ""
+    "Capture Actions": "Tindakan Jepretan"
   },
   "Capture Fullscreen": {
-    "Capture Fullscreen": ""
+    "Capture Fullscreen": "Jepret Layar Penuh"
   },
   "Capture Options": {
-    "Capture Options": ""
+    "Capture Options": "Pengaturan Jepretan"
   },
   "Capture Region": {
-    "Capture Region": ""
+    "Capture Region": "Jepret Wilayah"
   },
   "Capture Window": {
-    "Capture Window": ""
+    "Capture Window": "Jepret Window"
   },
   "Capturing...": {
-    "Capturing...": ""
+    "Capturing...": "Mengambil gambar..."
   },
   "Center": {
-    "Center": ""
+    "Center": "Tengah"
   },
   "Choose Color": {
-    "Choose Color": ""
+    "Choose Color": "Pilih Warna"
   },
   "Choose notifications shown after copy or save.": {
-    "Choose notifications shown after copy or save.": ""
+    "Choose notifications shown after copy or save.": "Pilih notifikasi yang ingin dimunculkan setelah menyalin atau menyimpan."
   },
   "Choose the editor shape for portrait or landscape screens.": {
-    "Choose the editor shape for portrait or landscape screens.": ""
+    "Choose the editor shape for portrait or landscape screens.": "Pilih bentuk editor untuk di layar portrait atau landscape."
   },
   "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": {
-    "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": ""
+    "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": "Pilih di mana status dan kontrol rekamannya muncul: Otomatis (DankBar kalau ada, selainnya pakai Pil Ngambang), DankBar, Pil Ngambang, atau Dua-duanya."
   },
   "Choose whether the editor opens as a modal overlay or a movable floating window.": {
-    "Choose whether the editor opens as a modal overlay or a movable floating window.": ""
+    "Choose whether the editor opens as a modal overlay or a movable floating window.": "Pilih apakah editornya mau terbuka sebagai overlay modal atau sebagai window ngambang yang bisa dipindah-pindah."
   },
   "Choose which monitor to capture during full screen recording.": {
-    "Choose which monitor to capture during full screen recording.": ""
+    "Choose which monitor to capture during full screen recording.": "Pilih monitor yang mau direkam saat rekaman layar penuh."
   },
   "Clean Text Eraser": {
-    "Clean Text Eraser": ""
+    "Clean Text Eraser": "Penghapus Teks Bersih"
   },
   "Clear saved region selection before each capture": {
-    "Clear saved region selection before each capture": ""
+    "Clear saved region selection before each capture": "Hapus pilihan wilayah yang tersimpan sebelum setiap jepretan"
   },
   "Clipboard": {
-    "Clipboard": ""
+    "Clipboard": "Clipboard"
   },
   "Close": {
-    "Close": ""
+    "Close": "Tutup"
   },
   "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": {
-    "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": ""
+    "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": "Tutup Pusat Kontrol sebelum merekam ketika dipicu dari panel Pusat Kontrol. Pintasan dan rekaman dari IPC tidak akan terpengaruh."
   },
   "Close Control Center before panel-triggered captures.": {
-    "Close Control Center before panel-triggered captures.": ""
+    "Close Control Center before panel-triggered captures.": "Tutup Pusat Kontrol sebelum proses perekaman yang di-trigger panel dimulai."
   },
   "Color": {
-    "Color": ""
+    "Color": "Warna"
   },
   "Color %1 copied": {
-    "Color %1 copied": ""
+    "Color %1 copied": "Warna %1 disalin"
   },
   "Color Palette": {
-    "Color Palette": ""
+    "Color Palette": "Palet Warna"
   },
   "Color Picker": {
-    "Color Picker": ""
+    "Color Picker": "Pengambil Warna"
   },
   "Compact Bottom Toolbar": {
-    "Compact Bottom Toolbar": ""
+    "Compact Bottom Toolbar": "Toolbar Bawah yang Ringkas"
   },
   "Configure up to %1 quick-access tool presets. Right-click during capture to open the radial menu.": {
-    "Configure up to %1 quick-access tool presets. Right-click during capture to open the radial menu.": ""
+    "Configure up to %1 quick-access tool presets. Right-click during capture to open the radial menu.": "Atur sampai %1 preset alat akses cepat. Klik kanan saat menjepret untuk membuka menu radial."
   },
   "Conic Gradient": {
-    "Conic Gradient": ""
+    "Conic Gradient": "Gradasi Konik"
   },
   "Container Format": {
-    "Container Format": ""
+    "Container Format": "Format Kontainer"
   },
   "Controls the preview pixel budget while editing. Lower it if you experience lag. Does not affect the final saved image quality.": {
-    "Controls the preview pixel budget while editing. Lower it if you experience lag. Does not affect the final saved image quality.": ""
+    "Controls the preview pixel budget while editing. Lower it if you experience lag. Does not affect the final saved image quality.": "Atur jumlah piksel pada prantijau saat mengedit. Kurangi saja jika terasa nge-lag. Tidak akan memengaruhi kualitas gambar yang disimpan nanti."
   },
   "Converting recording to GIF...": {
-    "Converting recording to GIF...": ""
+    "Converting recording to GIF...": "Mengonversi rekaman menjadi GIF..."
   },
   "Copied Anonymously": {
-    "Copied Anonymously": ""
+    "Copied Anonymously": "Salin dgn Anonim"
   },
   "Copied to clipboard": {
-    "Copied to clipboard": ""
+    "Copied to clipboard": "Salin ke clipboard"
   },
   "Copied!": {
-    "Copied!": ""
+    "Copied!": "Disalin!"
   },
   "Copy": {
-    "Copy": ""
+    "Copy": "Salin"
   },
   "Copy & Save": {
-    "Copy & Save": ""
+    "Copy & Save": "Salin & Simpan"
   },
   "Copy Color": {
-    "Copy Color": ""
+    "Copy Color": "Salin Warna"
   },
   "Copy Current Palette": {
-    "Copy Current Palette": ""
+    "Copy Current Palette": "Salin Palet Saat Ini"
   },
   "Copy and customize this preset": {
-    "Copy and customize this preset": ""
+    "Copy and customize this preset": "Salin dan atur preset ini"
   },
   "Copy vector / Paste / Duplicate": {
-    "Copy vector / Paste / Duplicate": ""
+    "Copy vector / Paste / Duplicate": "Salin vektor / Paste / Duplikat"
   },
   "Corner Radius": {
-    "Corner Radius": ""
+    "Corner Radius": "Kebulatan Pojokan"
   },
   "Could not crop image": {
-    "Could not crop image": ""
+    "Could not crop image": "Tidak bisa memangkas gambar"
   },
   "Credits": {
-    "Credits": ""
+    "Credits": "Kredit"
   },
   "Crop / Resize": {
-    "Crop / Resize": ""
+    "Crop / Resize": "Pangkas / Ubah Ukuran"
   },
   "Custom": {
-    "Custom": ""
+    "Custom": "Khusus"
   },
   "DankBar": {
-    "DankBar": ""
+    "DankBar": "DankBar"
   },
   "Dark": {
-    "Dark": ""
+    "Dark": "Gelap"
   },
   "Darken the image to improve foreground contrast": {
-    "Darken the image to improve foreground contrast": ""
+    "Darken the image to improve foreground contrast": "Gelapkan gambar agar lebih kontras dengan foreground"
   },
   "Dashed Line": {
-    "Dashed Line": ""
+    "Dashed Line": "Garis Putus-Putus"
   },
   "Default Microphone": {
-    "Default Microphone": ""
+    "Default Microphone": "Mikrofon Bawaan"
   },
   "Default Output": {
-    "Default Output": ""
+    "Default Output": "Output Bawaan"
   },
   "Default Watermark": {
-    "Default Watermark": ""
+    "Default Watermark": "Watermark Bawaan"
   },
   "Delete": {
-    "Delete": ""
+    "Delete": "Hapus"
   },
   "Dim Background Image": {
-    "Dim Background Image": ""
+    "Dim Background Image": "Redupkan Gambar Background"
   },
   "Dim Intensity": {
-    "Dim Intensity": ""
+    "Dim Intensity": "Keredupan"
   },
   "Dim Pill When Unhovered": {
-    "Dim Pill When Unhovered": ""
+    "Dim Pill When Unhovered": "Redupkan Pil Saat Tidak Di-hover"
   },
   "Discard & Close": {
-    "Discard & Close": ""
+    "Discard & Close": "Buang & Tutup"
   },
   "Display": {
-    "Display": ""
+    "Display": "Layar"
   },
   "Display Mode": {
-    "Display Mode": ""
+    "Display Mode": "Mode Tampilan"
   },
   "Done": {
-    "Done": ""
+    "Done": "Selesai"
   },
   "Dotted Line": {
-    "Dotted Line": ""
+    "Dotted Line": "Garis Titik-Titik"
   },
   "Drag Image": {
-    "Drag Image": ""
+    "Drag Image": "Geser Gambar"
   },
   "Draw an outer ring using the stamp number color": {
-    "Draw an outer ring using the stamp number color": ""
+    "Draw an outer ring using the stamp number color": "Gambarkan bulatan luar memakai warna nomor stempel"
   },
   "Drop an image onto the bar icon to annotate it.": {
-    "Drop an image onto the bar icon to annotate it.": ""
+    "Drop an image onto the bar icon to annotate it.": "Taruh gambar di ikon bar untuk diberi anotasi."
   },
   "Drop image onto bar icon to annotate it": {
-    "Drop image onto bar icon to annotate it": ""
+    "Drop image onto bar icon to annotate it": "Taruh gambarnya ke ikon bar untuk memberi anotasi"
   },
   "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": {
-    "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": ""
+    "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": "Setiap perintah menerima tindakan: %1 (buka editor) atau %2 (window yg selalu ada di atas)."
   },
   "Edge Spacing": {
-    "Edge Spacing": ""
+    "Edge Spacing": "Jarak Pojokan"
   },
   "Edit": {
-    "Edit": ""
+    "Edit": "Edit"
   },
   "Edit Color Palette": {
-    "Edit Color Palette": ""
+    "Edit Color Palette": "Ubah Palet Warna"
   },
   "Edit Text Note": {
-    "Edit Text Note": ""
+    "Edit Text Note": "Ubah Catatan Teks"
   },
   "Editor": {
-    "Editor": ""
+    "Editor": "Editor"
   },
   "Ellipse": {
-    "Ellipse": ""
+    "Ellipse": "Elips"
   },
   "Enable background automatically when opening the editor": {
-    "Enable background automatically when opening the editor": ""
+    "Enable background automatically when opening the editor": "Otomatis adakan background ketika membuka editor"
   },
   "Eraser": {
-    "Eraser": ""
+    "Eraser": "Penghapus"
+  },
+  "Experimental": {
+    "Experimental": ""
+  },
+  "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.": {
+    "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.": ""
   },
   "Fade the floating pill when not hovered.": {
-    "Fade the floating pill when not hovered.": ""
+    "Fade the floating pill when not hovered.": "Samarkan pil ngambang saat tidak di-hover."
   },
   "Failed to convert recording to GIF.": {
-    "Failed to convert recording to GIF.": ""
+    "Failed to convert recording to GIF.": "Gagal mengonversi rekaman menjadi GIF."
   },
   "Failed to copy screenshot": {
-    "Failed to copy screenshot": ""
+    "Failed to copy screenshot": "Gagal menyalin screenshot"
   },
   "Failed to create float window.": {
-    "Failed to create float window.": ""
+    "Failed to create float window.": "Gagal membuat window mengambang."
   },
   "Failed to download image.": {
-    "Failed to download image.": ""
+    "Failed to download image.": "Gagal men-download gambar."
   },
   "Failed to generate blurred background image": {
-    "Failed to generate blurred background image": ""
+    "Failed to generate blurred background image": "Gagal membuat efek blur dari gambar background"
   },
   "Failed to load image: %1": {
-    "Failed to load image: %1": ""
+    "Failed to load image: %1": "Gagal memuat gambar: %1"
   },
   "Failed to save screenshot": {
-    "Failed to save screenshot": ""
+    "Failed to save screenshot": "Gagal menyimpan screenshot"
   },
   "Fallback if no DankBar": {
-    "Fallback if no DankBar": ""
+    "Fallback if no DankBar": "Pengganti jika tidak ada DankBar"
   },
   "File": {
-    "File": ""
+    "File": "File"
   },
   "Filename Pattern": {
-    "Filename Pattern": ""
+    "Filename Pattern": "Pola Nama File"
   },
   "Flip Horizontal": {
-    "Flip Horizontal": ""
+    "Flip Horizontal": "Balikkan Horizontal"
   },
   "Flip Vertical": {
-    "Flip Vertical": ""
+    "Flip Vertical": "Balikkan Vertikal"
   },
   "Float": {
-    "Float": ""
+    "Float": "Ngambang"
   },
   "Float Window": {
-    "Float Window": ""
+    "Float Window": "Window Ngambang"
   },
   "Float service not available.": {
-    "Float service not available.": ""
+    "Float service not available.": "Layanan ngambang tidak tersedia."
   },
   "Floating": {
-    "Floating": ""
+    "Floating": "Ngambang"
   },
   "Floating Pill": {
-    "Floating Pill": ""
+    "Floating Pill": "Pil Ngambang"
   },
   "Floating window and continuous editing workflow.": {
-    "Floating window and continuous editing workflow.": ""
+    "Floating window and continuous editing workflow.": "Window ngambang dan kerjaan pengeditan yang berkelanjutan."
   },
   "Focused Screen": {
-    "Focused Screen": ""
+    "Focused Screen": "Layar yg Difokuskan"
   },
   "Folder": {
-    "Folder": ""
+    "Folder": "Folder"
   },
   "Font Size": {
-    "Font Size": ""
+    "Font Size": "Ukuran Huruf"
   },
   "Font family used for number stamp labels": {
-    "Font family used for number stamp labels": ""
+    "Font family used for number stamp labels": "Famili huruf digunakan untuk label nomor stempel"
   },
   "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": {
-    "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": ""
+    "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": "Format token: %Y (Tahun), %y (Tahun 2 digit), %m (Bulan), %d (Hari), %H (Jam), %M (Menit), %S (Detik), {zzz} (Ms)"
   },
   "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": {
-    "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": ""
+    "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": "Format token: {user} (Nama User), \\n (Baris Baru), %Y (Tahun), %y (Tahun 2 digit), %m (Bulan), %d (Hari), %H (Jam), %M (Menit), %S (Detik)"
   },
   "Format: %1 (%2 FPS)": {
-    "Format: %1 (%2 FPS)": ""
+    "Format: %1 (%2 FPS)": "Format: %1 (%2 FPS)"
   },
   "Framerate": {
-    "Framerate": ""
+    "Framerate": "Framerate"
   },
   "Free": {
-    "Free": ""
+    "Free": "Bebas"
   },
   "From Clipboard": {
-    "From Clipboard": ""
+    "From Clipboard": "Dari Clipboard"
   },
   "Full": {
-    "Full": ""
+    "Full": "Penuh"
   },
   "Fullscreen": {
-    "Fullscreen": ""
+    "Fullscreen": "Layar Penuh"
   },
   "Fullscreen Target": {
-    "Fullscreen Target": ""
+    "Fullscreen Target": "Target Layar Penuh"
   },
   "GIF Framerate": {
-    "GIF Framerate": ""
+    "GIF Framerate": "Framerate GIF"
   },
   "GPU encoder failed. Retrying with %1...": {
-    "GPU encoder failed. Retrying with %1...": ""
+    "GPU encoder failed. Retrying with %1...": "Encoder GPU gagal. Mencoba lagi dengan %1..."
   },
   "General": {
-    "General": ""
+    "General": "Umum"
   },
   "General Shortcuts": {
-    "General Shortcuts": ""
+    "General Shortcuts": "Pintasan Umum"
   },
   "Gradient Angle": {
-    "Gradient Angle": ""
+    "Gradient Angle": "Sudut Gradasi"
   },
   "Gradient End": {
-    "Gradient End": ""
+    "Gradient End": "Akhir Gradasi"
   },
   "Gradient Start": {
-    "Gradient Start": ""
+    "Gradient Start": "Awal Gradasi"
   },
   "Help": {
-    "Help": ""
+    "Help": "Bantuan"
   },
   "Hidden": {
-    "Hidden": ""
+    "Hidden": "Tersembunyi"
   },
   "Hide Annotations": {
-    "Hide Annotations": ""
+    "Hide Annotations": "Sembunyikan Anotasi"
   },
   "Hide Control Center": {
-    "Hide Control Center": ""
+    "Hide Control Center": "Sembunyikan Pusat Kontrol"
   },
   "Hide Control Center by Default": {
-    "Hide Control Center by Default": ""
+    "Hide Control Center by Default": "Sembunyikan Pusat Kontrol Secara Bawaan"
   },
   "Hide Control Center on Capture": {
-    "Hide Control Center on Capture": ""
+    "Hide Control Center on Capture": "Sembunyikan Pusat Kontrol saat Dijepret"
   },
   "High": {
-    "High": ""
+    "High": "Tinggi"
   },
   "Highlighter": {
-    "Highlighter": ""
+    "Highlighter": "Penyorot"
   },
   "History": {
-    "History": ""
+    "History": "Histori"
   },
   "Hold %1 for Loupe": {
-    "Hold %1 for Loupe": ""
+    "Hold %1 for Loupe": "Tahan %1 untuk Memakai Lup"
   },
   "Hover Trigger Delay": {
-    "Hover Trigger Delay": ""
+    "Hover Trigger Delay": "Jeda Trigger Saat Di-hover"
   },
   "How to Use": {
-    "How to Use": ""
+    "How to Use": "Cara Pakai"
   },
   "IPC Commands": {
-    "IPC Commands": ""
+    "IPC Commands": "Perintah IPC"
   },
   "Icon only": {
-    "Icon only": ""
+    "Icon only": "Ikon saja"
   },
   "Image": {
-    "Image": ""
+    "Image": "Gambar"
   },
   "Image + Text": {
-    "Image + Text": ""
+    "Image + Text": "Gambar + Teks"
   },
   "Image Background": {
-    "Image Background": ""
+    "Image Background": "Background Gambar"
   },
   "Image Error": {
-    "Image Error": ""
+    "Image Error": "Gambar Error"
   },
   "Image Folder": {
-    "Image Folder": ""
+    "Image Folder": "Folder Gambar"
   },
   "Image Size": {
-    "Image Size": ""
+    "Image Size": "Ukuran Gambar"
   },
   "Image is too small (%1×%2). Minimum: %3px": {
-    "Image is too small (%1×%2). Minimum: %3px": ""
+    "Image is too small (%1×%2). Minimum: %3px": "Gambarnya kekecilan (%1×%2). Minimal: %3 px"
   },
   "Image selected automatically when using Image Background mode": {
-    "Image selected automatically when using Image Background mode": ""
+    "Image selected automatically when using Image Background mode": "Gambar akan otomatis dipilih saat memakai mode Background Gambar"
   },
   "Include Cursor": {
-    "Include Cursor": ""
+    "Include Cursor": "Sertakan Kursor"
   },
   "Initial Width": {
-    "Initial Width": ""
+    "Initial Width": "Lebar Awal"
   },
   "Initial state for the Control Center toggle.": {
-    "Initial state for the Control Center toggle.": ""
+    "Initial state for the Control Center toggle.": "Keadaan awal Pusat Kontrol."
   },
   "Inline": {
-    "Inline": ""
+    "Inline": "Menyatu"
   },
   "Input Mode": {
-    "Input Mode": ""
+    "Input Mode": "Mode Input"
   },
   "Insert Image": {
-    "Insert Image": ""
+    "Insert Image": "Masukkan Gambar"
   },
   "Interaction / Result": {
-    "Interaction / Result": ""
+    "Interaction / Result": "Interaksi / Hasil"
   },
   "Invalid or corrupted image file.": {
-    "Invalid or corrupted image file.": ""
+    "Invalid or corrupted image file.": "File gambar tidak sesuai atau rusak."
   },
   "Italic": {
-    "Italic": ""
+    "Italic": "Miring"
   },
   "JPEG Quality": {
-    "JPEG Quality": ""
+    "JPEG Quality": "Kualitas JPEG"
   },
   "Key": {
-    "Key": ""
+    "Key": "Tombol"
   },
   "Keybinding overlay size in interactive region selector.": {
-    "Keybinding overlay size in interactive region selector.": ""
+    "Keybinding overlay size in interactive region selector.": "Ukuran overlay tetapan tombol di dalam selektor wilayah interaktif."
   },
   "Landscape": {
-    "Landscape": ""
+    "Landscape": "Landscape"
   },
   "Last Region": {
-    "Last Region": ""
+    "Last Region": "Wilayah Tadi"
   },
   "Left": {
-    "Left": ""
+    "Left": "Kiri"
   },
   "Left Center": {
-    "Left Center": ""
+    "Left Center": "Kiri Tengah"
   },
   "Left Click": {
-    "Left Click": ""
+    "Left Click": "Klik Kiri"
   },
   "Left Click Action": {
-    "Left Click Action": ""
+    "Left Click Action": "Tindakan Klik Kiri"
   },
   "Left-click": {
-    "Left-click": ""
+    "Left-click": "Klik Kiri"
   },
   "Light": {
-    "Light": ""
+    "Light": "Terang"
   },
   "Line": {
-    "Line": ""
+    "Line": "Garis"
   },
   "Linear Gradient": {
-    "Linear Gradient": ""
+    "Linear Gradient": "Gradasi Lurus/Linear"
   },
   "Live Preview": {
-    "Live Preview": ""
+    "Live Preview": "Pratinjau Live"
   },
   "Low": {
-    "Low": ""
+    "Low": "Rendah"
   },
   "Magnifier Loupe": {
-    "Magnifier Loupe": ""
+    "Magnifier Loupe": "Kaca Pembesar"
   },
   "Max Height (%1 = no limit)": {
-    "Max Height (%1 = no limit)": ""
+    "Max Height (%1 = no limit)": "Tinggi Maks (%1 = tanpa batas)"
   },
   "Medium": {
-    "Medium": ""
+    "Medium": "Sedang"
   },
   "Menu Item Right Click": {
-    "Menu Item Right Click": ""
+    "Menu Item Right Click": "Menu Item Klik Kanan"
   },
   "Merging audio tracks...": {
-    "Merging audio tracks...": ""
+    "Merging audio tracks...": "Menggabungkan trek audio..."
   },
   "Mic": {
-    "Mic": ""
+    "Mic": "Mik"
   },
   "Microphone": {
-    "Microphone": ""
+    "Microphone": "Mikrofon"
   },
   "Microphone Device": {
-    "Microphone Device": ""
+    "Microphone Device": "Perangkat Mikrofon"
   },
   "Middle Click": {
-    "Middle Click": ""
+    "Middle Click": "Klik Tengah"
   },
   "Middle Click Action": {
-    "Middle Click Action": ""
+    "Middle Click Action": "Tindakan Klik Tengah"
   },
   "Middle-click": {
-    "Middle-click": ""
+    "Middle-click": "Klik Tengah"
   },
   "Minimize Delay": {
-    "Minimize Delay": ""
+    "Minimize Delay": "Jeda Waktu Minimize"
   },
   "Modal": {
-    "Modal": ""
+    "Modal": "Modal"
   },
   "More Options": {
-    "More Options": ""
+    "More Options": "Pengaturan Lainnya"
   },
   "More Tools": {
-    "More Tools": ""
+    "More Tools": "Alat Lainnya"
   },
   "Niri Binding Example": {
-    "Niri Binding Example": ""
+    "Niri Binding Example": "Contoh Tetapan Tombol Niri"
   },
   "No Background": {
-    "No Background": ""
+    "No Background": "Tanpa Background"
   },
   "No Image Specified": {
-    "No Image Specified": ""
+    "No Image Specified": "Tidak Ada Gambar yg Dipilih"
   },
   "No QR code detected": {
-    "No QR code detected": ""
+    "No QR code detected": "Kode QR tidak terdeteksi"
   },
   "No Tesseract language packs found. Ensure tesseract is installed and has language data packages.": {
-    "No Tesseract language packs found. Ensure tesseract is installed and has language data packages.": ""
+    "No Tesseract language packs found. Ensure tesseract is installed and has language data packages.": "Paket bahasa Tesseract tidak ketemu. Pastikan tesseract terinstal dan ada paket data bahasanya."
   },
   "No output available": {
-    "No output available": ""
+    "No output available": "Output tidak tersedia"
   },
   "No saved images yet": {
-    "No saved images yet": ""
+    "No saved images yet": "Tidak ada gambar yang disimpan"
   },
   "No supported images found": {
-    "No supported images found": ""
+    "No supported images found": "Gambar yang didukung tidak ditemukan"
   },
   "No text detected": {
-    "No text detected": ""
+    "No text detected": "Teks tidak terdeteksi"
   },
   "No valid image file or URL found in drop.": {
-    "No valid image file or URL found in drop.": ""
+    "No valid image file or URL found in drop.": "Tidak ada file gambar atau URL valid yang ditaruh."
   },
   "No valid image, URL, or path in clipboard.": {
-    "No valid image, URL, or path in clipboard.": ""
+    "No valid image, URL, or path in clipboard.": "Tidak ada gambar, URL, atau path yang valid di clipboard."
   },
   "None": {
-    "None": ""
+    "None": "Tidak Ada"
   },
   "Note: Starting tool mode overrides tool thickness and color defaults if the starting tool matches it.": {
-    "Note: Starting tool mode overrides tool thickness and color defaults if the starting tool matches it.": ""
+    "Note: Starting tool mode overrides tool thickness and color defaults if the starting tool matches it.": "Catatan: Mode alat awal akan menggantikan ketebalan dan warna bawaan jika alat awal itu cocok dengan pengaturannya."
   },
   "Notification": {
-    "Notification": ""
+    "Notification": "Notifikasi"
   },
   "Notifications": {
-    "Notifications": ""
+    "Notifications": "Notifikasi"
   },
   "OCR": {
-    "OCR": ""
+    "OCR": "OCR"
   },
   "OCR Result": {
-    "OCR Result": ""
+    "OCR Result": "Hasil OCR"
   },
   "OCR failed": {
-    "OCR failed": ""
+    "OCR failed": "OCR gagal"
   },
   "Off": {
-    "Off": ""
+    "Off": "Mati"
   },
   "Off (Hidden)": {
-    "Off (Hidden)": ""
+    "Off (Hidden)": "Mati (Tersembunyi)"
   },
   "On": {
-    "On": ""
+    "On": "Nyala"
   },
   "Opacity": {
-    "Opacity": ""
+    "Opacity": "Opasitas"
   },
   "Open": {
-    "Open": ""
+    "Open": "Buka"
   },
   "Open %1 menu (Popout)": {
-    "Open %1 menu (Popout)": ""
+    "Open %1 menu (Popout)": "Buka %1 menu (Popout)"
   },
   "Open Captures Folder": {
-    "Open Captures Folder": ""
+    "Open Captures Folder": "Buka Folder Jepretan"
   },
   "Open Folder": {
-    "Open Folder": ""
+    "Open Folder": "Buka Folder"
   },
   "Open Image": {
-    "Open Image": ""
+    "Open Image": "Buka Gambar"
   },
   "Open folder": {
-    "Open folder": ""
+    "Open folder": "Buka folder"
   },
   "Open the Quick Capture menu popout.": {
-    "Open the Quick Capture menu popout.": ""
+    "Open the Quick Capture menu popout.": "Buka popout menu Quick Capture"
   },
   "Outline Variant": {
-    "Outline Variant": ""
+    "Outline Variant": "Varian Outline"
   },
   "Output Format": {
-    "Output Format": ""
+    "Output Format": "Format Output"
   },
   "Output format applies only to disk saves. Clipboard copies are always PNG.": {
-    "Output format applies only to disk saves. Clipboard copies are always PNG.": ""
+    "Output format applies only to disk saves. Clipboard copies are always PNG.": "Format hasil hanya diterapkan untuk gambar yang disimpan ke disk. Salinan clipboard selalu berformat PNG."
   },
   "Overlay Opacity": {
-    "Overlay Opacity": ""
+    "Overlay Opacity": "Opasitas Overlay"
   },
   "Padding": {
-    "Padding": ""
+    "Padding": "Padding"
   },
   "Palette Preset": {
-    "Palette Preset": ""
+    "Palette Preset": "Preset Palet"
   },
   "Paste from Clipboard": {
-    "Paste from Clipboard": ""
+    "Paste from Clipboard": "Paste dari Clipboard"
   },
   "Pause": {
-    "Pause": ""
+    "Pause": "Jeda"
   },
   "Pause / Resume": {
-    "Pause / Resume": ""
+    "Pause / Resume": "Jeda / Lanjutkan"
   },
   "Paused": {
-    "Paused": ""
+    "Paused": "Dijeda"
   },
   "Pausing is not supported with %1.": {
-    "Pausing is not supported with %1.": ""
+    "Pausing is not supported with %1.": "Jeda saat sdg merekam tidak didukung di %1."
   },
   "Pen": {
-    "Pen": ""
+    "Pen": "Pulpen"
   },
   "Pen Auto-Close": {
-    "Pen Auto-Close": ""
+    "Pen Auto-Close": "Gambaran Pulpen Menutup Otomatis"
   },
   "Pick Color": {
-    "Pick Color": ""
+    "Pick Color": "Pilih Warna"
   },
   "Pick a palette preset or customize individual color slots.": {
-    "Pick a palette preset or customize individual color slots.": ""
+    "Pick a palette preset or customize individual color slots.": "Pilih preset palet atau atur warnanya tersendiri di slotnya."
   },
   "Pixelate": {
-    "Pixelate": ""
+    "Pixelate": "Samar Piksel"
   },
   "Pixelate Intensity": {
-    "Pixelate Intensity": ""
+    "Pixelate Intensity": "Intensitas Samaran Piksel"
   },
   "Popout Menu": {
-    "Popout Menu": ""
+    "Popout Menu": "Menu Popout"
   },
   "Popup": {
-    "Popup": ""
+    "Popup": "Popup"
   },
   "Portrait": {
-    "Portrait": ""
+    "Portrait": "Portrait"
   },
   "Position": {
-    "Position": ""
+    "Position": "Posisi"
   },
   "Post-Capture Notification": {
-    "Post-Capture Notification": ""
+    "Post-Capture Notification": "Notifikasi Sesudah Jepret"
   },
   "Preset": {
-    "Preset": ""
+    "Preset": "Preset"
   },
   "Preset %1": {
-    "Preset %1": ""
+    "Preset %1": "Preset %1"
   },
   "Presets": {
-    "Presets": ""
+    "Presets": "Preset"
   },
   "Preview": {
-    "Preview": ""
+    "Preview": "Pratinjau"
   },
   "Preview Quality": {
-    "Preview Quality": ""
+    "Preview Quality": "Kualitas Pratinjau"
   },
   "Primary": {
-    "Primary": ""
+    "Primary": "Primer"
   },
   "Primary Screen": {
-    "Primary Screen": ""
+    "Primary Screen": "Layar Utama"
   },
   "QR Result": {
-    "QR Result": ""
+    "QR Result": "Hasil QR"
   },
   "QR scan failed": {
-    "QR scan failed": ""
+    "QR scan failed": "Pemindaian QR gagal"
   },
   "Quality": {
-    "Quality": ""
+    "Quality": "Kualitas"
   },
   "Quick Capture": {
-    "Quick Capture": ""
+    "Quick Capture": "Quick Capture"
   },
   "Quick Capture Error": {
-    "Quick Capture Error": ""
+    "Quick Capture Error": "Quick Capture Error"
   },
   "Radial Gradient": {
-    "Radial Gradient": ""
+    "Radial Gradient": "Gradasi Radial"
   },
   "Radial Menu": {
-    "Radial Menu": ""
+    "Radial Menu": "Menu Radial"
   },
   "Radial menu and tool interaction patterns.": {
-    "Radial menu and tool interaction patterns.": ""
+    "Radial menu and tool interaction patterns.": "Menu radial dan pola interaksi alat."
   },
   "Ratio": {
-    "Ratio": ""
+    "Ratio": "Rasio"
   },
   "Ready": {
-    "Ready": ""
+    "Ready": "Siap"
   },
   "Recent Edits": {
-    "Recent Edits": ""
+    "Recent Edits": "Edit-an Terbaru"
   },
   "Recent History": {
-    "Recent History": ""
+    "Recent History": "Histori Terbaru"
   },
   "Record": {
-    "Record": ""
+    "Record": "Rekam"
   },
   "Record Fullscreen": {
-    "Record Fullscreen": ""
+    "Record Fullscreen": "Rekam Layar Penuh"
   },
   "Record Microphone": {
-    "Record Microphone": ""
+    "Record Microphone": "Rekam Mikrofon"
   },
   "Record Region": {
-    "Record Region": ""
+    "Record Region": "Rekam Wilayah"
   },
   "Record Screen": {
-    "Record Screen": ""
+    "Record Screen": "Rekam Layar"
   },
   "Record System Audio": {
-    "Record System Audio": ""
+    "Record System Audio": "Rekam Audio Sistem"
   },
   "Recording": {
-    "Recording": ""
+    "Recording": "Merekam"
   },
   "Recording Backend": {
-    "Recording Backend": ""
+    "Recording Backend": "Backend Rekaman"
   },
   "Recording Folder": {
-    "Recording Folder": ""
+    "Recording Folder": "Folder Rekaman"
   },
   "Recording Interface": {
-    "Recording Interface": ""
+    "Recording Interface": "Tampilan Rekaman"
   },
   "Recording Paused": {
-    "Recording Paused": ""
+    "Recording Paused": "Rekaman Dijeda"
   },
   "Recording Status Location": {
-    "Recording Status Location": ""
+    "Recording Status Location": "Posisi Status Rekaman"
   },
   "Recording ended with error code %1.": {
-    "Recording ended with error code %1.": ""
+    "Recording ended with error code %1.": "Rekaman berhenti dengan error berkode %1."
   },
   "Recording...": {
-    "Recording...": ""
+    "Recording...": "Merekam..."
   },
   "Rectangle": {
-    "Rectangle": ""
+    "Rectangle": "Kotak"
   },
   "Redact": {
-    "Redact": ""
+    "Redact": "Sensor"
   },
   "Redo": {
-    "Redo": ""
+    "Redo": "Ulangi"
   },
   "Refresh": {
-    "Refresh": ""
+    "Refresh": "Refresh"
   },
   "Region": {
-    "Region": ""
+    "Region": "Wilayah"
   },
   "Region HUD Scale": {
-    "Region HUD Scale": ""
+    "Region HUD Scale": "Ukuran HUD Wilayah"
   },
   "Reset": {
-    "Reset": ""
+    "Reset": "Reset"
   },
   "Reset Last Region": {
-    "Reset Last Region": ""
+    "Reset Last Region": "Reset Wilayah Tadi"
   },
   "Resume": {
-    "Resume": ""
+    "Resume": "Lanjut"
   },
   "Right": {
-    "Right": ""
+    "Right": "Kanan"
   },
   "Right Center": {
-    "Right Center": ""
+    "Right Center": "Kanan Tengah"
   },
   "Right Click": {
-    "Right Click": ""
+    "Right Click": "Klik Kanan"
   },
   "Right Click Action": {
-    "Right Click Action": ""
+    "Right Click Action": "Tindakan Klik Kanan"
   },
   "Right-click": {
-    "Right-click": ""
+    "Right-click": "Klik Kanan"
   },
   "Rotate Left": {
-    "Rotate Left": ""
+    "Rotate Left": "Putar ke Kiri"
   },
   "Rotate Right": {
-    "Rotate Right": ""
+    "Rotate Right": "Putar ke Kanan"
   },
   "Round Highlighter Tips": {
-    "Round Highlighter Tips": ""
+    "Round Highlighter Tips": "Bulatkan Ujung Sorotan"
   },
   "Round Rectangle Corners": {
-    "Round Rectangle Corners": ""
+    "Round Rectangle Corners": "Bulatkan Pinggiran Kotak"
   },
   "Rounded Rectangle": {
-    "Rounded Rectangle": ""
+    "Rounded Rectangle": "Kotak Nge-bulat"
   },
   "Save": {
-    "Save": ""
+    "Save": "Simpan"
   },
   "Save As": {
-    "Save As": ""
+    "Save As": "Simpan Sebagai"
   },
   "Save Screenshot As": {
-    "Save Screenshot As": ""
+    "Save Screenshot As": "Simpan Screenshot Sebagai"
   },
   "Saved %1 (%2)": {
-    "Saved %1 (%2)": ""
+    "Saved %1 (%2)": "%1 Tersimpan (%2)"
   },
   "Scale Editor to Screenshot Size": {
-    "Scale Editor to Screenshot Size": ""
+    "Scale Editor to Screenshot Size": "Sesuaikan Ukuran Editor dgn Ukuran Screenshot"
   },
   "Scan QR": {
-    "Scan QR": ""
+    "Scan QR": "Pindai QR"
   },
   "Screen Recording": {
-    "Screen Recording": ""
+    "Screen Recording": "Rekaman Layar"
   },
   "Screen Recording Error": {
-    "Screen Recording Error": ""
+    "Screen Recording Error": "Rekaman Layar Error"
   },
   "Screen Recording Saved": {
-    "Screen Recording Saved": ""
+    "Screen Recording Saved": "Rekaman Layar Disimpan"
   },
   "Screen recording timed out or was cancelled.": {
-    "Screen recording timed out or was cancelled.": ""
+    "Screen recording timed out or was cancelled.": "Proses rekaman layar kelamaan utk dimulai atau sdh dibatalkan."
   },
   "Screenshot": {
-    "Screenshot": ""
+    "Screenshot": "Screenshot"
   },
   "Screenshot Copied": {
-    "Screenshot Copied": ""
+    "Screenshot Copied": "Screenshot Disalin"
   },
   "Screenshot Folder": {
-    "Screenshot Folder": ""
+    "Screenshot Folder": "Folder Screenshot"
   },
   "Screenshot Saved": {
-    "Screenshot Saved": ""
+    "Screenshot Saved": "Screenshot Disimpan"
   },
   "Screenshot copied anonymously with randomized name and stripped metadata.": {
-    "Screenshot copied anonymously with randomized name and stripped metadata.": ""
+    "Screenshot copied anonymously with randomized name and stripped metadata.": "Screenshot disalin dengan cara anonim, nama diacak-acak, dan metadata yang dibuang."
   },
   "Screenshot copied to clipboard and saved to %1": {
-    "Screenshot copied to clipboard and saved to %1": ""
+    "Screenshot copied to clipboard and saved to %1": "Screenshot disalin ke clipboard dan disimpan di %1"
   },
   "Screenshot copied to clipboard but failed to save file: %1": {
-    "Screenshot copied to clipboard but failed to save file: %1": ""
+    "Screenshot copied to clipboard but failed to save file: %1": "Screenshot disalin ke clipboard, tapi gagal menyimpan file-nya: %1"
   },
   "Screenshot copied with randomized name.": {
-    "Screenshot copied with randomized name.": ""
+    "Screenshot copied with randomized name.": "Screenshot disalin dengan nama yang diacak-acak."
   },
   "Screenshot failed (mode: %1).": {
-    "Screenshot failed (mode: %1).": ""
+    "Screenshot failed (mode: %1).": "Screenshot gagal (mode: %1)."
   },
   "Screenshot saved to %1": {
-    "Screenshot saved to %1": ""
+    "Screenshot saved to %1": "Screenshot disimpan di %1"
   },
   "Scroll": {
-    "Scroll": ""
+    "Scroll": "Scroll"
   },
   "Scroll Interval": {
-    "Scroll Interval": ""
+    "Scroll Interval": "Interval untuk Nge-scroll"
   },
   "Scroll capture: select a region, scroll content, then press %1 to finish.": {
-    "Scroll capture: select a region, scroll content, then press %1 to finish.": ""
+    "Scroll capture: select a region, scroll content, then press %1 to finish.": "Jepretan nge-scroll: pilih wilayahnya, scroll isinya, lalu pencet %1 kalau sudah selesai."
   },
   "Scrolling": {
-    "Scrolling": ""
+    "Scrolling": "Scrolling"
   },
   "Select": {
-    "Select": ""
+    "Select": "Pilih"
   },
   "Select Color Slots %1": {
-    "Select Color Slots %1": ""
+    "Select Color Slots %1": "Pilih Slot Warna %1"
   },
   "Select Image File": {
-    "Select Image File": ""
+    "Select Image File": "Pilih File Gambar"
   },
   "Select Image to Annotate": {
-    "Select Image to Annotate": ""
+    "Select Image to Annotate": "Pilih Gambar yang Mau Diberi Anotasi"
   },
   "Select one or more installed Tesseract language packs for OCR text recognition.": {
-    "Select one or more installed Tesseract language packs for OCR text recognition.": ""
+    "Select one or more installed Tesseract language packs for OCR text recognition.": "Pilih satu atau lebih paket bahasa Tesseract yg terinstal untuk pengenalan teks OCR."
   },
   "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": {
-    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": ""
+    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": "Pilih backend perekaman layar. Pilihan Otomatis akan mengutamakan GPU dulu, kemudian ke CPU jika gagal (%1)."
   },
   "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": {
-    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": ""
+    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": "Pilih backend perekaman layar. Pilihan Otomatis akan mengutamakan GPU dulu, kemudian ke CPU jika gagal (%1). Catatan: %1 tidak mendukung jeda saat masih merekam."
   },
   "Selected Tool / Action": {
-    "Selected Tool / Action": ""
+    "Selected Tool / Action": "Alat yang Terpilih / Tindakan"
   },
   "Settings": {
-    "Settings": ""
+    "Settings": "Pengaturan"
   },
   "Shadow Strength": {
-    "Shadow Strength": ""
+    "Shadow Strength": "Kekuatan Bayangan"
   },
   "Shapes": {
-    "Shapes": ""
+    "Shapes": "Bentuk"
   },
   "Shortcut Action": {
-    "Shortcut Action": ""
+    "Shortcut Action": "Pintasan Tindakan"
   },
   "Show Annotations": {
-    "Show Annotations": ""
+    "Show Annotations": "Tampilkan Anotasi"
   },
   "Show Control Center": {
-    "Show Control Center": ""
+    "Show Control Center": "Tampilkan Pusat Kontrol"
   },
   "Show Keyboard Shortcut Hints": {
-    "Show Keyboard Shortcut Hints": ""
+    "Show Keyboard Shortcut Hints": "Tampilkan Petunjuk Pintasan Keyboard"
   },
   "Show Pill Border": {
-    "Show Pill Border": ""
+    "Show Pill Border": "Tampilkan Border Pil"
   },
   "Show Recording Controls": {
-    "Show Recording Controls": ""
+    "Show Recording Controls": "Tampilkan Kontrol Rekaman"
   },
   "Show Recording Dot": {
-    "Show Recording Dot": ""
+    "Show Recording Dot": "Tampilkan Simbol Titik Rekaman"
   },
   "Show Recording Timer": {
-    "Show Recording Timer": ""
+    "Show Recording Timer": "Tampilkan Timer Rekaman"
   },
   "Show Region Border": {
-    "Show Region Border": ""
+    "Show Region Border": "Tampilkan Border Wilayah"
   },
   "Show Screenshot Border": {
-    "Show Screenshot Border": ""
+    "Show Screenshot Border": "Tampilkan Border Screenshot"
   },
   "Show Toolbar": {
-    "Show Toolbar": ""
+    "Show Toolbar": "Tampilkan Toolbar"
   },
   "Show Toolbar Border": {
-    "Show Toolbar Border": ""
+    "Show Toolbar Border": "Tampilkan Border Toolbar"
   },
   "Show only the image on a transparent background": {
-    "Show only the image on a transparent background": ""
+    "Show only the image on a transparent background": "Tampilkan hanya gambar yang memiliki background transparan"
   },
   "Shrink editor to match the captured region.": {
-    "Shrink editor to match the captured region.": ""
+    "Shrink editor to match the captured region.": "Kecilkan editor agar pas dengan wilayah yang dijepret."
   },
   "Size": {
-    "Size": ""
+    "Size": "Ukuran"
   },
   "Skip confirmation": {
-    "Skip confirmation": ""
+    "Skip confirmation": "Lewati konfirmasi"
   },
   "Slot %1": {
-    "Slot %1": ""
+    "Slot %1": "Slot %1"
   },
   "Soften image details so screenshot content stands out": {
-    "Soften image details so screenshot content stands out": ""
+    "Soften image details so screenshot content stands out": "Haluskan detail gambar supaya isi yang ada di screenshot bisa menonjol"
   },
   "Solid Color": {
-    "Solid Color": ""
+    "Solid Color": "Warna Solid"
   },
   "Solid Fill": {
-    "Solid Fill": ""
+    "Solid Fill": "Isi Warna Solid"
   },
   "Solid Line": {
-    "Solid Line": ""
+    "Solid Line": "Garis Solid"
   },
   "Spacebar Action": {
-    "Spacebar Action": ""
+    "Spacebar Action": "Tindakan Tombol Spasi"
   },
   "Spawn Position": {
-    "Spawn Position": ""
+    "Spawn Position": "Posisi Muncul"
   },
   "Specific Output": {
-    "Specific Output": ""
+    "Specific Output": "Output yg Dipilih"
   },
   "Spotlight": {
-    "Spotlight": ""
+    "Spotlight": "Lampu Sorot"
   },
   "Spotlight Opacity": {
-    "Spotlight Opacity": ""
+    "Spotlight Opacity": "Opasitas Lampu Sorot"
   },
   "Stamp": {
-    "Stamp": ""
+    "Stamp": "Stempel"
   },
   "Stamp Contrast Ring": {
-    "Stamp Contrast Ring": ""
+    "Stamp Contrast Ring": "Ring Kontras Stempel"
   },
   "Stamp Size": {
-    "Stamp Size": ""
+    "Stamp Size": "Ukuran Stempel"
   },
   "Starting Preset": {
-    "Starting Preset": ""
+    "Starting Preset": "Preset Awal"
   },
   "Starting Tool": {
-    "Starting Tool": ""
+    "Starting Tool": "Alat Awal"
   },
   "Starting Tool Mode": {
-    "Starting Tool Mode": ""
+    "Starting Tool Mode": "Mode Alat Awal"
   },
   "Stop & Save": {
-    "Stop & Save": ""
+    "Stop & Save": "Berhenti & Simpan"
   },
   "Stop Recording": {
-    "Stop Recording": ""
+    "Stop Recording": "Berhenti Merekam"
   },
   "Surface Container Highest": {
-    "Surface Container Highest": ""
+    "Surface Container Highest": "Permukaan Kontainer Tertinggi"
   },
   "Switch to your custom preset": {
-    "Switch to your custom preset": ""
+    "Switch to your custom preset": "Ganti dengan preset kustom-mu"
   },
   "System Audio Device": {
-    "System Audio Device": ""
+    "System Audio Device": "Perangkat Audio Sistem"
   },
   "Target Output Name": {
-    "Target Output Name": ""
+    "Target Output Name": "Nama Target Output"
   },
   "Text": {
-    "Text": ""
+    "Text": "Teks"
   },
   "Text Background": {
-    "Text Background": ""
+    "Text Background": "Background Teks"
   },
   "Text Background Roundness": {
-    "Text Background Roundness": ""
+    "Text Background Roundness": "Kebulatan Background Teks"
   },
   "Text Size": {
-    "Text Size": ""
+    "Text Size": "Ukuran Teks"
   },
   "Thickness": {
-    "Thickness": ""
+    "Thickness": "Ketebalan"
   },
   "This palette preset is read-only. Select one of the options below to switch to the Custom Palette and edit colors:": {
-    "This palette preset is read-only. Select one of the options below to switch to the Custom Palette and edit colors:": ""
+    "This palette preset is read-only. Select one of the options below to switch to the Custom Palette and edit colors:": "Preset palet ini hanya bisa dibaca. Pilihlah salah satu yang ada di bawah ini agar bisa diganti dengan Palet Khusus dan ubah warna:"
   },
   "Toast": {
-    "Toast": ""
+    "Toast": "Toast"
   },
   "Toggle Annotations": {
-    "Toggle Annotations": ""
+    "Toggle Annotations": "Nyalakan/Matikan Animasi"
   },
   "Toggle Menu (IPC)": {
-    "Toggle Menu (IPC)": ""
+    "Toggle Menu (IPC)": "Buka/Tutup Menu (IPC)"
   },
   "Toggle Pan": {
-    "Toggle Pan": ""
+    "Toggle Pan": "Bolehkan/Jangan Digeser"
   },
   "Toggle Start / Stop": {
-    "Toggle Start / Stop": ""
+    "Toggle Start / Stop": "Mulai / Berhenti"
   },
   "Toggle between %1 latest presets": {
-    "Toggle between %1 latest presets": ""
+    "Toggle between %1 latest presets": "Ganti-ganti di antara %1 preset terbaru"
   },
   "Tool": {
-    "Tool": ""
+    "Tool": "Alat"
   },
   "Tool Defaults": {
-    "Tool Defaults": ""
+    "Tool Defaults": "Alat Bawaan"
   },
   "Toolbar": {
-    "Toolbar": ""
+    "Toolbar": "Toolbar"
   },
   "Toolbar Palette": {
-    "Toolbar Palette": ""
+    "Toolbar Palette": "Palet Toolbar"
   },
   "Toolbar Position": {
-    "Toolbar Position": ""
+    "Toolbar Position": "Posisi Toolbar"
   },
   "Toolbar design and layout inspiration.": {
-    "Toolbar design and layout inspiration.": ""
+    "Toolbar design and layout inspiration.": "Desain toolbar dan inspirasi tata letak."
   },
   "Tools": {
-    "Tools": ""
+    "Tools": "Peralatan"
   },
   "Top": {
-    "Top": ""
+    "Top": "Atas"
   },
   "Top Center": {
-    "Top Center": ""
+    "Top Center": "Atas Tengah"
   },
   "Top Left": {
-    "Top Left": ""
+    "Top Left": "Atas Kiri"
   },
   "Top Right": {
-    "Top Right": ""
+    "Top Right": "Atas Kanan"
   },
   "Transparent": {
-    "Transparent": ""
+    "Transparent": "Transparan"
   },
   "Transparent Background": {
-    "Transparent Background": ""
+    "Transparent Background": "Background Transparan"
   },
   "Trigger on Hover": {
-    "Trigger on Hover": ""
+    "Trigger on Hover": "Trigger Saat Di-hover"
   },
   "Trigger the configured middle-click capture action.": {
-    "Trigger the configured middle-click capture action.": ""
+    "Trigger the configured middle-click capture action.": "Picu tindakan jepret/rekam klik tengah yg sdh diatur."
   },
   "Trigger the configured right-click capture action.": {
-    "Trigger the configured right-click capture action.": ""
+    "Trigger the configured right-click capture action.": "Picu tindakan jepret/rekam klik kanan yg sdh diatur."
   },
   "Type note...": {
-    "Type note...": ""
+    "Type note...": "Ketik catatan..."
   },
   "Underline": {
-    "Underline": ""
+    "Underline": "Garis Bawah"
   },
   "Undo": {
-    "Undo": ""
+    "Undo": "Urungkan"
   },
   "Usage Guide": {
-    "Usage Guide": ""
+    "Usage Guide": "Panduan Pemakaian"
   },
   "Use Existing Custom": {
-    "Use Existing Custom": ""
+    "Use Existing Custom": "Gunakan Warna Kustom yg Ada"
   },
   "Use Floating Editor": {
-    "Use Floating Editor": ""
+    "Use Floating Editor": "Gunakan Editor Ngambang"
   },
   "Use Modal Editor": {
-    "Use Modal Editor": ""
+    "Use Modal Editor": "Gunakan Editor Modal"
+  },
+  "Use dux-annotate": {
+    "Use dux-annotate": ""
   },
   "Variant": {
-    "Variant": ""
+    "Variant": "Varian"
   },
   "Very High": {
-    "Very High": ""
+    "Very High": "Sangat Tinggi"
   },
   "Video": {
-    "Video": ""
+    "Video": "Video"
   },
   "Video Codec": {
-    "Video Codec": ""
+    "Video Codec": "Codec Video"
   },
   "Watermark": {
-    "Watermark": ""
+    "Watermark": "Watermark"
   },
   "Watermark Type": {
-    "Watermark Type": ""
+    "Watermark Type": "Jenis Watermark"
   },
   "WebP Quality": {
-    "WebP Quality": ""
+    "WebP Quality": "Kualitas WebP"
   },
   "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": {
-    "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": ""
+    "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": "Saat dinyalakan, editor akan mengecil menyesuaikan wilayah yang dijepret alih-alih mengisi sebesar %1% layar."
   },
   "Where recording status and controls appear. Auto prefers DankBar.": {
-    "Where recording status and controls appear. Auto prefers DankBar.": ""
+    "Where recording status and controls appear. Auto prefers DankBar.": "Posisi munculnya status dan kontrol rekaman. Pilihan Otomatis akan memilih DankBar."
   },
   "Window": {
-    "Window": ""
+    "Window": "Window"
   },
   "Window / Portal": {
-    "Window / Portal": ""
+    "Window / Portal": "Window / Portal"
+  },
+  "built-in editor": {
+    "built-in editor": ""
+  },
+  "built-in floating window": {
+    "built-in floating window": ""
+  },
+  "dux-annotate failed (exit %1). Falling back to %2.": {
+    "dux-annotate failed (exit %1). Falling back to %2.": ""
+  },
+  "dux-annotate repository": {
+    "dux-annotate repository": ""
   }
 }

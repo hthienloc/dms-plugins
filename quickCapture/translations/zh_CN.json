@@ -294,7 +294,7 @@
     "Corner Radius": "圆角半径"
   },
   "Could not crop image": {
-    "Could not crop image": ""
+    "Could not crop image": "无法裁剪图片"
   },
   "Credits": {
     "Credits": ""
@@ -391,6 +391,12 @@
   },
   "Eraser": {
     "Eraser": "橡皮"
+  },
+  "Experimental": {
+    "Experimental": ""
+  },
+  "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.": {
+    "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.": ""
   },
   "Fade the floating pill when not hovered.": {
     "Fade the floating pill when not hovered.": ""
@@ -1325,8 +1331,11 @@
   "Use Modal Editor": {
     "Use Modal Editor": "使用模态编辑器"
   },
+  "Use dux-annotate": {
+    "Use dux-annotate": ""
+  },
   "Variant": {
-    "Variant": ""
+    "Variant": "变体"
   },
   "Very High": {
     "Very High": "非常高"
@@ -1357,5 +1366,17 @@
   },
   "Window / Portal": {
     "Window / Portal": "窗口 / 门户"
+  },
+  "built-in editor": {
+    "built-in editor": ""
+  },
+  "built-in floating window": {
+    "built-in floating window": ""
+  },
+  "dux-annotate failed (exit %1). Falling back to %2.": {
+    "dux-annotate failed (exit %1). Falling back to %2.": ""
+  },
+  "dux-annotate repository": {
+    "dux-annotate repository": ""
   }
 }
