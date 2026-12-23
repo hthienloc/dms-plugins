@@ -368,10 +368,11 @@ PanelWindow {
 
                     width: labelRow.implicitWidth + Theme.spacingXL
                     height: actionsStage.itemHeight
-                    x: curveBaseX + (isArmed ? 22 : (isSelected ? 14 : 0))
+                    x: curveBaseX + (isArmed ? 16 : (isSelected ? 8 : 0))
                     y: Math.round(actionsStage.startY + index * actionsStage.stepY - actionsStage.itemHeight * 0.5)
+                    z: isSelected ? 20 : index
                     rotation: curveRotation
-                    scale: isArmed ? 1.10 : (isSelected ? 1.07 : 1.0)
+                    scale: isArmed ? 1.34 : (isSelected ? 1.28 : 1.0)
                     transformOrigin: Item.Left
 
                     Behavior on scale {
@@ -389,11 +390,61 @@ PanelWindow {
                         }
                     }
 
+                    // Diagonal Persona 3 Reload shard wedge behind selected item
+                    Canvas {
+                        id: slashWedge
+                        visible: cardRoot.isSelected
+                        readonly property real shadowPad: 8
+                        x: labelRow.x + labelBox.tipLeftX
+                        y: labelRow.y + labelBox.y - labelBox.padV
+                        width: labelBox.width + labelBox.padL + labelBox.padR + shadowPad
+                        height: labelBox.height + labelBox.padV * 2 + shadowPad
+                        property color wedgeColor: cardRoot.isArmed ? Theme.surfaceContainerLowest : Theme.surfaceText
+                        property color accentColor: cardRoot.isArmed ? Theme.warning : Theme.primary
+                        onWedgeColorChanged: if (visible) requestPaint()
+                        onAccentColorChanged: if (visible) requestPaint()
+                        onWidthChanged: if (visible) requestPaint()
+                        onHeightChanged: if (visible) requestPaint()
+                        onVisibleChanged: if (visible) requestPaint()
+
+                        onPaint: {
+                            const ctx = getContext("2d");
+                            ctx.clearRect(0, 0, width, height);
+
+                            const x0 = 0;
+                            const y0 = labelBox.padV + labelBox.tipLeftY;
+                            const x1 = labelBox.padL + labelBox.tipRightX;
+                            const y1 = labelBox.padV + labelBox.tipRightY;
+                            const x2 = labelBox.padL + labelBox.width + labelBox.padR * 0.28;
+                            const y2 = labelBox.padV + labelBox.height * 0.98;
+
+                            // Outer offset accent shard (pink/accent edge in P3R)
+                            ctx.beginPath();
+                            ctx.moveTo(x0 + 5, y0 + 4);
+                            ctx.lineTo(x1 + 6, y1 + 6);
+                            ctx.lineTo(x2 + 6, y2 + 5);
+                            ctx.closePath();
+                            ctx.fillStyle = accentColor;
+                            ctx.fill();
+
+                            // Crisp main wedge shard
+                            ctx.beginPath();
+                            ctx.moveTo(x0, y0);
+                            ctx.lineTo(x1, y1);
+                            ctx.lineTo(x2, y2);
+                            ctx.closePath();
+                            ctx.fillStyle = wedgeColor;
+                            ctx.fill();
+                        }
+                    }
+
+                    // Drop shadow for unselected items only
                     StyledText {
+                        visible: !cardRoot.isSelected
                         x: labelRow.x + 4
                         y: labelRow.y + 4
                         text: cardRoot.displayText
-                        color: Theme.withAlpha(Theme.surfaceContainerLowest, cardRoot.isSelected ? 0.55 : 0.30)
+                        color: Theme.withAlpha(Theme.surfaceContainerLowest, 0.30)
                         font.pixelSize: actionsStage.baseFontSize
                         font.weight: Font.Black
                         font.italic: true
@@ -405,33 +456,90 @@ PanelWindow {
                         anchors.verticalCenter: parent.verticalCenter
                         spacing: Theme.spacingM
 
-                        StyledText {
+                        Item {
+                            id: labelBox
+                            width: actionLabel.implicitWidth
+                            height: actionLabel.implicitHeight
                             anchors.verticalCenter: parent.verticalCenter
-                            text: cardRoot.displayText
-                            color: cardRoot.isArmed
-                                ? Theme.warning
-                                : (cardRoot.isSelected
-                                    ? Theme.surfaceText
-                                    : Theme.withAlpha(Theme.primary, 0.85))
-                            font.pixelSize: actionsStage.baseFontSize
-                            font.weight: Font.Black
-                            font.italic: true
-                            font.letterSpacing: 1.5
 
-                            Behavior on color {
-                                enabled: actionsStage.layoutReady
-                                ColorAnimation {
-                                    duration: 160
+                            // Single source of truth for slash wedge and diagonal text clip geometry
+                            readonly property real padL: Math.max(48, width * 0.18)
+                            readonly property real padR: Math.max(64, width * 0.24)
+                            readonly property real padV: height * 0.28
+                            readonly property real tipLeftX: -padL
+                            readonly property real tipLeftY: height * 0.80
+                            readonly property real tipRightX: width + padR
+                            readonly property real tipRightY: -height * 0.06
+                            readonly property real slashDeg: Math.atan2(tipRightY - tipLeftY, tipRightX - tipLeftX) * 180 / Math.PI
+                            readonly property real slashLen: Math.hypot(tipRightX - tipLeftX, tipRightY - tipLeftY)
+
+                            // Base text (unselected: primary, selected upper half above slash: dark ink)
+                            StyledText {
+                                id: actionLabel
+                                text: cardRoot.displayText
+                                color: cardRoot.isArmed
+                                    ? Theme.warning
+                                    : (cardRoot.isSelected
+                                        ? Theme.surfaceContainerLowest
+                                        : Theme.withAlpha(Theme.primary, 0.85))
+                                font.pixelSize: actionsStage.baseFontSize
+                                font.weight: Font.Black
+                                font.italic: true
+                                font.letterSpacing: 1.5
+
+                                Behavior on color {
+                                    enabled: actionsStage.layoutReady
+                                    ColorAnimation {
+                                        duration: 140
+                                    }
+                                }
+                            }
+
+                            // Lower half clipped strictly along the diagonal slash edge
+                            Item {
+                                visible: cardRoot.isSelected
+                                x: labelBox.tipLeftX
+                                y: labelBox.tipLeftY
+                                width: labelBox.slashLen
+                                height: labelBox.height * 2.2
+                                transformOrigin: Item.TopLeft
+                                rotation: labelBox.slashDeg
+                                clip: true
+
+                                Item {
+                                    readonly property real invRad: -labelBox.slashDeg * Math.PI / 180
+                                    x: Math.cos(invRad) * (-labelBox.tipLeftX) - Math.sin(invRad) * (-labelBox.tipLeftY)
+                                    y: Math.sin(invRad) * (-labelBox.tipLeftX) + Math.cos(invRad) * (-labelBox.tipLeftY)
+                                    transformOrigin: Item.TopLeft
+                                    rotation: -labelBox.slashDeg
+
+                                    StyledText {
+                                        text: cardRoot.displayText
+                                        color: cardRoot.isArmed ? Theme.surfaceText : Theme.errorContainer
+                                        font.pixelSize: actionsStage.baseFontSize
+                                        font.weight: Font.Black
+                                        font.italic: true
+                                        font.letterSpacing: 1.5
+
+                                        Behavior on color {
+                                            enabled: actionsStage.layoutReady
+                                            ColorAnimation {
+                                                duration: 140
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         }
+                    }
 
-                        P3rKeyHint {
-                            visible: win.showShortcutBadges && Boolean(cardRoot.actionData.key) && cardRoot.isSelected
-                            anchors.verticalCenter: parent.verticalCenter
-                            text: cardRoot.actionData.key || ""
-                            accented: true
-                        }
+                    // Shortcut key badge placed right outside the top-right tip of the diagonal slash
+                    P3rKeyHint {
+                        visible: win.showShortcutBadges && Boolean(cardRoot.actionData.key) && cardRoot.isSelected
+                        x: labelRow.x + labelBox.tipRightX + Theme.spacingS
+                        y: labelRow.y + labelBox.y + labelBox.tipRightY + Math.round((labelBox.height * 0.25) - (height * 0.5))
+                        text: cardRoot.actionData.key || ""
+                        accented: true
                     }
 
                     MouseArea {
@@ -456,9 +564,9 @@ PanelWindow {
                 visible: win.showKeyHints
                 anchors.right: parent.right
                 anchors.bottom: parent.bottom
-                anchors.rightMargin: Math.round(win.width * 0.04)
-                anchors.bottomMargin: Math.round(win.height * 0.045)
-                spacing: Theme.spacingM
+                anchors.rightMargin: Math.round(win.width * 0.035)
+                anchors.bottomMargin: Math.round(win.height * 0.04)
+                spacing: Theme.spacingL
 
                 Repeater {
                     model: [
@@ -469,21 +577,36 @@ PanelWindow {
 
                     delegate: Row {
                         required property var modelData
-                        spacing: Theme.spacingS
+                        spacing: 6
 
                         P3rKeyHint {
                             anchors.verticalCenter: parent.verticalCenter
                             text: modelData.key
                         }
 
-                        StyledText {
+                        Item {
                             anchors.verticalCenter: parent.verticalCenter
-                            text: modelData.label.toUpperCase()
-                            color: Theme.withAlpha(Theme.surfaceText, 0.90)
-                            font.pixelSize: Theme.fontSizeSmall
-                            font.weight: Font.Bold
-                            font.italic: true
-                            font.letterSpacing: 0.8
+                            width: hintDesc.implicitWidth
+                            height: hintDesc.implicitHeight
+
+                            StyledText {
+                                x: 2
+                                y: 2
+                                text: hintDesc.text
+                                color: Theme.withAlpha(Theme.surfaceContainerLowest, 0.72)
+                                font.pixelSize: Theme.fontSizeXLarge
+                                font.weight: Font.Bold
+                                font.italic: true
+                            }
+
+                            StyledText {
+                                id: hintDesc
+                                text: modelData.label
+                                color: Theme.surfaceText
+                                font.pixelSize: Theme.fontSizeXLarge
+                                font.weight: Font.Bold
+                                font.italic: true
+                            }
                         }
                     }
                 }
@@ -550,46 +673,44 @@ PanelWindow {
         required property string text
         property bool accented: false
 
-        implicitWidth: Math.max(26, hintLabel.implicitWidth + Theme.spacingM)
-        implicitHeight: hintLabel.implicitHeight + 6
+        readonly property int pillHeight: accented ? 36 : 32
+        readonly property bool isSingleChar: text.length <= 1
+
+        implicitWidth: isSingleChar ? pillHeight : Math.max(pillHeight, hintLabel.implicitWidth + 18)
+        implicitHeight: pillHeight
         width: implicitWidth
         height: implicitHeight
 
-        Item {
+        // Outer subtle translucent ring matching Persona 3 Reload's button glyphs
+        Rectangle {
             anchors.fill: parent
-            transform: Matrix4x4 {
-                matrix: Qt.matrix4x4(
-                    1, -0.24, 0, 0,
-                    0, 1,     0, 0,
-                    0, 0,     1, 0,
-                    0, 0,     0, 1
-                )
-            }
+            radius: height / 2
+            color: "transparent"
+            border.width: 1.5
+            border.color: Theme.withAlpha(Theme.surfaceText, 0.35)
+        }
 
-            Rectangle {
-                anchors.fill: parent
-                anchors.leftMargin: 3
-                anchors.topMargin: 3
-                color: hintRoot.accented
-                    ? Theme.withAlpha(Theme.surfaceContainerLowest, 0.72)
-                    : Theme.withAlpha(Theme.primary, 0.45)
-            }
-
-            Rectangle {
-                anchors.fill: parent
-                color: hintRoot.accented ? Theme.primary : Theme.surfaceText
-            }
+        // Main dark-filled circular/pill button with crisp ring border
+        Rectangle {
+            anchors.fill: parent
+            anchors.margins: 1.5
+            radius: height / 2
+            color: hintRoot.accented
+                ? Theme.withAlpha(Theme.primaryContainer, 0.88)
+                : Theme.withAlpha(Theme.surfaceContainerLowest, 0.78)
+            border.width: 2
+            border.color: hintRoot.accented ? Theme.primary : Theme.surfaceText
         }
 
         StyledText {
             id: hintLabel
             anchors.centerIn: parent
             text: hintRoot.text.toUpperCase()
-            color: hintRoot.accented ? Theme.onPrimary : Theme.surfaceContainerLowest
-            font.pixelSize: Theme.fontSizeSmall - 1
+            color: hintRoot.accented ? Theme.onPrimaryContainer : Theme.surfaceText
+            font.pixelSize: hintRoot.accented ? Theme.fontSizeMedium : Theme.fontSizeSmall
             font.weight: Font.Black
-            font.italic: true
-            font.letterSpacing: 0.6
+            font.italic: hintRoot.accented
+            font.letterSpacing: 0.4
         }
     }
 }
