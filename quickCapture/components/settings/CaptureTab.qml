@@ -57,6 +57,7 @@ Column {
     property bool skipConfirm: false
     property bool includeCursor: false
     property bool defaultHideControlCenter: true
+    property bool useDuxAnnotate: false
     property bool resetLastRegion: false
     property string regionHudScale: "auto"
     property int scrollInterval: 500
@@ -72,6 +73,7 @@ Column {
         skipConfirm = settings.loadValue("skipConfirm", false);
         includeCursor = settings.loadValue("includeCursor", false);
         defaultHideControlCenter = settings.loadValue("defaultHideControlCenter", true);
+        useDuxAnnotate = settings.loadValue("useDuxAnnotate", false);
         resetLastRegion = settings.loadValue("resetLastRegion", false);
         regionHudScale = settings.loadValue("regionHudScale", "auto");
         scrollInterval = settings.loadValue("scrollInterval", 500);
@@ -84,6 +86,47 @@ Column {
 
     onSettingsChanged: loadValue()
     Component.onCompleted: loadValue()
+
+    Column {
+        width: parent.width
+        spacing: 0
+
+        SettingsSectionLabel {
+            width: parent.width
+            text: I18n.trFor("quickCapture", "Experimental")
+        }
+
+        SettingsGroup {
+            width: parent.width
+            slotColor: SettingsMetrics.controlColor
+
+            SettingsToggleRow {
+                text: I18n.trFor("quickCapture", "Use dux-annotate")
+                description: I18n.trFor("quickCapture", "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.")
+                checked: root.useDuxAnnotate
+                modified: root.useDuxAnnotate !== false
+                resetByKeys: false
+                onResetRequested: {
+                    root.useDuxAnnotate = false;
+                    root.save("useDuxAnnotate", false);
+                }
+                onToggled: isChecked => {
+                    root.useDuxAnnotate = isChecked;
+                    root.save("useDuxAnnotate", isChecked);
+                }
+            }
+
+            SettingsRow {
+                title: I18n.trFor("quickCapture", "dux-annotate repository")
+                subtitle: "https://github.com/hthienloc/dux-annotate"
+                iconName: "open_in_new"
+                iconBox: true
+                clickable: true
+                showChevron: true
+                onClicked: Qt.openUrlExternally("https://github.com/hthienloc/dux-annotate")
+            }
+        }
+    }
 
     Column {
         width: parent.width

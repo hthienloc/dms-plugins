@@ -288,11 +288,33 @@ PluginComponent {
         });
     }
 
+    function openBuiltInModal(path) {
+        modal.currentCapturePath = path;
+        modal.shouldBeVisible = true;
+        modal.open();
+    }
+
+    function openWithDuxAnnotate(path, subcommand, fallback) {
+        const targetLabel = subcommand === "pin"
+            ? I18n.trFor("quickCapture", "built-in floating window")
+            : I18n.trFor("quickCapture", "built-in editor");
+        Proc.runCommand("quickCapture.duxAnnotate." + subcommand + "." + Date.now(), ["dux-annotate", subcommand, path], (stdout, exitCode) => {
+            if (exitCode !== 0) {
+                captureActions.notifyWarning(I18n.trFor("quickCapture", "dux-annotate failed (exit %1). Falling back to %2.").arg(exitCode).arg(targetLabel));
+                fallback();
+            }
+        });
+    }
+
     function openAction(path, action) {
         const fromCC = root.pendingFromControlCenter;
         root.pendingFromControlCenter = false;
         switch (action) {
         case "float":
+            if (Defaults.get(pluginData, "useDuxAnnotate")) {
+                openWithDuxAnnotate(path, "pin", () => floatServiceItem.spawnWindow("file://" + path, null, [path]));
+                return;
+            }
             floatServiceItem.spawnWindow("file://" + path, null, [path]);
             return;
         case "copy":
@@ -307,9 +329,11 @@ PluginComponent {
         default:
             if (fromCC && root.hideControlCenter)
                 closeControlCenter();
-            modal.currentCapturePath = path;
-            modal.shouldBeVisible = true;
-            modal.open();
+            if (Defaults.get(pluginData, "useDuxAnnotate")) {
+                openWithDuxAnnotate(path, "open", () => openBuiltInModal(path));
+                return;
+            }
+            openBuiltInModal(path);
         }
     }
 
@@ -453,6 +477,8 @@ PluginComponent {
             modal.close();
             menuModal.close();
             compactToolbar.dismiss();
+            if (Defaults.get(root.pluginData, "useDuxAnnotate"))
+                Proc.runCommand("quickCapture.duxAnnotate.hide", ["dux-annotate", "ipc", "ui.hide"]);
             return "SUCCESS";
         }
 

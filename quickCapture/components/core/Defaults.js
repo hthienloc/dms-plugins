@@ -9,6 +9,7 @@ const values = {
     skipConfirm: false,
     includeCursor: false,
     defaultHideControlCenter: true,
+    useDuxAnnotate: false,
     resetLastRegion: false,
     regionHudScale: "auto",
     scrollInterval: 500,
