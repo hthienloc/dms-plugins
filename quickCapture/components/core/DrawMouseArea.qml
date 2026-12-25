@@ -31,6 +31,55 @@ MouseArea {
     property real penSmoothY: 0
     property bool panStartedInPress: false
 
+    // Stylus pressure & barrel button state
+    readonly property bool stylusActive: stylusHover.hovered || stylusTracker.active
+    property real stylusPressure: 1.0
+    property bool stylusIsEraserTip: false
+    property string stylusTempPreviousTool: ""
+    property bool stylusTempToolActive: false
+
+    HoverHandler {
+        id: stylusHover
+        acceptedDevices: PointerDevice.Stylus | PointerDevice.Airbrush | PointerDevice.Puck
+        onHoveredChanged: {
+            if (!hovered) {
+                drawMouseArea.stylusPressure = 1.0;
+                drawMouseArea.stylusIsEraserTip = false;
+                if (drawMouseArea.stylusTempToolActive && drawMouseArea.stylusTempPreviousTool !== "") {
+                    window.currentTool = drawMouseArea.stylusTempPreviousTool;
+                    drawMouseArea.stylusTempPreviousTool = "";
+                    drawMouseArea.stylusTempToolActive = false;
+                }
+            }
+        }
+    }
+
+    PointHandler {
+        id: stylusTracker
+        acceptedDevices: PointerDevice.Stylus | PointerDevice.Airbrush | PointerDevice.Puck
+        acceptedButtons: Qt.AllButtons
+        grabPermissions: PointerHandler.CanTakeOverFromNothing
+        onPointChanged: {
+            if (active) {
+                if (point.pressure > 0) {
+                    drawMouseArea.stylusPressure = point.pressure;
+                }
+                drawMouseArea.stylusIsEraserTip = (point.device && point.device.pointerType === PointerDevice.Eraser);
+            }
+        }
+        onActiveChanged: {
+            if (!active && !stylusHover.hovered) {
+                drawMouseArea.stylusPressure = 1.0;
+                drawMouseArea.stylusIsEraserTip = false;
+                if (drawMouseArea.stylusTempToolActive && drawMouseArea.stylusTempPreviousTool !== "") {
+                    window.currentTool = drawMouseArea.stylusTempPreviousTool;
+                    drawMouseArea.stylusTempPreviousTool = "";
+                    drawMouseArea.stylusTempToolActive = false;
+                }
+            }
+        }
+    }
+
     function getBoardFocusPoint(x, y) {
         if (!window.boardContainerItem)
             return null;
@@ -408,6 +457,9 @@ MouseArea {
                 penSmoothX = alpha * absPt.x + (1 - alpha) * penSmoothX;
                 penSmoothY = alpha * absPt.y + (1 - alpha) * penSmoothY;
                 window.currentStroke.points.push(Qt.point(penSmoothX, penSmoothY));
+                if (window.currentStroke.pressures) {
+                    window.currentStroke.pressures.push(drawMouseArea.stylusPressure);
+                }
             }
         } else if (window.currentTool === "redact") {
             let finalPt = absPt;
@@ -622,7 +674,27 @@ MouseArea {
             return;
         }
 
-        if (mouse.button === Qt.RightButton) {
+        if (mouse.button === Qt.RightButton || (drawMouseArea.stylusActive && (mouse.buttons & Qt.RightButton))) {
+            if (drawMouseArea.stylusActive) {
+                // Stylus barrel button 1: temporary eraser while held
+                if (window.currentTool !== "eraser") {
+                    drawMouseArea.stylusTempPreviousTool = window.currentTool;
+                    drawMouseArea.stylusTempToolActive = true;
+                    window.currentTool = "eraser";
+                }
+                const absPt = getAbsolutePoint(mouse.x, mouse.y);
+                const strokeIdx = window.findStrokeAt(absPt.x, absPt.y);
+                if (strokeIdx !== -1) {
+                    const list = [...window.strokes];
+                    const removed = list.splice(strokeIdx, 1);
+                    window.strokes = list;
+                    if (window.selectedStroke === removed[0]) {
+                        window.deselectStrokeForEditing(true);
+                    }
+                    drawingCanvas.requestPaint();
+                }
+                return;
+            }
             const mapped = drawMouseArea.mapToItem(radialMenu.parent, mouse.x, mouse.y);
             if (mouse.modifiers & Qt.ShiftModifier) {
                 radialMenu.close();
@@ -633,19 +705,36 @@ MouseArea {
             return;
         }
 
-        if (mouse.button === Qt.MiddleButton) {
-            const absPt = getAbsolutePoint(mouse.x, mouse.y);
-            const strokeIdx = window.findStrokeAt(absPt.x, absPt.y);
-            if (strokeIdx !== -1) {
-                const list = [...window.strokes];
-                const removed = list.splice(strokeIdx, 1);
-                window.strokes = list;
-                if (window.selectedStroke === removed[0]) {
-                    window.deselectStrokeForEditing(true);
+        if (mouse.button === Qt.MiddleButton || (drawMouseArea.stylusActive && (mouse.buttons & Qt.MiddleButton))) {
+            if (drawMouseArea.stylusActive) {
+                // Stylus barrel button 2: temporary select tool while held
+                if (window.currentTool !== "select") {
+                    drawMouseArea.stylusTempPreviousTool = window.currentTool;
+                    drawMouseArea.stylusTempToolActive = true;
+                    window.currentTool = "select";
                 }
-                drawingCanvas.requestPaint();
+                // Fall through to normal select handling below
+            } else {
+                const absPt = getAbsolutePoint(mouse.x, mouse.y);
+                const strokeIdx = window.findStrokeAt(absPt.x, absPt.y);
+                if (strokeIdx !== -1) {
+                    const list = [...window.strokes];
+                    const removed = list.splice(strokeIdx, 1);
+                    window.strokes = list;
+                    if (window.selectedStroke === removed[0]) {
+                        window.deselectStrokeForEditing(true);
+                    }
+                    drawingCanvas.requestPaint();
+                }
+                return;
             }
-            return;
+        }
+
+        // Hardware stylus eraser tip: temporary eraser while touching
+        if (drawMouseArea.stylusActive && drawMouseArea.stylusIsEraserTip && window.currentTool !== "eraser") {
+            drawMouseArea.stylusTempPreviousTool = window.currentTool;
+            drawMouseArea.stylusTempToolActive = true;
+            window.currentTool = "eraser";
         }
 
         const absPt = getAbsolutePoint(mouse.x, mouse.y);
@@ -871,6 +960,7 @@ MouseArea {
             color: window.currentColor.toString(),
             width: window.activeIntensity,
             points: [getAbsolutePoint(mouse.x, mouse.y)],
+            pressures: (window.currentTool === "pen" && drawMouseArea.stylusActive) ? [drawMouseArea.stylusPressure] : null,
             lineStyle: window.currentTool === "line" ? window.activeLineStyle : "solid",
             arrowLineStyle: window.currentTool === "arrow" ? window.activeArrowLineStyle : "solid",
             arrowHeadStyle: window.currentTool === "arrow" ? window.activeArrowHeadStyle : "single-filled",
@@ -927,6 +1017,24 @@ MouseArea {
             window.originalPoints = [];
             window.originalRotation = 0;
             drawingCanvas.requestPaint();
+            const middleStillHeld = (mouse.buttons & Qt.MiddleButton) !== 0;
+            if (drawMouseArea.stylusTempToolActive && !middleStillHeld && drawMouseArea.stylusTempPreviousTool !== "") {
+                window.currentTool = drawMouseArea.stylusTempPreviousTool;
+                drawMouseArea.stylusTempPreviousTool = "";
+                drawMouseArea.stylusTempToolActive = false;
+            }
+            return;
+        }
+
+        if (drawMouseArea.stylusTempToolActive && window.currentTool === "eraser") {
+            const rightStillHeld = (mouse.buttons & Qt.RightButton) !== 0;
+            if (!rightStillHeld && !drawMouseArea.stylusIsEraserTip) {
+                if (drawMouseArea.stylusTempPreviousTool !== "") {
+                    window.currentTool = drawMouseArea.stylusTempPreviousTool;
+                }
+                drawMouseArea.stylusTempPreviousTool = "";
+                drawMouseArea.stylusTempToolActive = false;
+            }
             return;
         }
 

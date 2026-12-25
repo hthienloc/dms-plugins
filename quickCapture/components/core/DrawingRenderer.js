@@ -631,13 +631,56 @@ function drawStroke(ctx, stroke, Helpers, Qt, Theme, config) {
 
     if (stroke.tool === "pen") {
         ctx.strokeStyle = stroke.color;
-        ctx.lineWidth = stroke.width;
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
-        ctx.beginPath();
-        
+
         const pts = stroke.points;
         const len = pts.length;
+        const pressures = stroke.pressures;
+        const hasPressure = pressures && pressures.length === len;
+
+        if (hasPressure) {
+            const widthFor = p => Math.max(1, stroke.width * (0.25 + 1.15 * Math.max(0, Math.min(1, p))));
+            if (len === 1) {
+                ctx.lineWidth = widthFor(pressures[0]);
+                ctx.beginPath();
+                ctx.moveTo(pts[0].x, pts[0].y);
+                ctx.lineTo(pts[0].x, pts[0].y);
+                ctx.stroke();
+                return;
+            }
+            if (len === 2) {
+                ctx.lineWidth = widthFor((pressures[0] + pressures[1]) / 2);
+                ctx.beginPath();
+                ctx.moveTo(pts[0].x, pts[0].y);
+                ctx.lineTo(pts[1].x, pts[1].y);
+                ctx.stroke();
+                return;
+            }
+            let prevX = pts[0].x;
+            let prevY = pts[0].y;
+            for (let i = 1; i < len - 1; i++) {
+                const xc = (pts[i].x + pts[i + 1].x) / 2;
+                const yc = (pts[i].y + pts[i + 1].y) / 2;
+                const avgP = (pressures[i - 1] + pressures[i]) / 2;
+                ctx.lineWidth = widthFor(avgP);
+                ctx.beginPath();
+                ctx.moveTo(prevX, prevY);
+                ctx.quadraticCurveTo(pts[i].x, pts[i].y, xc, yc);
+                ctx.stroke();
+                prevX = xc;
+                prevY = yc;
+            }
+            ctx.lineWidth = widthFor((pressures[len - 2] + pressures[len - 1]) / 2);
+            ctx.beginPath();
+            ctx.moveTo(prevX, prevY);
+            ctx.lineTo(pts[len - 1].x, pts[len - 1].y);
+            ctx.stroke();
+            return;
+        }
+
+        ctx.lineWidth = stroke.width;
+        ctx.beginPath();
         ctx.moveTo(pts[0].x, pts[0].y);
 
         if (len === 1) {
