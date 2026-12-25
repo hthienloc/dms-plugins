@@ -62,9 +62,6 @@
   "Audio Codec": {
     "Audio Codec": "Audiocodec"
   },
-  "Audio recording is disabled when using the %1 backend.": {
-    "Audio recording is disabled when using the %1 backend.": "Bei Verwendung des %1-Backends ist die Audioaufnahme deaktiviert."
-  },
   "Auto": {
     "Auto": "Auto"
   },
@@ -77,8 +74,8 @@
   "Auto prefers DankBar.": {
     "Auto prefers DankBar.": "Auto bevorzugt DankBar."
   },
-  "Auto prefers GPU and falls back to %1 (no pause support).": {
-    "Auto prefers GPU and falls back to %1 (no pause support).": "Auto bevorzugt GPU und nutzt %1 als Ausweichlösung (keine Pausenunterstützung)."
+  "Auto prefers native %1 and falls back to Flatpak.": {
+    "Auto prefers native %1 and falls back to Flatpak.": ""
   },
   "Auto-apply background defaults": {
     "Auto-apply background defaults": "Hintergrund-Vorgaben automatisch anwenden"
@@ -808,9 +805,6 @@
   },
   "Paused": {
     "Paused": "Pausiert"
-  },
-  "Pausing is not supported with %1.": {
-    "Pausing is not supported with %1.": "Pausieren wird mit %1 nicht unterstützt."
   },
   "Pen": {
     "Pen": "Stift"

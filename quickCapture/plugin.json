@@ -59,7 +59,6 @@
   "requires_dms": ">=2.0.0",
   "dependencies": [
     "gpu-screen-recorder",
-    "wf-recorder",
     "ffmpeg",
     "magick",
     "img2pdf",

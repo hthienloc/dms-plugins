@@ -21,7 +21,6 @@ Screenshot annotation and screen recording plugin for Dux Shell.
 | ------------------------------------ | -------------------------------------------------- |
 | Dux Shell >= **1.6.0**               | Required for floating window and scrolling capture |
 | **gpu-screen-recorder**              | Screen recording backend (Hardware NVENC / VA-API; native or Flatpak `com.dec05eba.gpu_screen_recorder`) |
-| **wf-recorder**                      | Alternative CPU screen recording backend (Software libx264, fallback when GPU encoder is unavailable) |
 | **ffmpeg**                           | Video thumbnail generation                         |
 | **ImageMagick** (`magick`/`mogrify`) | WebP/JPEG exports and OCR/QR crop                  |
 | **img2pdf**                          | PDF export                                         |
@@ -30,7 +29,7 @@ Screenshot annotation and screen recording plugin for Dux Shell.
 | **pkill** (`procps` / `procps-ng`)   | Signaling Flatpak GPU Screen Recorder sessions      |
 
 > [!NOTE]
-> At least one recording backend (`gpu-screen-recorder` or `wf-recorder`) is required for video capture. `gpu-screen-recorder` is recommended for optimal performance, pause/resume support, and audio (supports both native package and Flatpak `com.dec05eba.gpu_screen_recorder`); `wf-recorder` serves as a lightweight CPU-based alternative (video only, pause/resume not supported).
+> `gpu-screen-recorder` (native package or Flatpak `com.dec05eba.gpu_screen_recorder`) is required for video capture, pause/resume support, and multi-track audio.
 >
 > If using Flatpak GPU Screen Recorder, system installation is recommended for proper KMS/DRI screen capture permissions (`pkill` on host is used to control pause/stop/cancel):
 > ```bash

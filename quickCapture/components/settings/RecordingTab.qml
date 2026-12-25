@@ -41,7 +41,6 @@ Column {
     property bool showRecordingControls: Defaults.values.showRecordingControls
     property bool showRegionBorder: Defaults.values.showRegionBorder
 
-    readonly property bool gpuBackend: recordingBackend !== "wf-recorder"
     readonly property var fallbackInputs: [
         {
             label: I18n.trFor("quickCapture", "Default Microphone"),
@@ -89,7 +88,8 @@ Column {
         if (!settings)
             return;
         recordingDirectory = settings.loadValue("recordingDirectory", Core.CapturePaths.defaultRecordingDirectory);
-        recordingBackend = settings.loadValue("recordingBackend", Defaults.values.recordingBackend);
+        const savedBackend = settings.loadValue("recordingBackend", Defaults.values.recordingBackend);
+        recordingBackend = (savedBackend === "gpu-screen-recorder" || savedBackend === "gpu-screen-recorder-flatpak") ? savedBackend : Defaults.values.recordingBackend;
         recordingScreenTarget = settings.loadValue("recordingScreenTarget", Defaults.values.recordingScreenTarget);
         recordingFormat = settings.loadValue("recordingFormat", Defaults.values.recordingFormat);
         recordingGifFramerate = String(settings.loadValue("recordingGifFramerate", Defaults.values.recordingGifFramerate));
@@ -163,14 +163,13 @@ Column {
 
             SettingsDropdownRow {
                 text: I18n.trFor("quickCapture", "Recording Backend")
-                description: I18n.trFor("quickCapture", "Auto prefers GPU and falls back to %1 (no pause support).").arg("wf-recorder")
+                description: I18n.trFor("quickCapture", "Auto prefers native %1 and falls back to Flatpak.").arg("gpu-screen-recorder")
                 options: [
                     I18n.trFor("quickCapture", "Auto"),
                     "GPU Screen Recorder (NVENC / VA-API)",
-                    "GPU Screen Recorder (Flatpak)",
-                    "wf-recorder (CPU libx264 - no pause)"
+                    "GPU Screen Recorder (Flatpak)"
                 ]
-                optionValues: ["auto", "gpu-screen-recorder", "gpu-screen-recorder-flatpak", "wf-recorder"]
+                optionValues: ["auto", "gpu-screen-recorder", "gpu-screen-recorder-flatpak"]
                 currentValue: root.recordingBackend
                 modified: root.recordingBackend !== Defaults.values.recordingBackend
                 resetByKeys: false
@@ -359,16 +358,7 @@ Column {
             width: parent.width
             slotColor: SettingsMetrics.controlColor
 
-            SettingsNoteRow {
-                visible: !root.gpuBackend
-                noteIconName: "info"
-                tint: Theme.primary
-                tintBackground: Theme.withAlpha(Theme.primary, 0.08)
-                text: I18n.trFor("quickCapture", "Audio recording is disabled when using the %1 backend.").arg("wf-recorder (CPU)")
-            }
-
             SettingsToggleRow {
-                visible: root.gpuBackend
                 text: I18n.trFor("quickCapture", "Record System Audio")
                 checked: root.recordSystemAudio
                 modified: root.recordSystemAudio !== Defaults.values.recordSystemAudio
@@ -384,7 +374,7 @@ Column {
             }
 
             SettingsDropdownRow {
-                visible: root.gpuBackend && root.recordSystemAudio
+                visible: root.recordSystemAudio
                 text: I18n.trFor("quickCapture", "System Audio Device")
                 options: root.outputDeviceOptions.map(o => o.label)
                 optionValues: root.outputDeviceOptions.map(o => o.value)
@@ -402,7 +392,6 @@ Column {
             }
 
             SettingsToggleRow {
-                visible: root.gpuBackend
                 text: I18n.trFor("quickCapture", "Record Microphone")
                 checked: root.recordMic
                 modified: root.recordMic !== Defaults.values.recordMic
@@ -418,7 +407,7 @@ Column {
             }
 
             SettingsDropdownRow {
-                visible: root.gpuBackend && root.recordMic
+                visible: root.recordMic
                 text: I18n.trFor("quickCapture", "Microphone Device")
                 options: root.inputDeviceOptions.map(o => o.label)
                 optionValues: root.inputDeviceOptions.map(o => o.value)
@@ -436,7 +425,6 @@ Column {
             }
 
             SettingsButtonGroupRow {
-                visible: root.gpuBackend
                 text: I18n.trFor("quickCapture", "Audio Codec")
                 model: ["Opus", "AAC", "FLAC"]
                 values: ["opus", "aac", "flac"]

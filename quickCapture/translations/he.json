@@ -62,9 +62,6 @@
   "Audio Codec": {
     "Audio Codec": "קודק אודיו"
   },
-  "Audio recording is disabled when using the %1 backend.": {
-    "Audio recording is disabled when using the %1 backend.": "הקלטת שמע מושבתת בעת שימוש בBackend מסוג %1."
-  },
   "Auto": {
     "Auto": "אוטומטי"
   },
@@ -77,8 +74,8 @@
   "Auto prefers DankBar.": {
     "Auto prefers DankBar.": "במצב אוטומטי ניתנת עדיפות לDuxBar."
   },
-  "Auto prefers GPU and falls back to %1 (no pause support).": {
-    "Auto prefers GPU and falls back to %1 (no pause support).": "מצב אוטומטי מעדיף את המעבד הגרפי (GPU) ועובר ל%1 במקרה הצורך (ללא תמיכה בהשהיה)."
+  "Auto prefers native %1 and falls back to Flatpak.": {
+    "Auto prefers native %1 and falls back to Flatpak.": ""
   },
   "Auto-apply background defaults": {
     "Auto-apply background defaults": "החלת ברירות המחדל של הרקע אוטומטית"
@@ -808,9 +805,6 @@
   },
   "Paused": {
     "Paused": "מושהה"
-  },
-  "Pausing is not supported with %1.": {
-    "Pausing is not supported with %1.": "השהיה אינה נתמכת עם %1."
   },
   "Pen": {
     "Pen": "עט"

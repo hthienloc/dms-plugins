@@ -62,9 +62,6 @@
   "Audio Codec": {
     "Audio Codec": "音频编解码器"
   },
-  "Audio recording is disabled when using the %1 backend.": {
-    "Audio recording is disabled when using the %1 backend.": "使用 %1) 后端时已禁用音频录制。"
-  },
   "Auto": {
     "Auto": "自动"
   },
@@ -77,8 +74,8 @@
   "Auto prefers DankBar.": {
     "Auto prefers DankBar.": ""
   },
-  "Auto prefers GPU and falls back to %1 (no pause support).": {
-    "Auto prefers GPU and falls back to %1 (no pause support).": ""
+  "Auto prefers native %1 and falls back to Flatpak.": {
+    "Auto prefers native %1 and falls back to Flatpak.": ""
   },
   "Auto-apply background defaults": {
     "Auto-apply background defaults": "自动应用背景默认值"
@@ -808,9 +805,6 @@
   },
   "Paused": {
     "Paused": "已暂停"
-  },
-  "Pausing is not supported with %1.": {
-    "Pausing is not supported with %1.": "%1 不支持暂停。"
   },
   "Pen": {
     "Pen": "自由画笔"

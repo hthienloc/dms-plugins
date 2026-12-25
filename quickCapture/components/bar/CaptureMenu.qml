@@ -19,7 +19,6 @@ PopoutComponent {
     readonly property bool videoMode: widget.widgetMode === "video"
     readonly property string menuRightClickAction: Defaults.get(widget.pluginData, "menuRightClickAction")
     readonly property bool recordingIsGif: (recorder?.videoFormat ?? "mp4") === "gif"
-    readonly property bool recordingHasAudio: (recorder?.activeRecorderBin ?? "") !== "wf-recorder"
     property bool outputExpanded: false
 
     readonly property int spatialFastMs: M3E.spatialFastMs
@@ -606,7 +605,6 @@ PopoutComponent {
                     }
 
                     InfoRow {
-                        visible: root.recordingHasAudio
                         readonly property bool on: !root.recordingIsGif && (root.recorder?.recordMic ?? false)
                         icon: on ? "mic" : "mic_off"
                         label: I18n.trFor("quickCapture", "Microphone")
@@ -615,7 +613,6 @@ PopoutComponent {
                     }
 
                     InfoRow {
-                        visible: root.recordingHasAudio
                         readonly property bool on: !root.recordingIsGif && (root.recorder?.recordAudio ?? false)
                         icon: on ? "volume_up" : "volume_off"
                         label: I18n.trFor("quickCapture", "Audio")

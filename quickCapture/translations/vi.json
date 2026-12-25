@@ -62,9 +62,6 @@
   "Audio Codec": {
     "Audio Codec": "Codec âm thanh"
   },
-  "Audio recording is disabled when using the %1 backend.": {
-    "Audio recording is disabled when using the %1 backend.": "Ghi âm bị tắt khi dùng backend %1."
-  },
   "Auto": {
     "Auto": "Tự động"
   },
@@ -77,8 +74,8 @@
   "Auto prefers DankBar.": {
     "Auto prefers DankBar.": ""
   },
-  "Auto prefers GPU and falls back to %1 (no pause support).": {
-    "Auto prefers GPU and falls back to %1 (no pause support).": ""
+  "Auto prefers native %1 and falls back to Flatpak.": {
+    "Auto prefers native %1 and falls back to Flatpak.": "Auto ưu tiên %1 bản native và tự chuyển sang Flatpak khi cần."
   },
   "Auto-apply background defaults": {
     "Auto-apply background defaults": "Tự áp dụng nền mặc định"
@@ -808,9 +805,6 @@
   },
   "Paused": {
     "Paused": "Đã tạm dừng"
-  },
-  "Pausing is not supported with %1.": {
-    "Pausing is not supported with %1.": "%1 không hỗ trợ tạm dừng."
   },
   "Pen": {
     "Pen": "Bút tự do"

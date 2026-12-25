@@ -27,12 +27,9 @@ Item {
     property string regionGeometry: ""
     property int recordedAudioCount: 0
 
-    property string activeRecorderBin: ""
-    readonly property bool isPauseSupported: activeRecorderBin !== "wf-recorder"
     property bool binariesProbed: false
     property bool hasGsr: false
     property bool hasGsrFlatpak: false
-    property bool hasWfRecorder: false
     property bool isFlatpakActive: false
 
     property var audioInputsList: [
@@ -98,51 +95,40 @@ Item {
             callback();
             return;
         }
-        Proc.runCommand("quickCapture.probeRecorders", ["sh", "-c", "command -v gpu-screen-recorder >/dev/null 2>&1 && echo gsr; flatpak info com.dec05eba.gpu_screen_recorder >/dev/null 2>&1 && echo gsr-flatpak; command -v wf-recorder >/dev/null 2>&1 && echo wf"], stdout => {
+        Proc.runCommand("quickCapture.probeRecorders", ["sh", "-c", "command -v gpu-screen-recorder >/dev/null 2>&1 && echo gsr; flatpak info com.dec05eba.gpu_screen_recorder >/dev/null 2>&1 && echo gsr-flatpak"], stdout => {
             const lines = (stdout || "").trim().split("\n");
             root.hasGsr = lines.includes("gsr");
             root.hasGsrFlatpak = lines.includes("gsr-flatpak");
-            root.hasWfRecorder = lines.includes("wf");
             root.binariesProbed = true;
             callback();
         });
     }
 
-    function determineFlatpakActive() {
-        if (root.recordingBackend === "gpu-screen-recorder-flatpak")
-            return root.hasGsrFlatpak;
-        if (root.recordingBackend === "gpu-screen-recorder")
-            return !root.hasGsr && root.hasGsrFlatpak;
-        return !root.hasGsr && root.hasGsrFlatpak;
+    function effectiveBackend() {
+        if (root.recordingBackend === "gpu-screen-recorder" || root.recordingBackend === "gpu-screen-recorder-flatpak")
+            return root.recordingBackend;
+        return "auto";
     }
 
-    function resolveRecorderBin() {
-        switch (root.recordingBackend) {
+    function resolveRecorderMode() {
+        switch (effectiveBackend()) {
         case "gpu-screen-recorder":
-            if (root.hasGsr || root.hasGsrFlatpak)
-                return "gpu-screen-recorder";
-            return "";
+            return root.hasGsr ? "native" : "";
         case "gpu-screen-recorder-flatpak":
-            return root.hasGsrFlatpak ? "gpu-screen-recorder" : "";
-        case "wf-recorder":
-            return root.hasWfRecorder ? "wf-recorder" : "";
+            return root.hasGsrFlatpak ? "flatpak" : "";
         default:
-            if (root.hasGsr || root.hasGsrFlatpak)
-                return "gpu-screen-recorder";
-            return root.hasWfRecorder ? "wf-recorder" : "";
+            if (root.hasGsr)
+                return "native";
+            return root.hasGsrFlatpak ? "flatpak" : "";
         }
     }
 
     function missingRecorderName() {
-        switch (root.recordingBackend) {
-        case "gpu-screen-recorder":
-            return "gpu-screen-recorder";
+        switch (effectiveBackend()) {
         case "gpu-screen-recorder-flatpak":
             return "gpu-screen-recorder (Flatpak)";
-        case "wf-recorder":
-            return "wf-recorder";
         default:
-            return "gpu-screen-recorder / wf-recorder";
+            return "gpu-screen-recorder";
         }
     }
 
@@ -196,9 +182,9 @@ Item {
 
             const wasStarting = root.recordingState === "starting";
             const wasCancelling = root.isCancelling;
+            const wasFlatpak = root.isFlatpakActive;
             const finishedPath = root.outputPath;
             const gifTarget = root.targetGifPath;
-            const prevBin = root.activeRecorderBin;
             const prevMode = root.activeRecordingMode;
             const prevGeom = root.regionGeometry;
             const finishedOk = exitCode === 0 || exitCode === 130;
@@ -236,11 +222,14 @@ Item {
                 return;
             }
 
-            // Fallback to wf-recorder is only possible for region and fullscreen, not portal/window
-            if (wasStarting && prevBin === "gpu-screen-recorder" && root.recordingBackend === "auto" && root.hasWfRecorder && !isPortalMode) {
-                root.sendNotification(I18n.trFor("quickCapture", "GPU encoder failed. Retrying with %1...").arg("wf-recorder (CPU)"), false);
-                root.activeRecorderBin = "wf-recorder";
-                root.isFlatpakActive = false;
+            // In auto mode, retry with Flatpak gpu-screen-recorder if native fails on startup
+            if (wasStarting && !wasFlatpak && root.effectiveBackend() === "auto" && root.hasGsrFlatpak) {
+                root.sendNotification(I18n.trFor("quickCapture", "GPU encoder failed. Retrying with %1...").arg("gpu-screen-recorder (Flatpak)"), false);
+                if (finishedPath)
+                    Proc.runCommand("quickCapture.cleanupRecording", ["rm", "-f", "--", finishedPath]);
+                if (prevMode === "region" && prevGeom)
+                    root.setRegionFromGeometry(prevGeom);
+                root.isFlatpakActive = true;
                 root.executeRecordingProcess(prevMode, prevGeom);
                 return;
             }
@@ -256,13 +245,12 @@ Item {
         if (root.isRecording || root.recordingState !== "idle")
             return;
         probeBinaries(() => {
-            const bin = resolveRecorderBin();
-            if (!bin) {
+            const modeChoice = resolveRecorderMode();
+            if (!modeChoice) {
                 root.sendNotification(I18n.trFor("quickCapture", "%1 is not installed").arg(missingRecorderName()), true);
                 return;
             }
-            root.activeRecorderBin = bin;
-            root.isFlatpakActive = (bin === "gpu-screen-recorder") && determineFlatpakActive();
+            root.isFlatpakActive = modeChoice === "flatpak";
             const targetMode = mode || "screen";
 
             if (targetMode !== "region") {
@@ -295,18 +283,6 @@ Item {
         if (target === "focused")
             return CompositorService.getFocusedScreen()?.name ?? "";
         return target === "screen" ? "" : target;
-    }
-
-    function wfRecorderArgs(activeMode, fps) {
-        const args = ["wf-recorder", "-c", "libx264", "--no-dmabuf", "-x", "yuv420p", "-p", "preset=ultrafast", "-y"];
-        if (activeMode === "region")
-            args.push("-g", `${root.regionX},${root.regionY} ${root.regionW}x${root.regionH}`);
-        const output = activeMode === "screen" ? screenSource() : "";
-        if (output)
-            args.push("-o", output);
-        args.push("-r", fps.toString(), "-f", root.outputPath);
-        root.recordedAudioCount = 0;
-        return args;
     }
 
     function gsrArgs(activeMode, geom, fps, isGif) {
@@ -363,7 +339,7 @@ Item {
             }
 
             const fps = isGif ? Math.min(root.framerate, root.gifFramerate) : root.framerate;
-            recorderProcess.command = root.activeRecorderBin === "wf-recorder" ? wfRecorderArgs(activeMode, fps) : gsrArgs(activeMode, geom, fps, isGif);
+            recorderProcess.command = gsrArgs(activeMode, geom, fps, isGif);
             recorderProcess.running = true;
             root.recordingState = "starting";
             root.activeRecordingMode = activeMode;
@@ -375,10 +351,6 @@ Item {
     function pauseRecording() {
         if (!root.isRecording)
             return;
-        if (!root.isPauseSupported) {
-            root.sendNotification(I18n.trFor("quickCapture", "Pausing is not supported with %1.").arg("wf-recorder"), true);
-            return;
-        }
         root.isPaused = !root.isPaused;
         root.recordingState = root.isPaused ? "paused" : "recording";
         signalRecorder(12, success => {

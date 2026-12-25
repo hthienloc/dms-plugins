@@ -62,9 +62,6 @@
   "Audio Codec": {
     "Audio Codec": "Hangkodek"
   },
-  "Audio recording is disabled when using the %1 backend.": {
-    "Audio recording is disabled when using the %1 backend.": "A(z) %1 háttérprogram használata esetén a hangfelvétel le van tiltva."
-  },
   "Auto": {
     "Auto": "Automatikus"
   },
@@ -77,8 +74,8 @@
   "Auto prefers DankBar.": {
     "Auto prefers DankBar.": ""
   },
-  "Auto prefers GPU and falls back to %1 (no pause support).": {
-    "Auto prefers GPU and falls back to %1 (no pause support).": ""
+  "Auto prefers native %1 and falls back to Flatpak.": {
+    "Auto prefers native %1 and falls back to Flatpak.": ""
   },
   "Auto-apply background defaults": {
     "Auto-apply background defaults": "Háttér-alapértelmezések automatikus alkalmazása"
@@ -808,9 +805,6 @@
   },
   "Paused": {
     "Paused": "Szüneteltetve"
-  },
-  "Pausing is not supported with %1.": {
-    "Pausing is not supported with %1.": "A %1 esetében a szüneteltetés nem támogatott."
   },
   "Pen": {
     "Pen": "Toll"
