@@ -89,7 +89,7 @@ Never require external packages when Dux Shell provides built-in replacements:
 | **Clipboard** | `wl-clipboard`, `xclip` | `dms cl copy <text>`, `dms cl paste` |
 | **Notifications** | `libnotify` (`notify-send`) | `dms notify "<title>" "<message>"` |
 | **Screenshots** | `grim`, `slurp`, `flameshot`| `dms screenshot [region\|full\|all]` |
-| **Open URL / File** | `xdg-open`, `gio open` | `dms open <url\|path>` |
+| **Open URL / File (Direct)** | — | `xdg-open <url\|path>` (opens directly with default app; use `dms open <url\|path>` only when an app-picker dialog is wanted) |
 | **Audio Volume / Mute** | `pactl`, `wpctl` | `AudioService` (`import qs.Services`) |
 | **Network / VPN** | `nmcli` | `NetworkService` |
 | **Bluetooth** | `bluetoothctl` | `BluetoothService` |
