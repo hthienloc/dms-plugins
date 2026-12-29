@@ -252,86 +252,6 @@ Item {
         }
     }
 
-    // M3E Connected Action Group Button
-    component ConnectedIconButton: Rectangle {
-        id: cBtn
-        property string iconName: ""
-        property string tooltipText: ""
-        property bool isFirst: false
-        property bool isLast: false
-        signal clicked
-
-        readonly property real outerR: height / 2
-        readonly property real innerR: M3E.innerR
-        readonly property real pressR: M3E.pressRadiusXXS
-
-        width: 34
-        height: 38
-        scale: btnMouse.pressed ? M3E.iconBtnPressScale : 1.0
-        color: btnMouse.containsMouse ? Theme.secondaryContainer : Theme.surfaceContainerHigh
-
-        topLeftRadius: btnMouse.pressed ? pressR : (btnMouse.containsMouse || isFirst ? outerR : innerR)
-        bottomLeftRadius: btnMouse.pressed ? pressR : (btnMouse.containsMouse || isFirst ? outerR : innerR)
-        topRightRadius: btnMouse.pressed ? pressR : (btnMouse.containsMouse || isLast ? outerR : innerR)
-        bottomRightRadius: btnMouse.pressed ? pressR : (btnMouse.containsMouse || isLast ? outerR : innerR)
-
-        Behavior on scale {
-            NumberAnimation {
-                duration: root.spatialFastMs
-                easing.type: Easing.BezierSpline
-                easing.bezierCurve: root.curveFastSpatial
-            }
-        }
-        Behavior on topLeftRadius {
-            NumberAnimation {
-                duration: root.spatialFastMs
-                easing.type: Easing.BezierSpline
-                easing.bezierCurve: root.curveFastSpatial
-            }
-        }
-        Behavior on bottomLeftRadius {
-            NumberAnimation {
-                duration: root.spatialFastMs
-                easing.type: Easing.BezierSpline
-                easing.bezierCurve: root.curveFastSpatial
-            }
-        }
-        Behavior on topRightRadius {
-            NumberAnimation {
-                duration: root.spatialFastMs
-                easing.type: Easing.BezierSpline
-                easing.bezierCurve: root.curveFastSpatial
-            }
-        }
-        Behavior on bottomRightRadius {
-            NumberAnimation {
-                duration: root.spatialFastMs
-                easing.type: Easing.BezierSpline
-                easing.bezierCurve: root.curveFastSpatial
-            }
-        }
-        Behavior on color {
-            ColorAnimation {
-                duration: root.effectsFastMs
-            }
-        }
-
-        DIcon {
-            anchors.centerIn: parent
-            name: cBtn.iconName
-            size: Theme.iconSizeSmall
-            color: btnMouse.containsMouse ? Theme.onSecondaryContainer : Theme.surfaceVariantText
-        }
-
-        MouseArea {
-            id: btnMouse
-            anchors.fill: parent
-            hoverEnabled: true
-            cursorShape: Qt.PointingHandCursor
-            onClicked: cBtn.clicked()
-        }
-    }
-
     Column {
         x: Theme.spacingM
         y: Theme.spacingM
@@ -339,104 +259,75 @@ Item {
         height: root.contentHeight
         spacing: Theme.spacingM
 
-        // Top Bar (38px): M3E Connected Button Group Mode Switcher + Connected Utility Group
-        Item {
+        // Top Bar (38px): segmented mode switcher with a sliding selection pill
+        Rectangle {
+            id: modeSwitcher
             width: parent.width
             height: 38
+            radius: height / 2
+            color: Theme.surfaceContainerHigh
 
-            // M3E Connected Segmented Button Group (expands active segment & morphs pill <-> inner seam)
-            Row {
-                id: modeSwitcher
-                anchors.left: parent.left
-                anchors.right: actionButtonsRow.left
-                anchors.rightMargin: Theme.spacingS
-                anchors.verticalCenter: parent.verticalCenter
-                height: 38
-                spacing: Theme.groupedListGap ?? 2
+            readonly property real inset: Theme.spacingXXS
+            readonly property real segmentW: (width - inset * 2) / 2
+            property real activeFrac: root.videoMode ? 1.0 : 0.0
+            Behavior on activeFrac {
+                NumberAnimation {
+                    duration: root.spatialFastMs
+                    easing.type: Easing.BezierSpline
+                    easing.bezierCurve: root.curveFastSpatial
+                }
+            }
 
-                property real activeFrac: root.videoMode ? 1.0 : 0.0
-                Behavior on activeFrac {
-                    NumberAnimation {
-                        duration: root.spatialFastMs
+            Rectangle {
+                // Clamped so the spatial curve's overshoot stays inside the track
+                x: modeSwitcher.inset + modeSwitcher.segmentW * Math.max(0, Math.min(1, modeSwitcher.activeFrac))
+                y: modeSwitcher.inset
+                width: modeSwitcher.segmentW
+                height: modeSwitcher.height - modeSwitcher.inset * 2
+                radius: height / 2
+                color: root.videoMode && root.isRecording ? Theme.error : Theme.primary
+
+                Behavior on color {
+                    ColorAnimation {
+                        duration: root.effectsMs
                         easing.type: Easing.BezierSpline
-                        easing.bezierCurve: root.curveFastSpatial
+                        easing.bezierCurve: root.curveEffects
                     }
                 }
+            }
 
-                readonly property real availW: Math.max(0, width - spacing)
-                readonly property real leftW: Math.round(availW * (0.56 - 0.12 * activeFrac))
-                readonly property real rightW: Math.max(0, availW - leftW)
+            Row {
+                anchors.fill: parent
+                anchors.margins: modeSwitcher.inset
 
                 Repeater {
                     model: [
                         {
                             mode: "photo",
                             icon: "photo_camera",
-                            label: I18n.trFor("quickCapture", "Screenshot"),
-                            isFirst: true
+                            label: I18n.trFor("quickCapture", "Screenshot")
                         },
                         {
                             mode: "video",
                             icon: "videocam",
                             label: root.isRecording
                                 ? I18n.trFor("quickCapture", "Recording...")
-                                : I18n.trFor("quickCapture", "Screen Recording"),
-                            isFirst: false
+                                : I18n.trFor("quickCapture", "Screen Recording")
                         }
                     ]
 
-                    delegate: Rectangle {
+                    delegate: Item {
                         id: seg
                         required property var modelData
                         readonly property bool selected: root.widget.widgetMode === modelData.mode
                         readonly property bool activeRec: modelData.mode === "video" && root.isRecording
-                        readonly property color activeBg: activeRec ? Theme.error : Theme.primary
                         readonly property color activeFg: activeRec ? (Theme.onError ?? Theme.background) : Theme.onPrimary
-                        readonly property real pillR: height / 2
-                        readonly property real innerR: Theme.groupedListInnerRadius ?? 6
-                        readonly property real pressR: Theme.cornerRadiusS ?? 8
+                        property color fg: selected ? activeFg : (segMouse.containsMouse ? Theme.onSecondaryContainer : Theme.surfaceVariantText)
 
-                        width: modelData.isFirst ? modeSwitcher.leftW : modeSwitcher.rightW
-                        height: modeSwitcher.height
-                        clip: true
-                        color: selected
-                            ? activeBg
-                            : (segMouse.containsMouse ? Theme.secondaryContainer : Theme.surfaceContainerHigh)
+                        width: modeSwitcher.segmentW
+                        height: parent.height
 
-                        topLeftRadius: segMouse.pressed ? pressR : (selected || modelData.isFirst ? pillR : innerR)
-                        bottomLeftRadius: segMouse.pressed ? pressR : (selected || modelData.isFirst ? pillR : innerR)
-                        topRightRadius: segMouse.pressed ? pressR : (selected || !modelData.isFirst ? pillR : innerR)
-                        bottomRightRadius: segMouse.pressed ? pressR : (selected || !modelData.isFirst ? pillR : innerR)
-
-                        Behavior on topLeftRadius {
-                            NumberAnimation {
-                                duration: root.spatialFastMs
-                                easing.type: Easing.BezierSpline
-                                easing.bezierCurve: root.curveFastSpatial
-                            }
-                        }
-                        Behavior on bottomLeftRadius {
-                            NumberAnimation {
-                                duration: root.spatialFastMs
-                                easing.type: Easing.BezierSpline
-                                easing.bezierCurve: root.curveFastSpatial
-                            }
-                        }
-                        Behavior on topRightRadius {
-                            NumberAnimation {
-                                duration: root.spatialFastMs
-                                easing.type: Easing.BezierSpline
-                                easing.bezierCurve: root.curveFastSpatial
-                            }
-                        }
-                        Behavior on bottomRightRadius {
-                            NumberAnimation {
-                                duration: root.spatialFastMs
-                                easing.type: Easing.BezierSpline
-                                easing.bezierCurve: root.curveFastSpatial
-                            }
-                        }
-                        Behavior on color {
+                        Behavior on fg {
                             ColorAnimation {
                                 duration: root.effectsMs
                                 easing.type: Easing.BezierSpline
@@ -451,7 +342,7 @@ Item {
                             DIcon {
                                 name: seg.modelData.icon
                                 size: Theme.iconSizeSmall
-                                color: seg.selected ? seg.activeFg : (segMouse.containsMouse ? Theme.onSecondaryContainer : Theme.surfaceVariantText)
+                                color: seg.fg
                                 anchors.verticalCenter: parent.verticalCenter
                             }
 
@@ -460,7 +351,7 @@ Item {
                                 text: seg.modelData.label
                                 font.pixelSize: Theme.fontSizeSmall
                                 font.weight: seg.selected ? Font.Bold : Font.Medium
-                                color: seg.selected ? seg.activeFg : (segMouse.containsMouse ? Theme.onSecondaryContainer : Theme.surfaceVariantText)
+                                color: seg.fg
                                 elide: Text.ElideRight
                                 anchors.verticalCenter: parent.verticalCenter
                             }
@@ -473,34 +364,6 @@ Item {
                             cursorShape: Qt.PointingHandCursor
                             onClicked: root.widget.setWidgetMode(seg.modelData.mode)
                         }
-                    }
-                }
-            }
-
-            // Connected Utility Action Buttons
-            Row {
-                id: actionButtonsRow
-                anchors.right: parent.right
-                anchors.verticalCenter: parent.verticalCenter
-                spacing: Theme.groupedListGap ?? 2
-
-                ConnectedIconButton {
-                    isFirst: true
-                    iconName: "open_in_new"
-                    tooltipText: root.videoMode ? I18n.trFor("quickCapture", "Recording Folder") : I18n.trFor("quickCapture", "Screenshot Folder")
-                    onClicked: {
-                        root.widget.closePopout();
-                        root.daemon?.openFolder(root.videoMode ? "video" : "photo");
-                    }
-                }
-
-                ConnectedIconButton {
-                    isLast: true
-                    iconName: "history"
-                    tooltipText: I18n.trFor("quickCapture", "History")
-                    onClicked: {
-                        root.widget.closePopout();
-                        root.daemon?.showHistoryCarousel();
                     }
                 }
             }
