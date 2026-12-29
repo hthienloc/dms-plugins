@@ -631,13 +631,71 @@ function drawStroke(ctx, stroke, Helpers, Qt, Theme, config) {
 
     if (stroke.tool === "pen") {
         ctx.strokeStyle = stroke.color;
-        ctx.lineWidth = stroke.width;
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
-        ctx.beginPath();
-        
+
         const pts = stroke.points;
         const len = pts.length;
+        const pressures = stroke.pressures;
+        const hasPressure = Array.isArray(pressures) && pressures.length === len;
+
+        if (hasPressure) {
+            const finiteP = p => Number.isFinite(p) ? p : 1;
+            const widthFor = p => Math.max(1, stroke.width * (0.25 + 1.15 * Math.max(0, Math.min(1, finiteP(p)))));
+            const quantizeWidth = w => Math.round(w * 2) / 2;
+            if (len === 1) {
+                ctx.lineWidth = widthFor(pressures[0]);
+                ctx.beginPath();
+                ctx.moveTo(pts[0].x, pts[0].y);
+                ctx.lineTo(pts[0].x, pts[0].y);
+                ctx.stroke();
+                return;
+            }
+            if (len === 2) {
+                ctx.lineWidth = widthFor((finiteP(pressures[0]) + finiteP(pressures[1])) / 2);
+                ctx.beginPath();
+                ctx.moveTo(pts[0].x, pts[0].y);
+                ctx.lineTo(pts[1].x, pts[1].y);
+                ctx.stroke();
+                return;
+            }
+            let prevX = pts[0].x;
+            let prevY = pts[0].y;
+            let batchWidth = -1;
+            for (let i = 1; i < len - 1; i++) {
+                const xc = (pts[i].x + pts[i + 1].x) / 2;
+                const yc = (pts[i].y + pts[i + 1].y) / 2;
+                const segP = (finiteP(pressures[i - 1]) + 2 * finiteP(pressures[i]) + finiteP(pressures[i + 1])) / 4;
+                const segW = quantizeWidth(widthFor(segP));
+                if (segW !== batchWidth) {
+                    if (batchWidth >= 0) {
+                        ctx.stroke();
+                    }
+                    batchWidth = segW;
+                    ctx.lineWidth = segW;
+                    ctx.beginPath();
+                    ctx.moveTo(prevX, prevY);
+                }
+                ctx.quadraticCurveTo(pts[i].x, pts[i].y, xc, yc);
+                prevX = xc;
+                prevY = yc;
+            }
+            const endW = quantizeWidth(widthFor((finiteP(pressures[len - 2]) + finiteP(pressures[len - 1])) / 2));
+            if (endW !== batchWidth) {
+                if (batchWidth >= 0) {
+                    ctx.stroke();
+                }
+                ctx.lineWidth = endW;
+                ctx.beginPath();
+                ctx.moveTo(prevX, prevY);
+            }
+            ctx.lineTo(pts[len - 1].x, pts[len - 1].y);
+            ctx.stroke();
+            return;
+        }
+
+        ctx.lineWidth = stroke.width;
+        ctx.beginPath();
         ctx.moveTo(pts[0].x, pts[0].y);
 
         if (len === 1) {
