@@ -25,7 +25,6 @@ A collection of plugins for [Dux Shell](https://github.com/duxlabs-dev/dux-shell
 | [Persona 5 Calendar](persona5Calendar) | Desktop Widget | Layered Persona 5 / Royal desktop calendar HUD with animated weather. |
 | [Quick Capture](quickCapture) | Composite (Daemon / Widget / Control Center) | Screenshot annotation, editor, and screen recording tool. |
 | [Screenkey](screenkey) | Composite (Daemon / Control Center) | On-screen keystroke and click visualizer with Control Center toggle. |
-| [Take a Break](takeABreak) | Composite (Daemon / Control Center) | 20-20-20 eye strain reminder with break overlay and Control Center toggle. |
 | [Timer](timer) | DankBar Widget / Popout | Countdown timer with presets, notifications, and timeout actions. |
 | [Typing Sounds](typingSounds) | Composite (Daemon / Control Center) | Play mechanical keyboard sounds globally as you type with Control Center toggle. |
 
