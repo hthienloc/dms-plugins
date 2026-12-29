@@ -27,7 +27,7 @@ Variants {
         WlrLayershell.exclusiveZone: -1
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
 
-        mask: Region {}
+        mask: Region { x: -10; y: -10; width: 1; height: 1 }
 
         anchors {
             left: true

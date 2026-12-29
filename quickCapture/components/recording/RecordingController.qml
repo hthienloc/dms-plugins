@@ -20,6 +20,7 @@ Item {
     property string recordingState: "idle"
     property bool isCancelling: false
     property string activeRecordingMode: ""
+    property bool portalCaptureActive: false
     property int regionX: 0
     property int regionY: 0
     property int regionW: 0
@@ -197,6 +198,7 @@ Item {
             const wasStarting = root.recordingState === "starting";
             const wasCancelling = root.isCancelling;
             const wasFlatpak = root.isFlatpakActive;
+            const wasPortalCapture = root.portalCaptureActive;
             const finishedPath = root.outputPath;
             const gifTarget = root.targetGifPath;
             const prevMode = root.activeRecordingMode;
@@ -209,10 +211,11 @@ Item {
             root.isProcessing = root.recordingState === "processing";
             root.isCancelling = false;
             root.activeRecordingMode = "";
+            root.portalCaptureActive = false;
             root.clearRegion();
 
             // User cancelled recording or portal/window selection dialog (GSR exit code 60)
-            const isPortalMode = prevMode === "portal" || prevMode === "window";
+            const isPortalMode = wasPortalCapture || prevMode === "portal" || prevMode === "window";
             if (wasCancelling || (isPortalMode && exitCode === 60)) {
                 if (finishedPath)
                     Proc.runCommand("quickCapture.cleanupRecording", ["rm", "-f", "--", finishedPath]);
@@ -223,13 +226,30 @@ Item {
             }
 
             if (finishedOk) {
-                root.finalizeRecording(finishedPath, gifTarget);
+                root.finalizeRecording(finishedPath, gifTarget, prevMode, prevGeom);
+                return;
+            }
+
+            const failedEarly = wasStarting || root.recordingSeconds < 2;
+            const stderrText = (recorderStderr.text || "").trim();
+            const lastErrLine = stderrText ? (stderrText.split("\n").filter(l => l.trim()).pop() || "") : root.lastRecorderError;
+
+            // KMS capture can fail on hybrid GPUs or compositors without wlr-screencopy; retry via portal.
+            const kmsFailure = exitCode === 54 || /kms|drm/i.test(stderrText);
+            if (failedEarly && !wasPortalCapture && prevMode === "screen" && kmsFailure) {
+                root.sendNotification(I18n.trFor("quickCapture", "Screen capture failed. Retrying with portal..."), false);
+                if (finishedPath)
+                    Proc.runCommand("quickCapture.cleanupRecording", ["rm", "-f", "--", finishedPath]);
+                if (gifTarget) {
+                    Proc.runCommand("quickCapture.cleanupGif", ["rm", "-f", "--", gifTarget]);
+                    root.targetGifPath = "";
+                }
+                root.executeRecordingProcess(prevMode, prevGeom, true);
                 return;
             }
 
             // In auto mode, retry with Flatpak gpu-screen-recorder if native fails on startup
             // (including cases where a 0-byte file was created before exiting)
-            const failedEarly = wasStarting || root.recordingSeconds < 2;
             if (failedEarly && !wasFlatpak && root.effectiveBackend() === "auto" && root.hasGsrFlatpak) {
                 root.sendNotification(I18n.trFor("quickCapture", "GPU encoder failed. Retrying with %1...").arg("gpu-screen-recorder (Flatpak)"), false);
                 if (finishedPath)
@@ -241,8 +261,6 @@ Item {
                 return;
             }
 
-            const stderrText = (recorderStderr.text || "").trim();
-            const lastErrLine = stderrText ? (stderrText.split("\n").filter(l => l.trim()).pop() || "") : root.lastRecorderError;
             const errDetail = lastErrLine ? " (" + lastErrLine + ")" : "";
             root.sendNotification(I18n.trFor("quickCapture", "Recording ended with error code %1.").arg(exitCode) + errDetail, true);
             if (finishedPath)
@@ -313,22 +331,21 @@ Item {
         return codec;
     }
 
-    function gsrArgs(activeMode, geom, fps, isGif) {
+    function gsrArgs(activeMode, geom, fps, isGif, usePortal) {
         let source = "screen";
-        if (activeMode === "window" || activeMode === "portal")
+        if (activeMode === "window" || activeMode === "portal" || activeMode === "region" || usePortal === true)
             source = "portal";
-        else if (activeMode === "region")
-            source = "region";
         else if (activeMode === "screen")
             source = screenSource() || "screen";
 
+        // DMS may force the Mesa EGL vendor for its own UI; that breaks GSR KMS capture on hybrid GPUs.
         const prefix = root.isFlatpakActive
             ? ["flatpak", "run", "--filesystem=host", "--filesystem=/tmp", "--command=gpu-screen-recorder", "com.dec05eba.gpu_screen_recorder"]
-            : ["gpu-screen-recorder"];
+            : ["env", "-u", "__EGL_VENDOR_LIBRARY_FILENAMES", "gpu-screen-recorder"];
 
-        const args = [...prefix, "-w", source];
-        if (activeMode === "region" && geom)
-            args.push("-region", geom);
+        const args = [...prefix, "-w", source, "-fallback-cpu-encoding", "yes"];
+        if (source === "portal")
+            args.push("-restore-portal-session", "yes");
         args.push("-f", fps.toString(), "-o", root.outputPath, "-cursor", setting("recordCursor") ? "yes" : "no");
 
         const targetFormat = isGif ? "mp4" : root.videoFormat;
@@ -354,7 +371,8 @@ Item {
         return args;
     }
 
-    function executeRecordingProcess(activeMode, geom) {
+    function executeRecordingProcess(activeMode, geom, usePortal) {
+        const usesPortal = activeMode === "window" || activeMode === "portal" || activeMode === "region" || usePortal === true;
         const resolvedDir = Paths.expandTilde(String(setting("recordingDirectory")));
         Proc.runCommand("quickCapture.mkdirRecording", ["mkdir", "-p", resolvedDir], () => {
             const isGif = root.videoFormat === "gif";
@@ -368,11 +386,12 @@ Item {
             }
 
             const fps = isGif ? Math.min(root.framerate, root.gifFramerate) : root.framerate;
-            recorderProcess.command = gsrArgs(activeMode, geom, fps, isGif);
+            recorderProcess.command = gsrArgs(activeMode, geom, fps, isGif, usesPortal);
             recorderProcess.running = true;
             root.recordingState = "starting";
             root.activeRecordingMode = activeMode;
-            safetyTimer.interval = (activeMode === "portal" || activeMode === "window") ? 120000 : 20000;
+            root.portalCaptureActive = usesPortal;
+            safetyTimer.interval = usesPortal ? 120000 : 20000;
             safetyTimer.restart();
         });
     }
@@ -382,7 +401,7 @@ Item {
             return;
         root.isPaused = !root.isPaused;
         root.recordingState = root.isPaused ? "paused" : "recording";
-        signalRecorder(12, success => {
+        signalRecorder("USR2", success => {
             if (!root.isRecording)
                 return;
             if (!success) {
@@ -392,17 +411,39 @@ Item {
         });
     }
 
-    // bwrap doesn't forward signals into the Flatpak sandbox, so target the sandboxed recorder directly
+    // Process.signal expects numeric signal IDs, while pkill uses names such as INT/USR2/KILL.
+    // bwrap doesn't forward signals into the Flatpak sandbox, so target the sandboxed recorder directly.
     function signalRecorder(sig, callback) {
         if (!recorderProcess.running) {
             if (callback)
                 callback(false);
             return;
         }
-        if (!root.isFlatpakActive) {
-            recorderProcess.signal(sig);
+        const signalNumbers = {
+            INT: 2,
+            USR2: 12,
+            KILL: 9
+        };
+        if (typeof sig === "number")
+            sig = Object.keys(signalNumbers).find(name => signalNumbers[name] === sig) ?? "";
+        else
+            sig = String(sig).toUpperCase().replace(/^SIG/, "");
+        const sigNum = signalNumbers[sig];
+        if (!sigNum) {
+            console.warn("quickCapture: unknown recorder signal " + sig);
             if (callback)
-                callback(true);
+                callback(false);
+            return;
+        }
+        if (!root.isFlatpakActive) {
+            // pkill matches the 15-character /proc/<pid>/comm name and reaches native child processes.
+            // Only use Process.signal if pkill cannot deliver the signal, so pause (USR2) is not toggled twice.
+            Proc.runCommand("quickCapture.signalNativeRecorder", ["pkill", "-" + sig, "gpu-screen-reco"], (stdout, exitCode) => {
+                if (exitCode !== 0 && recorderProcess.running)
+                    recorderProcess.signal(sigNum);
+                if (callback)
+                    callback(true);
+            });
             return;
         }
         const escapedPath = Helpers.escapeRegex(root.outputPath);
@@ -422,7 +463,7 @@ Item {
             return;
         root.recordingState = "stopping";
         safetyTimer.restart();
-        signalRecorder(2, success => {
+        signalRecorder("INT", success => {
             if (root.recordingState !== "stopping")
                 return;
             if (!success) {
@@ -448,12 +489,13 @@ Item {
         root.isPaused = false;
         root.isProcessing = false;
         root.activeRecordingMode = "";
+        root.portalCaptureActive = false;
         root.clearRegion();
         if (root.targetGifPath) {
             Proc.runCommand("quickCapture.cleanupGif", ["rm", "-f", "--", root.targetGifPath]);
             root.targetGifPath = "";
         }
-        signalRecorder(9, success => {
+        signalRecorder("KILL", success => {
             if (!success && root.isFlatpakActive && recorderProcess.running) {
                 recorderProcess.signal(9);
             }
@@ -499,33 +541,94 @@ Item {
         });
     }
 
-    function finalizeRecording(videoPath, gifTarget) {
+    function finalizeRecording(videoPath, gifTarget, prevMode, prevGeom) {
         if (!videoPath)
             return;
         const durationSecs = root.recordingSeconds;
         root.recordingSeconds = 0;
         root.targetGifPath = "";
 
-        if (gifTarget) {
-            root.isProcessing = true;
-            root.recordingState = "processing";
-            ToastService.showInfo(I18n.trFor("quickCapture", "Converting recording to GIF..."));
-            const gifFilter = `fps=${root.gifFramerate},split[s0][s1];[s0]palettegen=stats_mode=diff[p];[s1][p]paletteuse=dither=bayer:bayer_scale=5`;
-            Proc.runCommand("quickCapture.convertGif", ["ffmpeg", "-y", "-i", videoPath, "-vf", gifFilter, gifTarget], (convOut, convCode) => {
-                Proc.runCommand("quickCapture.cleanupGifSource", ["rm", "-f", "--", videoPath]);
-                root.isProcessing = false;
-                root.recordingState = "idle";
-                if (convCode !== 0) {
-                    root.sendNotification(I18n.trFor("quickCapture", "Failed to convert recording to GIF."), true);
+        const finish = path => {
+            if (gifTarget !== "")
+                root.convertVideoToGif(path, gifTarget, durationSecs);
+            else
+                root.finishSave(path, durationSecs);
+        };
+
+        // Region capture uses the portal, which records the full monitor; crop back to the selected region.
+        if (prevMode === "region" && prevGeom) {
+            const [whStr, cxStr, cyStr] = prevGeom.split("+");
+            if (whStr && cxStr !== undefined && cyStr !== undefined) {
+                const [cwStr, chStr] = whStr.split("x");
+                const regionW = parseInt(cwStr, 10);
+                const regionH = parseInt(chStr, 10);
+                const regionX = parseInt(cxStr, 10);
+                const regionY = parseInt(cyStr, 10);
+                if (![regionW, regionH, regionX, regionY].some(v => isNaN(v)) && regionW > 0 && regionH > 0) {
+                    const cw = Math.max(2, Math.floor(regionW / 2) * 2);
+                    const ch = Math.max(2, Math.floor(regionH / 2) * 2);
+                    const dotIdx = videoPath.lastIndexOf(".");
+                    const extension = dotIdx > videoPath.lastIndexOf("/") ? videoPath.slice(dotIdx + 1).toLowerCase() : "mp4";
+                    const tmpPath = videoPath + ".crop." + extension;
+                    const codecArgs = extension === "webm"
+                        ? ["-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "30", "-deadline", "realtime", "-cpu-used", "8", "-c:a", "copy"]
+                        : ["-c:v", "libx264", "-preset", "ultrafast", "-crf", "18", "-c:a", "copy"];
+                    const cropFilter = `crop=${cw}:${ch}:${regionX}:${regionY}`;
+                    root.isProcessing = true;
+                    root.recordingState = "processing";
+
+                    const failCrop = () => {
+                        const cleanupArgs = ["rm", "-f", "--", tmpPath, videoPath];
+                        if (gifTarget !== "")
+                            cleanupArgs.push(gifTarget);
+                        Proc.runCommand("quickCapture.cleanupCrop", cleanupArgs);
+                        root.isProcessing = false;
+                        root.recordingState = "idle";
+                        root.sendNotification(I18n.trFor("quickCapture", "Failed to crop region recording."), true);
+                    };
+
+                    Proc.runCommand("quickCapture.cropRegion", ["ffmpeg", "-y", "-i", videoPath, "-vf", cropFilter, ...codecArgs, tmpPath], (cropOut, cropCode) => {
+                        if (cropCode !== 0) {
+                            failCrop();
+                            return;
+                        }
+                        Proc.runCommand("quickCapture.replaceCropped", ["mv", "-f", "--", tmpPath, videoPath], (mvOut, mvCode) => {
+                            if (mvCode !== 0) {
+                                failCrop();
+                                return;
+                            }
+                            root.isProcessing = false;
+                            root.recordingState = "idle";
+                            finish(videoPath);
+                        });
+                    });
                     return;
                 }
-                root.extractThumbnailAndNotify(gifTarget, durationSecs);
-            });
-            return;
+            }
         }
+        finish(videoPath);
+    }
 
+    function convertVideoToGif(videoPath, gifTarget, durationSecs) {
+        root.isProcessing = true;
+        root.recordingState = "processing";
+        ToastService.showInfo(I18n.trFor("quickCapture", "Converting recording to GIF..."));
+        const gifFilter = `fps=${root.gifFramerate},split[s0][s1];[s0]palettegen=stats_mode=diff[p];[s1][p]paletteuse=dither=bayer:bayer_scale=5`;
+        Proc.runCommand("quickCapture.convertGif", ["ffmpeg", "-y", "-i", videoPath, "-vf", gifFilter, gifTarget], (convOut, convCode) => {
+            Proc.runCommand("quickCapture.cleanupGifSource", ["rm", "-f", "--", videoPath]);
+            root.isProcessing = false;
+            root.recordingState = "idle";
+            if (convCode !== 0) {
+                root.sendNotification(I18n.trFor("quickCapture", "Failed to convert recording to GIF."), true);
+                return;
+            }
+            root.extractThumbnailAndNotify(gifTarget, durationSecs);
+        });
+    }
+
+    function finishSave(videoPath, durationSecs) {
         if (root.recordedAudioCount > 1) {
-            mergeAudio(videoPath, () => {
+            root.mergeAudio(videoPath, () => {
                 root.recordedAudioCount = 1;
                 root.extractThumbnailAndNotify(videoPath, durationSecs);
             });
