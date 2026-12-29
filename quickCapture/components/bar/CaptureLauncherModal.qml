@@ -267,19 +267,18 @@ Item {
             radius: height / 2
             color: Theme.surfaceContainerHigh
 
-            readonly property real inset: Theme.spacingXXS
+            readonly property real inset: Theme.spacingXXS ?? 2
             readonly property real segmentW: (width - inset * 2) / 2
             property real activeFrac: root.videoMode ? 1.0 : 0.0
             Behavior on activeFrac {
                 NumberAnimation {
                     duration: root.spatialFastMs
                     easing.type: Easing.BezierSpline
-                    easing.bezierCurve: root.curveFastSpatial
+                    easing.bezierCurve: root.curveEffects
                 }
             }
 
             Rectangle {
-                // Clamped so the spatial curve's overshoot stays inside the track
                 x: modeSwitcher.inset + modeSwitcher.segmentW * Math.max(0, Math.min(1, modeSwitcher.activeFrac))
                 y: modeSwitcher.inset
                 width: modeSwitcher.segmentW
@@ -322,7 +321,7 @@ Item {
                         readonly property bool selected: root.widget.widgetMode === modelData.mode
                         readonly property bool activeRec: modelData.mode === "video" && root.isRecording
                         readonly property color activeFg: activeRec ? (Theme.onError ?? Theme.background) : Theme.onPrimary
-                        property color fg: selected ? activeFg : (segMouse.containsMouse ? Theme.onSecondaryContainer : Theme.surfaceVariantText)
+                        property color fg: selected ? activeFg : (segMouse.containsMouse ? Theme.surfaceText : Theme.surfaceVariantText)
 
                         width: modeSwitcher.segmentW
                         height: parent.height
