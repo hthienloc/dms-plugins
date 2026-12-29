@@ -120,16 +120,15 @@ Hold <kbd>Shift</kbd> while drawing to constrain shapes: Pen draws straight line
 
 ## Screen Recording
 
-Quick Capture supports screen recording via GPU hardware acceleration or CPU fallback.
+Quick Capture records the screen using `gpu-screen-recorder` (native or Flatpak).
 
 ### Recording Backends
-- **Auto (Default)**: Automatically detects available recorders. Prefers native `gpu-screen-recorder`, then Flatpak `gpu-screen-recorder`, and falls back to CPU `wf-recorder` if no GPU recorder is found.
-- **GPU Screen Recorder (NVENC / VA-API)**: Hardware-accelerated recording with pause/resume support and multi-track audio capture. Works with native system packages or Flatpak (`com.dec05eba.gpu_screen_recorder`).
-- **GPU Screen Recorder (Flatpak)**: Explicitly forces the use of Flathub Flatpak package. System-wide installation is recommended for proper KMS/DRI screen capture permissions:
+- **Auto (Default)**: Automatically detects available `gpu-screen-recorder` installations. Prefers native `gpu-screen-recorder`, and falls back to Flatpak `com.dec05eba.gpu_screen_recorder` if native is unavailable or fails on startup.
+- **GPU Screen Recorder (NVENC / VA-API)**: Strictly uses the native `gpu-screen-recorder` package with pause/resume support and multi-track audio capture. Reports an error if the native binary is not installed.
+- **GPU Screen Recorder (Flatpak)**: Strictly uses the Flathub Flatpak package. Reports an error if not installed. System-wide installation is recommended for proper KMS/DRI screen capture permissions:
   ```bash
   flatpak install --system com.dec05eba.gpu_screen_recorder
   ```
-- **wf-recorder**: Lightweight CPU libx264 backend (fallback; pause/resume and internal audio mixing are not supported).
 
 > [!NOTE]
 > Window mode uses the Wayland ScreenCast portal (`gpu-screen-recorder -w portal`). If recording notifications do not pop up upon completion, go to DMS Settings > **Notifications** > **Do not disturb** and turn off **"Automatically enable while screen sharing"**.

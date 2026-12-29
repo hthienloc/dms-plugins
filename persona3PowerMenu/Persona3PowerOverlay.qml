@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtMultimedia
 import Quickshell
+import Quickshell.Io
 import Quickshell.Wayland
 import qs.Common
 import qs.Services
@@ -14,8 +15,11 @@ PanelWindow {
     property bool enableIntroSequence: true
     property bool enableBackgroundVideo: true
     property bool matchShellPalette: true
+    property bool transparentWater: true
     property bool showKeyHints: true
     property bool showShortcutBadges: true
+    property bool showUptime: true
+    property string uptimeText: "--"
 
     signal actionTriggered(string action)
     signal closeRequested()
@@ -177,6 +181,34 @@ PanelWindow {
         return win.visibleActions.find(action => win.getActionData(action).key === key) ?? "";
     }
 
+    function formatUptime(rawText) {
+        const secs = parseFloat(String(rawText || "").trim().split(/\s+/)[0]);
+        if (!Number.isFinite(secs) || secs < 0)
+            return "--";
+        const totalMins = Math.floor(secs / 60);
+        const days = Math.floor(totalMins / 1440);
+        const hours = Math.floor((totalMins % 1440) / 60);
+        const mins = totalMins % 60;
+        const pad = n => String(n).padStart(2, "0");
+        return days > 0 ? (days + "d " + pad(hours) + "h " + pad(mins) + "m") : (pad(hours) + "h " + pad(mins) + "m");
+    }
+
+    FileView {
+        id: uptimeFile
+        path: win.showUptime ? "/proc/uptime" : ""
+        watchChanges: false
+        printErrors: false
+        onLoaded: win.uptimeText = win.formatUptime(uptimeFile.text())
+    }
+
+    Timer {
+        id: uptimeTimer
+        interval: 60000
+        repeat: true
+        running: win.showUptime && !win.closing
+        onTriggered: uptimeFile.reload()
+    }
+
     Component.onCompleted: {
         win.refreshActions();
         win.beginStageFlow();
@@ -191,10 +223,11 @@ PanelWindow {
         id: overlay
         anchors.fill: parent
 
-        // Fallback themed backdrop when video is disabled or still fading in
+        // Fallback themed backdrop when video is disabled or unavailable (keeps translucent water clear)
         Rectangle {
             anchors.fill: parent
-            color: Theme.withAlpha(Theme.surfaceContainerLowest, win.enableBackgroundVideo ? 0.65 : 0.88)
+            visible: !win.enableBackgroundVideo || (!pngSequence.visible && !part2Video.visible && !part3Video.visible)
+            color: Theme.withAlpha(Theme.surfaceContainerLowest, 0.88)
             z: 0
         }
 
@@ -202,10 +235,13 @@ PanelWindow {
             id: mediaLayer
             anchors.fill: parent
             z: 1
-            layer.enabled: win.matchShellPalette
+            layer.enabled: (win.matchShellPalette || win.transparentWater) && (win.enableBackgroundVideo || win.enableIntroSequence)
             layer.effect: ShaderEffect {
+                property real recolorAmount: win.matchShellPalette ? 1.0 : 0.0
+                property real transparentWater: win.transparentWater ? 1.0 : 0.0
                 property color primaryColor: Theme.primary
                 property color darkColor: Theme.surfaceContainerLowest
+                property color lightColor: Theme.onPrimaryContainer
                 fragmentShader: Qt.resolvedUrl("assets/shaders/p3r_recolor.frag.qsb")
             }
 
@@ -296,28 +332,6 @@ PanelWindow {
             }
         }
 
-        // Subtle Dux Shell theme tint over the video when matching shell palette
-        Rectangle {
-            anchors.fill: parent
-            visible: win.matchShellPalette && win.enableBackgroundVideo && win.stage >= 1
-            gradient: Gradient {
-                orientation: Gradient.Horizontal
-                GradientStop {
-                    position: 0.0
-                    color: Theme.withAlpha(Theme.primaryContainer, 0.28)
-                }
-                GradientStop {
-                    position: 0.55
-                    color: Theme.withAlpha(Theme.surfaceContainerLowest, 0.42)
-                }
-                GradientStop {
-                    position: 1.0
-                    color: Theme.withAlpha(Theme.surfaceContainerLowest, 0.18)
-                }
-            }
-            z: 3
-        }
-
         Item {
             id: actionsStage
             anchors.fill: parent
@@ -394,35 +408,65 @@ PanelWindow {
                     Canvas {
                         id: slashWedge
                         visible: cardRoot.isSelected
-                        readonly property real shadowPad: 8
-                        x: labelRow.x + labelBox.tipLeftX
-                        y: labelRow.y + labelBox.y - labelBox.padV
-                        width: labelBox.width + labelBox.padL + labelBox.padR + shadowPad
+                        readonly property real shadowPad: 32
+                        x: labelRow.x + labelBox.tipLeftX - shadowPad * 0.5
+                        y: labelRow.y + labelBox.y - labelBox.padV - shadowPad * 0.5
+                        width: labelBox.width + labelBox.padL + labelBox.padR + shadowPad * 1.5
                         height: labelBox.height + labelBox.padV * 2 + shadowPad
+                        property real pulse: 0
                         property color wedgeColor: cardRoot.isArmed ? Theme.surfaceContainerLowest : Theme.surfaceText
                         property color accentColor: cardRoot.isArmed ? Theme.warning : Theme.primary
+                        onPulseChanged: if (visible) requestPaint()
                         onWedgeColorChanged: if (visible) requestPaint()
                         onAccentColorChanged: if (visible) requestPaint()
                         onWidthChanged: if (visible) requestPaint()
                         onHeightChanged: if (visible) requestPaint()
-                        onVisibleChanged: if (visible) requestPaint()
+                        onVisibleChanged: {
+                            if (visible) {
+                                requestPaint();
+                            } else {
+                                pulse = 0;
+                            }
+                        }
+
+                        // Punchy P3R-style bouncing pulse on the outer accent shard
+                        SequentialAnimation on pulse {
+                            running: cardRoot.isSelected && win.stage >= 1 && !win.closing
+                            loops: Animation.Infinite
+                            NumberAnimation { from: 0.0; to: 1.0; duration: 130; easing.type: Easing.OutBack; easing.overshoot: 2.2 }
+                            NumberAnimation { from: 1.0; to: -0.18; duration: 180; easing.type: Easing.InOutQuad }
+                            NumberAnimation { from: -0.18; to: 0.0; duration: 140; easing.type: Easing.OutQuad }
+                            PauseAnimation { duration: 900 }
+                        }
 
                         onPaint: {
                             const ctx = getContext("2d");
                             ctx.clearRect(0, 0, width, height);
 
-                            const x0 = 0;
-                            const y0 = labelBox.padV + labelBox.tipLeftY;
-                            const x1 = labelBox.padL + labelBox.tipRightX;
-                            const y1 = labelBox.padV + labelBox.tipRightY;
-                            const x2 = labelBox.padL + labelBox.width + labelBox.padR * 0.28;
-                            const y2 = labelBox.padV + labelBox.height * 0.98;
+                            const halfPad = shadowPad * 0.5;
+                            const x0 = halfPad;
+                            const y0 = halfPad + labelBox.padV + labelBox.tipLeftY;
+                            const x1 = halfPad + labelBox.padL + labelBox.tipRightX;
+                            const y1 = halfPad + labelBox.padV + labelBox.tipRightY;
+                            const x2 = halfPad + labelBox.padL + labelBox.width + labelBox.padR * 0.08;
+                            const y2 = halfPad + labelBox.padV + labelBox.height * 0.92;
+                            // Base resting accent shard tucked closely behind the white wedge
+                            const ax0 = x0 - 6;
+                            const ay0 = y0 + 2;
+                            const ax1 = x1 + 5;
+                            const ay1 = y1 - 2;
+                            const ax2 = x2 + 4;
+                            const ay2 = y2 - 4;
 
-                            // Outer offset accent shard (pink/accent edge in P3R)
+                            // Expand symmetrically outward from the shard centroid
+                            const cx = (ax0 + ax1 + ax2) / 3;
+                            const cy = (ay0 + ay1 + ay2) / 3;
+                            const s = 1.0 + pulse * 0.085;
+
                             ctx.beginPath();
-                            ctx.moveTo(x0 + 5, y0 + 4);
-                            ctx.lineTo(x1 + 6, y1 + 6);
-                            ctx.lineTo(x2 + 6, y2 + 5);
+                            ctx.moveTo(cx + (ax0 - cx) * s, cy + (ay0 - cy) * s);
+                            ctx.lineTo(cx + (ax1 - cx) * s, cy + (ay1 - cy) * s);
+                            ctx.lineTo(cx + (ax2 - cx) * s, cy + (ay2 - cy) * s);
                             ctx.closePath();
                             ctx.fillStyle = accentColor;
                             ctx.fill();
@@ -444,7 +488,7 @@ PanelWindow {
                         x: labelRow.x + 4
                         y: labelRow.y + 4
                         text: cardRoot.displayText
-                        color: Theme.withAlpha(Theme.surfaceContainerLowest, 0.30)
+                        color: Theme.withAlpha(Theme.surfaceContainerLowest, 0.55)
                         font.pixelSize: actionsStage.baseFontSize
                         font.weight: Font.Black
                         font.italic: true
@@ -463,13 +507,13 @@ PanelWindow {
                             anchors.verticalCenter: parent.verticalCenter
 
                             // Single source of truth for slash wedge and diagonal text clip geometry
-                            readonly property real padL: Math.max(48, width * 0.18)
-                            readonly property real padR: Math.max(64, width * 0.24)
-                            readonly property real padV: height * 0.28
+                            readonly property real padL: Math.max(40, width * 0.14)
+                            readonly property real padR: Math.max(36, width * 0.12)
+                            readonly property real padV: height * 0.26
                             readonly property real tipLeftX: -padL
                             readonly property real tipLeftY: height * 0.80
                             readonly property real tipRightX: width + padR
-                            readonly property real tipRightY: -height * 0.06
+                            readonly property real tipRightY: -height * 0.04
                             readonly property real slashDeg: Math.atan2(tipRightY - tipLeftY, tipRightX - tipLeftX) * 180 / Math.PI
                             readonly property real slashLen: Math.hypot(tipRightX - tipLeftX, tipRightY - tipLeftY)
 
@@ -481,7 +525,9 @@ PanelWindow {
                                     ? Theme.warning
                                     : (cardRoot.isSelected
                                         ? Theme.surfaceContainerLowest
-                                        : Theme.withAlpha(Theme.primary, 0.85))
+                                        : (cardRoot.index % 2 === 0
+                                            ? Theme.onPrimaryContainer
+                                            : Theme.primary))
                                 font.pixelSize: actionsStage.baseFontSize
                                 font.weight: Font.Black
                                 font.italic: true
@@ -542,6 +588,59 @@ PanelWindow {
                             win.selectedIndex = cardRoot.index;
                             win.handleActionPress(cardRoot.modelData);
                         }
+                    }
+                }
+            }
+
+            // Top-left slanted P3R uptime readout (horizontal, indented parallel to the accent bar)
+            Row {
+                visible: win.showUptime
+                anchors.left: parent.left
+                anchors.top: parent.top
+                anchors.leftMargin: Math.round(win.width * 0.035)
+                anchors.topMargin: Math.round(win.height * 0.045)
+                spacing: Theme.spacingM
+
+                Rectangle {
+                    width: 6
+                    height: uptimeCol.implicitHeight
+                    anchors.verticalCenter: parent.verticalCenter
+                    color: Theme.primary
+                    transform: Matrix4x4 {
+                        matrix: Qt.matrix4x4(
+                            1, -0.22, 0, 0,
+                            0, 1,     0, 0,
+                            0, 0,     1, 0,
+                            0, 0,     0, 1
+                        )
+                    }
+                }
+
+                Column {
+                    id: uptimeCol
+                    anchors.verticalCenter: parent.verticalCenter
+                    spacing: -4
+
+                    StyledText {
+                        id: uptimeLabel
+                        x: Math.round(uptimeValue.implicitHeight * 0.22)
+                        text: I18n.trFor("persona3PowerMenu", "UPTIME")
+                        color: Theme.primary
+                        font.pixelSize: Theme.fontSizeSmall
+                        font.weight: Font.Black
+                        font.italic: true
+                        font.letterSpacing: 1.6
+                    }
+
+                    StyledText {
+                        id: uptimeValue
+                        x: 0
+                        text: win.uptimeText
+                        color: Theme.surfaceContainerLowest
+                        font.pixelSize: Math.max(30, Math.round(win.height * 0.036))
+                        font.weight: Font.Black
+                        font.italic: true
+                        font.letterSpacing: 0.8
                     }
                 }
             }

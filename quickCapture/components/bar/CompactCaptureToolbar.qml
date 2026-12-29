@@ -18,7 +18,6 @@ PanelWindow {
     readonly property bool blinkRecordDot: Defaults.get(pluginData, "blinkRecordDot")
     readonly property string durationText: recorder ? recorder.formatDuration(recorder.recordingSeconds) : "00:00"
     readonly property bool recordingIsGif: (recorder ? recorder.videoFormat : "mp4") === "gif"
-    readonly property bool recordingHasAudio: (recorder ? recorder.activeRecorderBin : "") !== "wf-recorder"
 
     property bool shouldBeVisible: false
     property string expandedMode: ""
@@ -478,11 +477,11 @@ PanelWindow {
                 }
 
                 ToolbarDivider {
-                    visible: root.recordingHasAudio && !root.recordingIsGif
+                    visible: !root.recordingIsGif
                 }
 
                 Row {
-                    visible: root.recordingHasAudio && !root.recordingIsGif
+                    visible: !root.recordingIsGif
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: M3E.groupGap
 

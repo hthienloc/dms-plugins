@@ -62,9 +62,6 @@
   "Audio Codec": {
     "Audio Codec": "Ses Codec'i"
   },
-  "Audio recording is disabled when using the %1 backend.": {
-    "Audio recording is disabled when using the %1 backend.": "%1 arka ucu kullanılırken ses kaydı devre dışıdır."
-  },
   "Auto": {
     "Auto": "Oto"
   },
@@ -77,8 +74,8 @@
   "Auto prefers DankBar.": {
     "Auto prefers DankBar.": "Otomatik, DankBar'ı tercih eder."
   },
-  "Auto prefers GPU and falls back to %1 (no pause support).": {
-    "Auto prefers GPU and falls back to %1 (no pause support).": "Otomatik, GPU'yu tercih eder ve %1 arka ucuna geri döner (duraklatma desteği yok)."
+  "Auto prefers native %1 and falls back to Flatpak.": {
+    "Auto prefers native %1 and falls back to Flatpak.": ""
   },
   "Auto-apply background defaults": {
     "Auto-apply background defaults": "Varsayılan arka plan ayarlarını otomatik uygula"
@@ -815,9 +812,6 @@
   "Paused": {
     "Paused": "Duraklatıldı"
   },
-  "Pausing is not supported with %1.": {
-    "Pausing is not supported with %1.": "%1 ile duraklatma desteklenmiyor."
-  },
   "Pen": {
     "Pen": "Kalem"
   },
@@ -1083,7 +1077,7 @@
     "Select": "Seç"
   },
   "Select Color Slots %1": {
-    "Select Color Slots %1": "Renk Yuvalarını Seç %1"
+    "Select Color Slots %1": "%1 Renk Yuvalarını Seç"
   },
   "Select Image File": {
     "Select Image File": "Görsel Dosyası Seç"
@@ -1356,7 +1350,7 @@
     "WebP Quality": "WebP Kalitesi"
   },
   "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": {
-    "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": "Etkinleştirildiğinde düzenleyici, ekranın %1% kadarını doldurmak yerine yakalanan bölgeye göre küçülür."
+    "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": "Etkinleştirildiğinde düzenleyici, ekranın yüzde %1 kadarını doldurmak yerine yakalanan bölgeye göre küçülür."
   },
   "Where recording status and controls appear. Auto prefers DankBar.": {
     "Where recording status and controls appear. Auto prefers DankBar.": "Kayıt durumunun ve denetimlerinin nerede görüneceği. Otomatik, DankBar'ı tercih eder."

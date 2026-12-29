@@ -3,7 +3,7 @@
   "id": "quickCapture",
   "name": "Quick Capture",
   "description": "Screenshot annotation and screen recording tool",
-  "version": "5.13.0",
+  "version": "5.14.0",
   "author": "Loc Huynh",
   "icon": "screenshot_region",
   "type": "composite",
@@ -59,7 +59,6 @@
   "requires_dms": ">=2.0.0",
   "dependencies": [
     "gpu-screen-recorder",
-    "wf-recorder",
     "ffmpeg",
     "magick",
     "img2pdf",

@@ -62,9 +62,6 @@
   "Audio Codec": {
     "Audio Codec": "オーディオコーデック"
   },
-  "Audio recording is disabled when using the %1 backend.": {
-    "Audio recording is disabled when using the %1 backend.": "%1 バックエンドを使用している場合、音声の録音は無効になります。"
-  },
   "Auto": {
     "Auto": "自動"
   },
@@ -77,8 +74,8 @@
   "Auto prefers DankBar.": {
     "Auto prefers DankBar.": "「自動」は DankBar を優先します。"
   },
-  "Auto prefers GPU and falls back to %1 (no pause support).": {
-    "Auto prefers GPU and falls back to %1 (no pause support).": "「自動」は GPU を優先し、利用できない場合は %1 を使用します（一時停止には対応していません）。"
+  "Auto prefers native %1 and falls back to Flatpak.": {
+    "Auto prefers native %1 and falls back to Flatpak.": ""
   },
   "Auto-apply background defaults": {
     "Auto-apply background defaults": "背景の既定設定を自動適用"
@@ -815,9 +812,6 @@
   "Paused": {
     "Paused": "一時停止中"
   },
-  "Pausing is not supported with %1.": {
-    "Pausing is not supported with %1.": "%1 は一時停止に対応していません。"
-  },
   "Pen": {
     "Pen": "フリーハンドペン"
   },
@@ -1242,7 +1236,7 @@
     "Thickness": "太さ"
   },
   "This palette preset is read-only. Select one of the options below to switch to the Custom Palette and edit colors:": {
-    "This palette preset is read-only. Select one of the options below to switch to the Custom Palette and edit colors:": "このパレットプリセットは読み取り専用です。以下のオプションからカスタムパレットに切り替え、色を編集してください。"
+    "This palette preset is read-only. Select one of the options below to switch to the Custom Palette and edit colors:": "このパレットプリセットは読み取り専用です。以下のオプションからカスタムパレットに切り替え、色を編集してください："
   },
   "Toast": {
     "Toast": "トースト"

@@ -14,14 +14,18 @@ PluginSettings {
     readonly property bool defaultEnableIntroSequence: true
     readonly property bool defaultEnableBackgroundVideo: true
     readonly property bool defaultMatchShellPalette: true
+    readonly property bool defaultTransparentWater: true
     readonly property bool defaultShowKeyHints: true
     readonly property bool defaultShowShortcutBadges: true
+    readonly property bool defaultShowUptime: true
 
     property bool enableIntroSequence: defaultEnableIntroSequence
     property bool enableBackgroundVideo: defaultEnableBackgroundVideo
     property bool matchShellPalette: defaultMatchShellPalette
+    property bool transparentWater: defaultTransparentWater
     property bool showKeyHints: defaultShowKeyHints
     property bool showShortcutBadges: defaultShowShortcutBadges
+    property bool showUptime: defaultShowUptime
 
     function loadSettings() {
         if (!pluginService)
@@ -29,8 +33,10 @@ PluginSettings {
         enableIntroSequence = loadValue("enableIntroSequence", defaultEnableIntroSequence);
         enableBackgroundVideo = loadValue("enableBackgroundVideo", defaultEnableBackgroundVideo);
         matchShellPalette = loadValue("matchShellPalette", defaultMatchShellPalette);
+        transparentWater = loadValue("transparentWater", defaultTransparentWater);
         showKeyHints = loadValue("showKeyHints", defaultShowKeyHints);
         showShortcutBadges = loadValue("showShortcutBadges", defaultShowShortcutBadges);
+        showUptime = loadValue("showUptime", defaultShowUptime);
     }
 
     Component.onCompleted: loadSettings()
@@ -75,6 +81,15 @@ PluginSettings {
                     root.saveValue("matchShellPalette", checked);
                 }
             }
+
+            SettingsToggleRow {
+                text: I18n.trFor("persona3PowerMenu", "Transparent Water")
+                checked: root.transparentWater
+                onToggled: checked => {
+                    root.transparentWater = checked;
+                    root.saveValue("transparentWater", checked);
+                }
+            }
         }
 
         SettingsSectionLabel {
@@ -101,6 +116,15 @@ PluginSettings {
                 onToggled: checked => {
                     root.showKeyHints = checked;
                     root.saveValue("showKeyHints", checked);
+                }
+            }
+
+            SettingsToggleRow {
+                text: I18n.trFor("persona3PowerMenu", "Show Uptime")
+                checked: root.showUptime
+                onToggled: checked => {
+                    root.showUptime = checked;
+                    root.saveValue("showUptime", checked);
                 }
             }
         }

@@ -26,13 +26,11 @@ Item {
     property int regionH: 0
     property string regionGeometry: ""
     property int recordedAudioCount: 0
+    property string lastRecorderError: ""
 
-    property string activeRecorderBin: ""
-    readonly property bool isPauseSupported: activeRecorderBin !== "wf-recorder"
     property bool binariesProbed: false
     property bool hasGsr: false
     property bool hasGsrFlatpak: false
-    property bool hasWfRecorder: false
     property bool isFlatpakActive: false
 
     property var audioInputsList: [
@@ -98,51 +96,40 @@ Item {
             callback();
             return;
         }
-        Proc.runCommand("quickCapture.probeRecorders", ["sh", "-c", "command -v gpu-screen-recorder >/dev/null 2>&1 && echo gsr; flatpak info com.dec05eba.gpu_screen_recorder >/dev/null 2>&1 && echo gsr-flatpak; command -v wf-recorder >/dev/null 2>&1 && echo wf"], stdout => {
+        Proc.runCommand("quickCapture.probeRecorders", ["sh", "-c", "command -v gpu-screen-recorder >/dev/null 2>&1 && echo gsr; flatpak info com.dec05eba.gpu_screen_recorder >/dev/null 2>&1 && echo gsr-flatpak"], stdout => {
             const lines = (stdout || "").trim().split("\n");
             root.hasGsr = lines.includes("gsr");
             root.hasGsrFlatpak = lines.includes("gsr-flatpak");
-            root.hasWfRecorder = lines.includes("wf");
             root.binariesProbed = true;
             callback();
         });
     }
 
-    function determineFlatpakActive() {
-        if (root.recordingBackend === "gpu-screen-recorder-flatpak")
-            return root.hasGsrFlatpak;
-        if (root.recordingBackend === "gpu-screen-recorder")
-            return !root.hasGsr && root.hasGsrFlatpak;
-        return !root.hasGsr && root.hasGsrFlatpak;
+    function effectiveBackend() {
+        if (root.recordingBackend === "gpu-screen-recorder" || root.recordingBackend === "gpu-screen-recorder-flatpak")
+            return root.recordingBackend;
+        return "auto";
     }
 
-    function resolveRecorderBin() {
-        switch (root.recordingBackend) {
+    function resolveRecorderMode() {
+        switch (effectiveBackend()) {
         case "gpu-screen-recorder":
-            if (root.hasGsr || root.hasGsrFlatpak)
-                return "gpu-screen-recorder";
-            return "";
+            return root.hasGsr ? "native" : "";
         case "gpu-screen-recorder-flatpak":
-            return root.hasGsrFlatpak ? "gpu-screen-recorder" : "";
-        case "wf-recorder":
-            return root.hasWfRecorder ? "wf-recorder" : "";
+            return root.hasGsrFlatpak ? "flatpak" : "";
         default:
-            if (root.hasGsr || root.hasGsrFlatpak)
-                return "gpu-screen-recorder";
-            return root.hasWfRecorder ? "wf-recorder" : "";
+            if (root.hasGsr)
+                return "native";
+            return root.hasGsrFlatpak ? "flatpak" : "";
         }
     }
 
     function missingRecorderName() {
-        switch (root.recordingBackend) {
-        case "gpu-screen-recorder":
-            return "gpu-screen-recorder";
+        switch (effectiveBackend()) {
         case "gpu-screen-recorder-flatpak":
             return "gpu-screen-recorder (Flatpak)";
-        case "wf-recorder":
-            return "wf-recorder";
         default:
-            return "gpu-screen-recorder / wf-recorder";
+            return "gpu-screen-recorder";
         }
     }
 
@@ -162,7 +149,7 @@ Item {
         onTriggered: {
             if (root.outputPath === "")
                 return;
-            Proc.runCommand("quickCapture.checkRecordingFile", ["sh", "-c", 'test -f "$1" && test $(stat -c %s "$1" 2>/dev/null || echo 0) -gt 0', "_", root.outputPath], (stdout, exitCode) => {
+            Proc.runCommand("quickCapture.checkRecordingFile", ["sh", "-c", 'test -f "$1"', "_", root.outputPath], (stdout, exitCode) => {
                 if (exitCode !== 0 || root.recordingState !== "starting")
                     return;
                 fileCheckTimer.stop();
@@ -189,16 +176,29 @@ Item {
     Process {
         id: recorderProcess
         running: false
-        onStarted: fileCheckTimer.restart()
+        stderr: StdioCollector {
+            id: recorderStderr
+            onStreamFinished: {
+                const msg = (text || "").trim();
+                if (msg) {
+                    root.lastRecorderError = msg.split("\n").filter(l => l.trim()).pop() || "";
+                    console.warn("quickCapture: recorder stderr:", msg);
+                }
+            }
+        }
+        onStarted: {
+            root.lastRecorderError = "";
+            fileCheckTimer.restart();
+        }
         onExited: exitCode => {
             fileCheckTimer.stop();
             safetyTimer.stop();
 
             const wasStarting = root.recordingState === "starting";
             const wasCancelling = root.isCancelling;
+            const wasFlatpak = root.isFlatpakActive;
             const finishedPath = root.outputPath;
             const gifTarget = root.targetGifPath;
-            const prevBin = root.activeRecorderBin;
             const prevMode = root.activeRecordingMode;
             const prevGeom = root.regionGeometry;
             const finishedOk = exitCode === 0 || exitCode === 130;
@@ -211,18 +211,9 @@ Item {
             root.activeRecordingMode = "";
             root.clearRegion();
 
-            if (wasCancelling) {
-                if (finishedPath)
-                    Proc.runCommand("quickCapture.cleanupRecording", ["rm", "-f", "--", finishedPath]);
-                if (gifTarget)
-                    Proc.runCommand("quickCapture.cleanupGif", ["rm", "-f", "--", gifTarget]);
-                root.targetGifPath = "";
-                return;
-            }
-
-            // User cancelled portal/window selection dialog (GSR exit code 60)
+            // User cancelled recording or portal/window selection dialog (GSR exit code 60)
             const isPortalMode = prevMode === "portal" || prevMode === "window";
-            if (isPortalMode && exitCode === 60) {
+            if (wasCancelling || (isPortalMode && exitCode === 60)) {
                 if (finishedPath)
                     Proc.runCommand("quickCapture.cleanupRecording", ["rm", "-f", "--", finishedPath]);
                 if (gifTarget)
@@ -236,16 +227,24 @@ Item {
                 return;
             }
 
-            // Fallback to wf-recorder is only possible for region and fullscreen, not portal/window
-            if (wasStarting && prevBin === "gpu-screen-recorder" && root.recordingBackend === "auto" && root.hasWfRecorder && !isPortalMode) {
-                root.sendNotification(I18n.trFor("quickCapture", "GPU encoder failed. Retrying with %1...").arg("wf-recorder (CPU)"), false);
-                root.activeRecorderBin = "wf-recorder";
-                root.isFlatpakActive = false;
+            // In auto mode, retry with Flatpak gpu-screen-recorder if native fails on startup
+            // (including cases where a 0-byte file was created before exiting)
+            const failedEarly = wasStarting || root.recordingSeconds < 2;
+            if (failedEarly && !wasFlatpak && root.effectiveBackend() === "auto" && root.hasGsrFlatpak) {
+                root.sendNotification(I18n.trFor("quickCapture", "GPU encoder failed. Retrying with %1...").arg("gpu-screen-recorder (Flatpak)"), false);
+                if (finishedPath)
+                    Proc.runCommand("quickCapture.cleanupRecording", ["rm", "-f", "--", finishedPath]);
+                if (prevMode === "region" && prevGeom)
+                    root.setRegionFromGeometry(prevGeom);
+                root.isFlatpakActive = true;
                 root.executeRecordingProcess(prevMode, prevGeom);
                 return;
             }
 
-            root.sendNotification(I18n.trFor("quickCapture", "Recording ended with error code %1.").arg(exitCode), true);
+            const stderrText = (recorderStderr.text || "").trim();
+            const lastErrLine = stderrText ? (stderrText.split("\n").filter(l => l.trim()).pop() || "") : root.lastRecorderError;
+            const errDetail = lastErrLine ? " (" + lastErrLine + ")" : "";
+            root.sendNotification(I18n.trFor("quickCapture", "Recording ended with error code %1.").arg(exitCode) + errDetail, true);
             if (finishedPath)
                 Proc.runCommand("quickCapture.cleanupRecording", ["rm", "-f", "--", finishedPath]);
             root.targetGifPath = "";
@@ -256,13 +255,12 @@ Item {
         if (root.isRecording || root.recordingState !== "idle")
             return;
         probeBinaries(() => {
-            const bin = resolveRecorderBin();
-            if (!bin) {
+            const modeChoice = resolveRecorderMode();
+            if (!modeChoice) {
                 root.sendNotification(I18n.trFor("quickCapture", "%1 is not installed").arg(missingRecorderName()), true);
                 return;
             }
-            root.activeRecorderBin = bin;
-            root.isFlatpakActive = (bin === "gpu-screen-recorder") && determineFlatpakActive();
+            root.isFlatpakActive = modeChoice === "flatpak";
             const targetMode = mode || "screen";
 
             if (targetMode !== "region") {
@@ -297,16 +295,22 @@ Item {
         return target === "screen" ? "" : target;
     }
 
-    function wfRecorderArgs(activeMode, fps) {
-        const args = ["wf-recorder", "-c", "libx264", "--no-dmabuf", "-x", "yuv420p", "-p", "preset=ultrafast", "-y"];
-        if (activeMode === "region")
-            args.push("-g", `${root.regionX},${root.regionY} ${root.regionW}x${root.regionH}`);
-        const output = activeMode === "screen" ? screenSource() : "";
-        if (output)
-            args.push("-o", output);
-        args.push("-r", fps.toString(), "-f", root.outputPath);
-        root.recordedAudioCount = 0;
-        return args;
+    function resolveAudioCodec(format, codec) {
+        if (format === "webm")
+            return "opus";
+        if (format === "flv" && (codec === "opus" || codec === "flac"))
+            return "aac";
+        return codec;
+    }
+
+    function resolveVideoCodec(format, codec) {
+        if (codec === "auto")
+            return "auto";
+        if (format === "webm" && codec !== "vp8" && codec !== "vp9" && codec !== "av1")
+            return "auto";
+        if (format === "flv" && codec !== "h264")
+            return "h264";
+        return codec;
     }
 
     function gsrArgs(activeMode, geom, fps, isGif) {
@@ -327,6 +331,7 @@ Item {
             args.push("-region", geom);
         args.push("-f", fps.toString(), "-o", root.outputPath, "-cursor", setting("recordCursor") ? "yes" : "no");
 
+        const targetFormat = isGif ? "mp4" : root.videoFormat;
         let audioCount = 0;
         if (!isGif) {
             if (root.recordAudio) {
@@ -338,12 +343,12 @@ Item {
                 audioCount++;
             }
             if (audioCount > 0)
-                args.push("-ac", setting("audioCodec"));
+                args.push("-ac", resolveAudioCodec(targetFormat, setting("audioCodec")));
         }
         root.recordedAudioCount = audioCount;
 
         args.push("-q", setting("recordingQuality"));
-        const codec = setting("recordingCodec");
+        const codec = resolveVideoCodec(targetFormat, setting("recordingCodec"));
         if (codec !== "auto")
             args.push("-k", codec);
         return args;
@@ -363,7 +368,7 @@ Item {
             }
 
             const fps = isGif ? Math.min(root.framerate, root.gifFramerate) : root.framerate;
-            recorderProcess.command = root.activeRecorderBin === "wf-recorder" ? wfRecorderArgs(activeMode, fps) : gsrArgs(activeMode, geom, fps, isGif);
+            recorderProcess.command = gsrArgs(activeMode, geom, fps, isGif);
             recorderProcess.running = true;
             root.recordingState = "starting";
             root.activeRecordingMode = activeMode;
@@ -375,10 +380,6 @@ Item {
     function pauseRecording() {
         if (!root.isRecording)
             return;
-        if (!root.isPauseSupported) {
-            root.sendNotification(I18n.trFor("quickCapture", "Pausing is not supported with %1.").arg("wf-recorder"), true);
-            return;
-        }
         root.isPaused = !root.isPaused;
         root.recordingState = root.isPaused ? "paused" : "recording";
         signalRecorder(12, success => {
@@ -459,12 +460,27 @@ Item {
         });
     }
 
+    function ffmpegAudioEncoder(format, codec) {
+        const resolved = resolveAudioCodec(format, codec);
+        switch (resolved) {
+        case "opus":
+            return "libopus";
+        case "mp3":
+            return "libmp3lame";
+        case "flac":
+            return "flac";
+        default:
+            return "aac";
+        }
+    }
+
     function mergeAudio(videoPath, callback) {
         root.isProcessing = true;
         root.recordingState = "processing";
         ToastService.showInfo(I18n.trFor("quickCapture", "Merging audio tracks..."));
         const tempOut = videoPath + ".audio_merged." + root.videoFormat;
-        const ffmpegArgs = ["ffmpeg", "-y", "-i", videoPath, "-filter_complex", "[0:a:0]anull[a0];[0:a:1]anull[a1];[a0][a1]amix=inputs=2:duration=first:normalize=0[a]", "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", tempOut];
+        const mergeAudioCodec = ffmpegAudioEncoder(root.videoFormat, setting("audioCodec"));
+        const ffmpegArgs = ["ffmpeg", "-y", "-i", videoPath, "-filter_complex", "[0:a:0]anull[a0];[0:a:1]anull[a1];[a0][a1]amix=inputs=2:duration=first:normalize=0[a]", "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", mergeAudioCodec, "-b:a", "192k", tempOut];
 
         const finish = () => {
             root.isProcessing = false;
@@ -473,6 +489,8 @@ Item {
         };
         Proc.runCommand("quickCapture.mergeAudio", ffmpegArgs, (stdout, exitCode) => {
             if (exitCode !== 0) {
+                console.warn("quickCapture: failed to merge audio tracks (exit " + exitCode + ")");
+                root.sendNotification(I18n.trFor("quickCapture", "Failed to merge audio tracks."), true);
                 Proc.runCommand("quickCapture.cleanupMerge", ["rm", "-f", "--", tempOut]);
                 finish();
                 return;

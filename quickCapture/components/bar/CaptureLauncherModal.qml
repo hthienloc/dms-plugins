@@ -18,7 +18,6 @@ Item {
     readonly property bool videoMode: widget.widgetMode === "video"
     readonly property string menuRightClickAction: Defaults.get(widget.pluginData, "menuRightClickAction")
     readonly property bool recordingIsGif: (recorder?.videoFormat ?? "mp4") === "gif"
-    readonly property bool recordingHasAudio: (recorder?.activeRecorderBin ?? "") !== "wf-recorder"
 
     readonly property real contentWidth: 432
     readonly property real contentHeight: 304
@@ -1013,7 +1012,6 @@ Item {
                             }
 
                             InfoRow {
-                                visible: root.recordingHasAudio
                                 readonly property bool on: !root.recordingIsGif && (root.recorder?.recordMic ?? false)
                                 icon: on ? "mic" : "mic_off"
                                 label: I18n.trFor("quickCapture", "Microphone")
@@ -1022,7 +1020,6 @@ Item {
                             }
 
                             InfoRow {
-                                visible: root.recordingHasAudio
                                 readonly property bool on: !root.recordingIsGif && (root.recorder?.recordAudio ?? false)
                                 icon: on ? "volume_up" : "volume_off"
                                 label: I18n.trFor("quickCapture", "Audio")
