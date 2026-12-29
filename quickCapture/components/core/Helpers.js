@@ -1380,6 +1380,8 @@ function copyStrokeProperties(source, target) {
         target.originalAspectRatio = source.originalAspectRatio;
     if (source.opacity !== undefined)
         target.opacity = source.opacity;
+    if (Array.isArray(source.pressures))
+        target.pressures = source.pressures.slice();
 }
 
 /**

@@ -216,6 +216,8 @@ Item {
     property var moreToolsMenuRef: null
     property var moreToolsButtonRef: null
     property var contentRootRef: null
+    property var drawMouseAreaRef: null
+    property bool isTempStylusTool: false
     property int activeColorSlotIndex: 0
     property var scanResultPopoverRef: null
     property int editorSessionGeneration: 0
@@ -553,7 +555,11 @@ Item {
                 const fp = stroke.points[0];
                 const lp = stroke.points[stroke.points.length - 1];
                 if (Helpers.distance(fp, lp) < snapThreshold) {
+                    const hadMatchingPressures = Array.isArray(stroke.pressures) && stroke.pressures.length === stroke.points.length;
                     stroke.points = [...stroke.points, Qt.point(fp.x, fp.y)];
+                    if (hadMatchingPressures) {
+                        stroke.pressures = [...stroke.pressures, stroke.pressures[0]];
+                    }
                     stroke.isClosed = true;
                 }
             }
@@ -575,6 +581,10 @@ Item {
     }
 
     function handleCurrentToolChanged() {
+        if (window.isTempStylusTool) {
+            window.requestPaintAll();
+            return;
+        }
         if (window.currentTool !== "background") {
             Qt.callLater(window.closeBackgroundPopovers);
         }
@@ -4058,6 +4068,10 @@ Item {
         window.backgroundBlurLoading = false;
         window.backgroundBlurShowIndicator = false;
         window.cleanupBackgroundBlurCache(previousBlurPath);
+        if (window.drawMouseAreaRef && typeof window.drawMouseAreaRef.resetStylusState === "function") {
+            window.drawMouseAreaRef.resetStylusState();
+        }
+        window.isTempStylusTool = false;
     }
 
     onBackgroundClicked: () => discardAndClose()
@@ -5174,6 +5188,7 @@ Item {
                             textInputDialog: textInputDialog
                             moreToolsMenu: moreToolsMenu
                             toolOptions: toolOptionsPopup
+                            Component.onCompleted: window.drawMouseAreaRef = drawMouseArea
                         }
 
                         InlineTextEditor {
