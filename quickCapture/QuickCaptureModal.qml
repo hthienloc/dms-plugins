@@ -1856,8 +1856,14 @@ Item {
     readonly property real _chromeW: Theme.spacingM * 2 + (window.toolbarVisible && !_toolbarHorizontal ? 56 + Theme.spacingM : 0)
     readonly property real _chromeH: Theme.spacingM * 2 + (window.toolbarVisible && _toolbarHorizontal ? 56 + Theme.spacingM : 0)
     readonly property real _floatingTooltipPadding: 10
-    readonly property real _minModalW: _toolbarHorizontal && window.toolbarItem && window.toolbarItem.width ? window.toolbarItem.width + Theme.spacingM * 2 : 400
-    readonly property real _minModalH: !_toolbarHorizontal && window.toolbarItem && window.toolbarItem.height ? window.toolbarItem.height + Theme.spacingM * 2 : 300
+    readonly property real _minModalW: {
+        const w = _toolbarHorizontal && window.toolbarItem ? (window.toolbarItem.desiredWidth ?? window.toolbarItem.width) : 0;
+        return w > 0 ? w + Theme.spacingM * 2 : 400;
+    }
+    readonly property real _minModalH: {
+        const h = !_toolbarHorizontal && window.toolbarItem ? (window.toolbarItem.desiredHeight ?? window.toolbarItem.height) : 0;
+        return h > 0 ? h + Theme.spacingM * 2 : 300;
+    }
     readonly property bool _bgSizeKnown: window.bgImageItem && window.bgImageItem.status === Image.Ready && window.bgImageItem.sourceSize.width > 0 && window.bgImageItem.sourceSize.height > 0
     // Compositor scale (not Screen.devicePixelRatio, which reports the integer buffer scale)
     readonly property real _outputScale: (window.presentationScreen && CompositorService.getScreenScale(window.presentationScreen)) || 1

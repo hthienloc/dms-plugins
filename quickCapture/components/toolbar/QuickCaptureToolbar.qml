@@ -163,16 +163,48 @@ Rectangle {
         contentWidth: root.isVertical ? width : Math.max(width, contentLayout.width)
         contentHeight: root.isVertical ? Math.max(height, contentLayout.height) : height
 
+        function clampScroll() {
+            if (!interactive) {
+                contentX = 0;
+                contentY = 0;
+                return;
+            }
+            const maxX = Math.max(0, contentWidth - width);
+            const maxY = Math.max(0, contentHeight - height);
+            contentX = Math.max(0, Math.min(maxX, contentX));
+            contentY = Math.max(0, Math.min(maxY, contentY));
+        }
+
+        onWidthChanged: clampScroll()
+        onHeightChanged: clampScroll()
+        onContentWidthChanged: clampScroll()
+        onContentHeightChanged: clampScroll()
+        onInteractiveChanged: {
+            if (!interactive) {
+                contentX = 0;
+                contentY = 0;
+            }
+        }
+
+        Connections {
+            target: root
+            function onIsVerticalChanged() {
+                toolbarFlickable.clampScroll();
+            }
+        }
+
         WheelHandler {
             enabled: toolbarFlickable.interactive
             onWheel: event => {
-                const delta = event.angleDelta.y !== 0 ? event.angleDelta.y : event.angleDelta.x;
+                const pixelDelta = event.pixelDelta.y !== 0 ? event.pixelDelta.y : event.pixelDelta.x;
+                const angleDelta = event.angleDelta.y !== 0 ? event.angleDelta.y : event.angleDelta.x;
+                const delta = pixelDelta !== 0 ? pixelDelta : angleDelta * 0.5;
                 if (root.isVertical) {
                     const maxY = Math.max(0, toolbarFlickable.contentHeight - toolbarFlickable.height);
-                    toolbarFlickable.contentY = Math.max(0, Math.min(maxY, toolbarFlickable.contentY - delta * 0.5));
+                    toolbarFlickable.contentY = Math.max(0, Math.min(maxY, toolbarFlickable.contentY - delta));
                 } else {
                     const maxX = Math.max(0, toolbarFlickable.contentWidth - toolbarFlickable.width);
-                    toolbarFlickable.contentX = Math.max(0, Math.min(maxX, toolbarFlickable.contentX - delta * 0.5));
+                    toolbarFlickable.contentX = Math.max(0, Math.min(maxX, toolbarFlickable.contentX - delta));
                 }
                 event.accepted = true;
             }
@@ -192,6 +224,10 @@ Rectangle {
                     if (root.currentTool === "background" || (root.currentTool === "colorpicker" && root.backgroundColorPickingSlot !== "none"))
                         return backgroundLayout;
                     return annotationLayout;
+                }
+                onSourceComponentChanged: {
+                    toolbarFlickable.contentX = 0;
+                    toolbarFlickable.contentY = 0;
                 }
             }
         }
