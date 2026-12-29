@@ -75,15 +75,6 @@ Column {
     readonly property var outputDeviceOptions: (root.daemon && root.daemon.audioOutputsList) ? root.daemon.audioOutputsList : root.fallbackOutputs
     readonly property var inputDeviceOptions: (root.daemon && root.daemon.audioInputsList) ? root.daemon.audioInputsList : root.fallbackInputs
 
-    function cleanPath(url) {
-        let path = url.toString();
-        if (path.startsWith("file://"))
-            path = path.substring(7);
-        if (path.length > 1 && path.endsWith("/"))
-            path = path.substring(0, path.length - 1);
-        return path;
-    }
-
     function loadValue() {
         if (!settings)
             return;
@@ -621,7 +612,7 @@ Column {
         revealPath: root.recordingDirectory
         onAccepted: paths => {
             if (paths && paths.length > 0) {
-                const cleaned = root.cleanPath(paths[0]);
+                const cleaned = Paths.strip(paths[0]).replace(/\/+$/, "") || "/";
                 root.recordingDirectory = cleaned;
                 recordingDirectoryField.value = cleaned;
                 root.save("recordingDirectory", cleaned);

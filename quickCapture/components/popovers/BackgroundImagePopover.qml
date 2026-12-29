@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Controls
 import qs.Common
 import qs.DCommon.Widgets
 
@@ -78,8 +77,9 @@ PopoverSurface {
             width: parent.width
             height: parent.height - 36 - Theme.spacingS
 
-            BusyIndicator {
+            DLoadingIndicator {
                 anchors.centerIn: parent
+                size: 36
                 running: popoverRoot.loading
                 visible: running
             }
@@ -103,15 +103,14 @@ PopoverSurface {
                 }
             }
 
-            GridView {
+            DGridView {
                 anchors.fill: parent
                 visible: !popoverRoot.loading && popoverRoot.images.length > 0
                 clip: true
                 cellWidth: 118
                 cellHeight: 92
                 model: popoverRoot.images
-                boundsBehavior: Flickable.StopAtBounds
-                ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
+                fadeEdges: false
 
                 delegate: Rectangle {
                     required property var modelData

@@ -10,6 +10,7 @@ Item {
     property color catColor: Theme.surfaceText
     property real catOpacity: 1.0
     property string spriteSource: ""
+    property string fontFamily: ""
     property real yOffset: 0
 
     // Font layout metrics
@@ -34,7 +35,7 @@ Item {
 
         Text {
             id: catText
-            font.family: bongoFont.name
+            font.family: root.fontFamily
             font.pixelSize: root.targetPixelSize
             font.letterSpacing: root.letterSpacingValue
             color: root.catColor

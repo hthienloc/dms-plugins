@@ -38,9 +38,16 @@ PluginSettings {
     }
 
     readonly property var sounds: SoundsCatalog.BUNDLED_SOUNDS
+    readonly property var soundChipModel: sounds.map(function(s) {
+        return {
+            value: s.name,
+            label: I18n.trFor("ambientSound", s.name.replace("-", " ")),
+            icon: s.icon || "music_note"
+        };
+    })
 
     function autoStartKey(soundName) {
-        return "autoStart" + soundName.charAt(0).toUpperCase() + soundName.slice(1).replace("-", "");
+        return SoundsCatalog.autoStartKey(soundName);
     }
 
     function updateAutoStartStates() {
@@ -231,49 +238,19 @@ PluginSettings {
                 }
             }
 
-            Flow {
-                id: autoStartFlow
+            DFilterChips {
                 width: parent.width
-                spacing: 6
                 visible: root.autoStartMode === "individual"
-
-                Repeater {
-                    model: root.sounds
-                    delegate: Rectangle {
-                        required property var modelData
-                        width: (autoStartFlow.width - 12) / 3
-                        height: 36
-                        radius: Theme.cornerRadius
-
-                        readonly property string sKey: root.autoStartKey(modelData.name)
-                        readonly property bool isChecked: root.autoStartStates[sKey] || false
-
-                        color: isChecked ? Theme.primary : Theme.surfaceContainerHigh
-
-                        Row {
-                            anchors.centerIn: parent
-                            spacing: 6
-                            DIcon {
-                                name: modelData.icon || "music_note"
-                                size: 16
-                                color: isChecked ? Theme.onPrimary : Theme.surfaceVariantText
-                            }
-                            StyledText {
-                                text: I18n.trFor("ambientSound", modelData.name.replace("-", " "))
-                                font.pixelSize: Theme.fontSizeSmall
-                                font.weight: isChecked ? Font.Bold : Font.Normal
-                                color: isChecked ? Theme.onPrimary : Theme.surfaceText
-                            }
-                        }
-
-                        MouseArea {
-                            anchors.fill: parent
-                            cursorShape: Qt.PointingHandCursor
-                            onClicked: {
-                                root.saveValue(sKey, !isChecked);
-                            }
-                        }
-                    }
+                multiSelect: true
+                showCheck: false
+                showCounts: false
+                chipHeight: 36
+                chipPadding: Theme.spacingM
+                chipRadius: Theme.cornerRadius
+                model: root.soundChipModel
+                selectedValues: root.sounds.filter(s => root.autoStartStates[root.autoStartKey(s.name)]).map(s => s.name)
+                onSelectionToggled: (index, selected) => {
+                    root.saveValue(root.autoStartKey(root.sounds[index].name), selected);
                 }
             }
         }
@@ -371,20 +348,17 @@ PluginSettings {
                                 elide: Text.ElideRight
                             }
 
-                            DIcon {
-                                name: "delete"
-                                size: 16
-                                color: Theme.error
+                            DActionButton {
+                                buttonSize: 28
+                                iconName: "delete"
+                                iconSize: 16
+                                iconColor: Theme.error
+                                tooltipText: I18n.trFor("ambientSound", "Delete")
                                 anchors.verticalCenter: parent.verticalCenter
-
-                                MouseArea {
-                                    anchors.fill: parent
-                                    cursorShape: Qt.PointingHandCursor
-                                    onClicked: {
-                                        let updated = JSON.parse(JSON.stringify(root.customSounds));
-                                        updated.splice(index, 1);
-                                        root.saveCustomSounds(updated);
-                                    }
+                                onClicked: {
+                                    let updated = JSON.parse(JSON.stringify(root.customSounds));
+                                    updated.splice(index, 1);
+                                    root.saveCustomSounds(updated);
                                 }
                             }
                         }
@@ -399,10 +373,7 @@ PluginSettings {
         browserTitle: I18n.trFor("ambientSound", "Select Audio File")
         fileExtensions: ["*.ogg", "*.mp3", "*.wav", "*.m4a"]
         onFileSelected: (filePath) => {
-            let cleanPath = filePath;
-            if (cleanPath.startsWith("file://")) {
-                cleanPath = cleanPath.substring(7);
-            }
+            let cleanPath = Paths.strip(filePath);
 
             let parts = cleanPath.split('/');
             let fileName = parts[parts.length - 1];
@@ -432,55 +403,27 @@ PluginSettings {
             width: parent.width
             slotColor: SettingsMetrics.controlColor
 
-            Flow {
-                id: visibleSoundsFlow
+            DFilterChips {
                 width: parent.width
-                spacing: 6
-
-                Repeater {
-                    model: root.sounds
-                    delegate: Rectangle {
-                        required property var modelData
-                        width: (visibleSoundsFlow.width - 12) / 3
-                        height: 36
-                        radius: Theme.cornerRadius
-
-                        readonly property bool isVisible: root.hiddenSounds.indexOf(modelData.name) < 0
-
-                        color: isVisible ? Theme.primary : Theme.surfaceContainerHigh
-
-                        Row {
-                            anchors.centerIn: parent
-                            spacing: 6
-                            DIcon {
-                                name: modelData.icon || "music_note"
-                                size: 16
-                                color: isVisible ? Theme.onPrimary : Theme.surfaceVariantText
-                            }
-                            StyledText {
-                                text: I18n.trFor("ambientSound", modelData.name.replace("-", " "))
-                                font.pixelSize: Theme.fontSizeSmall
-                                font.weight: isVisible ? Font.Bold : Font.Normal
-                                color: isVisible ? Theme.onPrimary : Theme.surfaceText
-                            }
-                        }
-
-                        MouseArea {
-                            anchors.fill: parent
-                            cursorShape: Qt.PointingHandCursor
-                            onClicked: {
-                                let idx = root.hiddenSounds.indexOf(modelData.name);
-                                let newList = root.hiddenSounds.slice();
-                                if (idx >= 0) {
-                                    newList.splice(idx, 1);
-                                } else {
-                                    newList.push(modelData.name);
-                                }
-                                root.hiddenSounds = newList;
-                                root.saveValue("hiddenSounds", newList);
-                            }
-                        }
+                multiSelect: true
+                showCheck: false
+                showCounts: false
+                chipHeight: 36
+                chipPadding: Theme.spacingM
+                chipRadius: Theme.cornerRadius
+                model: root.soundChipModel
+                selectedValues: root.sounds.filter(s => root.hiddenSounds.indexOf(s.name) < 0).map(s => s.name)
+                onSelectionToggled: (index, selected) => {
+                    const name = root.sounds[index].name;
+                    const idx = root.hiddenSounds.indexOf(name);
+                    let newList = root.hiddenSounds.slice();
+                    if (selected && idx >= 0) {
+                        newList.splice(idx, 1);
+                    } else if (!selected && idx < 0) {
+                        newList.push(name);
                     }
+                    root.hiddenSounds = newList;
+                    root.saveValue("hiddenSounds", newList);
                 }
             }
         }

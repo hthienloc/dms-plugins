@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Wayland
 import qs.Common
 import qs.DCommon.Widgets
+import "ScreenInsetHelper.js" as ScreenInsetHelper
 
 Item {
     id: rootOverlay
@@ -92,52 +93,25 @@ Item {
                 }
 
                 // Subtle skip button at bottom of safe area
-                MouseArea {
+                DButton {
                     anchors.bottom: parent.bottom
                     anchors.horizontalCenter: parent.horizontalCenter
                     anchors.bottomMargin: Theme.spacingXL
-                    width: skipText.width + 40
-                    height: skipText.height + 40
-                    cursorShape: Qt.PointingHandCursor
-                    hoverEnabled: true
-
+                    text: I18n.trFor("takeABreak", "Skip this break")
+                    backgroundColor: "transparent"
+                    textColor: Theme.surfaceVariantText
+                    buttonHeight: Theme.buttonHeightXS
+                    opacity: hovered ? 0.6 : 0.25
+                    Behavior on opacity { NumberAnimation { duration: 150 } }
                     onClicked: pluginRoot.skipBreak()
-
-                    StyledText {
-                        id: skipText
-                        anchors.centerIn: parent
-                        text: I18n.trFor("takeABreak", "Skip this break")
-                        font.pixelSize: Theme.fontSizeSmall
-                        color: Theme.surfaceVariantText
-                        opacity: parent.containsMouse ? 0.6 : 0.2
-                        Behavior on opacity { NumberAnimation { duration: 150 } }
-                    }
                 }
             }
 
             function getOffset(edge) {
-                if (typeof SettingsData === "undefined") return 0;
-                let offset = 0;
-                if (SettingsData.barConfigs) {
-                    SettingsData.barConfigs.forEach(cfg => {
-                        if (!cfg.enabled || !cfg.visible) return;
-                        let onThisScreen = (!cfg.screenPreferences || cfg.screenPreferences.includes("all")) ? true : cfg.screenPreferences.includes(modelData.name);
-                        if (!onThisScreen) return;
-                        let edgeMatch = (edge === "top" && cfg.position === 0) || (edge === "bottom" && cfg.position === 1) || (edge === "left" && cfg.position === 2) || (edge === "right" && cfg.position === 3);
-                        if (edgeMatch) {
-                            let thickness = SettingsData.frameEnabled ? SettingsData.frameBarSize : Math.max(20, 26 + (cfg.innerPadding ?? 4) * 0.6) + (cfg.innerPadding ?? 4) + 4 + (cfg.spacing ?? 4) + ((typeof Theme !== "undefined" && Theme.isConnectedEffect) ? 0 : (cfg.bottomGap ?? 0));
-                            offset = Math.max(offset, thickness);
-                        }
-                    });
-                }
-                if (SettingsData.dockEnabled && modelData === Quickshell.screens[0]) {
-                    let edgeMatch = (edge === "top" && SettingsData.dockPosition === 0) || (edge === "bottom" && SettingsData.dockPosition === 1) || (edge === "left" && SettingsData.dockPosition === 2) || (edge === "right" && SettingsData.dockPosition === 3);
-                    if (edgeMatch) {
-                        let thickness = (SettingsData.dockIconSize ?? 40) + (SettingsData.dockSpacing ?? 4) * 2 + (SettingsData.dockBorderEnabled ? (SettingsData.dockBorderThickness ?? 1) : 0) * 2 + (SettingsData.dockBottomGap ?? 0) + ((typeof Theme !== "undefined" && Theme.isConnectedEffect) ? 0 : (SettingsData.dockMargin ?? 0)) + 8;
-                        offset = Math.max(offset, thickness);
-                    }
-                }
-                return offset;
+                const isPrimary = modelData === Quickshell.screens[0];
+                const sd = (typeof SettingsData !== "undefined") ? SettingsData : null;
+                const sdForDock = (sd && !isPrimary) ? Object.assign({}, sd, { dockEnabled: false }) : sd;
+                return ScreenInsetHelper.getOffset(edge, modelData, sdForDock, (typeof Theme !== "undefined") ? Theme : null);
             }
 
             Connections {

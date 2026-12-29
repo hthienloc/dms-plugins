@@ -186,84 +186,11 @@ function formatCounter(n, format) {
  * @returns {string} The token string.
  */
 function shortcutToken(key, Qt) {
-    switch (key) {
-    case Qt.Key_QuoteLeft:
+    if (key === Qt.Key_QuoteLeft)
         return "`";
-    case Qt.Key_0:
-        return "0";
-    case Qt.Key_1:
-        return "1";
-    case Qt.Key_2:
-        return "2";
-    case Qt.Key_3:
-        return "3";
-    case Qt.Key_4:
-        return "4";
-    case Qt.Key_5:
-        return "5";
-    case Qt.Key_6:
-        return "6";
-    case Qt.Key_7:
-        return "7";
-    case Qt.Key_8:
-        return "8";
-    case Qt.Key_9:
-        return "9";
-    case Qt.Key_A:
-        return "A";
-    case Qt.Key_B:
-        return "B";
-    case Qt.Key_C:
-        return "C";
-    case Qt.Key_D:
-        return "D";
-    case Qt.Key_E:
-        return "E";
-    case Qt.Key_F:
-        return "F";
-    case Qt.Key_G:
-        return "G";
-    case Qt.Key_H:
-        return "H";
-    case Qt.Key_I:
-        return "I";
-    case Qt.Key_J:
-        return "J";
-    case Qt.Key_K:
-        return "K";
-    case Qt.Key_L:
-        return "L";
-    case Qt.Key_M:
-        return "M";
-    case Qt.Key_N:
-        return "N";
-    case Qt.Key_O:
-        return "O";
-    case Qt.Key_P:
-        return "P";
-    case Qt.Key_Q:
-        return "Q";
-    case Qt.Key_R:
-        return "R";
-    case Qt.Key_S:
-        return "S";
-    case Qt.Key_T:
-        return "T";
-    case Qt.Key_U:
-        return "U";
-    case Qt.Key_V:
-        return "V";
-    case Qt.Key_W:
-        return "W";
-    case Qt.Key_X:
-        return "X";
-    case Qt.Key_Y:
-        return "Y";
-    case Qt.Key_Z:
-        return "Z";
-    default:
-        return "";
-    }
+    if ((key >= Qt.Key_0 && key <= Qt.Key_9) || (key >= Qt.Key_A && key <= Qt.Key_Z))
+        return String.fromCharCode(key);
+    return "";
 }
 
 // ─── 3. Geometry ──────────────────────────────────────────────────────────────
@@ -922,6 +849,22 @@ function findStrokeAt(mx, my, strokes, measureTextBoundsFn) {
  * Lines: start, end; text: rotate, start, end
  * @param {function} measureTextBoundsFn - Optional callback used for text bounds.
  */
+function rectHandles(x1, y1, x2, y2, prefix) {
+    const p = prefix || "";
+    const cx = (x1 + x2) / 2;
+    const cy = (y1 + y2) / 2;
+    return [
+        { name: p + "tl", point: { x: x1, y: y1 } },
+        { name: p + "tr", point: { x: x2, y: y1 } },
+        { name: p + "bl", point: { x: x1, y: y2 } },
+        { name: p + "br", point: { x: x2, y: y2 } },
+        { name: p + "tc", point: { x: cx, y: y1 } },
+        { name: p + "bc", point: { x: cx, y: y2 } },
+        { name: p + "lc", point: { x: x1, y: cy } },
+        { name: p + "rc", point: { x: x2, y: cy } }
+    ];
+}
+
 function getStrokeHandleAt(mx, my, stroke, measureTextBoundsFn) {
     if (!stroke || !stroke.points || stroke.points.length === 0)
         return "none";
@@ -943,74 +886,8 @@ function getStrokeHandleAt(mx, my, stroke, measureTextBoundsFn) {
     if (stroke.tool === "rect" || stroke.tool === "ellipse" || stroke.tool === "redact" || stroke.tool === "pixelate" || stroke.tool === "spotlight" || stroke.tool === "image") {
         if (stroke.points.length < 2)
             return "none";
-        const p0 = stroke.points[0];
-        const p1 = stroke.points[stroke.points.length - 1];
-        const bounds = getRectBounds(p0, p1);
-        const x1 = bounds.x1;
-        const y1 = bounds.y1;
-        const x2 = bounds.x2;
-        const y2 = bounds.y2;
-        const cx = (x1 + x2) / 2;
-        const cy = (y1 + y2) / 2;
-
-        return firstNearHandle([
-            {
-                name: "tl",
-                point: {
-                    x: x1,
-                    y: y1
-                }
-            },
-            {
-                name: "tr",
-                point: {
-                    x: x2,
-                    y: y1
-                }
-            },
-            {
-                name: "bl",
-                point: {
-                    x: x1,
-                    y: y2
-                }
-            },
-            {
-                name: "br",
-                point: {
-                    x: x2,
-                    y: y2
-                }
-            },
-            {
-                name: "tc",
-                point: {
-                    x: cx,
-                    y: y1
-                }
-            },
-            {
-                name: "bc",
-                point: {
-                    x: cx,
-                    y: y2
-                }
-            },
-            {
-                name: "lc",
-                point: {
-                    x: x1,
-                    y: cy
-                }
-            },
-            {
-                name: "rc",
-                point: {
-                    x: x2,
-                    y: cy
-                }
-            }
-        ]);
+        const bounds = getRectBounds(stroke.points[0], stroke.points[stroke.points.length - 1]);
+        return firstNearHandle(rectHandles(bounds.x1, bounds.y1, bounds.x2, bounds.y2, ""));
     }
 
     if (stroke.tool === "line" || stroke.tool === "arrow" || stroke.tool === "highlighter") {
@@ -1054,74 +931,8 @@ function getStrokeHandleAt(mx, my, stroke, measureTextBoundsFn) {
     }
 
     if (stroke.tool === "callout" && stroke.points.length === 4) {
-        const p0 = stroke.points[0];
-        const p1 = stroke.points[1];
-        const bounds = getRectBounds(p0, p1);
-        const x1 = bounds.x1;
-        const y1 = bounds.y1;
-        const x2 = bounds.x2;
-        const y2 = bounds.y2;
-        const cx = (x1 + x2) / 2;
-        const cy = (y1 + y2) / 2;
-
-        return firstNearHandle([
-            {
-                name: "src_tl",
-                point: {
-                    x: x1,
-                    y: y1
-                }
-            },
-            {
-                name: "src_tr",
-                point: {
-                    x: x2,
-                    y: y1
-                }
-            },
-            {
-                name: "src_bl",
-                point: {
-                    x: x1,
-                    y: y2
-                }
-            },
-            {
-                name: "src_br",
-                point: {
-                    x: x2,
-                    y: y2
-                }
-            },
-            {
-                name: "src_tc",
-                point: {
-                    x: cx,
-                    y: y1
-                }
-            },
-            {
-                name: "src_bc",
-                point: {
-                    x: cx,
-                    y: y2
-                }
-            },
-            {
-                name: "src_lc",
-                point: {
-                    x: x1,
-                    y: cy
-                }
-            },
-            {
-                name: "src_rc",
-                point: {
-                    x: x2,
-                    y: cy
-                }
-            }
-        ]);
+        const bounds = getRectBounds(stroke.points[0], stroke.points[1]);
+        return firstNearHandle(rectHandles(bounds.x1, bounds.y1, bounds.x2, bounds.y2, "src_"));
     }
 
     if (stroke.tool === "text") {
@@ -1196,69 +1007,45 @@ function getBoundaryColorOrGradient(ctx, rx, ry, rw, rh, offscreenSampler, Qt) {
     }
     const data = imgData.data;
 
-    const counts = {};
-    let maxCount = 0;
-    let dominantColorKey = null;
+    const buckets = {};
+    let dominant = null;
 
     for (let y = 0; y < sampleH; y++) {
         for (let x = 0; x < sampleW; x++) {
             const isBorder = (x < border) || (x >= sampleW - border) || (y < border) || (y >= sampleH - border);
-            if (isBorder) {
-                const idx = (y * sampleW + x) * 4;
-                const r = data[idx];
-                const g = data[idx + 1];
-                const b = data[idx + 2];
-                const a = data[idx + 3];
-                if (a === 0)
-                    continue;
-
-                const qr = Math.round(r / 8) * 8;
-                const qg = Math.round(g / 8) * 8;
-                const qb = Math.round(b / 8) * 8;
-
-                const key = (qr << 16) | (qg << 8) | qb;
-                counts[key] = (counts[key] || 0) + 1;
-                if (counts[key] > maxCount) {
-                    maxCount = counts[key];
-                    dominantColorKey = key;
-                }
+            if (!isBorder)
+                continue;
+            const idx = (y * sampleW + x) * 4;
+            const a = data[idx + 3];
+            if (a === 0)
+                continue;
+            const r = data[idx];
+            const g = data[idx + 1];
+            const b = data[idx + 2];
+            const qr = Math.round(r / 8) * 8;
+            const qg = Math.round(g / 8) * 8;
+            const qb = Math.round(b / 8) * 8;
+            const key = (qr << 16) | (qg << 8) | qb;
+            let bucket = buckets[key];
+            if (!bucket) {
+                bucket = { count: 0, rSum: 0, gSum: 0, bSum: 0 };
+                buckets[key] = bucket;
             }
+            bucket.count++;
+            bucket.rSum += r;
+            bucket.gSum += g;
+            bucket.bSum += b;
+            if (!dominant || bucket.count > dominant.count)
+                dominant = bucket;
         }
     }
 
-    if (dominantColorKey === null)
+    if (!dominant)
         return "transparent";
 
-    let rSum = 0, gSum = 0, bSum = 0, count = 0;
-    for (let y = 0; y < sampleH; y++) {
-        for (let x = 0; x < sampleW; x++) {
-            const isBorder = (x < border) || (x >= sampleW - border) || (y < border) || (y >= sampleH - border);
-            if (isBorder) {
-                const idx = (y * sampleW + x) * 4;
-                const r = data[idx];
-                const g = data[idx + 1];
-                const b = data[idx + 2];
-                const a = data[idx + 3];
-                if (a === 0)
-                    continue;
-
-                const qr = Math.round(r / 8) * 8;
-                const qg = Math.round(g / 8) * 8;
-                const qb = Math.round(b / 8) * 8;
-                const key = (qr << 16) | (qg << 8) | qb;
-                if (key === dominantColorKey) {
-                    rSum += r;
-                    gSum += g;
-                    bSum += b;
-                    count++;
-                }
-            }
-        }
-    }
-
-    const finalR = Math.round(rSum / count);
-    const finalG = Math.round(gSum / count);
-    const finalB = Math.round(bSum / count);
+    const finalR = Math.round(dominant.rSum / dominant.count);
+    const finalG = Math.round(dominant.gSum / dominant.count);
+    const finalB = Math.round(dominant.bSum / dominant.count);
     return Qt.rgba(finalR / 255, finalG / 255, finalB / 255, 1.0);
 }
 
@@ -1430,6 +1217,31 @@ function popoverX(containerWidth, popoverWidth, anchorX, margin) {
  * @param {number} offset - Distance from anchor.
  * @returns {number} Clamped popover y position.
  */
+function dispatchNotification(opts) {
+    const mode = opts.mode;
+    if (!opts.message)
+        return;
+    if (mode === "none" && !opts.alwaysToast)
+        return;
+    if (opts.isError)
+        opts.ToastService.showError(opts.message);
+    else if (mode === "toast" || mode === "both")
+        opts.ToastService.showInfo(opts.message);
+    if (mode !== "notification" && mode !== "both" && !opts.sendDesktopOnError)
+        return;
+    const args = [opts.Proc.dmsBin, "notify", "--app", "Quick Capture", "--icon", opts.icon];
+    if (opts.actions && opts.actions.length > 0) {
+        for (let i = 0; i < opts.actions.length; i++)
+            args.push("-A", opts.actions[i]);
+    } else if (opts.fileTarget) {
+        args.push("--file", opts.fileTarget);
+    }
+    if (opts.timeoutMs)
+        args.push("--timeout", String(opts.timeoutMs));
+    args.push(opts.title, opts.message);
+    opts.Proc.runCommand(opts.commandId || null, args, opts.onAction);
+}
+
 function popoverY(containerHeight, popoverHeight, anchorY, toolbarPosition, margin, offset) {
     const edgeMargin = margin === undefined ? 10 : margin;
     const anchorOffset = offset === undefined ? 20 : offset;

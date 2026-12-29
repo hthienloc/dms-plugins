@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Controls
 import qs.Common
 import qs.DCommon.Widgets
 import "../core/Constants.js" as Constants
@@ -58,85 +57,44 @@ PopoverSurface {
                 spacing: Constants.spacingCompact
 
                 // Edit Mode Toggle Button
-                Rectangle {
-                    width: 24
-                    height: 22
-                    radius: Theme.cornerRadius / 2
-                    color: popoverRoot.editMode 
-                        ? Theme.withAlpha(Theme.error, 0.25) 
-                        : (editMouse.containsMouse ? Theme.withAlpha(Theme.surfaceText, 0.1) : "transparent")
-                    border.color: popoverRoot.editMode ? Theme.error : "transparent"
-                    border.width: 1
-
-                    DIcon {
-                        name: "edit"
-                        size: 13
-                        color: popoverRoot.editMode ? Theme.error : Theme.surfaceText
-                        anchors.centerIn: parent
-                    }
-
-                    MouseArea {
-                        id: editMouse
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: {
-                            popoverRoot.editMode = !popoverRoot.editMode;
-                        }
-                    }
+                DActionButton {
+                    iconName: "edit"
+                    buttonSize: 24
+                    iconSize: 14
+                    circular: false
+                    backgroundColor: popoverRoot.editMode ? Theme.withAlpha(Theme.error, 0.25) : "transparent"
+                    iconColor: popoverRoot.editMode ? Theme.error : Theme.surfaceText
+                    tooltipText: I18n.trFor("quickCapture", "Edit")
+                    onClicked: popoverRoot.editMode = !popoverRoot.editMode
                 }
 
                 // Save Current Preset Button
-                Rectangle {
-                    width: 60
-                    height: 22
-                    radius: Theme.cornerRadius / 2
-                    color: saveMouse.containsMouse ? Theme.withAlpha(Theme.primary, 0.2) : Theme.withAlpha(Theme.primary, 0.1)
-                    border.color: Theme.primary
-                    border.width: 1
-
-                    Row {
-                        anchors.centerIn: parent
-                        spacing: 2
-
-                        DIcon {
-                            name: "add"
-                            size: 12
-                            color: Theme.primary
-                        }
-
-                        StyledText {
-                            text: I18n.trFor("quickCapture", "Save")
-                            font.pixelSize: Theme.fontSizeSmall - 2
-                            color: Theme.primary
-                            font.bold: true
-                        }
-                    }
-
-                    MouseArea {
-                        id: saveMouse
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: {
-                            popoverRoot.saveCurrentAsPreset();
-                        }
-                    }
+                DButton {
+                    iconName: "add"
+                    iconSize: 12
+                    text: I18n.trFor("quickCapture", "Save")
+                    buttonHeight: 22
+                    horizontalPadding: 8
+                    minimumWidth: 0
+                    backgroundColor: Theme.withAlpha(Theme.primary, 0.14)
+                    textColor: Theme.primary
+                    onClicked: popoverRoot.saveCurrentAsPreset()
                 }
             }
         }
 
         // Scrollable list of preset cards
-        ScrollView {
+        DFlickable {
             id: presetsScrollView
             width: parent.width
             height: Math.min(240, presetsColumn.implicitHeight)
+            contentHeight: presetsColumn.implicitHeight
             clip: true
-            ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
+            fadeEdges: false
 
             Column {
                 id: presetsColumn
-                width: presetsScrollView.availableWidth
+                width: presetsScrollView.width
                 spacing: Constants.spacingCompact
 
                 Repeater {
@@ -253,57 +211,25 @@ PopoverSurface {
                                 z: 10
 
                                 // Overwrite / Update Button
-                                Rectangle {
-                                    width: 22
-                                    height: 22
-                                    radius: 4
-                                    color: updateMouse.containsMouse ? Theme.primary : Theme.withAlpha(Theme.primary, 0.2)
-                                    border.color: Theme.primary
-                                    border.width: 1
-
-                                    DIcon {
-                                        name: "refresh"
-                                        size: 14
-                                        color: updateMouse.containsMouse ? "#ffffff" : Theme.primary
-                                        anchors.centerIn: parent
-                                    }
-
-                                    MouseArea {
-                                        id: updateMouse
-                                        anchors.fill: parent
-                                        hoverEnabled: true
-                                        cursorShape: Qt.PointingHandCursor
-                                        onClicked: {
-                                            popoverRoot.updatePresetWithCurrent(modelData.id);
-                                        }
-                                    }
+                                DActionButton {
+                                    iconName: "refresh"
+                                    buttonSize: 22
+                                    iconSize: 14
+                                    circular: false
+                                    backgroundColor: Theme.withAlpha(Theme.primary, 0.2)
+                                    iconColor: Theme.primary
+                                    onClicked: popoverRoot.updatePresetWithCurrent(modelData.id)
                                 }
 
                                 // Delete Button
-                                Rectangle {
-                                    width: 22
-                                    height: 22
-                                    radius: 4
-                                    color: delMouse.containsMouse ? Theme.error : Theme.withAlpha(Theme.error, 0.2)
-                                    border.color: Theme.error
-                                    border.width: 1
-
-                                    DIcon {
-                                        name: "delete"
-                                        size: 14
-                                        color: delMouse.containsMouse ? "#ffffff" : Theme.error
-                                        anchors.centerIn: parent
-                                    }
-
-                                    MouseArea {
-                                        id: delMouse
-                                        anchors.fill: parent
-                                        hoverEnabled: true
-                                        cursorShape: Qt.PointingHandCursor
-                                        onClicked: {
-                                            popoverRoot.deletePreset(modelData.id);
-                                        }
-                                    }
+                                DActionButton {
+                                    iconName: "delete"
+                                    buttonSize: 22
+                                    iconSize: 14
+                                    circular: false
+                                    backgroundColor: Theme.withAlpha(Theme.error, 0.2)
+                                    iconColor: Theme.error
+                                    onClicked: popoverRoot.deletePreset(modelData.id)
                                 }
                             }
                         }

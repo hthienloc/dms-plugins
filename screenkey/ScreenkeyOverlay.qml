@@ -10,8 +10,6 @@ PanelWindow {
 
     property var daemon: null
     readonly property string keycapStyle: daemon ? daemon.keycapStyle : "default"
-    readonly property bool isCentered: daemon ? (daemon.position === "bottom_center" || daemon.position === "top_center") : false
-    readonly property bool isMouseClick: daemon ? (daemon.displayText === "LMB Click" || daemon.displayText === "RMB Click" || daemon.displayText === "MMB Click") : false
     readonly property bool isOverlayVisible: daemon && (daemon.displayText !== "" || (daemon.showModifierStatus && (daemon.ctrlActive || daemon.altActive || daemon.shiftActive || daemon.superActive)))
 
     // Fullscreen transparent overlay surface to prevent any window resize jitter
@@ -272,46 +270,11 @@ PanelWindow {
                         readonly property bool isRight: lineText === "RMB Click"
                         readonly property bool isMiddle: lineText === "MMB Click"
 
-                        Rectangle {
-                            width: 14
-                            height: 22
-                            radius: 7
-                            color: "transparent"
-                            border.color: Theme.outline
-                            border.width: 1.5
+                        KeyIcon {
                             anchors.verticalCenter: parent.verticalCenter
-
-                            Rectangle {
-                                width: 7
-                                height: 11
-                                radius: 3
-                                color: mouseIcon.isLeft ? Theme.primary : "transparent"
-                                border.color: Theme.outline
-                                border.width: 1
-                                anchors.left: parent.left
-                                anchors.top: parent.top
-                            }
-
-                            Rectangle {
-                                width: 7
-                                height: 11
-                                radius: 3
-                                color: mouseIcon.isRight ? Theme.primary : "transparent"
-                                border.color: Theme.outline
-                                border.width: 1
-                                anchors.right: parent.right
-                                anchors.top: parent.top
-                            }
-
-                            Rectangle {
-                                width: 2
-                                height: 5
-                                radius: 1
-                                color: mouseIcon.isMiddle ? Theme.primary : Theme.outline
-                                anchors.horizontalCenter: parent.horizontalCenter
-                                anchors.top: parent.top
-                                anchors.topMargin: 3
-                            }
+                            name: mouseIcon.isLeft ? "mouse-left-click" : (mouseIcon.isRight ? "mouse-right-click" : "mouse-middle-click")
+                            size: daemon ? Math.max(18, Math.round(daemon.fontSize * 0.9)) : 22
+                            color: overlayWindow.resolvedKeycapTextColor
                         }
 
                         StyledText {
@@ -360,83 +323,35 @@ PanelWindow {
                     return (contentColumn.width - width) / 2;
                 }
 
-                // Ctrl Pill
-                StyledRect {
-                    visible: daemon && daemon.ctrlActive
-                    height: overlayWindow.unifiedHeight
-                    width: ctrlText.implicitWidth + Theme.spacingM * 2
-                    radius: overlayWindow.roundedKeycaps ? height / 2 : 0
-                    color: Theme.primaryContainer
-                    border.color: Theme.withAlpha(Theme.outline, 0.15)
-                    border.width: 1
-
-                    StyledText {
-                        id: ctrlText
-                        anchors.centerIn: parent
-                        font.pixelSize: daemon ? daemon.fontSize - 4 : 20
-                        font.bold: true
-                        color: Theme.onPrimaryContainer
-                        text: overlayWindow.getOverlayKeyText("Ctrl")
+                Repeater {
+                    model: {
+                        if (!daemon)
+                            return [];
+                        const mods = [];
+                        if (daemon.ctrlActive) mods.push("Ctrl");
+                        if (daemon.altActive) mods.push("Alt");
+                        if (daemon.shiftActive) mods.push("Shift");
+                        if (daemon.superActive) mods.push("Super");
+                        return mods;
                     }
-                }
 
-                // Alt Pill
-                StyledRect {
-                    visible: daemon && daemon.altActive
-                    height: overlayWindow.unifiedHeight
-                    width: altText.implicitWidth + Theme.spacingM * 2
-                    radius: overlayWindow.roundedKeycaps ? height / 2 : 0
-                    color: Theme.primaryContainer
-                    border.color: Theme.withAlpha(Theme.outline, 0.15)
-                    border.width: 1
+                    delegate: StyledRect {
+                        required property string modelData
+                        height: overlayWindow.unifiedHeight
+                        width: modPillText.implicitWidth + Theme.spacingM * 2
+                        radius: overlayWindow.roundedKeycaps ? height / 2 : 0
+                        color: Theme.primaryContainer
+                        border.color: Theme.withAlpha(Theme.outline, 0.15)
+                        border.width: 1
 
-                    StyledText {
-                        id: altText
-                        anchors.centerIn: parent
-                        font.pixelSize: daemon ? daemon.fontSize - 4 : 20
-                        font.bold: true
-                        color: Theme.onPrimaryContainer
-                        text: overlayWindow.getOverlayKeyText("Alt")
-                    }
-                }
-
-                // Shift Pill
-                StyledRect {
-                    visible: daemon && daemon.shiftActive
-                    height: overlayWindow.unifiedHeight
-                    width: shiftText.implicitWidth + Theme.spacingM * 2
-                    radius: overlayWindow.roundedKeycaps ? height / 2 : 0
-                    color: Theme.primaryContainer
-                    border.color: Theme.withAlpha(Theme.outline, 0.15)
-                    border.width: 1
-
-                    StyledText {
-                        id: shiftText
-                        anchors.centerIn: parent
-                        font.pixelSize: daemon ? daemon.fontSize - 4 : 20
-                        font.bold: true
-                        color: Theme.onPrimaryContainer
-                        text: overlayWindow.getOverlayKeyText("Shift")
-                    }
-                }
-
-                // Super Pill
-                StyledRect {
-                    visible: daemon && daemon.superActive
-                    height: overlayWindow.unifiedHeight
-                    width: superText.implicitWidth + Theme.spacingM * 2
-                    radius: overlayWindow.roundedKeycaps ? height / 2 : 0
-                    color: Theme.primaryContainer
-                    border.color: Theme.withAlpha(Theme.outline, 0.15)
-                    border.width: 1
-
-                    StyledText {
-                        id: superText
-                        anchors.centerIn: parent
-                        font.pixelSize: daemon ? daemon.fontSize - 4 : 20
-                        font.bold: true
-                        color: Theme.onPrimaryContainer
-                        text: overlayWindow.getOverlayKeyText("Super")
+                        StyledText {
+                            id: modPillText
+                            anchors.centerIn: parent
+                            font.pixelSize: daemon ? daemon.fontSize - 4 : 20
+                            font.bold: true
+                            color: Theme.onPrimaryContainer
+                            text: overlayWindow.getOverlayKeyText(modelData)
+                        }
                     }
                 }
             }

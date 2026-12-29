@@ -53,38 +53,46 @@ QtObject {
         const mode = setting("postNotification");
         if (mode === "none")
             return;
-        if (mode === "toast" || mode === "both")
-            ToastService.showInfo(message);
-        if (mode !== "notification" && mode !== "both")
-            return;
 
         let icon = imagePath || "camera-photo-symbolic";
         if (icon.toLowerCase().endsWith(".pdf"))
             icon = "image-x-generic";
-        const args = [Proc.dmsBin, "notify", "--app", "Quick Capture", "--icon", icon];
         const fileTarget = openPath || (imagePath && !imagePath.toLowerCase().endsWith(".pdf") ? imagePath : "");
         const canAnnotate = Boolean(annotatePath && !annotatePath.toLowerCase().endsWith(".pdf") && root.daemon && typeof root.daemon.openAction === "function");
+        const actions = [];
         if (canAnnotate) {
-            args.push("-A", "annotate=" + I18n.trFor("quickCapture", "Edit"));
+            actions.push("annotate=" + I18n.trFor("quickCapture", "Edit"));
             if (fileTarget) {
-                args.push("-A", "open=" + I18n.trFor("quickCapture", "Open"));
-                args.push("-A", "folder=" + I18n.trFor("quickCapture", "Open Folder"));
+                actions.push("open=" + I18n.trFor("quickCapture", "Open"));
+                actions.push("folder=" + I18n.trFor("quickCapture", "Open Folder"));
             }
-        } else if (fileTarget) {
-            args.push("--file", fileTarget);
         }
-        args.push("--timeout", "5000", title, message);
-        Proc.runCommand(null, args, (stdout, exitCode) => {
-            if (!canAnnotate || exitCode !== 0 || !stdout)
-                return;
-            const choice = stdout.trim();
-            if (choice === "annotate") {
-                root.daemon.openAction(annotatePath, "edit");
-            } else if (choice === "open" && fileTarget) {
-                Proc.runCommand(null, ["xdg-open", fileTarget]);
-            } else if (choice === "folder" && fileTarget) {
-                const dir = fileTarget.substring(0, fileTarget.lastIndexOf("/")) || "/";
-                Proc.runCommand(null, ["xdg-open", dir]);
+        Helpers.dispatchNotification({
+            mode: mode,
+            title: title,
+            message: message,
+            icon: icon,
+            fileTarget: fileTarget,
+            actions: actions,
+            timeoutMs: 5000,
+            isError: false,
+            alwaysToast: false,
+            sendDesktopOnError: false,
+            commandId: null,
+            ToastService: ToastService,
+            Proc: Proc,
+            onAction: (stdout, exitCode) => {
+                if (!canAnnotate || exitCode !== 0 || !stdout)
+                    return;
+                const choice = stdout.trim();
+                if (choice === "annotate") {
+                    root.daemon.openAction(annotatePath, "edit");
+                } else if (choice === "open" && fileTarget) {
+                    Proc.runCommand(null, ["xdg-open", fileTarget]);
+                } else if (choice === "folder" && fileTarget) {
+                    const dir = fileTarget.substring(0, fileTarget.lastIndexOf("/")) || "/";
+                    Proc.runCommand(null, ["xdg-open", dir]);
+                }
             }
         });
     }
@@ -96,11 +104,18 @@ QtObject {
     function notifyError(message, detail) {
         const fullMsg = detail ? message + "\n" + detail : message;
         console.error("quickCapture:", message, detail || "");
-        ToastService.showError(fullMsg);
-        const mode = setting("postNotification");
-        if (mode !== "notification" && mode !== "both")
-            return;
-        Proc.runCommand("quickCapture.notifyError", [Proc.dmsBin, "notify", "--app", "Quick Capture", "--icon", "error", I18n.trFor("quickCapture", "Quick Capture Error"), fullMsg]);
+        Helpers.dispatchNotification({
+            mode: setting("postNotification"),
+            title: I18n.trFor("quickCapture", "Quick Capture Error"),
+            message: fullMsg,
+            icon: "error",
+            isError: true,
+            alwaysToast: true,
+            sendDesktopOnError: false,
+            commandId: "quickCapture.notifyError",
+            ToastService: ToastService,
+            Proc: Proc
+        });
     }
 
     function withExport(callback) {
@@ -219,48 +234,53 @@ QtObject {
         });
     }
 
+    function notifyCopiedAndSaved(targetPath, saveDir, originalPng) {
+        const notifyPath = Paths.expandTilde(targetPath);
+        const iconPath = (notifyPath.toLowerCase().endsWith(".pdf") && originalPng) ? originalPng : notifyPath;
+        sendNotification(I18n.trFor("quickCapture", "Screenshot Saved"), I18n.trFor("quickCapture", "Screenshot copied to clipboard and saved to %1").arg(saveDir), iconPath, notifyPath, notifyPath);
+    }
+
+    function handleSaveResult(stdout, exitCode, targetPath, after, originalPng) {
+        if (exitCode !== 0) {
+            notifyError(I18n.trFor("quickCapture", "Failed to save screenshot"), commandOutputOrFallback(stdout, "Save exit code " + exitCode));
+            if (after)
+                after(false);
+            return;
+        }
+        notifySaved(targetPath, originalPng);
+        if (after)
+            after(true);
+    }
+
     function saveImage(path, after, originalPng) {
         saveFile(path, (stdout, exitCode, saveDir, filename, targetPath) => {
-            if (exitCode !== 0) {
-                notifyError(I18n.trFor("quickCapture", "Failed to save screenshot"), commandOutputOrFallback(stdout, "Save exit code " + exitCode));
-                if (after)
-                    after(false);
-                return;
-            }
-            notifySaved(targetPath, originalPng);
-            if (after)
-                after(true);
+            handleSaveResult(stdout, exitCode, targetPath, after, originalPng);
         });
     }
 
     function saveImageAs(path, targetPath, after, originalPng) {
         saveFileToPath(path, targetPath, (stdout, exitCode) => {
+            handleSaveResult(stdout, exitCode, targetPath, after, originalPng);
+        });
+    }
+
+    function saveFileAfterCopy(path, originalPng, onDone) {
+        saveFile(path, (stdout, exitCode, saveDir, filename, targetPath) => {
             if (exitCode !== 0) {
-                notifyError(I18n.trFor("quickCapture", "Failed to save screenshot"), commandOutputOrFallback(stdout, "Save exit code " + exitCode));
-                if (after)
-                    after(false);
+                notifyWarning(I18n.trFor("quickCapture", "Screenshot copied to clipboard but failed to save file: %1").arg(commandOutputOrFallback(stdout, "Save exit code " + exitCode)));
+                onDone(false);
                 return;
             }
-            notifySaved(targetPath, originalPng);
-            if (after)
-                after(true);
+            notifyCopiedAndSaved(targetPath, saveDir, originalPng);
+            onDone(true);
         });
     }
 
     function copyAndSaveImage(path, after, originalPng) {
         copyExportedFile(path, () => {
-            saveFile(originalPng ? path : path, (stdout, exitCode, saveDir, filename, targetPath) => {
-                if (exitCode !== 0) {
-                    notifyWarning(I18n.trFor("quickCapture", "Screenshot copied to clipboard but failed to save file: %1").arg(commandOutputOrFallback(stdout, "Save exit code " + exitCode)));
-                    if (after)
-                        after(false);
-                    return;
-                }
-                const notifyPath = Paths.expandTilde(targetPath);
-                const iconPath = (notifyPath.toLowerCase().endsWith(".pdf") && originalPng) ? originalPng : notifyPath;
-                sendNotification(I18n.trFor("quickCapture", "Screenshot Saved"), I18n.trFor("quickCapture", "Screenshot copied to clipboard and saved to %1").arg(saveDir), iconPath, notifyPath, notifyPath);
+            saveFileAfterCopy(path, originalPng, ok => {
                 if (after)
-                    after(true);
+                    after(ok);
             });
         }, detail => {
             notifyError(I18n.trFor("quickCapture", "Failed to copy screenshot"), detail);
@@ -307,24 +327,11 @@ QtObject {
         withConvertedExport((finalPath, originalPng) => {
             const clipSource = originalPng || finalPath;
             copyExportedFile(clipSource, () => {
-                saveImageAfterCopy(finalPath, originalPng);
+                saveFileAfterCopy(finalPath, originalPng, () => finishExport(finalPath, originalPng));
             }, detail => {
                 notifyError(I18n.trFor("quickCapture", "Failed to copy screenshot"), detail);
                 finishExport(finalPath, originalPng);
             });
-        });
-    }
-
-    function saveImageAfterCopy(finalPath, originalPng) {
-        saveFile(finalPath, (stdout, exitCode, saveDir, filename, targetPath) => {
-            if (exitCode !== 0) {
-                notifyWarning(I18n.trFor("quickCapture", "Screenshot copied to clipboard but failed to save file: %1").arg(commandOutputOrFallback(stdout, "Save exit code " + exitCode)));
-            } else {
-                const notifyPath = Paths.expandTilde(targetPath);
-                const iconPath = (notifyPath.toLowerCase().endsWith(".pdf") && originalPng) ? originalPng : notifyPath;
-                sendNotification(I18n.trFor("quickCapture", "Screenshot Saved"), I18n.trFor("quickCapture", "Screenshot copied to clipboard and saved to %1").arg(saveDir), iconPath, notifyPath, notifyPath);
-            }
-            finishExport(finalPath, originalPng);
         });
     }
 

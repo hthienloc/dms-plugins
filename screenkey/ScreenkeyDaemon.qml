@@ -129,10 +129,6 @@ PluginComponent {
         }
     }
 
-    function checkTools() {
-        inputListener.checkPermissionsAndTools();
-    }
-
     function getActiveModifiersString() {
         let combo = [];
         if (root.ctrlActive) combo.push("Ctrl");
@@ -208,15 +204,10 @@ PluginComponent {
         const hasModifiers = root.ctrlActive || root.altActive || root.superActive;
         if (hasModifiers) {
             if (root.showShortcuts) {
-                let combo = [];
-                if (root.ctrlActive) combo.push("Ctrl");
-                if (root.altActive) combo.push("Alt");
-                if (root.shiftActive) combo.push("Shift");
-                if (root.superActive) combo.push("Super");
-                combo.push(KeyMapper.getDisplayKey(keyName));
-
+                const modStr = getActiveModifiersString();
+                const displayKey = KeyMapper.getDisplayKey(keyName);
                 root.textBuffer = ""; // Reset standard typing buffer
-                root.addKeystroke(combo.join(" + "), true);
+                root.addKeystroke(modStr ? (modStr + " + " + displayKey) : displayKey, true);
             }
             return;
         }

@@ -27,6 +27,26 @@ var BUNDLED_SOUNDS = [
     { name: "green-noise", icon: "lens_blur", mood: "noise" }
 ];
 
+var SLEEP_PRESETS = [
+    { label: "15m",  minutes: 15 },
+    { label: "30m",  minutes: 30 },
+    { label: "45m",  minutes: 45 },
+    { label: "1h",   minutes: 60 },
+    { label: "1.5h", minutes: 90 },
+    { label: "2h",   minutes: 120 }
+];
+
+function autoStartKey(soundName) {
+    return "autoStart" + soundName.charAt(0).toUpperCase() + soundName.slice(1).replace("-", "");
+}
+
+function formatTimer(ms) {
+    var totalSec = Math.max(0, Math.floor(ms / 1000));
+    var mins = Math.floor(totalSec / 60);
+    var secs = totalSec % 60;
+    return mins + ":" + (secs < 10 ? "0" : "") + secs;
+}
+
 function mapCustomSounds(raw) {
     return (raw || []).map(function(sound) {
         return {

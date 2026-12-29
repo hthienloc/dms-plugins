@@ -21,16 +21,6 @@ PopoutComponent {
     readonly property bool recordingIsGif: (recorder?.videoFormat ?? "mp4") === "gif"
     property bool outputExpanded: false
 
-    readonly property int spatialFastMs: M3E.spatialFastMs
-    readonly property int effectsFastMs: M3E.effectsFastMs
-    readonly property int effectsMs: M3E.effectsMs
-    readonly property var curveFastSpatial: M3E.curveFastSpatial
-    readonly property var curveEffects: M3E.curveEffects
-
-    readonly property real outerR: M3E.outerR
-    readonly property real innerR: M3E.innerR
-    readonly property real groupGap: M3E.groupGap
-
     readonly property string recordingTargetIcon: BarRecorderUtils.recordingTargetIcon(recorder)
     readonly property string recordingTargetText: BarRecorderUtils.recordingTargetText(recorder, widget.pluginData, Defaults, Quickshell, CompositorService, I18n)
     readonly property string recordingFormatText: BarRecorderUtils.recordingFormatText(recorder)
@@ -85,35 +75,35 @@ PopoutComponent {
 
         Behavior on topLeftRadius {
             NumberAnimation {
-                duration: root.spatialFastMs
+                duration: M3E.spatialFastMs
                 easing.type: Easing.BezierSpline
-                easing.bezierCurve: root.curveFastSpatial
+                easing.bezierCurve: M3E.curveFastSpatial
             }
         }
         Behavior on bottomLeftRadius {
             NumberAnimation {
-                duration: root.spatialFastMs
+                duration: M3E.spatialFastMs
                 easing.type: Easing.BezierSpline
-                easing.bezierCurve: root.curveFastSpatial
+                easing.bezierCurve: M3E.curveFastSpatial
             }
         }
         Behavior on topRightRadius {
             NumberAnimation {
-                duration: root.spatialFastMs
+                duration: M3E.spatialFastMs
                 easing.type: Easing.BezierSpline
-                easing.bezierCurve: root.curveFastSpatial
+                easing.bezierCurve: M3E.curveFastSpatial
             }
         }
         Behavior on bottomRightRadius {
             NumberAnimation {
-                duration: root.spatialFastMs
+                duration: M3E.spatialFastMs
                 easing.type: Easing.BezierSpline
-                easing.bezierCurve: root.curveFastSpatial
+                easing.bezierCurve: M3E.curveFastSpatial
             }
         }
         Behavior on color {
             ColorAnimation {
-                duration: root.effectsFastMs
+                duration: M3E.effectsFastMs
             }
         }
 
@@ -150,134 +140,11 @@ PopoutComponent {
     }
 
     // M3E Connected Segmented Switcher
-    Row {
-        id: modeSwitcher
+    CaptureModeSwitcher {
         width: parent.width
-        height: 36
-        spacing: root.groupGap
-
-        property real activeFrac: root.videoMode ? 1.0 : 0.0
-        Behavior on activeFrac {
-            NumberAnimation {
-                duration: root.spatialFastMs
-                easing.type: Easing.BezierSpline
-                easing.bezierCurve: root.curveFastSpatial
-            }
-        }
-
-        readonly property real availW: Math.max(0, width - spacing)
-        readonly property real leftW: Math.round(availW * (0.68 - 0.36 * activeFrac))
-        readonly property real rightW: Math.max(0, availW - leftW)
-
-        Repeater {
-            model: [
-                {
-                    mode: "photo",
-                    icon: "photo_camera",
-                    label: I18n.trFor("quickCapture", "Screenshot"),
-                    isFirst: true
-                },
-                {
-                    mode: "video",
-                    icon: "videocam",
-                    label: root.isRecording
-                        ? I18n.trFor("quickCapture", "Recording...")
-                        : I18n.trFor("quickCapture", "Screen Recording"),
-                    isFirst: false
-                }
-            ]
-
-            delegate: Rectangle {
-                id: segment
-                required property var modelData
-                readonly property bool selected: root.widget.widgetMode === modelData.mode
-                readonly property bool activeRec: modelData.mode === "video" && root.isRecording
-                readonly property color activeBg: activeRec ? Theme.error : Theme.primary
-                readonly property color activeFg: activeRec ? (Theme.onError ?? Theme.background) : Theme.onPrimary
-                readonly property real pillR: height / 2
-                readonly property real seamR: root.innerR
-                readonly property real pressR: Theme.cornerRadiusS ?? 8
-
-                width: modelData.isFirst ? modeSwitcher.leftW : modeSwitcher.rightW
-                height: modeSwitcher.height
-                clip: true
-                color: selected
-                    ? activeBg
-                    : (segmentArea.containsMouse ? Theme.secondaryContainer : Theme.surfaceContainerHigh)
-
-                topLeftRadius: segmentArea.pressed ? pressR : (selected || modelData.isFirst ? pillR : seamR)
-                bottomLeftRadius: segmentArea.pressed ? pressR : (selected || modelData.isFirst ? pillR : seamR)
-                topRightRadius: segmentArea.pressed ? pressR : (selected || !modelData.isFirst ? pillR : seamR)
-                bottomRightRadius: segmentArea.pressed ? pressR : (selected || !modelData.isFirst ? pillR : seamR)
-
-                Behavior on topLeftRadius {
-                    NumberAnimation {
-                        duration: root.spatialFastMs
-                        easing.type: Easing.BezierSpline
-                        easing.bezierCurve: root.curveFastSpatial
-                    }
-                }
-                Behavior on bottomLeftRadius {
-                    NumberAnimation {
-                        duration: root.spatialFastMs
-                        easing.type: Easing.BezierSpline
-                        easing.bezierCurve: root.curveFastSpatial
-                    }
-                }
-                Behavior on topRightRadius {
-                    NumberAnimation {
-                        duration: root.spatialFastMs
-                        easing.type: Easing.BezierSpline
-                        easing.bezierCurve: root.curveFastSpatial
-                    }
-                }
-                Behavior on bottomRightRadius {
-                    NumberAnimation {
-                        duration: root.spatialFastMs
-                        easing.type: Easing.BezierSpline
-                        easing.bezierCurve: root.curveFastSpatial
-                    }
-                }
-                Behavior on color {
-                    ColorAnimation {
-                        duration: root.effectsMs
-                        easing.type: Easing.BezierSpline
-                        easing.bezierCurve: root.curveEffects
-                    }
-                }
-
-                Row {
-                    anchors.centerIn: parent
-                    spacing: 6
-
-                    DIcon {
-                        name: segment.modelData.icon
-                        size: Theme.iconSizeSmall
-                        color: segment.selected ? segment.activeFg : (segmentArea.containsMouse ? Theme.onSecondaryContainer : Theme.surfaceVariantText)
-                        anchors.verticalCenter: parent.verticalCenter
-                    }
-
-                    StyledText {
-                        visible: segment.selected
-                        width: Math.min(implicitWidth, Math.max(0, segment.width - Theme.iconSizeSmall - 24))
-                        text: segment.modelData.label
-                        font.pixelSize: Theme.fontSizeSmall
-                        font.weight: Font.Bold
-                        color: segment.activeFg
-                        elide: Text.ElideRight
-                        anchors.verticalCenter: parent.verticalCenter
-                    }
-                }
-
-                MouseArea {
-                    id: segmentArea
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: root.widget.setWidgetMode(segment.modelData.mode)
-                }
-            }
-        }
+        widget: root.widget
+        videoMode: root.videoMode
+        isRecording: root.isRecording
     }
 
     // PHOTO MODE — M3E Grouped List Stacks
@@ -289,7 +156,7 @@ PopoutComponent {
         // Group 1: Primary Capture Modes (Region, Fullscreen, Window)
         Column {
             width: parent.width
-            spacing: root.groupGap
+            spacing: M3E.groupGap
 
             readonly property var items: root.config.modesFor(["region", "full", "window"])
 
@@ -312,7 +179,7 @@ PopoutComponent {
         // Group 2: Advanced Capture Modes + Specific Output Accordion
         Column {
             width: parent.width
-            spacing: root.groupGap
+            spacing: M3E.groupGap
 
             readonly property var advItems: root.config.modesFor(["last", "scroll", "all"])
 
@@ -339,42 +206,42 @@ PopoutComponent {
                 color: outputMouse.containsMouse ? Theme.secondaryContainer : Theme.surfaceContainerHigh
 
                 readonly property bool isBottomItem: !root.outputExpanded
-                topLeftRadius: outputMouse.pressed ? (Theme.cornerRadiusS ?? 8) : (outputMouse.containsMouse ? height / 2 : root.innerR)
-                topRightRadius: outputMouse.pressed ? (Theme.cornerRadiusS ?? 8) : (outputMouse.containsMouse ? height / 2 : root.innerR)
-                bottomLeftRadius: outputMouse.pressed ? (Theme.cornerRadiusS ?? 8) : (outputMouse.containsMouse ? height / 2 : (isBottomItem ? root.outerR : root.innerR))
-                bottomRightRadius: outputMouse.pressed ? (Theme.cornerRadiusS ?? 8) : (outputMouse.containsMouse ? height / 2 : (isBottomItem ? root.outerR : root.innerR))
+                topLeftRadius: outputMouse.pressed ? (Theme.cornerRadiusS ?? 8) : (outputMouse.containsMouse ? height / 2 : M3E.innerR)
+                topRightRadius: outputMouse.pressed ? (Theme.cornerRadiusS ?? 8) : (outputMouse.containsMouse ? height / 2 : M3E.innerR)
+                bottomLeftRadius: outputMouse.pressed ? (Theme.cornerRadiusS ?? 8) : (outputMouse.containsMouse ? height / 2 : (isBottomItem ? M3E.outerR : M3E.innerR))
+                bottomRightRadius: outputMouse.pressed ? (Theme.cornerRadiusS ?? 8) : (outputMouse.containsMouse ? height / 2 : (isBottomItem ? M3E.outerR : M3E.innerR))
 
                 Behavior on topLeftRadius {
                     NumberAnimation {
-                        duration: root.spatialFastMs
+                        duration: M3E.spatialFastMs
                         easing.type: Easing.BezierSpline
-                        easing.bezierCurve: root.curveFastSpatial
+                        easing.bezierCurve: M3E.curveFastSpatial
                     }
                 }
                 Behavior on topRightRadius {
                     NumberAnimation {
-                        duration: root.spatialFastMs
+                        duration: M3E.spatialFastMs
                         easing.type: Easing.BezierSpline
-                        easing.bezierCurve: root.curveFastSpatial
+                        easing.bezierCurve: M3E.curveFastSpatial
                     }
                 }
                 Behavior on bottomLeftRadius {
                     NumberAnimation {
-                        duration: root.spatialFastMs
+                        duration: M3E.spatialFastMs
                         easing.type: Easing.BezierSpline
-                        easing.bezierCurve: root.curveFastSpatial
+                        easing.bezierCurve: M3E.curveFastSpatial
                     }
                 }
                 Behavior on bottomRightRadius {
                     NumberAnimation {
-                        duration: root.spatialFastMs
+                        duration: M3E.spatialFastMs
                         easing.type: Easing.BezierSpline
-                        easing.bezierCurve: root.curveFastSpatial
+                        easing.bezierCurve: M3E.curveFastSpatial
                     }
                 }
                 Behavior on color {
                     ColorAnimation {
-                        duration: root.effectsMs
+                        duration: M3E.effectsMs
                     }
                 }
 
@@ -395,9 +262,9 @@ PopoutComponent {
 
                         Behavior on width {
                             NumberAnimation {
-                                duration: root.spatialFastMs
+                                duration: M3E.spatialFastMs
                                 easing.type: Easing.BezierSpline
-                                easing.bezierCurve: root.curveFastSpatial
+                                easing.bezierCurve: M3E.curveFastSpatial
                             }
                         }
 
@@ -467,10 +334,10 @@ PopoutComponent {
                 height: 36
                 visible: root.outputExpanded && (root.daemon?.outputs ?? []).length === 0
                 color: Theme.surfaceContainerHigh
-                topLeftRadius: root.innerR
-                topRightRadius: root.innerR
-                bottomLeftRadius: root.outerR
-                bottomRightRadius: root.outerR
+                topLeftRadius: M3E.innerR
+                topRightRadius: M3E.innerR
+                bottomLeftRadius: M3E.outerR
+                bottomRightRadius: M3E.outerR
 
                 StyledText {
                     anchors.centerIn: parent
@@ -485,7 +352,7 @@ PopoutComponent {
         // Group 3: Import Sources (Clipboard, Select File)
         Column {
             width: parent.width
-            spacing: root.groupGap
+            spacing: M3E.groupGap
 
             Repeater {
                 model: root.config.modesFor(["clipboard", "selectFile"])
@@ -511,123 +378,17 @@ PopoutComponent {
         visible: root.videoMode
 
         // ACTIVE RECORDING STATE
-        Column {
-            width: parent.width
-            spacing: root.groupGap
+        ActiveRecordingStack {
             visible: root.isRecording
-
-            // Top Hero Card
-            Rectangle {
-                width: parent.width
-                height: activeHeroColumn.implicitHeight + Theme.spacingM * 2
-                color: root.widget.isPaused
-                    ? Theme.withAlpha(Theme.warning, 0.14)
-                    : Theme.errorContainer
-                topLeftRadius: root.outerR
-                topRightRadius: root.outerR
-                bottomLeftRadius: root.innerR
-                bottomRightRadius: root.innerR
-
-                Column {
-                    id: activeHeroColumn
-                    anchors.left: parent.left
-                    anchors.right: parent.right
-                    anchors.top: parent.top
-                    anchors.margins: Theme.spacingM
-                    spacing: Theme.spacingS
-
-                    Row {
-                        spacing: Theme.spacingS
-                        anchors.horizontalCenter: parent.horizontalCenter
-
-                        RecordingDot {
-                            dotSize: 10
-                            paused: root.widget.isPaused
-                            blink: root.isRecording && root.widget.blinkRecordDot
-                            anchors.verticalCenter: parent.verticalCenter
-                        }
-
-                        StyledText {
-                            text: (root.widget.isPaused ? I18n.trFor("quickCapture", "Paused") : I18n.trFor("quickCapture", "Recording")).toUpperCase()
-                            font.pixelSize: Theme.fontSizeSmall
-                            font.weight: Font.Bold
-                            color: root.widget.isPaused ? Theme.warning : Theme.error
-                            anchors.verticalCenter: parent.verticalCenter
-                        }
-
-                        StyledText {
-                            text: root.widget.durationText
-                            font.pixelSize: Theme.fontSizeLarge
-                            font.weight: Font.Bold
-                            font.features: {
-                                "tnum": 1
-                            }
-                            color: Theme.surfaceText
-                            anchors.verticalCenter: parent.verticalCenter
-                        }
-                    }
-
-                    RecordingTransport {
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        recorder: root.recorder
-                        filled: true
-                        onActionTriggered: action => {
-                            if (action !== "pause")
-                                root.widget.closePopout();
-                        }
-                    }
-                }
-            }
-
-            // Bottom Telemetry Card
-            Rectangle {
-                width: parent.width
-                height: activeTelemetryColumn.implicitHeight + Theme.spacingM * 2
-                color: Theme.surfaceContainerHigh
-                topLeftRadius: root.innerR
-                topRightRadius: root.innerR
-                bottomLeftRadius: root.outerR
-                bottomRightRadius: root.outerR
-
-                Column {
-                    id: activeTelemetryColumn
-                    anchors.left: parent.left
-                    anchors.right: parent.right
-                    anchors.top: parent.top
-                    anchors.margins: Theme.spacingM
-                    spacing: Theme.spacingXS
-
-                    InfoRow {
-                        icon: root.recordingTargetIcon
-                        label: I18n.trFor("quickCapture", "Display")
-                        value: root.recordingTargetText
-                        accent: true
-                    }
-
-                    InfoRow {
-                        readonly property bool on: !root.recordingIsGif && (root.recorder?.recordMic ?? false)
-                        icon: on ? "mic" : "mic_off"
-                        label: I18n.trFor("quickCapture", "Microphone")
-                        value: on ? micRow.currentLabel : I18n.trFor("quickCapture", "Off")
-                        accent: on
-                    }
-
-                    InfoRow {
-                        readonly property bool on: !root.recordingIsGif && (root.recorder?.recordAudio ?? false)
-                        icon: on ? "volume_up" : "volume_off"
-                        label: I18n.trFor("quickCapture", "Audio")
-                        value: on ? audioRow.currentLabel : I18n.trFor("quickCapture", "Off")
-                        accent: on
-                    }
-
-                    InfoRow {
-                        icon: "movie"
-                        label: I18n.trFor("quickCapture", "Output Format")
-                        value: root.recordingFormatText
-                        accent: true
-                    }
-                }
-            }
+            widget: root.widget
+            recorder: root.recorder
+            isRecording: root.isRecording
+            recordingIsGif: root.recordingIsGif
+            targetIcon: root.recordingTargetIcon
+            targetText: root.recordingTargetText
+            micLabel: micRow.currentLabel
+            audioLabel: audioRow.currentLabel
+            formatText: root.recordingFormatText
         }
 
         // IDLE RECORDING STATE
@@ -639,7 +400,7 @@ PopoutComponent {
             // Record Mode Stack
             Column {
                 width: parent.width
-                spacing: root.groupGap
+                spacing: M3E.groupGap
 
                 Repeater {
                     model: root.config.recordModes
@@ -660,119 +421,37 @@ PopoutComponent {
             // Audio & Format Stack
             Column {
                 width: parent.width
-                spacing: root.groupGap
+                spacing: M3E.groupGap
 
                 // Microphone Card
-                Rectangle {
-                    width: parent.width
-                    height: 52
-                    color: Theme.surfaceContainerHigh
-                    topLeftRadius: root.outerR
-                    topRightRadius: root.outerR
-                    bottomLeftRadius: root.innerR
-                    bottomRightRadius: root.innerR
-
-                    Item {
-                        anchors.fill: parent
-                        anchors.leftMargin: 6
-                        anchors.rightMargin: 6
-
-                        AudioSourceRow {
-                            id: micRow
-                            anchors.verticalCenter: parent.verticalCenter
-                            active: root.recorder?.recordMic ?? false
-                            iconOn: "mic"
-                            iconOff: "mic_off"
-                            options: root.recorder?.audioInputsList ?? []
-                            currentValue: root.recorder?.micDevice ?? ""
-                            onToggled: root.daemon?.savePluginData("recordMic", !active)
-                            onValueSelected: value => root.daemon?.savePluginData("micDevice", value)
-                        }
-
-                        Rectangle {
-                            visible: !micRow.active
-                            anchors.left: parent.left
-                            anchors.leftMargin: 40 + Theme.spacingS
-                            anchors.right: parent.right
-                            anchors.verticalCenter: parent.verticalCenter
-                            height: 40
-                            radius: Theme.cornerRadiusM ?? 12
-                            color: micOffArea.containsMouse ? Theme.surfaceContainerHighest : "transparent"
-
-                            StyledText {
-                                anchors.left: parent.left
-                                anchors.leftMargin: Theme.spacingS
-                                anchors.verticalCenter: parent.verticalCenter
-                                text: I18n.trFor("quickCapture", "Microphone") + " · " + I18n.trFor("quickCapture", "Off")
-                                font.pixelSize: Theme.fontSizeSmall
-                                font.weight: Font.Medium
-                                color: Theme.surfaceVariantText
-                            }
-
-                            MouseArea {
-                                id: micOffArea
-                                anchors.fill: parent
-                                hoverEnabled: true
-                                cursorShape: Qt.PointingHandCursor
-                                onClicked: root.daemon?.savePluginData("recordMic", true)
-                            }
-                        }
-                    }
+                AudioSourceCard {
+                    id: micRow
+                    topLeftRadius: M3E.outerR
+                    topRightRadius: M3E.outerR
+                    bottomLeftRadius: M3E.innerR
+                    bottomRightRadius: M3E.innerR
+                    active: root.recorder?.recordMic ?? false
+                    iconOn: "mic"
+                    iconOff: "mic_off"
+                    options: root.recorder?.audioInputsList ?? []
+                    currentValue: root.recorder?.micDevice ?? ""
+                    offLabel: I18n.trFor("quickCapture", "Microphone") + " · " + I18n.trFor("quickCapture", "Off")
+                    onToggled: root.daemon?.savePluginData("recordMic", !active)
+                    onValueSelected: value => root.daemon?.savePluginData("micDevice", value)
                 }
 
                 // System Audio Card
-                Rectangle {
-                    width: parent.width
-                    height: 52
-                    color: Theme.surfaceContainerHigh
-                    radius: root.innerR
-
-                    Item {
-                        anchors.fill: parent
-                        anchors.leftMargin: 6
-                        anchors.rightMargin: 6
-
-                        AudioSourceRow {
-                            id: audioRow
-                            anchors.verticalCenter: parent.verticalCenter
-                            active: root.recorder?.recordAudio ?? false
-                            iconOn: "volume_up"
-                            iconOff: "volume_off"
-                            options: root.recorder?.audioOutputsList ?? []
-                            currentValue: root.recorder?.systemAudioDevice ?? ""
-                            onToggled: root.daemon?.savePluginData("recordSystemAudio", !active)
-                            onValueSelected: value => root.daemon?.savePluginData("systemAudioDevice", value)
-                        }
-
-                        Rectangle {
-                            visible: !audioRow.active
-                            anchors.left: parent.left
-                            anchors.leftMargin: 40 + Theme.spacingS
-                            anchors.right: parent.right
-                            anchors.verticalCenter: parent.verticalCenter
-                            height: 40
-                            radius: Theme.cornerRadiusM ?? 12
-                            color: audioOffArea.containsMouse ? Theme.surfaceContainerHighest : "transparent"
-
-                            StyledText {
-                                anchors.left: parent.left
-                                anchors.leftMargin: Theme.spacingS
-                                anchors.verticalCenter: parent.verticalCenter
-                                text: I18n.trFor("quickCapture", "Audio") + " · " + I18n.trFor("quickCapture", "Off")
-                                font.pixelSize: Theme.fontSizeSmall
-                                font.weight: Font.Medium
-                                color: Theme.surfaceVariantText
-                            }
-
-                            MouseArea {
-                                id: audioOffArea
-                                anchors.fill: parent
-                                hoverEnabled: true
-                                cursorShape: Qt.PointingHandCursor
-                                onClicked: root.daemon?.savePluginData("recordSystemAudio", true)
-                            }
-                        }
-                    }
+                AudioSourceCard {
+                    id: audioRow
+                    radius: M3E.innerR
+                    active: root.recorder?.recordAudio ?? false
+                    iconOn: "volume_up"
+                    iconOff: "volume_off"
+                    options: root.recorder?.audioOutputsList ?? []
+                    currentValue: root.recorder?.systemAudioDevice ?? ""
+                    offLabel: I18n.trFor("quickCapture", "Audio") + " · " + I18n.trFor("quickCapture", "Off")
+                    onToggled: root.daemon?.savePluginData("recordSystemAudio", !active)
+                    onValueSelected: value => root.daemon?.savePluginData("systemAudioDevice", value)
                 }
 
                 // Output Format Card
@@ -780,10 +459,10 @@ PopoutComponent {
                     width: parent.width
                     height: 40
                     color: Theme.surfaceContainerHigh
-                    topLeftRadius: root.innerR
-                    topRightRadius: root.innerR
-                    bottomLeftRadius: root.outerR
-                    bottomRightRadius: root.outerR
+                    topLeftRadius: M3E.innerR
+                    topRightRadius: M3E.innerR
+                    bottomLeftRadius: M3E.outerR
+                    bottomRightRadius: M3E.outerR
 
                     Row {
                         anchors.left: parent.left
@@ -834,7 +513,7 @@ PopoutComponent {
     Row {
         width: parent.width
         height: 36
-        spacing: root.groupGap
+        spacing: M3E.groupGap
 
         ConnectedFooterButton {
             isFirst: true

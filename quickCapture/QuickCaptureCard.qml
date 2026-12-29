@@ -1,10 +1,10 @@
 import QtQuick
-import Quickshell
 import qs.Common
 import qs.Services
 import qs.DCommon.Widgets
 import qs.Modules.Plugins
 import qs.Modules.DDash
+import "./components/bar"
 
 DashCardComponent {
     id: root
@@ -15,8 +15,6 @@ DashCardComponent {
     readonly property bool isPaused: recorder?.isPaused ?? false
     readonly property string durationText: recorder ? recorder.formatDuration(recorder.recordingSeconds) : "00:00"
 
-    readonly property bool wide: width >= DashMetrics.gridRowUnit * 2
-    readonly property bool extraWide: width >= DashMetrics.gridRowUnit * 3
     readonly property bool tall: height >= DashMetrics.gridRowUnit * 2
 
     // Responsive button count based on available content width
@@ -31,9 +29,32 @@ DashCardComponent {
         return 6;
     }
 
+    readonly property var compactIdleActions: [
+        { icon: "crop_free", variant: "filled", accent: true, tooltip: I18n.trFor("quickCapture", "Capture Region"), minCount: 0, run: () => root.daemon?.capture("region", "edit", "", false) },
+        { icon: "crop_square", variant: "tonal", accent: false, tooltip: I18n.trFor("quickCapture", "Capture Window"), minCount: 3, run: () => root.daemon?.capture("window", "edit", "", false) },
+        { icon: "fullscreen", variant: "tonal", accent: false, tooltip: I18n.trFor("quickCapture", "Capture Fullscreen"), minCount: 4, run: () => root.daemon?.capture("full", "edit", "", false) },
+        { icon: "restart_alt", variant: "tonal", accent: false, tooltip: I18n.trFor("quickCapture", "Last Region"), minCount: 5, run: () => root.daemon?.capture("last", "edit", "", false) },
+        { icon: "videocam", variant: "tonal", accent: false, tooltip: I18n.trFor("quickCapture", "Record Region"), minCount: 0, run: () => root.daemon?.record("region", "", false) },
+        { icon: "more_horiz", variant: "standard", accent: false, tooltip: I18n.trFor("quickCapture", "More Options"), minCount: 6, run: () => root.daemon?.openMenu() }
+    ]
+
+    readonly property var tallIdleRow1Actions: [
+        { icon: "crop_free", variant: "filled", accent: true, tooltip: I18n.trFor("quickCapture", "Capture Region"), run: () => root.daemon?.capture("region", "edit", "", false) },
+        { icon: "crop_square", variant: "tonal", accent: false, tooltip: I18n.trFor("quickCapture", "Capture Window"), run: () => root.daemon?.capture("window", "edit", "", false) },
+        { icon: "fullscreen", variant: "tonal", accent: false, tooltip: I18n.trFor("quickCapture", "Capture Fullscreen"), run: () => root.daemon?.capture("full", "edit", "", false) },
+        { icon: "restart_alt", variant: "tonal", accent: false, tooltip: I18n.trFor("quickCapture", "Last Region"), run: () => root.daemon?.capture("last", "edit", "", false) }
+    ]
+
+    readonly property var tallIdleRow2Actions: [
+        { icon: "videocam", variant: "tonal", accent: false, tooltip: I18n.trFor("quickCapture", "Record Region"), run: () => root.daemon?.record("region", "", false) },
+        { icon: "desktop_windows", variant: "tonal", accent: false, tooltip: I18n.trFor("quickCapture", "Record Screen"), run: () => root.daemon?.record("screen", "", false) },
+        { icon: "content_paste", variant: "tonal", accent: false, tooltip: I18n.trFor("quickCapture", "From Clipboard"), run: () => root.daemon?.fromClipboard("edit") },
+        { icon: "more_horiz", variant: "standard", accent: false, tooltip: I18n.trFor("quickCapture", "More Options"), run: () => root.daemon?.openMenu() }
+    ]
+
     opensTab: false
     clickable: false
-    focusTarget: regionButton
+    focusTarget: idleRowRepeater.count > 0 ? idleRowRepeater.itemAt(0) : null
     tone: options.tone ?? (root.isRecording ? "error" : "")
     title: ""
 
@@ -62,29 +83,11 @@ DashCardComponent {
             anchors.verticalCenter: parent.verticalCenter
             spacing: Theme.spacingS
 
-            Rectangle {
-                width: 14
-                height: 14
-                radius: 7
-                color: Theme.error
+            RecordingDot {
+                dotSize: 14
+                paused: root.isPaused
+                blink: root.isRecording && root.live
                 anchors.verticalCenter: parent.verticalCenter
-
-                SequentialAnimation on opacity {
-                    running: root.isRecording && root.live
-                    loops: Animation.Infinite
-                    NumberAnimation {
-                        from: 1.0
-                        to: 0.2
-                        duration: 600
-                        easing.type: Easing.InOutQuad
-                    }
-                    NumberAnimation {
-                        from: 0.2
-                        to: 1.0
-                        duration: 600
-                        easing.type: Easing.InOutQuad
-                    }
-                }
             }
 
             StyledText {
@@ -97,56 +100,14 @@ DashCardComponent {
             }
         }
 
-        Row {
+        RecordingTransport {
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
-            spacing: Theme.spacingS
-
-            readonly property real btnHeight: Math.min(parent.height, 52)
-            readonly property real btnWidth: Math.max(44, Math.min(56, (parent.width - 120 - spacing * 2) / 3))
-
-            DIconButton {
-                iconName: root.isPaused ? "play_arrow" : "pause"
-                size: "m"
-                variant: "tonal"
-                width: parent.btnWidth
-                height: parent.btnHeight
-                buttonSize: parent.btnHeight
-                iconSize: 24
-                tooltipText: root.isPaused ? I18n.trFor("quickCapture", "Resume") : I18n.trFor("quickCapture", "Pause")
-                onClicked: {
-                    if (root.isPaused)
-                        root.recorder?.resumeRecording();
-                    else
-                        root.recorder?.pauseRecording();
-                }
-            }
-
-            DIconButton {
-                iconName: "stop"
-                size: "m"
-                variant: "filled"
-                containerColor: Theme.error
-                contentColor: Theme.onError
-                width: parent.btnWidth
-                height: parent.btnHeight
-                buttonSize: parent.btnHeight
-                iconSize: 24
-                tooltipText: I18n.trFor("quickCapture", "Stop Recording")
-                onClicked: root.recorder?.stopRecording()
-            }
-
-            DIconButton {
-                iconName: "close"
-                size: "m"
-                variant: "standard"
-                width: parent.btnWidth
-                height: parent.btnHeight
-                buttonSize: parent.btnHeight
-                iconSize: 24
-                tooltipText: I18n.trFor("quickCapture", "Cancel")
-                onClicked: root.recorder?.cancelRecording()
-            }
+            recorder: root.recorder
+            buttonSize: Math.min(parent.height, 48)
+            iconSize: 24
+            filled: true
+            showCancel: true
         }
     }
 
@@ -164,100 +125,33 @@ DashCardComponent {
             readonly property real btnWidth: Math.floor((width - spacing * (count - 1)) / count)
             readonly property real btnHeight: Math.min(height, 56)
 
-            DIconButton {
-                id: regionButton
-                iconName: "crop_free"
-                size: "m"
-                variant: "filled"
-                containerColor: root.accentColor
-                contentColor: root.onAccentColor
-                width: buttonRow.btnWidth
-                height: buttonRow.btnHeight
-                buttonSize: buttonRow.btnHeight
-                iconSize: 24
-                anchors.verticalCenter: parent.verticalCenter
-                tooltipText: I18n.trFor("quickCapture", "Capture Region")
-                onClicked: root.runAfterDashClosed(() => root.daemon?.capture("region", "edit", "", false))
-            }
+            Repeater {
+                id: idleRowRepeater
+                model: root.compactIdleActions
 
-            DIconButton {
-                id: windowButton
-                visible: buttonRow.count >= 3
-                iconName: "crop_square"
-                size: "m"
-                variant: "tonal"
-                width: buttonRow.btnWidth
-                height: buttonRow.btnHeight
-                buttonSize: buttonRow.btnHeight
-                iconSize: 24
-                anchors.verticalCenter: parent.verticalCenter
-                tooltipText: I18n.trFor("quickCapture", "Capture Window")
-                onClicked: root.runAfterDashClosed(() => root.daemon?.capture("window", "edit", "", false))
-            }
-
-            DIconButton {
-                id: fullButton
-                visible: buttonRow.count >= 4
-                iconName: "fullscreen"
-                size: "m"
-                variant: "tonal"
-                width: buttonRow.btnWidth
-                height: buttonRow.btnHeight
-                buttonSize: buttonRow.btnHeight
-                iconSize: 24
-                anchors.verticalCenter: parent.verticalCenter
-                tooltipText: I18n.trFor("quickCapture", "Capture Fullscreen")
-                onClicked: root.runAfterDashClosed(() => root.daemon?.capture("full", "edit", "", false))
-            }
-
-            DIconButton {
-                id: lastButton
-                visible: buttonRow.count >= 5
-                iconName: "restart_alt"
-                size: "m"
-                variant: "tonal"
-                width: buttonRow.btnWidth
-                height: buttonRow.btnHeight
-                buttonSize: buttonRow.btnHeight
-                iconSize: 24
-                anchors.verticalCenter: parent.verticalCenter
-                tooltipText: I18n.trFor("quickCapture", "Last Region")
-                onClicked: root.runAfterDashClosed(() => root.daemon?.capture("last", "edit", "", false))
-            }
-
-            DIconButton {
-                id: recordButton
-                iconName: "videocam"
-                size: "m"
-                variant: "tonal"
-                width: buttonRow.btnWidth
-                height: buttonRow.btnHeight
-                buttonSize: buttonRow.btnHeight
-                iconSize: 24
-                anchors.verticalCenter: parent.verticalCenter
-                tooltipText: I18n.trFor("quickCapture", "Record Region")
-                onClicked: root.runAfterDashClosed(() => root.daemon?.record("region", "", false))
-            }
-
-            DIconButton {
-                id: moreButton
-                visible: buttonRow.count >= 6
-                iconName: "more_horiz"
-                size: "m"
-                variant: "standard"
-                width: buttonRow.btnWidth
-                height: buttonRow.btnHeight
-                buttonSize: buttonRow.btnHeight
-                iconSize: 24
-                anchors.verticalCenter: parent.verticalCenter
-                tooltipText: I18n.trFor("quickCapture", "More Options")
-                onClicked: root.runAfterDashClosed(() => root.daemon?.openMenu())
+                delegate: DIconButton {
+                    required property var modelData
+                    visible: buttonRow.count >= modelData.minCount
+                    iconName: modelData.icon
+                    size: "m"
+                    variant: modelData.variant
+                    containerColor: modelData.accent ? root.accentColor : Theme.secondaryContainer
+                    contentColor: modelData.accent ? root.onAccentColor : Theme.onSecondaryContainer
+                    width: buttonRow.btnWidth
+                    height: buttonRow.btnHeight
+                    buttonSize: buttonRow.btnHeight
+                    iconSize: 24
+                    anchors.verticalCenter: parent.verticalCenter
+                    tooltipText: modelData.tooltip
+                    onClicked: root.runAfterDashClosed(modelData.run)
+                }
             }
         }
     }
 
     // Idle Mode: Multi-Row View (Tall mode: h >= 2)
     Column {
+        id: tallCol
         anchors.fill: parent
         visible: !root.isRecording && root.tall
         spacing: Theme.spacingS
@@ -265,127 +159,37 @@ DashCardComponent {
         readonly property real rowHeight: Math.floor((height - spacing) / 2)
         readonly property real btnHeight: Math.min(rowHeight, 64)
 
-        Row {
-            id: tallRow1
-            width: parent.width
-            height: parent.rowHeight
-            spacing: Theme.spacingS
+        Repeater {
+            model: [root.tallIdleRow1Actions, root.tallIdleRow2Actions]
 
-            readonly property real btnWidth: Math.floor((width - spacing * 3) / 4)
+            delegate: Row {
+                id: tallRow
+                required property var modelData
+                width: tallCol.width
+                height: tallCol.rowHeight
+                spacing: Theme.spacingS
 
-            DIconButton {
-                iconName: "crop_free"
-                size: "m"
-                variant: "filled"
-                containerColor: root.accentColor
-                contentColor: root.onAccentColor
-                width: tallRow1.btnWidth
-                height: parent.parent.btnHeight
-                buttonSize: parent.parent.btnHeight
-                iconSize: 26
-                anchors.verticalCenter: parent.verticalCenter
-                tooltipText: I18n.trFor("quickCapture", "Capture Region")
-                onClicked: root.runAfterDashClosed(() => root.daemon?.capture("region", "edit", "", false))
-            }
+                readonly property real btnWidth: Math.floor((width - spacing * 3) / 4)
 
-            DIconButton {
-                iconName: "crop_square"
-                size: "m"
-                variant: "tonal"
-                width: tallRow1.btnWidth
-                height: parent.parent.btnHeight
-                buttonSize: parent.parent.btnHeight
-                iconSize: 26
-                anchors.verticalCenter: parent.verticalCenter
-                tooltipText: I18n.trFor("quickCapture", "Capture Window")
-                onClicked: root.runAfterDashClosed(() => root.daemon?.capture("window", "edit", "", false))
-            }
+                Repeater {
+                    model: tallRow.modelData
 
-            DIconButton {
-                iconName: "fullscreen"
-                size: "m"
-                variant: "tonal"
-                width: tallRow1.btnWidth
-                height: parent.parent.btnHeight
-                buttonSize: parent.parent.btnHeight
-                iconSize: 26
-                anchors.verticalCenter: parent.verticalCenter
-                tooltipText: I18n.trFor("quickCapture", "Capture Fullscreen")
-                onClicked: root.runAfterDashClosed(() => root.daemon?.capture("full", "edit", "", false))
-            }
-
-            DIconButton {
-                iconName: "restart_alt"
-                size: "m"
-                variant: "tonal"
-                width: tallRow1.btnWidth
-                height: parent.parent.btnHeight
-                buttonSize: parent.parent.btnHeight
-                iconSize: 26
-                anchors.verticalCenter: parent.verticalCenter
-                tooltipText: I18n.trFor("quickCapture", "Last Region")
-                onClicked: root.runAfterDashClosed(() => root.daemon?.capture("last", "edit", "", false))
-            }
-        }
-
-        Row {
-            id: tallRow2
-            width: parent.width
-            height: parent.rowHeight
-            spacing: Theme.spacingS
-
-            readonly property real btnWidth: Math.floor((width - spacing * 3) / 4)
-
-            DIconButton {
-                iconName: "videocam"
-                size: "m"
-                variant: "tonal"
-                width: tallRow2.btnWidth
-                height: parent.parent.btnHeight
-                buttonSize: parent.parent.btnHeight
-                iconSize: 26
-                anchors.verticalCenter: parent.verticalCenter
-                tooltipText: I18n.trFor("quickCapture", "Record Region")
-                onClicked: root.runAfterDashClosed(() => root.daemon?.record("region", "", false))
-            }
-
-            DIconButton {
-                iconName: "desktop_windows"
-                size: "m"
-                variant: "tonal"
-                width: tallRow2.btnWidth
-                height: parent.parent.btnHeight
-                buttonSize: parent.parent.btnHeight
-                iconSize: 26
-                anchors.verticalCenter: parent.verticalCenter
-                tooltipText: I18n.trFor("quickCapture", "Record Screen")
-                onClicked: root.runAfterDashClosed(() => root.daemon?.record("screen", "", false))
-            }
-
-            DIconButton {
-                iconName: "content_paste"
-                size: "m"
-                variant: "tonal"
-                width: tallRow2.btnWidth
-                height: parent.parent.btnHeight
-                buttonSize: parent.parent.btnHeight
-                iconSize: 26
-                anchors.verticalCenter: parent.verticalCenter
-                tooltipText: I18n.trFor("quickCapture", "From Clipboard")
-                onClicked: root.runAfterDashClosed(() => root.daemon?.fromClipboard("edit"))
-            }
-
-            DIconButton {
-                iconName: "more_horiz"
-                size: "m"
-                variant: "standard"
-                width: tallRow2.btnWidth
-                height: parent.parent.btnHeight
-                buttonSize: parent.parent.btnHeight
-                iconSize: 26
-                anchors.verticalCenter: parent.verticalCenter
-                tooltipText: I18n.trFor("quickCapture", "More Options")
-                onClicked: root.runAfterDashClosed(() => root.daemon?.openMenu())
+                    delegate: DIconButton {
+                        required property var modelData
+                        iconName: modelData.icon
+                        size: "m"
+                        variant: modelData.variant
+                        containerColor: modelData.accent ? root.accentColor : Theme.secondaryContainer
+                        contentColor: modelData.accent ? root.onAccentColor : Theme.onSecondaryContainer
+                        width: tallRow.btnWidth
+                        height: tallCol.btnHeight
+                        buttonSize: tallCol.btnHeight
+                        iconSize: 26
+                        anchors.verticalCenter: parent.verticalCenter
+                        tooltipText: modelData.tooltip
+                        onClicked: root.runAfterDashClosed(modelData.run)
+                    }
+                }
             }
         }
     }

@@ -19,6 +19,11 @@ PluginSettings {
     property string fallbackDisplay: defaultFallbackDisplay
     property int bgOpacity: defaultBgOpacity
 
+    function setSetting(key, value) {
+        root[key] = value;
+        root.saveValue(key, value);
+    }
+
     function loadSettings() {
         if (!pluginService)
             return;
@@ -26,7 +31,6 @@ PluginSettings {
         enableFallback = loadValue("enableFallback", defaultEnableFallback);
         fallbackDisplay = loadValue("fallbackDisplay", defaultFallbackDisplay);
         bgOpacity = loadValue("bgOpacity", defaultBgOpacity);
-        ipcSection.expanded = loadValue("ipcCommandsExpanded", false);
     }
 
     Component.onCompleted: loadSettings()
@@ -59,14 +63,8 @@ PluginSettings {
                 currentValue: root.connectionAction
                 modified: root.connectionAction !== root.defaultConnectionAction
                 resetByKeys: false
-                onResetRequested: {
-                    root.connectionAction = root.defaultConnectionAction;
-                    root.saveValue("connectionAction", root.defaultConnectionAction);
-                }
-                onValueChanged: val => {
-                    root.connectionAction = val;
-                    root.saveValue("connectionAction", val);
-                }
+                onResetRequested: root.setSetting("connectionAction", root.defaultConnectionAction)
+                onValueChanged: val => root.setSetting("connectionAction", val)
             }
 
             SettingsToggleRow {
@@ -75,14 +73,8 @@ PluginSettings {
                 checked: root.enableFallback
                 modified: root.enableFallback !== root.defaultEnableFallback
                 resetByKeys: false
-                onResetRequested: {
-                    root.enableFallback = root.defaultEnableFallback;
-                    root.saveValue("enableFallback", root.defaultEnableFallback);
-                }
-                onToggled: isChecked => {
-                    root.enableFallback = isChecked;
-                    root.saveValue("enableFallback", isChecked);
-                }
+                onResetRequested: root.setSetting("enableFallback", root.defaultEnableFallback)
+                onToggled: isChecked => root.setSetting("enableFallback", isChecked)
             }
 
             SettingsTextFieldRow {
@@ -93,14 +85,10 @@ PluginSettings {
                 value: root.fallbackDisplay
                 modified: root.fallbackDisplay !== root.defaultFallbackDisplay
                 onResetRequested: {
-                    root.fallbackDisplay = root.defaultFallbackDisplay;
+                    root.setSetting("fallbackDisplay", root.defaultFallbackDisplay);
                     fallbackDisplayField.value = root.defaultFallbackDisplay;
-                    root.saveValue("fallbackDisplay", root.defaultFallbackDisplay);
                 }
-                onValueEdited: newValue => {
-                    root.fallbackDisplay = newValue;
-                    root.saveValue("fallbackDisplay", newValue);
-                }
+                onValueEdited: newValue => root.setSetting("fallbackDisplay", newValue)
             }
 
             SettingsSliderRow {
@@ -112,94 +100,26 @@ PluginSettings {
                 value: root.bgOpacity
                 modified: root.bgOpacity !== root.defaultBgOpacity
                 resetByKeys: false
-                onResetRequested: {
-                    root.bgOpacity = root.defaultBgOpacity;
-                    root.saveValue("bgOpacity", root.defaultBgOpacity);
-                }
-                onSliderDragFinished: finalValue => {
-                    root.bgOpacity = finalValue;
-                    root.saveValue("bgOpacity", finalValue);
-                }
+                onResetRequested: root.setSetting("bgOpacity", root.defaultBgOpacity)
+                onSliderDragFinished: finalValue => root.setSetting("bgOpacity", finalValue)
             }
         }
     }
 
-    Column {
-        id: ipcSection
-        width: parent ? parent.width : 0
-        spacing: 0
-
-        property bool expanded: false
-
-        SettingsSectionLabel {
-            width: parent.width
-            text: I18n.trFor("niriDS", "IPC Commands")
-            collapsible: true
-            expanded: ipcSection.expanded
-            onToggleRequested: {
-                ipcSection.expanded = !ipcSection.expanded;
-                if (root.pluginService)
-                    root.saveValue("ipcCommandsExpanded", ipcSection.expanded);
-            }
-        }
-
-        SettingsGroup {
-            width: parent.width
-            slotColor: SettingsMetrics.controlColor
-            visible: ipcSection.expanded
-
-            Column {
-                width: parent.width
-                spacing: Theme.spacingM
-
-                CopyBox {
-                    label: I18n.trFor("niriDS", "Toggle Modal")
-                    text: "dms ipc call niriDS toggle"
-                }
-
-                CopyBox {
-                    label: I18n.trFor("niriDS", "Open Modal")
-                    text: "dms ipc call niriDS open"
-                }
-
-                CopyBox {
-                    label: I18n.trFor("niriDS", "Close Modal")
-                    text: "dms ipc call niriDS close"
-                }
-
-                CopyBox {
-                    label: I18n.trFor("niriDS", "Apply: Internal Only")
-                    text: "dms ipc call niriDS apply internal_only"
-                }
-
-                CopyBox {
-                    label: I18n.trFor("niriDS", "Apply: External Only")
-                    text: "dms ipc call niriDS apply external_only"
-                }
-
-                CopyBox {
-                    label: I18n.trFor("niriDS", "Apply: Extend Displays")
-                    text: "dms ipc call niriDS apply extend"
-                }
-
-                CopyBox {
-                    label: I18n.trFor("niriDS", "Apply: Mirror Displays")
-                    text: "dms ipc call niriDS apply mirror"
-                }
-
-                Rectangle {
-                    width: parent.width
-                    height: 1
-                    color: Theme.outline
-                    opacity: 0.1
-                }
-
-                CopyBox {
-                    label: I18n.trFor("niriDS", "Niri Binding Configuration")
-                    text: "Mod+P { spawn \"dms\" \"ipc\" \"call\" \"niriDS\" \"toggle\"; }"
-                }
-            }
-        }
+    IpcCommandsSection {
+        settingsRoot: root
+        title: I18n.trFor("niriDS", "IPC Commands")
+        defaultExpanded: false
+        items: [
+            { label: I18n.trFor("niriDS", "Toggle Modal"), text: "dms ipc call niriDS toggle" },
+            { label: I18n.trFor("niriDS", "Open Modal"), text: "dms ipc call niriDS open" },
+            { label: I18n.trFor("niriDS", "Close Modal"), text: "dms ipc call niriDS close" },
+            { label: I18n.trFor("niriDS", "Apply: Internal Only"), text: "dms ipc call niriDS apply internal_only" },
+            { label: I18n.trFor("niriDS", "Apply: External Only"), text: "dms ipc call niriDS apply external_only" },
+            { label: I18n.trFor("niriDS", "Apply: Extend Displays"), text: "dms ipc call niriDS apply extend" },
+            { label: I18n.trFor("niriDS", "Apply: Mirror Displays"), text: "dms ipc call niriDS apply mirror" },
+            { label: I18n.trFor("niriDS", "Niri Binding Configuration"), text: "Mod+P { spawn \"dms\" \"ipc\" \"call\" \"niriDS\" \"toggle\"; }" }
+        ]
     }
 
     UsageGuideSection {

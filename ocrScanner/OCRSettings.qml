@@ -84,6 +84,28 @@ PluginSettings {
 
     onPluginServiceChanged: loadSettings()
 
+    UsageGuideSection {
+        settingsRoot: root
+        title: I18n.trFor("ocrScanner", "How to Use")
+        items: [
+            {
+                icon: "crop_free",
+                title: I18n.trFor("ocrScanner", "Left-click"),
+                subtitle: I18n.trFor("ocrScanner", "Start a new screen scan from the pill.")
+            },
+            {
+                icon: "bolt",
+                title: I18n.trFor("ocrScanner", "Right-click"),
+                subtitle: I18n.trFor("ocrScanner", "Perform a quick scan or open recent results.")
+            },
+            {
+                icon: "image",
+                title: I18n.trFor("ocrScanner", "Drop Image"),
+                subtitle: I18n.trFor("ocrScanner", "Drag an image onto the pill to extract its text.")
+            }
+        ]
+    }
+
     Column {
         width: parent ? parent.width : 0
         spacing: 0
@@ -97,44 +119,17 @@ PluginSettings {
             width: parent.width
             slotColor: SettingsMetrics.controlColor
 
-            Flow {
-                id: langFlow
+            DFilterChips {
                 width: parent.width
-                spacing: Theme.spacingS
-
-                Repeater {
-                    model: root.availableLangs
-                    delegate: Rectangle {
-                        required property string modelData
-                        width: (langFlow.width - (Theme.spacingS * 2)) / 3
-                        height: 36
-                        radius: Theme.cornerRadius
-                        color: root.selectedLangs.indexOf(modelData) >= 0 ? Theme.primary : Theme.surfaceContainerHigh
-
-                        Row {
-                            anchors.centerIn: parent
-                            spacing: Theme.spacingXS
-
-                            DIcon {
-                                name: root.selectedLangs.indexOf(modelData) >= 0 ? "check_circle" : "radio_button_unchecked"
-                                size: 14
-                                color: root.selectedLangs.indexOf(modelData) >= 0 ? Theme.onPrimary : Theme.surfaceVariantText
-                            }
-
-                            StyledText {
-                                text: modelData.toUpperCase()
-                                font.pixelSize: Theme.fontSizeSmall
-                                font.weight: root.selectedLangs.indexOf(modelData) >= 0 ? Font.Bold : Font.Normal
-                                color: root.selectedLangs.indexOf(modelData) >= 0 ? Theme.onPrimary : Theme.surfaceText
-                            }
-                        }
-
-                        MouseArea {
-                            anchors.fill: parent
-                            cursorShape: Qt.PointingHandCursor
-                            onClicked: root.toggleLang(modelData)
-                        }
-                    }
+                multiSelect: true
+                model: root.availableLangs.map(lang => ({
+                    label: lang.toUpperCase(),
+                    value: lang
+                }))
+                selectedValues: root.selectedLangs
+                onSelectionToggled: (index, selected) => {
+                    if (index >= 0 && index < root.availableLangs.length)
+                        root.toggleLang(root.availableLangs[index]);
                 }
             }
         }
@@ -240,27 +235,5 @@ PluginSettings {
                 }
             }
         }
-    }
-
-    UsageGuideSection {
-        settingsRoot: root
-        title: I18n.trFor("ocrScanner", "How to Use")
-        items: [
-            {
-                icon: "crop_free",
-                title: I18n.trFor("ocrScanner", "Left-click"),
-                subtitle: I18n.trFor("ocrScanner", "Start a new screen scan from the pill.")
-            },
-            {
-                icon: "bolt",
-                title: I18n.trFor("ocrScanner", "Right-click"),
-                subtitle: I18n.trFor("ocrScanner", "Perform a quick scan or open recent results.")
-            },
-            {
-                icon: "image",
-                title: I18n.trFor("ocrScanner", "Drop Image"),
-                subtitle: I18n.trFor("ocrScanner", "Drag an image onto the pill to extract its text.")
-            }
-        ]
     }
 }

@@ -38,7 +38,45 @@ QtObject {
         enableHistory = pluginService.loadPluginData("kaomojiPicker", "enableHistory", true);
         historyLimit = pluginService.loadPluginData("kaomojiPicker", "historyLimit", 15);
         pasteOnSelect = pluginService.loadPluginData("kaomojiPicker", "pasteOnSelect", true);
-        console.log("KaomojiPicker: Configs updated (History: " + enableHistory + ", pasteOnSelect: " + pasteOnSelect + ")");
+    }
+
+    property Timer pasteTimer: Timer {
+        interval: 150
+        repeat: false
+        onTriggered: ClipboardService.sendPasteKeystroke()
+    }
+
+    function copyKaomoji(kaomoji, shouldPaste, closeLauncher) {
+        if (!kaomoji) return;
+        if (typeof DMSService === "undefined" || !DMSService.isConnected) {
+            ToastService?.showError("Failed to copy kaomoji");
+            return;
+        }
+        DMSService.sendRequest("clipboard.copy", { "text": kaomoji }, response => {
+            if (response && response.error) {
+                ToastService?.showError("Failed to copy kaomoji");
+                return;
+            }
+            if (!shouldPaste) {
+                ToastService?.showInfo("Copied to clipboard: " + kaomoji);
+            } else {
+                pasteTimer.restart();
+            }
+            if (closeLauncher) {
+                Quickshell.execDetached(["dms", "ipc", "launcher", "close"]);
+            }
+        });
+    }
+
+    function matchesQuery(key, entry, lowerQuery) {
+        if (lowerQuery === "" || key.toLowerCase().includes(lowerQuery))
+            return true;
+        if (!entry)
+            return false;
+        const tags = (Array.isArray(entry.new_tags) ? entry.new_tags : [])
+                     .concat(Array.isArray(entry.original_tags) ? entry.original_tags : [])
+                     .join(", ").toLowerCase();
+        return tags.includes(lowerQuery);
     }
 
     property Connections pluginServiceConnections: Connections {
@@ -81,8 +119,6 @@ QtObject {
     function init() {
         if (dbLoading || dbLoaded) return;
         dbLoading = true;
-
-        console.log("KaomojiPicker: Loading from " + dbPath);
         loader.path = dbPath;
 
         const rawText = loader.text();
@@ -96,7 +132,6 @@ QtObject {
             database = JSON.parse(rawText);
             dbLoaded = true;
             dbLoading = false;
-            console.log("KaomojiPicker: Loaded " + Object.keys(database).length + " entries.");
             itemsChanged();
         } catch (e) {
             console.error("KaomojiPicker: JSON parse failed: " + e);
@@ -108,7 +143,6 @@ QtObject {
         if (!pluginService) return;
         const loaded = pluginService.loadPluginState("kaomojiPicker", "history", []);
         history = Array.isArray(loaded) ? loaded : [];
-        console.log("KaomojiPicker: History loaded, count: " + history.length);
         itemsChanged();
     }
 
@@ -116,7 +150,6 @@ QtObject {
         if (!pluginService) return;
         const loaded = pluginService.loadPluginState("kaomojiPicker", "pinned", []);
         pinned = Array.isArray(loaded) ? loaded : [];
-        console.log("KaomojiPicker: Pinned loaded, count: " + pinned.length);
         itemsChanged();
     }
 
@@ -189,7 +222,6 @@ QtObject {
         
         history = list;
         pluginService.savePluginState("kaomojiPicker", "history", list);
-        console.log("KaomojiPicker: Saved to history: " + kaomoji);
         itemsChanged(); // Force immediate UI refresh
     }
 
@@ -220,24 +252,7 @@ QtObject {
         let matchingPinned = [];
         if (pinned.length > 0) {
             pinned.forEach((k, index) => {
-                let match = false;
-                if (lowerQuery === "") {
-                    match = true;
-                } else {
-                    if (k.toLowerCase().includes(lowerQuery)) {
-                        match = true;
-                    } else {
-                        const entry = database[k];
-                        if (entry) {
-                            const tags = (Array.isArray(entry.new_tags) ? entry.new_tags : [])
-                                         .concat(Array.isArray(entry.original_tags) ? entry.original_tags : [])
-                                         .join(", ").toLowerCase();
-                            if (tags.includes(lowerQuery)) match = true;
-                        }
-                    }
-                }
-
-                if (match) {
+                if (matchesQuery(k, database[k], lowerQuery)) {
                     matchingPinned.push({
                         name: k,
                         icon: "material:push_pin",
@@ -256,24 +271,7 @@ QtObject {
                 // Skip if already in pinned matches list to avoid duplication
                 if (matchingPinned.some(p => p._kaomoji === k)) return;
 
-                let match = false;
-                if (lowerQuery === "") {
-                    match = true;
-                } else {
-                    if (k.toLowerCase().includes(lowerQuery)) {
-                        match = true;
-                    } else {
-                        const entry = database[k];
-                        if (entry) {
-                            const tags = (Array.isArray(entry.new_tags) ? entry.new_tags : [])
-                                         .concat(Array.isArray(entry.original_tags) ? entry.original_tags : [])
-                                         .join(", ").toLowerCase();
-                            if (tags.includes(lowerQuery)) match = true;
-                        }
-                    }
-                }
-
-                if (match) {
+                if (matchesQuery(k, database[k], lowerQuery)) {
                     matchingHistory.push({
                         name: k,
                         icon: "material:history",
@@ -295,19 +293,18 @@ QtObject {
         // 3. Search Database for remaining results
         const limit = root.resultLimit;
         let dbMatchCount = 0;
-        
+
         for (const key in database) {
             if (items.length >= limit) break;
-            
+
             // Skip if already in items (pinned or history) to avoid duplicates
             if (items.some(i => i._kaomoji === key)) continue;
 
             const entry = database[key];
-            const tags = (Array.isArray(entry.new_tags) ? entry.new_tags : [])
-                         .concat(Array.isArray(entry.original_tags) ? entry.original_tags : [])
-                         .join(", ");
-
-            if (tags.toLowerCase().includes(lowerQuery) || key.toLowerCase().includes(lowerQuery)) {
+            if (matchesQuery(key, entry, lowerQuery)) {
+                const tags = (Array.isArray(entry.new_tags) ? entry.new_tags : [])
+                             .concat(Array.isArray(entry.original_tags) ? entry.original_tags : [])
+                             .join(", ");
                 items.push({
                     name: key,
                     comment: tags,
@@ -327,22 +324,8 @@ QtObject {
         if (!item || !item._kaomoji) return;
 
         const kaomoji = item._kaomoji;
-        
-        // Save to history
         saveToHistory(kaomoji);
-        
-        // Copy to clipboard, and trigger direct paste if enabled
-        let cmd = "printf '%s' \"$1\" | setsid dms cl copy";
-        if (pasteOnSelect) {
-            cmd += " && sleep 0.15 && (command -v wtype >/dev/null && wtype -M ctrl -P v -p v -m ctrl || command -v ydotool >/dev/null && ydotool key 29:1 47:1 47:0 29:0 || command -v xdotool >/dev/null && xdotool key --clearmodifiers ctrl+v)";
-        }
-        
-        Quickshell.execDetached(["sh", "-c", cmd, "copy_paste", kaomoji]);
-        
-        // Feedback
-        if (!pasteOnSelect) {
-            ToastService?.showInfo("Copied to clipboard: " + kaomoji);
-        }
+        copyKaomoji(kaomoji, pasteOnSelect, false);
     }
 
     function getPasteText(item) {
@@ -353,20 +336,10 @@ QtObject {
         const kaomoji = getPasteText(item);
         if (!kaomoji) return null;
 
-        if (pasteOnSelect) {
-            // When pasteOnSelect is true, Shift+Enter means COPY only.
-            // So we copy to clipboard here, close the launcher, and return null to prevent default pasting.
-            saveToHistory(kaomoji);
-            const cmd = "printf '%s' \"$1\" | setsid dms cl copy && dms ipc launcher close";
-            Quickshell.execDetached(["sh", "-c", cmd, "copy", kaomoji]);
-            ToastService?.showInfo("Copied to clipboard: " + kaomoji);
-            return null;
-        }
-
-        // When pasteOnSelect is false, Shift+Enter means PASTE.
-        // We return the command to copy, and let the launcher handle the pasting automatically.
         saveToHistory(kaomoji);
-        const copyCmd = "printf '%s' \"$1\" | setsid dms cl copy";
-        return ["sh", "-c", copyCmd, "copy", kaomoji];
+        // When pasteOnSelect is true, Shift+Enter copies only and closes launcher.
+        // When false, Shift+Enter copies and triggers native paste keystroke.
+        copyKaomoji(kaomoji, !pasteOnSelect, pasteOnSelect);
+        return null;
     }
 }

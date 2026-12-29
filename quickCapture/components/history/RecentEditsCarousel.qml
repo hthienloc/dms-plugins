@@ -119,6 +119,35 @@ Item {
         return secs + "s";
     }
 
+    component OverlayButton: DActionButton {
+        property bool _ovHovered: false
+
+        z: 1
+        iconSize: 18
+        buttonSize: 36
+        radius: height / 2
+        backgroundColor: Qt.rgba(0, 0, 0, _ovHovered ? 0.8 : 0.55)
+        iconColor: Theme.onPrimary
+        scale: _ovHovered ? 1.15 : 1.0
+        onEntered: _ovHovered = true
+        onExited: _ovHovered = false
+        Behavior on backgroundColor {
+            ColorAnimation {
+                duration: Theme.shorterDuration
+            }
+        }
+        Behavior on scale {
+            NumberAnimation {
+                duration: Theme.shorterDuration
+            }
+        }
+        Behavior on opacity {
+            NumberAnimation {
+                duration: Theme.shorterDuration
+            }
+        }
+    }
+
     Column {
         anchors.fill: parent
         spacing: 0
@@ -275,52 +304,23 @@ Item {
                                     onTriggered: parent._copied = false
                                 }
 
-                                DActionButton {
+                                OverlayButton {
                                     anchors.top: cardBackground.top
                                     anchors.right: cardBackground.right
                                     anchors.margins: 6
-                                    z: 1
                                     iconName: "open_in_new"
-                                    iconSize: 18
-                                    buttonSize: 36
-                                    radius: height / 2
                                     opacity: cardHover.hovered ? 1 : 0
                                     enabled: cardHover.hovered
                                     tooltipText: I18n.trFor("quickCapture", "Open")
                                     onClicked: Proc.runCommand("open-card", ["xdg-open", modelData.savedPath])
-
-                                    property bool _ovHovered: false
-                                    backgroundColor: Qt.rgba(0, 0, 0, _ovHovered ? 0.8 : 0.55)
-                                    iconColor: Theme.onPrimary
-                                    scale: _ovHovered ? 1.15 : 1.0
-                                    onEntered: _ovHovered = true
-                                    onExited: _ovHovered = false
-                                    Behavior on backgroundColor {
-                                        ColorAnimation {
-                                            duration: Theme.shorterDuration
-                                        }
-                                    }
-                                    Behavior on scale {
-                                        NumberAnimation {
-                                            duration: Theme.shorterDuration
-                                        }
-                                    }
-                                    Behavior on opacity {
-                                        NumberAnimation {
-                                            duration: Theme.shorterDuration
-                                        }
-                                    }
                                 }
 
-                                DActionButton {
+                                OverlayButton {
                                     anchors.bottom: cardBackground.bottom
                                     anchors.right: cardBackground.right
                                     anchors.margins: 6
-                                    z: 1
                                     iconName: parent._copied ? "check" : "content_copy"
-                                    iconSize: 18
-                                    buttonSize: 36
-                                    radius: height / 2
+                                    iconColor: parent._copied ? Theme.success : Theme.onPrimary
                                     opacity: cardHover.hovered ? 1 : 0
                                     enabled: cardHover.hovered
                                     tooltipText: parent._copied ? I18n.trFor("quickCapture", "Copied!") : I18n.trFor("quickCapture", "Copy")
@@ -330,28 +330,6 @@ Item {
                                             "filePath": modelData.savedPath
                                         });
                                         ToastService.showInfo(I18n.trFor("quickCapture", "Copied to clipboard"));
-                                    }
-
-                                    property bool _ovHovered: false
-                                    backgroundColor: Qt.rgba(0, 0, 0, _ovHovered ? 0.8 : 0.55)
-                                    iconColor: parent._copied ? Theme.success : Theme.onPrimary
-                                    scale: _ovHovered ? 1.15 : 1.0
-                                    onEntered: _ovHovered = true
-                                    onExited: _ovHovered = false
-                                    Behavior on backgroundColor {
-                                        ColorAnimation {
-                                            duration: Theme.shorterDuration
-                                        }
-                                    }
-                                    Behavior on scale {
-                                        NumberAnimation {
-                                            duration: Theme.shorterDuration
-                                        }
-                                    }
-                                    Behavior on opacity {
-                                        NumberAnimation {
-                                            duration: Theme.shorterDuration
-                                        }
                                     }
                                 }
 

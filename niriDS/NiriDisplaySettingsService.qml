@@ -5,7 +5,6 @@ import Quickshell.Io
 import QtQuick
 import qs.Common
 import qs.Services
-import qs.Modules.Plugins
 
 Singleton {
     id: root
@@ -148,6 +147,37 @@ Singleton {
         });
     }
 
+    function openModal() {
+        setDisplays();
+        if (modal)
+            modal.openCentered();
+        modalVisible = true;
+    }
+
+    function closeModal() {
+        if (modal)
+            modal.close();
+        modalVisible = false;
+    }
+
+    function toggleModal() {
+        if (modalVisible)
+            closeModal();
+        else
+            openModal();
+    }
+
+    function runSequential(list, state, taskId, callback) {
+        function next(i) {
+            if (i >= list.length) {
+                callback();
+                return;
+            }
+            Proc.runCommand(taskId, ["niri", "msg", "output", list[i].name, state], () => next(i + 1));
+        }
+        next(0);
+    }
+
     function apply(profile) {
         stopMirror();
         root._pendingToggles = ({});
@@ -157,55 +187,22 @@ Singleton {
         const internal = toProcess.filter(d => isInternal(d));
         const external = toProcess.filter(d => !isInternal(d));
 
-        function enableAll(callback) {
-            function enableNext(i) {
-                if (i >= toProcess.length) {
-                    callback();
-                    return;
-                }
-                Proc.runCommand("niriDS:enable", ["niri", "msg", "output", toProcess[i].name, "on"], () => enableNext(i + 1));
-            }
-            enableNext(0);
-        }
-
-        function disableExternal(callback) {
-            function disableNext(i) {
-                if (i >= external.length) {
-                    callback();
-                    return;
-                }
-                Proc.runCommand("niriDS:disable", ["niri", "msg", "output", external[i].name, "off"], () => disableNext(i + 1));
-            }
-            disableNext(0);
-        }
-
-        function disableInternal(callback) {
-            function disableNext(i) {
-                if (i >= internal.length) {
-                    callback();
-                    return;
-                }
-                Proc.runCommand("niriDS:disable", ["niri", "msg", "output", internal[i].name, "off"], () => disableNext(i + 1));
-            }
-            disableNext(0);
-        }
-
         function finish() {
             Qt.callLater(() => setDisplays());
         }
 
         if (profile === "internal_only") {
-            enableAll(() => {
-                disableExternal(() => finish());
+            runSequential(toProcess, "on", "niriDS:enable", () => {
+                runSequential(external, "off", "niriDS:disable", () => finish());
             });
         } else if (profile === "external_only") {
-            enableAll(() => {
-                disableInternal(() => finish());
+            runSequential(toProcess, "on", "niriDS:enable", () => {
+                runSequential(internal, "off", "niriDS:disable", () => finish());
             });
         } else if (profile === "extend") {
-            enableAll(() => finish());
+            runSequential(toProcess, "on", "niriDS:enable", () => finish());
         } else if (profile === "mirror") {
-            enableAll(() => {
+            runSequential(toProcess, "on", "niriDS:enable", () => {
                 mirrorDisplay();
                 finish();
             });
@@ -216,31 +213,23 @@ Singleton {
 
     function enableInternalDisplay() {
         root._pendingToggles = ({});
-        Proc.runCommand("niriDS:fallbackCheck", ["niri", "msg", "--json", "outputs"], (output, exitCode) => {
-            if (exitCode !== 0) {
-                const pref = PluginService ? PluginService.loadPluginData("niriDS", "fallbackDisplay", "") : "";
-                if (pref) {
-                    Proc.runCommand("niriDS:recover", ["niri", "msg", "output", pref, "on"], () => setDisplays());
+        const outputs = (NiriService.outputs && Object.keys(NiriService.outputs).length > 0)
+            ? NiriService.outputs
+            : root.rawOutputs;
+        if (outputs) {
+            for (const name in outputs) {
+                if (isInternalName(name)) {
+                    Proc.runCommand("niriDS:recover", ["niri", "msg", "output", name, "on"], () => setDisplays());
+                    return;
                 }
-                return;
             }
-
-            try {
-                const parsed = JSON.parse(output);
-                for (const name in parsed) {
-                    if (isInternalName(name)) {
-                        Proc.runCommand("niriDS:recover", ["niri", "msg", "output", name, "on"], () => setDisplays());
-                        return;
-                    }
-                }
-                const pref = PluginService ? PluginService.loadPluginData("niriDS", "fallbackDisplay", "") : "";
-                if (pref) {
-                    Proc.runCommand("niriDS:recover", ["niri", "msg", "output", pref, "on"], () => setDisplays());
-                }
-            } catch (e) {
-                console.warn("niriDS: enableInternalDisplay failed:", e);
-            }
-        });
+        }
+        const pref = PluginService ? PluginService.loadPluginData("niriDS", "fallbackDisplay", "") : "";
+        if (pref) {
+            Proc.runCommand("niriDS:recover", ["niri", "msg", "output", pref, "on"], () => setDisplays());
+        } else if (typeof NiriService.fetchOutputs === "function") {
+            NiriService.fetchOutputs();
+        }
     }
 
     function mirrorDisplay() {

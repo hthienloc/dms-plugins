@@ -55,11 +55,6 @@ Variants {
 
             DashedRegionCanvas {
                 id: borderCanvas
-
-                Connections {
-                    target: root.recordingController
-                    function onRegionGeometryChanged() { borderCanvas.requestPaint(); }
-                }
             }
 
             readonly property bool isPaused: root.recordingController ? root.recordingController.isPaused : false

@@ -1,5 +1,4 @@
 import QtQuick
-import Quickshell
 import Quickshell.Io
 import qs.Common
 import qs.Services
@@ -36,7 +35,6 @@ PluginComponent {
     property bool isPreparing: false
 
     readonly property bool inputToolMissing: inputListener.inputToolMissing
-    readonly property bool mouseToolMissing: inputListener.mouseToolMissing
     readonly property bool notInInputGroup: inputListener.notInInputGroup
     readonly property string requiredTool: inputListener.requiredTool
 
@@ -86,8 +84,6 @@ PluginComponent {
     }
 
     function cleanup() {
-        inputProc.running = false;
-        mouseProc.running = false;
         sliceProc.running = false;
         currentDefines = {};
         soundMap = {};
@@ -154,6 +150,17 @@ PluginComponent {
         }
     }
 
+    function startSlicing() {
+        sliceProc.command = [
+            "python3",
+            root.pluginDir + "/slice_audio.py",
+            "--pack-dir", root.selectedPackPath,
+            "--cache-dir", root.cachePath
+        ];
+        root.isPreparing = true;
+        sliceProc.running = true;
+    }
+
     FileView {
         id: cacheMarkerReader
         printErrors: false
@@ -164,26 +171,12 @@ PluginComponent {
                 root.isPreparing = false;
             } else {
                 console.log("[TypingSounds] Sound pack cache format is outdated. Rebuilding:", root.currentPackId);
-                sliceProc.command = [
-                    "python3",
-                    root.pluginDir + "/slice_audio.py",
-                    "--pack-dir", root.selectedPackPath,
-                    "--cache-dir", root.cachePath
-                ];
-                root.isPreparing = true;
-                sliceProc.running = true;
+                root.startSlicing();
             }
         }
         onLoadFailed: {
             console.log("[TypingSounds] Sound pack cache is incomplete. Slicing:", root.currentPackId);
-            root.isPreparing = true;
-            sliceProc.command = [
-                "python3",
-                root.pluginDir + "/slice_audio.py",
-                "--pack-dir", root.selectedPackPath,
-                "--cache-dir", root.cachePath
-            ];
-            sliceProc.running = true;
+            root.startSlicing();
         }
     }
 
@@ -235,35 +228,16 @@ PluginComponent {
         if (!packPath) return;
         if (preSliceQueue.indexOf(packPath) !== -1) return;
         preSliceQueue = preSliceQueue.concat([packPath]);
-        const script = `
-import os, json, sys, subprocess
-pack_dir = sys.argv[1]
-cache_base = sys.argv[2]
-slice_script = sys.argv[3]
-sys.path.insert(0, os.path.dirname(slice_script))
-try:
-    folder_name = os.path.basename(os.path.normpath(pack_dir))
-    with open(os.path.join(pack_dir, 'config.json')) as f:
-        cfg = json.load(f)
-        pack_id = folder_name or cfg.get('id', 'pack')
-except:
-    sys.exit(0)
-cache_dir = os.path.join(cache_base, pack_id)
-marker = os.path.join(cache_dir, '.complete')
-try:
-    from slice_audio import CACHE_FORMAT_VERSION
-    cache_is_valid = open(marker).read().strip() == CACHE_FORMAT_VERSION
-except OSError:
-    cache_is_valid = False
-if not cache_is_valid:
-    os.makedirs(cache_dir, exist_ok=True)
-    subprocess.run(['python3', slice_script, '--pack-dir', pack_dir, '--cache-dir', cache_dir])
-`;
+        const trimmedPath = packPath.replace(/\/+$/, "");
+        const packId = trimmedPath.substring(trimmedPath.lastIndexOf("/") + 1);
+        if (!packId) return;
+        const cacheDir = Paths.expandTilde("~/.cache/dms-typing-sounds") + "/" + packId;
         Proc.runCommand("typingSounds.preSlice", [
-            "python3", "-c", script,
-            packPath,
-            Paths.expandTilde("~/.cache/dms-typing-sounds"),
-            root.pluginDir + "/slice_audio.py"
+            "python3",
+            root.pluginDir + "/slice_audio.py",
+            "--pack-dir", packPath,
+            "--cache-dir", cacheDir,
+            "--if-needed"
         ]);
     }
 

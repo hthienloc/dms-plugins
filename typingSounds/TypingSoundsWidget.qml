@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import Quickshell
 import qs.Common
 import qs.DCommon.Widgets
 import qs.Services
@@ -24,33 +23,6 @@ PluginComponent {
 
     property var packOptions: []
     property var deviceOptions: []
-    property bool _packInit: false
-    property bool _devInit: false
-
-    readonly property string currentPackLabel: {
-        var cur = root.daemon ? root.daemon.selectedPackPath : "";
-        for (var i = 0; i < root.packOptions.length; i++) {
-            if (root.packOptions[i].value === cur)
-                return root.packOptions[i].label;
-        }
-        return root._packInit && root.packOptions.length > 0 ? root.packOptions[0].label : I18n.trFor("typingSounds", "Default Pack");
-    }
-
-    readonly property string currentDeviceLabel: {
-        var cur = root.daemon ? root.daemon.selectedDevicePath : "all";
-        for (var i = 0; i < root.deviceOptions.length; i++) {
-            if (root.deviceOptions[i].value === cur)
-                return root.deviceOptions[i].label;
-        }
-        return I18n.trFor("typingSounds", "All Keyboards (Auto)");
-    }
-
-    readonly property string volumeIcon: {
-        const vol = root.daemon ? root.daemon.volume : 100;
-        if (!root.daemon || !root.daemon.soundEnabled || vol === 0) return "volume_off";
-        if (vol < 50) return "volume_down";
-        return "volume_up";
-    }
 
     function scanSoundpacks() {
         SoundpackUtils.scanSoundpacks(Proc, Paths, root.pluginDir, "typingSounds.scanPacks", (res) => {
@@ -59,14 +31,12 @@ PluginComponent {
                     root.daemon.preSlicePack(res.options[i].value);
             }
             root.packOptions = res.options;
-            root._packInit = true;
         }, root);
     }
 
     function scanDevices() {
         InputDeviceScanner.scanKeyboardOptions("typingSounds.scanDevices", I18n.trFor("typingSounds", "All Keyboards (Auto)"), (res) => {
             root.deviceOptions = res.options;
-            root._devInit = true;
         }, root);
     }
 

@@ -34,67 +34,25 @@ Rectangle {
 
     Behavior on color { ColorAnimation { duration: 150 } }
 
-    onVolumeProgressChanged: arcCanvas.requestPaint()
-    onActiveChanged: arcCanvas.requestPaint()
-    onActiveColorChanged: arcCanvas.requestPaint()
-    onActiveContentColorChanged: arcCanvas.requestPaint()
-
     Column {
         anchors.centerIn: parent
         spacing: Theme.spacingXS
 
-        Item {
+        DRingGauge {
             id: arcContainer
             width: root.arcSize
             height: root.arcSize
             anchors.horizontalCenter: parent.horizontalCenter
-
-            Canvas {
-                id: arcCanvas
-                anchors.fill: parent
-                antialiasing: true
-
-                onPaint: {
-                    var ctx = getContext("2d");
-                    ctx.reset();
-                    ctx.clearRect(0, 0, width, height);
-
-                    var cx = width / 2;
-                    var cy = height / 2;
-                    var radius = (Math.min(width, height) - 6) / 2;
-                    var lw = Math.max(2.5, root.arcSize * 0.075);
-
-                    var startAngle = Math.PI * 0.75; // 135 deg (bottom-left)
-                    var endAngle = Math.PI * 2.25;   // 405 deg (bottom-right)
-                    var span = Math.PI * 1.5;        // 270 deg
-
-                    ctx.lineWidth = lw;
-                    ctx.lineCap = "round";
-
-                    // Background track
-                    ctx.beginPath();
-                    ctx.strokeStyle = root.active
-                        ? Theme.withAlpha(root.activeContentColor, 0.25)
-                        : Theme.withAlpha(Theme.surfaceVariantText, 0.22);
-                    ctx.arc(cx, cy, radius, startAngle, endAngle, false);
-                    ctx.stroke();
-
-                    // Foreground progress arc
-                    var progress = Math.max(0.0, Math.min(1.0, root.volumeProgress));
-                    if (progress > 0) {
-                        ctx.beginPath();
-                        ctx.strokeStyle = root.active
-                            ? root.activeContentColor
-                            : Theme.withAlpha(Theme.surfaceVariantText, 0.75);
-                        var progEnd = startAngle + (progress * span);
-                        ctx.arc(cx, cy, radius, startAngle, progEnd, false);
-                        ctx.stroke();
-                    }
-                }
-
-                onWidthChanged: requestPaint()
-                onHeightChanged: requestPaint()
-            }
+            value: Math.max(0.0, Math.min(1.0, root.volumeProgress))
+            startAngle: 135
+            spanAngle: 270
+            strokeWidth: Math.max(2.5, root.arcSize * 0.075)
+            ringColor: root.active
+                ? root.activeContentColor
+                : Theme.withAlpha(Theme.surfaceVariantText, 0.75)
+            trackColor: root.active
+                ? Theme.withAlpha(root.activeContentColor, 0.25)
+                : Theme.withAlpha(Theme.surfaceVariantText, 0.22)
 
             DIcon {
                 name: root.iconName

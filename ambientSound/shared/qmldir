@@ -1,4 +1,3 @@
 module dms.common
 CreditsSection 1.0 CreditsSection.qml
-NumericText 1.0 NumericText.qml
 UsageGuideSection 1.0 UsageGuideSection.qml

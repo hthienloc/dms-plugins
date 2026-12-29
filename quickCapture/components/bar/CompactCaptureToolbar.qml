@@ -5,6 +5,7 @@ import qs.Common
 import qs.Services
 import qs.DCommon.Widgets
 import "../core/Defaults.js" as Defaults
+import "../floating/FloatLayoutUtils.js" as FloatLayoutUtils
 import "../../shared"
 
 PanelWindow {
@@ -122,28 +123,7 @@ PanelWindow {
     }
 
     function edgeInset(side) {
-        const bars = SettingsData.barConfigs || [];
-        let inset = 0;
-        if (typeof ShellLayout !== "undefined" && ShellLayout && typeof ShellLayout.edge === "function") {
-            void ShellLayout.layouts;
-            const band = ShellLayout.edge(root.screen, side);
-            if (band)
-                inset = Math.max(band.reservation ?? 0, band.island ? (band.islandThickness ?? 0) : 0);
-        } else {
-            const posMap = {
-                "top": 0,
-                "bottom": 1,
-                "left": 2,
-                "right": 3
-            };
-            const pos = posMap[side];
-            const hasBar = bars.some(b => (b.enabled ?? true) && (b.visible ?? true) && !b.autoHide && (b.position ?? 0) === pos);
-            if (hasBar)
-                inset = Theme.barHeight + Theme.spacingS;
-        }
-        if (typeof SettingsData.dockReservationForEdge === "function")
-            inset = Math.max(inset, SettingsData.dockReservationForEdge(root.screen, side));
-        return inset;
+        return FloatLayoutUtils.screenEdgeInset(root.screen, side, typeof ShellLayout !== "undefined" ? ShellLayout : undefined, SettingsData, Theme);
     }
 
     component ToolbarTile: Rectangle {

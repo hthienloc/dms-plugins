@@ -113,13 +113,18 @@ PluginComponent {
                 weekTotal: weekTotal,
                 totalAll: events.length
             };
-            if (typeof _onStatsReady === "function") _onStatsReady();
         } catch (e) {
             console.warn("[TakeABreak] Failed to parse stats:", e);
         }
     }
     property var _stats: null
-    property var _onStatsReady: null
+
+    function formatCountdown(totalSeconds) {
+        const total = Math.max(0, Math.floor(totalSeconds || 0));
+        const m = Math.floor(total / 60);
+        const s = total % 60;
+        return `${m}:${s < 10 ? "0" : ""}${s}`;
+    }
 
     readonly property var masterInstance: (isActiveInstance) ? pluginRoot : PluginService.getGlobalVar(pluginId, "instance")
 
@@ -136,9 +141,7 @@ PluginComponent {
         if (master.isPaused) return I18n.trFor("takeABreak", "Paused");
         
         let total = master.isBreakActive ? master.breakTimeRemaining : master.timeToNextBreak;
-        let m = Math.floor(total / 60);
-        let s = total % 60;
-        let timeStr = `${m}:${s < 10 ? '0' : ''}${s}`;
+        let timeStr = pluginRoot.formatCountdown(total);
         
         return master.isBreakActive ? I18n.trFor("takeABreak", "Break: %1").arg(timeStr) : timeStr;
     }
@@ -319,9 +322,7 @@ PluginComponent {
                                     const total = detailRoot.master.isBreakActive
                                         ? detailRoot.master.breakTimeRemaining
                                         : detailRoot.master.timeToNextBreak;
-                                    const m = Math.floor(total / 60);
-                                    const s = total % 60;
-                                    return `${m}:${s < 10 ? "0" : ""}${s}`;
+                                    return pluginRoot.formatCountdown(total);
                                 }
                                 font.pixelSize: Theme.fontSizeDisplay
                                 font.weight: Font.Bold
@@ -335,40 +336,27 @@ PluginComponent {
                         }
 
                         // Progress Bar Track & Fill
-                        Rectangle {
+                        M3WaveProgress {
                             width: parent.width
                             height: Theme.spacingXS
-                            radius: height / 2
-                            color: Theme.surfaceContainerHighest
-                            clip: true
-
-                            Rectangle {
-                                anchors.left: parent.left
-                                anchors.top: parent.top
-                                anchors.bottom: parent.bottom
-                                radius: 2
-                                color: detailRoot.isBreak
-                                    ? Theme.primary
-                                    : (detailRoot.isPaused ? Theme.surfaceVariantText : Theme.primary)
-
-                                width: {
-                                    if (!detailRoot.master || detailRoot.isPaused) return 0;
-                                    let pct = 0;
-                                    if (detailRoot.master.isBreakActive) {
-                                        const duration = detailRoot.master.nextBreakType === 1
-                                            ? detailRoot.master.shortBreakDuration
-                                            : detailRoot.master.longBreakDuration * 60;
-                                        pct = duration > 0 ? (detailRoot.master.breakTimeRemaining / duration) : 0;
-                                    } else {
-                                        const interval = detailRoot.master.shortBreakInterval * 60;
-                                        pct = interval > 0 ? 1 - (detailRoot.master.timeToNextBreak / interval) : 0;
-                                    }
-                                    return parent.width * Math.max(0, Math.min(1, pct));
+                            lineWidth: Theme.spacingXS
+                            amp: 0
+                            isPlaying: false
+                            trackColor: Theme.surfaceContainerHighest
+                            fillColor: detailRoot.isPaused ? Theme.surfaceVariantText : Theme.primary
+                            value: {
+                                if (!detailRoot.master || detailRoot.isPaused) return 0;
+                                let pct = 0;
+                                if (detailRoot.master.isBreakActive) {
+                                    const duration = detailRoot.master.nextBreakType === 1
+                                        ? detailRoot.master.shortBreakDuration
+                                        : detailRoot.master.longBreakDuration * 60;
+                                    pct = duration > 0 ? (detailRoot.master.breakTimeRemaining / duration) : 0;
+                                } else {
+                                    const interval = detailRoot.master.shortBreakInterval * 60;
+                                    pct = interval > 0 ? 1 - (detailRoot.master.timeToNextBreak / interval) : 0;
                                 }
-
-                                Behavior on width {
-                                    NumberAnimation { duration: 250; easing.type: Easing.OutQuad }
-                                }
+                                return Math.max(0, Math.min(1, pct));
                             }
                         }
                     }
@@ -414,11 +402,15 @@ PluginComponent {
                 }
 
                 // Statistics & Health Metrics
-                Rectangle {
+                DCard {
                     width: parent.width
                     height: 60
+                    pad: 0
                     radius: Theme.cornerRadiusL
                     color: CcMetrics.rowColor
+                    border.width: 0
+                    clickable: true
+                    onClicked: detailRoot.refreshStats()
 
                     Row {
                         anchors.fill: parent
@@ -534,12 +526,6 @@ PluginComponent {
                             }
                         }
                     }
-
-                    MouseArea {
-                        anchors.fill: parent
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: detailRoot.refreshStats()
-                    }
                 }
 
                 // Secondary Utility Row
@@ -579,30 +565,34 @@ PluginComponent {
         }
     }
 
+    function togglePreview(type) {
+        if (type === "prewarning") {
+            if (pluginRoot.isPreWarning && preWarningWindow && preWarningWindow.visible) {
+                pluginRoot.isPreWarning = false;
+                preWarningWindow.visible = false;
+                return "Hiding pre-warning preview";
+            }
+            pluginRoot.isPreWarning = true;
+            pluginRoot.showPreWarning();
+            return "Showing pre-warning preview";
+        } else if (type === "overlay") {
+            if (pluginRoot.isBreakActive && overlayWindow && overlayWindow.visible) {
+                pluginRoot.isBreakActive = false;
+                pluginRoot.closeBreakOverlay();
+                return "Hiding overlay preview";
+            }
+            pluginRoot.isBreakActive = true;
+            pluginRoot.showBreakOverlay();
+            return "Showing overlay preview";
+        }
+        return "Usage: preview prewarning|overlay";
+    }
+
     IpcHandler {
         target: "takeABreak"
-        
+
         function preview(type: string): string {
-            if (type === "prewarning") {
-                if (pluginRoot.isPreWarning && preWarningWindow && preWarningWindow.visible) {
-                    pluginRoot.isPreWarning = false;
-                    preWarningWindow.visible = false;
-                    return "Hiding pre-warning preview";
-                }
-                pluginRoot.isPreWarning = true;
-                pluginRoot.showPreWarning();
-                return "Showing pre-warning preview";
-            } else if (type === "overlay") {
-                if (pluginRoot.isBreakActive && overlayWindow && overlayWindow.visible) {
-                    pluginRoot.isBreakActive = false;
-                    pluginRoot.closeBreakOverlay();
-                    return "Hiding overlay preview";
-                }
-                pluginRoot.isBreakActive = true;
-                pluginRoot.showBreakOverlay();
-                return "Showing overlay preview";
-            }
-            return "Usage: preview prewarning|overlay";
+            return pluginRoot.togglePreview(type);
         }
 
         function play_sound(type: string): string {
@@ -920,11 +910,8 @@ PluginComponent {
                                 let m = Math.floor(pluginRoot.breakTimeRemaining / 60);
                                 let s = pluginRoot.breakTimeRemaining % 60;
                                 return (m > 0 ? m + ":" : "") + (s < 10 && m > 0 ? "0" : "") + s;
-                            } else {
-                                let m = Math.floor(pluginRoot.timeToNextBreak / 60);
-                                let s = pluginRoot.timeToNextBreak % 60;
-                                return `${m}:${s < 10 ? '0' : ''}${s}`;
                             }
+                            return pluginRoot.formatCountdown(pluginRoot.timeToNextBreak);
                         }
                         font.pixelSize: Theme.fontSizeExtraLarge
                         font.weight: Font.Bold

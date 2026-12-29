@@ -1,12 +1,10 @@
 import QtQuick
-import QtQuick.Controls
 import Quickshell.Io
 import qs.Common
 import qs.Services
 import qs.DCommon.Widgets
-import qs.Modules.Plugins
 import qs.Widgets
-import "./shared"
+import qs.Modules.Plugins
 import "SoundsCatalog.js" as SoundsCatalog
 
 
@@ -24,8 +22,7 @@ PluginComponent {
 
     // Plugin directory (for sound files)
     readonly property string pluginDir: {
-        var url = Qt.resolvedUrl(".").toString();
-        if (url.startsWith("file://")) url = url.replace("file://", "");
+        var url = Paths.strip(Qt.resolvedUrl("."));
         return url.endsWith("/") ? url.substring(0, url.length - 1) : url;
     }
 
@@ -61,14 +58,7 @@ PluginComponent {
     readonly property var visibleSounds: sounds.filter(s => s.custom || (pluginData.hiddenSounds || []).indexOf(s.name) < 0)
 
     // Sleep timer presets
-    readonly property var sleepPresets: [
-        { label: "15m",  minutes: 15 },
-        { label: "30m",  minutes: 30 },
-        { label: "45m",  minutes: 45 },
-        { label: "1h",   minutes: 60 },
-        { label: "1.5h", minutes: 90 },
-        { label: "2h",   minutes: 120 }
-    ]
+    readonly property var sleepPresets: SoundsCatalog.SLEEP_PRESETS
 
     // When Done options
     readonly property var whenDoneAudioOptions: [
@@ -80,13 +70,8 @@ PluginComponent {
         { label: I18n.trFor("ambientSound", "Suspend"), icon: "bedtime", value: "suspend" },
         { label: I18n.trFor("ambientSound", "Power"), icon: "power_settings_new", value: "powerOff" }
     ]
-    readonly property var whenDoneOptions: whenDoneAudioOptions.concat(whenDoneSystemOptions)
     property var whenDoneActions: (pluginData.whenDoneActions && pluginData.whenDoneActions.length > 0) ? pluginData.whenDoneActions : ["stopAll"]
     property bool timerDropdownOpen: false
-
-    function isWhenDoneSelected(value) {
-        return whenDoneActions.indexOf(value) >= 0;
-    }
 
     function toggleWhenDoneAction(value) {
         var idx = whenDoneActions.indexOf(value);
@@ -98,14 +83,6 @@ PluginComponent {
         } else if (value === "lock" || value === "suspend" || value === "powerOff") {
             newActions = newActions.filter(a => a !== "lock" && a !== "suspend" && a !== "powerOff");
             if (idx < 0) newActions.push(value);
-        } else {
-            if (idx >= 0) {
-                if (whenDoneActions.length > 1) {
-                    newActions.splice(idx, 1);
-                }
-            } else {
-                newActions.push(value);
-            }
         }
 
         whenDoneActions = newActions;
@@ -175,11 +152,36 @@ PluginComponent {
 
     // Preset state
     property var presets: pluginData.presets || []
-    property int editingIndex: -1
     property int selectedPresetIndex: -1
     property string activePresetName: (selectedPresetIndex >= 0 && selectedPresetIndex < presets.length) ? presets[selectedPresetIndex].name : ""
     property bool renamingPreset: false
     property var lastPlayingSounds: []
+
+    function findPresetIndex(name, caseInsensitive) {
+        if (!name) return -1;
+        var needle = caseInsensitive ? name.toLowerCase() : name;
+        for (var i = 0; i < presets.length; i++) {
+            var candidate = caseInsensitive ? presets[i].name.toLowerCase() : presets[i].name;
+            if (candidate === needle) return i;
+        }
+        return -1;
+    }
+
+    function upsertPreset(name, sounds, volume, overwriteIndex) {
+        var newPresets = presets.slice();
+        var entry = { name: name, sounds: sounds, volume: volume };
+        var idx = overwriteIndex >= 0 ? overwriteIndex : newPresets.length;
+        if (overwriteIndex >= 0) {
+            newPresets[overwriteIndex] = entry;
+        } else {
+            newPresets.push(entry);
+        }
+        presets = newPresets;
+        pluginService.savePluginData(root.pluginId, "presets", newPresets);
+        selectedPresetIndex = idx;
+        activePresetName = name;
+        persistRuntimeState();
+    }
 
     function togglePlayPause() {
         if (root.playingSounds.length > 0) {
@@ -211,18 +213,8 @@ PluginComponent {
             ToastService.showError(I18n.trFor("ambientSound", "Play some sounds first to save as preset!"));
             return;
         }
-        var newPresets = presets.slice();
-        var presetName = "Preset " + (newPresets.length + 1);
-        newPresets.push({
-            name: presetName,
-            sounds: playingSounds.slice(),
-            volume: root.masterVolume
-        });
-        presets = newPresets;
-        pluginService.savePluginData(root.pluginId, "presets", newPresets);
-        selectedPresetIndex = newPresets.length - 1;
-        activePresetName = presetName;
-        persistRuntimeState();
+        var presetName = "Preset " + (presets.length + 1);
+        upsertPreset(presetName, playingSounds.slice(), root.masterVolume, -1);
         ToastService.showInfo(I18n.trFor("ambientSound", "Saved %1").arg(presetName));
     }
 
@@ -277,14 +269,9 @@ PluginComponent {
     }
 
     function togglePresetByName(presetName) {
-        var foundPreset = null;
-        for (var i = 0; i < presets.length; i++) {
-            if (presets[i].name === presetName) {
-                foundPreset = presets[i];
-                break;
-            }
-        }
-        if (!foundPreset) return;
+        var foundIdx = findPresetIndex(presetName, false);
+        if (foundIdx < 0) return;
+        var foundPreset = presets[foundIdx];
 
         var active = true;
         if (root.playingSounds.length !== foundPreset.sounds.length) {
@@ -321,7 +308,6 @@ PluginComponent {
         } else {
             activePresetName = "";
         }
-        editingIndex = -1;
         renamingPreset = false;
     }
 
@@ -352,15 +338,8 @@ PluginComponent {
                 ToastService.showInfo(I18n.trFor("ambientSound", "Preset overwritten: %1").arg(trimmed));
             } else {
                 var isSameName = (newPresets[index].name.toLowerCase() === trimmed.toLowerCase());
-                newPresets[index] = {
-                    name: trimmed,
-                    sounds: (root.playingSounds.length > 0) ? root.playingSounds.slice() : newPresets[index].sounds.slice(),
-                    volume: root.masterVolume
-                };
-                presets = newPresets;
-                pluginService.savePluginData(root.pluginId, "presets", newPresets);
-                activePresetName = trimmed;
-                persistRuntimeState();
+                var soundsCopy = (root.playingSounds.length > 0) ? root.playingSounds.slice() : newPresets[index].sounds.slice();
+                upsertPreset(trimmed, soundsCopy, root.masterVolume, index);
                 if (isSameName) {
                     ToastService.showInfo(I18n.trFor("ambientSound", "Preset overwritten: %1").arg(trimmed));
                 } else {
@@ -368,7 +347,6 @@ PluginComponent {
                 }
             }
         }
-        editingIndex = -1;
         renamingPreset = false;
     }
 
@@ -572,13 +550,7 @@ PluginComponent {
             root.stopAll();
             break;
         case "loadPreset":
-            var presetIdx = -1;
-            for (var lpi = 0; lpi < root.presets.length; lpi++) {
-                if (root.presets[lpi].name === payload.name) {
-                    presetIdx = lpi;
-                    break;
-                }
-            }
+            var presetIdx = root.findPresetIndex(payload.name, false);
             if (presetIdx >= 0) {
                 root.selectedPresetIndex = presetIdx;
                 root.loadPreset(root.presets[presetIdx]);
@@ -591,28 +563,11 @@ PluginComponent {
             }
             if (payload.name && payload.name.trim() !== "") {
                 var trimmed = payload.name.trim();
-                var exists = false;
-                for (var exi = 0; exi < root.presets.length; exi++) {
-                    if (root.presets[exi].name.toLowerCase() === trimmed.toLowerCase()) {
-                        exists = true;
-                        break;
-                    }
-                }
-                if (exists) {
+                if (root.findPresetIndex(trimmed, true) >= 0) {
                     ToastService.showWarning(I18n.trFor("ambientSound", "A preset named \"%1\" already exists.").arg(trimmed));
                     break;
                 }
-                var newPresets = root.presets.slice();
-                newPresets.push({
-                    name: trimmed,
-                    sounds: root.playingSounds.slice(),
-                    volume: root.masterVolume
-                });
-                root.presets = newPresets;
-                pluginService.savePluginData(root.pluginId, "presets", newPresets);
-                root.selectedPresetIndex = newPresets.length - 1;
-                root.activePresetName = trimmed;
-                root.persistRuntimeState();
+                root.upsertPreset(trimmed, root.playingSounds.slice(), root.masterVolume, -1);
                 ToastService.showInfo(I18n.trFor("ambientSound", "Preset saved: %1").arg(trimmed));
             } else {
                 root.savePreset();
@@ -621,42 +576,18 @@ PluginComponent {
         case "renamePreset":
             var oldName = payload.oldName || root.activePresetName;
             var newName = payload.newName;
-            var rIdx = -1;
-            for (var ri = 0; ri < root.presets.length; ri++) {
-                if (root.presets[ri].name === oldName) {
-                    rIdx = ri;
-                    break;
-                }
-            }
+            var rIdx = root.findPresetIndex(oldName, false);
             if (rIdx >= 0 && newName && newName.trim() !== "") {
                 root.renamePreset(rIdx, newName.trim());
-                root.persistRuntimeState();
             } else if (root.selectedPresetIndex >= 0 && newName && newName.trim() !== "") {
                 root.renamePreset(root.selectedPresetIndex, newName.trim());
-                root.persistRuntimeState();
             }
             break;
         case "overwritePreset":
             var targetName = payload.name || root.activePresetName;
-            var targetIdx = -1;
-            for (var pi = 0; pi < root.presets.length; pi++) {
-                if (root.presets[pi].name === targetName) {
-                    targetIdx = pi;
-                    break;
-                }
-            }
+            var targetIdx = root.findPresetIndex(targetName, false);
             if (targetIdx >= 0) {
-                var newPresets = root.presets.slice();
-                newPresets[targetIdx] = {
-                    name: targetName,
-                    sounds: root.playingSounds.slice(),
-                    volume: root.masterVolume
-                };
-                root.presets = newPresets;
-                pluginService.savePluginData(root.pluginId, "presets", newPresets);
-                root.selectedPresetIndex = targetIdx;
-                root.activePresetName = targetName;
-                root.persistRuntimeState();
+                root.upsertPreset(targetName, root.playingSounds.slice(), root.masterVolume, targetIdx);
                 ToastService.showInfo(I18n.trFor("ambientSound", "Preset overwritten: %1").arg(targetName));
             } else {
                 ToastService.showWarning(I18n.trFor("ambientSound", "No preset selected to overwrite."));
@@ -664,13 +595,7 @@ PluginComponent {
             break;
         case "deletePreset":
             var delName = payload.name || root.activePresetName;
-            var delIdx = -1;
-            for (var di = 0; di < root.presets.length; di++) {
-                if (root.presets[di].name === delName) {
-                    delIdx = di;
-                    break;
-                }
-            }
+            var delIdx = root.findPresetIndex(delName, false);
             if (delIdx >= 0) {
                 root.deletePreset(delIdx);
                 root.persistRuntimeState();
@@ -715,7 +640,7 @@ PluginComponent {
 
     // Auto‑start key generator
     function autoStartKey(soundName) {
-        return "autoStart" + soundName.charAt(0).toUpperCase() + soundName.slice(1).replace("-", "");
+        return SoundsCatalog.autoStartKey(soundName);
     }
 
     // Timers
@@ -920,53 +845,6 @@ PluginComponent {
         return Math.min(760, baseH + gridHeight);
     }
 
-    component WhenDoneChip: Rectangle {
-        id: chipRoot
-        property string label: ""
-        property string iconName: ""
-        property string value: ""
-        readonly property bool selected: root.isWhenDoneSelected(value)
-
-        height: Theme.buttonHeightXS
-        radius: Theme.cornerRadius
-        color: selected
-            ? Theme.withAlpha(Theme.primary, 0.18)
-            : (chipMouseArea.containsMouse ? Theme.surfaceContainerHighest : Theme.surfaceContainerHigh)
-        border.width: 1
-        border.color: selected ? Theme.primary : Theme.surfaceVariant
-
-        Behavior on color { ColorAnimation { duration: 120 } }
-        Behavior on border.color { ColorAnimation { duration: 120 } }
-
-        Row {
-            anchors.centerIn: parent
-            spacing: Theme.spacingXXS
-
-            DIcon {
-                name: chipRoot.iconName
-                size: Theme.iconSizeSmall
-                color: chipRoot.selected ? Theme.primary : Theme.surfaceVariantText
-                anchors.verticalCenter: parent.verticalCenter
-            }
-
-            StyledText {
-                text: chipRoot.label
-                font.pixelSize: Theme.fontSizeSmall - 1
-                font.weight: chipRoot.selected ? Font.DemiBold : Font.Normal
-                color: chipRoot.selected ? Theme.primary : Theme.surfaceVariantText
-                anchors.verticalCenter: parent.verticalCenter
-            }
-        }
-
-        MouseArea {
-            id: chipMouseArea
-            anchors.fill: parent
-            hoverEnabled: true
-            cursorShape: Qt.PointingHandCursor
-            onClicked: root.toggleWhenDoneAction(chipRoot.value)
-        }
-    }
-
     // Popout content
     popoutContent: Component {
         PopoutComponent {
@@ -1075,7 +953,6 @@ PluginComponent {
                             tooltipText: I18n.trFor("ambientSound", "Delete Preset")
                             onClicked: {
                                 root.deletePreset(root.selectedPresetIndex);
-                                root.editingIndex = -1;
                                 root.renamingPreset = false;
                             }
                         }
@@ -1223,24 +1100,14 @@ PluginComponent {
                                 }
 
                                 // Small badge if running
-                                Rectangle {
+                                DBadge {
                                     anchors.top: parent.top
                                     anchors.right: parent.right
                                     anchors.margins: -2
-                                    height: 16
-                                    implicitWidth: timerBadgeText.implicitWidth + 8
-                                    radius: 8
-                                    color: Theme.primary
                                     visible: sleepTimer.running && !root.timerDropdownOpen
-
-                                    StyledText {
-                                        id: timerBadgeText
-                                        anchors.centerIn: parent
-                                        text: Math.ceil(sleepTimer.remainingTime / 60000) + "m"
-                                        font.pixelSize: 9
-                                        font.weight: Font.Bold
-                                        color: Theme.onPrimary
-                                    }
+                                    text: Math.ceil(sleepTimer.remainingTime / 60000) + "m"
+                                    color: Theme.primary
+                                    textColor: Theme.onPrimary
                                 }
                             }
 
@@ -1381,13 +1248,19 @@ PluginComponent {
                                 width: parent.width
                                 spacing: Theme.spacingXS
 
-                                Repeater {
+                                DFilterChips {
+                                    width: Math.floor((parent.width - 1 - parent.spacing * 2) * 2 / 5)
+                                    multiSelect: true
+                                    showCheck: false
+                                    showCounts: false
+                                    chipHeight: Theme.buttonHeightXS
+                                    chipPadding: Theme.spacingS
+                                    chipRadius: Theme.cornerRadius
+                                    spacing: Theme.spacingXS
                                     model: root.whenDoneAudioOptions
-                                    delegate: WhenDoneChip {
-                                        width: Math.floor((parent.width - 1 - (parent.spacing * 5)) / 5)
-                                        label: modelData.label
-                                        iconName: modelData.icon
-                                        value: modelData.value
+                                    selectedValues: root.whenDoneActions
+                                    onSelectionToggled: (index, _selected) => {
+                                        root.toggleWhenDoneAction(root.whenDoneAudioOptions[index].value);
                                     }
                                 }
 
@@ -1398,13 +1271,19 @@ PluginComponent {
                                     anchors.verticalCenter: parent.verticalCenter
                                 }
 
-                                Repeater {
+                                DFilterChips {
+                                    width: parent.width - 1 - parent.spacing * 2 - Math.floor((parent.width - 1 - parent.spacing * 2) * 2 / 5)
+                                    multiSelect: true
+                                    showCheck: false
+                                    showCounts: false
+                                    chipHeight: Theme.buttonHeightXS
+                                    chipPadding: Theme.spacingS
+                                    chipRadius: Theme.cornerRadius
+                                    spacing: Theme.spacingXS
                                     model: root.whenDoneSystemOptions
-                                    delegate: WhenDoneChip {
-                                        width: Math.floor((parent.width - 1 - (parent.spacing * 5)) / 5)
-                                        label: modelData.label
-                                        iconName: modelData.icon
-                                        value: modelData.value
+                                    selectedValues: root.whenDoneActions
+                                    onSelectionToggled: (index, _selected) => {
+                                        root.toggleWhenDoneAction(root.whenDoneSystemOptions[index].value);
                                     }
                                 }
                             }

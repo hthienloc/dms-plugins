@@ -26,15 +26,6 @@ Column {
     readonly property bool hasText: watermarkType === "text" || watermarkType === "hybrid"
     readonly property bool hasImage: watermarkType === "image" || watermarkType === "hybrid"
 
-    function cleanPath(url) {
-        let path = url.toString();
-        if (path.startsWith("file://"))
-            path = path.substring(7);
-        if (path.length > 1 && path.endsWith("/"))
-            path = path.substring(0, path.length - 1);
-        return path;
-    }
-
     function loadValue() {
         if (!settings)
             return;
@@ -294,7 +285,7 @@ Column {
         revealPath: root.watermarkImage
         onAccepted: paths => {
             if (paths && paths.length > 0) {
-                const cleaned = root.cleanPath(paths[0]);
+                const cleaned = Paths.strip(paths[0]).replace(/\/+$/, "") || "/";
                 root.watermarkImage = cleaned;
                 watermarkImageField.value = cleaned;
                 root.save("watermarkImage", cleaned);

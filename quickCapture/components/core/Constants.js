@@ -184,8 +184,6 @@ const magnifierSwatchRadius = 5;
 // Toolbar sizing constants (from ToolbarConstants.qml)
 const btnSize = 36;
 const iconSize = 18;
-const btnSizeCompact = 28;
-const iconSizeCompact = 14;
 const spacingCompact = 2;
 const fontSizeCompact = 9;
 const separatorThickness = 1;
@@ -201,7 +199,6 @@ const presetBtnWidth = 44;
 const presetBtnHeight = 24;
 const presetFontSize = 10;
 const popoverHeight = 72;
-const subToolbarHeight = 48;
 const subToolbarBtnSize = 36;
 const subToolbarIconSize = 20;
 const compactControlHeight = 40;

@@ -31,15 +31,6 @@ Column {
     readonly property bool imageMode: backgroundDefaultMode === "image"
     readonly property bool gradientMode: ["gradient", "radial", "conic"].includes(backgroundDefaultMode)
 
-    function cleanPath(url) {
-        let path = url.toString();
-        if (path.startsWith("file://"))
-            path = path.substring(7);
-        if (path.length > 1 && path.endsWith("/"))
-            path = path.substring(0, path.length - 1);
-        return path;
-    }
-
     function loadValue() {
         if (!settings)
             return;
@@ -420,7 +411,7 @@ Column {
         revealPath: root.backgroundImageFolder
         onAccepted: paths => {
             if (paths && paths.length > 0) {
-                const cleaned = root.cleanPath(paths[0]);
+                const cleaned = Paths.strip(paths[0]).replace(/\/+$/, "") || "/";
                 root.backgroundImageFolder = cleaned;
                 bgImageFolderField.value = cleaned;
                 root.save("backgroundImageFolder", cleaned);
@@ -438,7 +429,7 @@ Column {
         revealPath: root.backgroundDefaultImagePath
         onAccepted: paths => {
             if (paths && paths.length > 0) {
-                const cleaned = root.cleanPath(paths[0]);
+                const cleaned = Paths.strip(paths[0]).replace(/\/+$/, "") || "/";
                 root.backgroundDefaultImagePath = cleaned;
                 bgDefaultImageField.value = cleaned;
                 root.save("backgroundDefaultImagePath", cleaned);

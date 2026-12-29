@@ -3,6 +3,7 @@ import qs.Common
 import qs.DCommon.Widgets
 import qs.Modules.Plugins
 import qs.Modules.Settings.Widgets
+import "./shared"
 
 PluginSettings {
     id: root
@@ -37,6 +38,11 @@ PluginSettings {
     property bool notifyOnIPChange: defaultNotifyOnIPChange
     property bool privacyDefault: defaultPrivacyDefault
 
+    function setSetting(key, value) {
+        root[key] = value;
+        root.saveValue(key, value);
+    }
+
     function loadSettings() {
         if (!pluginService)
             return;
@@ -53,7 +59,6 @@ PluginSettings {
         refreshInterval = loadValue("refreshInterval", defaultRefreshInterval);
         notifyOnIPChange = loadValue("notifyOnIPChange", defaultNotifyOnIPChange);
         privacyDefault = loadValue("privacyDefault", defaultPrivacyDefault);
-        usageSection.expanded = loadValue("usageGuideExpanded", true);
     }
 
     Component.onCompleted: loadSettings()
@@ -88,14 +93,8 @@ PluginSettings {
                 currentValue: root.displayMode
                 modified: root.displayMode !== root.defaultDisplayMode
                 resetByKeys: false
-                onResetRequested: {
-                    root.displayMode = root.defaultDisplayMode;
-                    root.saveValue("displayMode", root.defaultDisplayMode);
-                }
-                onValueChanged: val => {
-                    root.displayMode = val;
-                    root.saveValue("displayMode", val);
-                }
+                onResetRequested: root.setSetting("displayMode", root.defaultDisplayMode)
+                onValueChanged: val => root.setSetting("displayMode", val)
             }
 
             SettingsToggleRow {
@@ -103,14 +102,8 @@ PluginSettings {
                 checked: root.useFlagIcon
                 modified: root.useFlagIcon !== root.defaultUseFlagIcon
                 resetByKeys: false
-                onResetRequested: {
-                    root.useFlagIcon = root.defaultUseFlagIcon;
-                    root.saveValue("useFlagIcon", root.defaultUseFlagIcon);
-                }
-                onToggled: isChecked => {
-                    root.useFlagIcon = isChecked;
-                    root.saveValue("useFlagIcon", isChecked);
-                }
+                onResetRequested: root.setSetting("useFlagIcon", root.defaultUseFlagIcon)
+                onToggled: isChecked => root.setSetting("useFlagIcon", isChecked)
             }
         }
     }
@@ -133,14 +126,8 @@ PluginSettings {
                 checked: root.showIPv4
                 modified: root.showIPv4 !== root.defaultShowIPv4
                 resetByKeys: false
-                onResetRequested: {
-                    root.showIPv4 = root.defaultShowIPv4;
-                    root.saveValue("showIPv4", root.defaultShowIPv4);
-                }
-                onToggled: isChecked => {
-                    root.showIPv4 = isChecked;
-                    root.saveValue("showIPv4", isChecked);
-                }
+                onResetRequested: root.setSetting("showIPv4", root.defaultShowIPv4)
+                onToggled: isChecked => root.setSetting("showIPv4", isChecked)
             }
 
             SettingsToggleRow {
@@ -148,14 +135,8 @@ PluginSettings {
                 checked: root.showIPv6
                 modified: root.showIPv6 !== root.defaultShowIPv6
                 resetByKeys: false
-                onResetRequested: {
-                    root.showIPv6 = root.defaultShowIPv6;
-                    root.saveValue("showIPv6", root.defaultShowIPv6);
-                }
-                onToggled: isChecked => {
-                    root.showIPv6 = isChecked;
-                    root.saveValue("showIPv6", isChecked);
-                }
+                onResetRequested: root.setSetting("showIPv6", root.defaultShowIPv6)
+                onToggled: isChecked => root.setSetting("showIPv6", isChecked)
             }
 
             SettingsToggleRow {
@@ -163,14 +144,8 @@ PluginSettings {
                 checked: root.showISP
                 modified: root.showISP !== root.defaultShowISP
                 resetByKeys: false
-                onResetRequested: {
-                    root.showISP = root.defaultShowISP;
-                    root.saveValue("showISP", root.defaultShowISP);
-                }
-                onToggled: isChecked => {
-                    root.showISP = isChecked;
-                    root.saveValue("showISP", isChecked);
-                }
+                onResetRequested: root.setSetting("showISP", root.defaultShowISP)
+                onToggled: isChecked => root.setSetting("showISP", isChecked)
             }
 
             SettingsToggleRow {
@@ -178,14 +153,8 @@ PluginSettings {
                 checked: root.showLocation
                 modified: root.showLocation !== root.defaultShowLocation
                 resetByKeys: false
-                onResetRequested: {
-                    root.showLocation = root.defaultShowLocation;
-                    root.saveValue("showLocation", root.defaultShowLocation);
-                }
-                onToggled: isChecked => {
-                    root.showLocation = isChecked;
-                    root.saveValue("showLocation", isChecked);
-                }
+                onResetRequested: root.setSetting("showLocation", root.defaultShowLocation)
+                onToggled: isChecked => root.setSetting("showLocation", isChecked)
             }
 
             SettingsToggleRow {
@@ -193,14 +162,8 @@ PluginSettings {
                 checked: root.showLocalIP
                 modified: root.showLocalIP !== root.defaultShowLocalIP
                 resetByKeys: false
-                onResetRequested: {
-                    root.showLocalIP = root.defaultShowLocalIP;
-                    root.saveValue("showLocalIP", root.defaultShowLocalIP);
-                }
-                onToggled: isChecked => {
-                    root.showLocalIP = isChecked;
-                    root.saveValue("showLocalIP", isChecked);
-                }
+                onResetRequested: root.setSetting("showLocalIP", root.defaultShowLocalIP)
+                onToggled: isChecked => root.setSetting("showLocalIP", isChecked)
             }
 
             SettingsToggleRow {
@@ -208,14 +171,8 @@ PluginSettings {
                 checked: root.showLocalGateway
                 modified: root.showLocalGateway !== root.defaultShowLocalGateway
                 resetByKeys: false
-                onResetRequested: {
-                    root.showLocalGateway = root.defaultShowLocalGateway;
-                    root.saveValue("showLocalGateway", root.defaultShowLocalGateway);
-                }
-                onToggled: isChecked => {
-                    root.showLocalGateway = isChecked;
-                    root.saveValue("showLocalGateway", isChecked);
-                }
+                onResetRequested: root.setSetting("showLocalGateway", root.defaultShowLocalGateway)
+                onToggled: isChecked => root.setSetting("showLocalGateway", isChecked)
             }
 
             SettingsToggleRow {
@@ -223,14 +180,8 @@ PluginSettings {
                 checked: root.showLocalInterface
                 modified: root.showLocalInterface !== root.defaultShowLocalInterface
                 resetByKeys: false
-                onResetRequested: {
-                    root.showLocalInterface = root.defaultShowLocalInterface;
-                    root.saveValue("showLocalInterface", root.defaultShowLocalInterface);
-                }
-                onToggled: isChecked => {
-                    root.showLocalInterface = isChecked;
-                    root.saveValue("showLocalInterface", isChecked);
-                }
+                onResetRequested: root.setSetting("showLocalInterface", root.defaultShowLocalInterface)
+                onToggled: isChecked => root.setSetting("showLocalInterface", isChecked)
             }
 
             SettingsToggleRow {
@@ -238,14 +189,8 @@ PluginSettings {
                 checked: root.showLatency
                 modified: root.showLatency !== root.defaultShowLatency
                 resetByKeys: false
-                onResetRequested: {
-                    root.showLatency = root.defaultShowLatency;
-                    root.saveValue("showLatency", root.defaultShowLatency);
-                }
-                onToggled: isChecked => {
-                    root.showLatency = isChecked;
-                    root.saveValue("showLatency", isChecked);
-                }
+                onResetRequested: root.setSetting("showLatency", root.defaultShowLatency)
+                onToggled: isChecked => root.setSetting("showLatency", isChecked)
             }
         }
     }
@@ -272,14 +217,8 @@ PluginSettings {
                 value: root.refreshInterval
                 modified: root.refreshInterval !== root.defaultRefreshInterval
                 resetByKeys: false
-                onResetRequested: {
-                    root.refreshInterval = root.defaultRefreshInterval;
-                    root.saveValue("refreshInterval", root.defaultRefreshInterval);
-                }
-                onSliderDragFinished: finalValue => {
-                    root.refreshInterval = finalValue;
-                    root.saveValue("refreshInterval", finalValue);
-                }
+                onResetRequested: root.setSetting("refreshInterval", root.defaultRefreshInterval)
+                onSliderDragFinished: finalValue => root.setSetting("refreshInterval", finalValue)
             }
 
             SettingsToggleRow {
@@ -288,14 +227,8 @@ PluginSettings {
                 checked: root.notifyOnIPChange
                 modified: root.notifyOnIPChange !== root.defaultNotifyOnIPChange
                 resetByKeys: false
-                onResetRequested: {
-                    root.notifyOnIPChange = root.defaultNotifyOnIPChange;
-                    root.saveValue("notifyOnIPChange", root.defaultNotifyOnIPChange);
-                }
-                onToggled: isChecked => {
-                    root.notifyOnIPChange = isChecked;
-                    root.saveValue("notifyOnIPChange", isChecked);
-                }
+                onResetRequested: root.setSetting("notifyOnIPChange", root.defaultNotifyOnIPChange)
+                onToggled: isChecked => root.setSetting("notifyOnIPChange", isChecked)
             }
 
             SettingsToggleRow {
@@ -303,74 +236,36 @@ PluginSettings {
                 checked: root.privacyDefault
                 modified: root.privacyDefault !== root.defaultPrivacyDefault
                 resetByKeys: false
-                onResetRequested: {
-                    root.privacyDefault = root.defaultPrivacyDefault;
-                    root.saveValue("privacyDefault", root.defaultPrivacyDefault);
-                }
-                onToggled: isChecked => {
-                    root.privacyDefault = isChecked;
-                    root.saveValue("privacyDefault", isChecked);
-                }
+                onResetRequested: root.setSetting("privacyDefault", root.defaultPrivacyDefault)
+                onToggled: isChecked => root.setSetting("privacyDefault", isChecked)
             }
         }
     }
 
-    Column {
-        id: usageSection
-        width: parent ? parent.width : 0
-        spacing: 0
-
-        property bool expanded: true
-
-        SettingsSectionLabel {
-            width: parent.width
-            text: I18n.trFor("ipIndicator", "How to Use")
-            collapsible: true
-            expanded: usageSection.expanded
-            onToggleRequested: {
-                usageSection.expanded = !usageSection.expanded;
-                if (root.pluginService)
-                    root.saveValue("usageGuideExpanded", usageSection.expanded);
+    UsageGuideSection {
+        settingsRoot: root
+        title: I18n.trFor("ipIndicator", "How to Use")
+        items: [
+            {
+                icon: "info",
+                title: I18n.trFor("ipIndicator", "Left-click"),
+                subtitle: I18n.trFor("ipIndicator", "Open the IP details popout from the bar pill.")
+            },
+            {
+                icon: "refresh",
+                title: I18n.trFor("ipIndicator", "Right-click"),
+                subtitle: I18n.trFor("ipIndicator", "Manually force an IP and location refresh.")
+            },
+            {
+                icon: "visibility_off",
+                title: I18n.trFor("ipIndicator", "Privacy Mode"),
+                subtitle: I18n.trFor("ipIndicator", "Middle-click the pill or click the eye icon in the popout to hide IP details.")
+            },
+            {
+                icon: "content_copy",
+                title: I18n.trFor("ipIndicator", "Copy Address"),
+                subtitle: I18n.trFor("ipIndicator", "Click any IP address in the popout to copy it to the clipboard.")
             }
-        }
-
-        SettingsGroup {
-            width: parent.width
-            slotColor: SettingsMetrics.controlColor
-            visible: usageSection.expanded
-
-            Repeater {
-                model: [
-                    {
-                        icon: "info",
-                        title: I18n.trFor("ipIndicator", "Left-click"),
-                        subtitle: I18n.trFor("ipIndicator", "Open the IP details popout from the bar pill.")
-                    },
-                    {
-                        icon: "refresh",
-                        title: I18n.trFor("ipIndicator", "Right-click"),
-                        subtitle: I18n.trFor("ipIndicator", "Manually force an IP and location refresh.")
-                    },
-                    {
-                        icon: "visibility_off",
-                        title: I18n.trFor("ipIndicator", "Privacy Mode"),
-                        subtitle: I18n.trFor("ipIndicator", "Middle-click the pill or click the eye icon in the popout to hide IP details.")
-                    },
-                    {
-                        icon: "content_copy",
-                        title: I18n.trFor("ipIndicator", "Copy Address"),
-                        subtitle: I18n.trFor("ipIndicator", "Click any IP address in the popout to copy it to the clipboard.")
-                    }
-                ]
-
-                delegate: SettingsRow {
-                    required property var modelData
-                    iconName: modelData.icon
-                    iconBox: true
-                    title: modelData.title
-                    subtitle: modelData.subtitle
-                }
-            }
-        }
+        ]
     }
 }

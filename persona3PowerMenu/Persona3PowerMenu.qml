@@ -15,6 +15,7 @@ PluginComponent {
     property bool overlayVisible: false
     property var targetScreen: null
     property string pendingAction: ""
+    property int _pendingActionSeq: 0
 
     readonly property bool enableIntroSequence: root.pluginData?.enableIntroSequence ?? true
     readonly property bool enableBackgroundVideo: root.pluginData?.enableBackgroundVideo ?? true
@@ -26,7 +27,7 @@ PluginComponent {
 
     function clearPendingAction() {
         root.pendingAction = "";
-        pendingActionTimer.stop();
+        root._pendingActionSeq++;
     }
 
     function openMenu() {
@@ -81,18 +82,6 @@ PluginComponent {
         }
     }
 
-    Timer {
-        id: pendingActionTimer
-        interval: 0
-        repeat: false
-        onTriggered: {
-            const action = root.pendingAction;
-            root.pendingAction = "";
-            if (action)
-                root.executeAction(action);
-        }
-    }
-
     LazyLoader {
         id: overlayLoader
         active: root.overlayVisible
@@ -108,8 +97,16 @@ PluginComponent {
             showUptime: root.showUptime
             onActionTriggered: action => {
                 root.pendingAction = action;
+                const seq = ++root._pendingActionSeq;
                 root.overlayVisible = false;
-                pendingActionTimer.restart();
+                Qt.callLater(() => {
+                    if (root._pendingActionSeq !== seq)
+                        return;
+                    const pending = root.pendingAction;
+                    root.pendingAction = "";
+                    if (pending)
+                        root.executeAction(pending);
+                });
             }
             onCloseRequested: {
                 root.clearPendingAction();

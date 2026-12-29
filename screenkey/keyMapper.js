@@ -73,10 +73,3 @@ function getChar(keyName, shiftActive) {
     }
     return CHAR_MAP[keyName] || "";
 }
-
-function isModifier(keyName) {
-    return keyName === "KEY_LEFTCTRL" || keyName === "KEY_RIGHTCTRL" ||
-           keyName === "KEY_LEFTSHIFT" || keyName === "KEY_RIGHTSHIFT" ||
-           keyName === "KEY_LEFTALT" || keyName === "KEY_RIGHTALT" ||
-           keyName === "KEY_LEFTMETA" || keyName === "KEY_RIGHTMETA";
-}

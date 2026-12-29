@@ -34,6 +34,33 @@ PluginSettings {
     Component.onCompleted: loadSettings()
     onPluginServiceChanged: loadSettings()
 
+    UsageGuideSection {
+        settingsRoot: root
+        title: I18n.trFor("kaomojiPicker", "How to Use")
+        items: [
+            {
+                icon: "keyboard",
+                title: I18n.trFor("kaomojiPicker", "Trigger Key"),
+                subtitle: I18n.trFor("kaomojiPicker", "Type the trigger key (default: kj) in the DMS search bar.")
+            },
+            {
+                icon: "search",
+                title: I18n.trFor("kaomojiPicker", "Search"),
+                subtitle: I18n.trFor("kaomojiPicker", "Filter kaomoji by category or keyword, such as kj cat.")
+            },
+            {
+                icon: "content_copy",
+                title: I18n.trFor("kaomojiPicker", "Left-click"),
+                subtitle: I18n.trFor("kaomojiPicker", "Copy or paste a selected kaomoji instantly.")
+            },
+            {
+                icon: "push_pin",
+                title: I18n.trFor("kaomojiPicker", "Right-click"),
+                subtitle: I18n.trFor("kaomojiPicker", "Pin, unpin, or remove an entry from history.")
+            }
+        ]
+    }
+
     Column {
         width: parent ? parent.width : 0
         spacing: 0
@@ -139,32 +166,5 @@ PluginSettings {
                 }
             }
         }
-    }
-
-    UsageGuideSection {
-        settingsRoot: root
-        title: I18n.trFor("kaomojiPicker", "How to Use")
-        items: [
-            {
-                icon: "keyboard",
-                title: I18n.trFor("kaomojiPicker", "Trigger Key"),
-                subtitle: I18n.trFor("kaomojiPicker", "Type the trigger key (default: kj) in the DMS search bar.")
-            },
-            {
-                icon: "search",
-                title: I18n.trFor("kaomojiPicker", "Search"),
-                subtitle: I18n.trFor("kaomojiPicker", "Filter kaomoji by category or keyword, such as kj cat.")
-            },
-            {
-                icon: "content_copy",
-                title: I18n.trFor("kaomojiPicker", "Left-click"),
-                subtitle: I18n.trFor("kaomojiPicker", "Copy or paste a selected kaomoji instantly.")
-            },
-            {
-                icon: "push_pin",
-                title: I18n.trFor("kaomojiPicker", "Right-click"),
-                subtitle: I18n.trFor("kaomojiPicker", "Pin, unpin, or remove an entry from history.")
-            }
-        ]
     }
 }

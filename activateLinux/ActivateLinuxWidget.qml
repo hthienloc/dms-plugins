@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import qs.Common
+import qs.DCommon.Widgets
 import qs.Modules.Plugins
 
 DesktopPluginComponent {
@@ -35,7 +36,7 @@ DesktopPluginComponent {
             ColumnLayout {
                 spacing: 2
 
-                Text {
+                StyledText {
                     text: firstLine
                     color: Theme.surfaceVariantText
                     font.pointSize: firstLineSize
@@ -43,7 +44,7 @@ DesktopPluginComponent {
                     opacity: watermarkOpacity
                 }
 
-                Text {
+                StyledText {
                     text: secondLine
                     color: Theme.surfaceVariantText
                     font.pointSize: secondLineSize

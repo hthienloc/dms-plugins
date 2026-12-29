@@ -30,7 +30,6 @@ Item {
     readonly property color wallColor: Theme.surfaceContainerHigh
     readonly property color labelColor: customTextColor
     readonly property color ringColor: Theme.withAlpha(Theme.outline, 0.25)
-    readonly property bool useGradient: true
 
     function darken(c, f) { return KeycapColors.shiftLightness(c, -f); }
     function lighten(c, f) { return KeycapColors.shiftLightness(c, f); }

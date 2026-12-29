@@ -3,8 +3,8 @@ import QtQuick
 import QtQuick.Effects
 import QtMultimedia
 import Quickshell
-import Quickshell.Wayland
 import Quickshell.Io
+import Quickshell.Wayland
 import qs.Common
 import qs.DCommon.Widgets
 import qs.Modules.Plugins
@@ -50,19 +50,6 @@ PluginComponent {
 
     popoutWidth:  Math.round(360 * (root.cfg_popoutScale / 100.0))
     popoutHeight: Math.round(popoutWidth / root.activeRatio) + (root.isPreviewing ? 48 : 0)
-
-    onCfg_popoutScaleChanged: {
-        root.popoutWidth = Math.round(360 * (root.cfg_popoutScale / 100.0));
-        root.popoutHeight = Math.round(root.popoutWidth / root.activeRatio) + (root.isPreviewing ? 48 : 0);
-    }
-    
-    onActiveRatioChanged: {
-        root.popoutHeight = Math.round(root.popoutWidth / root.activeRatio) + (root.isPreviewing ? 48 : 0);
-    }
-
-    onIsPreviewingChanged: {
-        root.popoutHeight = Math.round(root.popoutWidth / root.activeRatio) + (root.isPreviewing ? 48 : 0);
-    }
 
     // Config path resolution for snapshots directory
     readonly property string cfg_saveDirectory: {
@@ -227,62 +214,127 @@ PluginComponent {
         camera: camera
     }
 
-    horizontalBarPill: Component {
-        Item {
-            implicitWidth: Theme.iconSizeSmall
-            implicitHeight: Theme.iconSize
-            anchors.verticalCenter: parent.verticalCenter
+    component MirrorOverlayButton: DActionButton {
+        property bool activeHover: false
+        property color baseColor: root.overlayBtnBg
+        property color hoverColor: root.overlayBtnHoverBg
+        property bool shown: true
 
-            DIcon {
-                anchors.centerIn: parent
-                name: "photo_camera"
-                size: Theme.iconSizeSmall
-                color: (root.pluginPopout && root.pluginPopout.shouldBeVisible) ? Theme.primary : Theme.surfaceText
+        buttonSize: Theme.buttonHeightXXS
+        circular: true
+        iconSize: Theme.iconSizeSmall
+        iconColor: root.overlayBtnBorder
+        backgroundColor: activeHover ? hoverColor : baseColor
+        border.color: root.overlayBtnBorder
+        border.width: 1
+        opacity: shown ? 1.0 : 0.0
+        visible: opacity > 0.0
+        onEntered: activeHover = true
+        onExited: activeHover = false
+
+        Behavior on opacity {
+            NumberAnimation { duration: 200 }
+        }
+    }
+
+    component ResizeGrip: Canvas {
+        id: grip
+        property bool fromLeft: false
+        property bool activeHover: false
+
+        width: 12
+        height: 12
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: 6
+        opacity: activeHover ? 1.0 : 0.0
+        visible: opacity > 0.0
+
+        Behavior on opacity {
+            NumberAnimation { duration: 200 }
+        }
+
+        onPaint: {
+            const ctx = getContext("2d");
+            ctx.clearRect(0, 0, width, height);
+            ctx.strokeStyle = Qt.rgba(1, 1, 1, 0.6);
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            if (grip.fromLeft) {
+                ctx.moveTo(0, 0); ctx.lineTo(12, 12);
+                ctx.moveTo(0, 4); ctx.lineTo(8, 12);
+                ctx.moveTo(0, 8); ctx.lineTo(4, 12);
+            } else {
+                ctx.moveTo(12, 0); ctx.lineTo(0, 12);
+                ctx.moveTo(12, 4); ctx.lineTo(4, 12);
+                ctx.moveTo(12, 8); ctx.lineTo(8, 12);
+            }
+            ctx.stroke();
+        }
+
+        MouseArea {
+            anchors.fill: parent
+            cursorShape: grip.fromLeft ? Qt.SizeBDiagCursor : Qt.SizeFDiagCursor
+
+            property real startX: 0
+            property real startWidth: 0
+
+            onPressed: (mouse) => {
+                startX = mouse.x;
+                startWidth = root.popoutWidth;
             }
 
-            MouseArea {
-                anchors.fill: parent
-                hoverEnabled: true
-                acceptedButtons: Qt.LeftButton | Qt.RightButton
-                cursorShape: Qt.PointingHandCursor
-                onClicked: (mouse) => {
-                    if (mouse.button === Qt.LeftButton) {
-                        root.triggerPopout();
-                    } else if (mouse.button === Qt.RightButton) {
-                        standaloneWindow.visible = !standaloneWindow.visible;
-                    }
+            onPositionChanged: (mouse) => {
+                if (!pressed) return;
+                const deltaX = grip.fromLeft ? (startX - mouse.x) : (mouse.x - startX);
+                const targetWidth = Math.max(180, Math.min(1080, startWidth + deltaX));
+                root.popoutWidth = targetWidth;
+                root.popoutHeight = Math.round(targetWidth / root.activeRatio) + (root.isPreviewing ? 48 : 0);
+            }
+
+            onReleased: {
+                const targetScale = Math.round((root.popoutWidth / 360.0) * 100);
+                if (root.pluginService) {
+                    root.pluginService.savePluginData(root.pluginId, "popoutScale", targetScale);
                 }
             }
         }
     }
 
-    verticalBarPill: Component {
-        Item {
-            implicitWidth: Theme.iconSize
-            implicitHeight: Theme.iconSizeSmall
-            anchors.horizontalCenter: parent.horizontalCenter
+    component MirrorBarPill: Item {
+        property bool isVertical: false
+        implicitWidth: isVertical ? Theme.iconSize : Theme.iconSizeSmall
+        implicitHeight: isVertical ? Theme.iconSizeSmall : Theme.iconSize
+        anchors.horizontalCenter: isVertical ? parent.horizontalCenter : undefined
+        anchors.verticalCenter: isVertical ? undefined : parent.verticalCenter
 
-            DIcon {
-                anchors.centerIn: parent
-                name: "photo_camera"
-                size: Theme.iconSizeSmall
-                color: (root.pluginPopout && root.pluginPopout.shouldBeVisible) ? Theme.primary : Theme.surfaceText
-            }
+        DIcon {
+            anchors.centerIn: parent
+            name: "photo_camera"
+            size: Theme.iconSizeSmall
+            color: (root.pluginPopout && root.pluginPopout.shouldBeVisible) ? Theme.primary : Theme.surfaceText
+        }
 
-            MouseArea {
-                anchors.fill: parent
-                hoverEnabled: true
-                acceptedButtons: Qt.LeftButton | Qt.RightButton
-                cursorShape: Qt.PointingHandCursor
-                onClicked: (mouse) => {
-                    if (mouse.button === Qt.LeftButton) {
-                        root.triggerPopout();
-                    } else if (mouse.button === Qt.RightButton) {
-                        standaloneWindow.visible = !standaloneWindow.visible;
-                    }
+        MouseArea {
+            anchors.fill: parent
+            hoverEnabled: true
+            acceptedButtons: Qt.LeftButton | Qt.RightButton
+            cursorShape: Qt.PointingHandCursor
+            onClicked: (mouse) => {
+                if (mouse.button === Qt.LeftButton) {
+                    root.triggerPopout();
+                } else if (mouse.button === Qt.RightButton) {
+                    standaloneWindow.visible = !standaloneWindow.visible;
                 }
             }
         }
+    }
+
+    horizontalBarPill: Component {
+        MirrorBarPill { isVertical: false }
+    }
+
+    verticalBarPill: Component {
+        MirrorBarPill { isVertical: true }
     }
 
     // Shared Camera content component
@@ -444,109 +496,40 @@ PluginComponent {
                 }
 
                 // Pin button overlay (top right) - only visible in popout mode
-                StyledRect {
-                    width: Theme.buttonHeightXXS
-                    height: Theme.buttonHeightXXS
-                    radius: height / 2
-                    color: pinArea.containsMouse ? root.overlayBtnHoverBg : root.overlayBtnBg
-                    border.color: root.overlayBtnBorder
-                    border.width: 1
+                MirrorOverlayButton {
                     anchors.right: parent.right
                     anchors.top: parent.top
                     anchors.rightMargin: Theme.spacingM
                     anchors.topMargin: Theme.spacingM
-                    visible: !contentItem.isStandalone && opacity > 0.0
-                    opacity: (!contentItem.isStandalone && cameraHoverHandler.hovered) ? 1.0 : 0.0
-                    Behavior on opacity {
-                        NumberAnimation { duration: 200 }
-                    }
-
-                    DIcon {
-                        anchors.centerIn: parent
-                        name: "push_pin"
-                        size: Theme.iconSizeSmall
-                        color: root.overlayBtnBorder
-                    }
-
-                    MouseArea {
-                        id: pinArea
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        onClicked: {
-                            root.closePopout();
-                            standaloneWindow.visible = true;
-                        }
+                    shown: !contentItem.isStandalone && cameraHoverHandler.hovered
+                    iconName: "push_pin"
+                    onClicked: {
+                        root.closePopout();
+                        standaloneWindow.visible = true;
                     }
                 }
 
                 // Flash toggle button overlay (top right) - only visible in popout mode
-                StyledRect {
-                    width: Theme.buttonHeightXXS
-                    height: Theme.buttonHeightXXS
-                    radius: height / 2
-                    color: flashArea.containsMouse ? root.overlayBtnHoverBg : root.overlayBtnBg
-                    border.color: root.overlayBtnBorder
-                    border.width: 1
+                MirrorOverlayButton {
                     anchors.right: parent.right
                     anchors.top: parent.top
                     anchors.rightMargin: Theme.spacingM + (Theme.buttonHeightXXS + Theme.spacingS) * 3
                     anchors.topMargin: Theme.spacingM
-                    visible: !contentItem.isStandalone && opacity > 0.0
-                    opacity: (!contentItem.isStandalone && cameraHoverHandler.hovered) ? 1.0 : 0.0
-                    Behavior on opacity {
-                        NumberAnimation { duration: 200 }
-                    }
-
-                    DIcon {
-                        anchors.centerIn: parent
-                        name: root.cfg_screenFlash ? "flash_on" : "offline_bolt"
-                        size: Theme.iconSizeSmall
-                        color: root.cfg_screenFlash ? Theme.primary : root.overlayBtnBorder
-                    }
-
-                    MouseArea {
-                        id: flashArea
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        onClicked: {
-                            root.toggleFlash();
-                        }
-                    }
+                    shown: !contentItem.isStandalone && cameraHoverHandler.hovered
+                    iconName: root.cfg_screenFlash ? "flash_on" : "offline_bolt"
+                    iconColor: root.cfg_screenFlash ? Theme.primary : root.overlayBtnBorder
+                    onClicked: root.toggleFlash()
                 }
 
                 // Snapshot button — captures photo with current delay setting
-                StyledRect {
-                    width: Theme.buttonHeightXXS
-                    height: Theme.buttonHeightXXS
-                    radius: height / 2
-                    color: snapArea.containsMouse ? root.overlayBtnHoverBg : root.overlayBtnBg
-                    border.color: root.overlayBtnBorder
-                    border.width: 1
+                MirrorOverlayButton {
                     anchors.right: parent.right
                     anchors.top: parent.top
                     anchors.rightMargin: Theme.spacingM + (Theme.buttonHeightXXS + Theme.spacingS) * 2
                     anchors.topMargin: Theme.spacingM
-                    visible: !contentItem.isStandalone && opacity > 0.0
-                    opacity: (!contentItem.isStandalone && cameraHoverHandler.hovered) ? 1.0 : 0.0
-                    Behavior on opacity {
-                        NumberAnimation { duration: 200 }
-                    }
-
-                    DIcon {
-                        anchors.centerIn: parent
-                        name: "photo_camera"
-                        size: Theme.iconSizeSmall
-                        color: root.overlayBtnBorder
-                    }
-
-                    MouseArea {
-                        id: snapArea
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        onClicked: {
-                            root.performCapture(videoOutput);
-                        }
-                    }
+                    shown: !contentItem.isStandalone && cameraHoverHandler.hovered
+                    iconName: "photo_camera"
+                    onClicked: root.performCapture(videoOutput)
                 }
 
                 // Timer button — cycles capture delay on each click
@@ -590,120 +573,20 @@ PluginComponent {
                     }
                 }
 
-                // Premium Canvas Resize Grip (bottom right)
-                Canvas {
-                    id: resizeCanvas
-                    width: 12
-                    height: 12
+                // Resize Grip (bottom right)
+                ResizeGrip {
                     anchors.right: parent.right
-                    anchors.bottom: parent.bottom
                     anchors.rightMargin: 6
-                    anchors.bottomMargin: 6
-                    opacity: cameraHoverHandler.hovered ? 1.0 : 0.0
-                    visible: opacity > 0.0
-                    Behavior on opacity {
-                        NumberAnimation { duration: 200 }
-                    }
-
-                    onPaint: {
-                        const ctx = getContext("2d");
-                        ctx.clearRect(0, 0, width, height);
-                        ctx.strokeStyle = Qt.rgba(1, 1, 1, 0.6);
-                        ctx.lineWidth = 1.5;
-                        ctx.beginPath();
-                        ctx.moveTo(12, 0); ctx.lineTo(0, 12);
-                        ctx.moveTo(12, 4); ctx.lineTo(4, 12);
-                        ctx.moveTo(12, 8); ctx.lineTo(8, 12);
-                        ctx.stroke();
-                    }
-
-                    MouseArea {
-                        id: resizeGrip
-                        anchors.fill: parent
-                        cursorShape: Qt.SizeFDiagCursor
-                        
-                        property real startX
-                        property real startY
-                        property real startWidth
-
-                        onPressed: (mouse) => {
-                            startX = mouse.x;
-                            startY = mouse.y;
-                            startWidth = root.popoutWidth;
-                        }
-
-                        onPositionChanged: (mouse) => {
-                            if (!pressed) return;
-                            const deltaX = mouse.x - startX;
-                            const targetWidth = Math.max(180, Math.min(1080, startWidth + deltaX));
-                            root.popoutWidth = targetWidth;
-                            root.popoutHeight = Math.round(targetWidth / root.activeRatio) + (root.isPreviewing ? 48 : 0);
-                        }
-
-                        onReleased: {
-                            const targetScale = Math.round((root.popoutWidth / 360.0) * 100);
-                            if (root.pluginService) {
-                                root.pluginService.savePluginData(root.pluginId, "popoutScale", targetScale);
-                            }
-                        }
-                    }
+                    fromLeft: false
+                    activeHover: cameraHoverHandler.hovered
                 }
 
                 // Resize Grip (bottom left)
-                Canvas {
-                    id: resizeCanvasLeft
-                    width: 12
-                    height: 12
+                ResizeGrip {
                     anchors.left: parent.left
-                    anchors.bottom: parent.bottom
                     anchors.leftMargin: 6
-                    anchors.bottomMargin: 6
-                    opacity: cameraHoverHandler.hovered ? 1.0 : 0.0
-                    visible: opacity > 0.0
-                    Behavior on opacity {
-                        NumberAnimation { duration: 200 }
-                    }
-
-                    onPaint: {
-                        const ctx = getContext("2d");
-                        ctx.clearRect(0, 0, width, height);
-                        ctx.strokeStyle = Qt.rgba(1, 1, 1, 0.6);
-                        ctx.lineWidth = 1.5;
-                        ctx.beginPath();
-                        ctx.moveTo(0, 0); ctx.lineTo(12, 12);
-                        ctx.moveTo(0, 4); ctx.lineTo(8, 12);
-                        ctx.moveTo(0, 8); ctx.lineTo(4, 12);
-                        ctx.stroke();
-                    }
-
-                    MouseArea {
-                        id: resizeGripLeft
-                        anchors.fill: parent
-                        cursorShape: Qt.SizeBDiagCursor
-                        
-                        property real startX
-                        property real startWidth
-
-                        onPressed: (mouse) => {
-                            startX = mouse.x;
-                            startWidth = root.popoutWidth;
-                        }
-
-                        onPositionChanged: (mouse) => {
-                            if (!pressed) return;
-                            const deltaX = startX - mouse.x; // Left side drag: moving left increases width
-                            const targetWidth = Math.max(180, Math.min(1080, startWidth + deltaX));
-                            root.popoutWidth = targetWidth;
-                            root.popoutHeight = Math.round(targetWidth / root.activeRatio) + (root.isPreviewing ? 48 : 0);
-                        }
-
-                        onReleased: {
-                            const targetScale = Math.round((root.popoutWidth / 360.0) * 100);
-                            if (root.pluginService) {
-                                root.pluginService.savePluginData(root.pluginId, "popoutScale", targetScale);
-                            }
-                        }
-                    }
+                    fromLeft: true
+                    activeHover: cameraHoverHandler.hovered
                 }
 
                 // Countdown Visual Overlay
@@ -870,144 +753,55 @@ PluginComponent {
             }
 
             // Close button (top right of standalone window)
-            StyledRect {
-                width: Theme.buttonHeightXXS
-                height: Theme.buttonHeightXXS
-                radius: height / 2
-                color: closeArea.containsMouse ? Theme.errorHover : root.overlayBtnBg
-                border.color: root.overlayBtnBorder
-                border.width: 1
+            MirrorOverlayButton {
                 anchors.right: parent.right
                 anchors.top: parent.top
                 anchors.rightMargin: Theme.spacingM
                 anchors.topMargin: Theme.spacingM
-                opacity: windowHoverHandler.hovered ? 1.0 : 0.0
-                visible: opacity > 0.0
-                Behavior on opacity {
-                    NumberAnimation { duration: 200 }
-                }
-
-                DIcon {
-                    anchors.centerIn: parent
-                    name: "close"
-                    size: Theme.iconSizeSmall
-                    color: root.overlayBtnBorder
-                }
-
-                MouseArea {
-                    id: closeArea
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    onClicked: {
-                        standaloneWindow.visible = false;
-                    }
-                }
+                shown: windowHoverHandler.hovered
+                hoverColor: Theme.errorHover
+                iconName: "close"
+                onClicked: standaloneWindow.visible = false
             }
 
             // Unpin button (top right of standalone window, next to close)
-            StyledRect {
-                width: Theme.buttonHeightXXS
-                height: Theme.buttonHeightXXS
-                radius: height / 2
-                color: unpinArea.containsMouse ? root.overlayBtnHoverBg : root.overlayBtnBg
-                border.color: root.overlayBtnBorder
-                border.width: 1
+            MirrorOverlayButton {
                 anchors.right: parent.right
                 anchors.rightMargin: Theme.spacingM + Theme.buttonHeightXXS + Theme.spacingS
                 anchors.top: parent.top
                 anchors.topMargin: Theme.spacingM
-                opacity: windowHoverHandler.hovered ? 1.0 : 0.0
-                visible: opacity > 0.0
-                Behavior on opacity {
-                    NumberAnimation { duration: 200 }
-                }
-
-                DIcon {
-                    anchors.centerIn: parent
-                    name: "push_pin"
-                    size: Theme.iconSizeSmall
-                    color: Theme.primary
-                }
-
-                MouseArea {
-                    id: unpinArea
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    onClicked: {
-                        standaloneWindow.visible = false;
-                        root.triggerPopout();
-                    }
+                shown: windowHoverHandler.hovered
+                iconName: "push_pin"
+                iconColor: Theme.primary
+                onClicked: {
+                    standaloneWindow.visible = false;
+                    root.triggerPopout();
                 }
             }
 
             // Flash toggle button (standalone window)
-            StyledRect {
-                width: Theme.buttonHeightXXS
-                height: Theme.buttonHeightXXS
-                radius: height / 2
-                color: flashAreaStandalone.containsMouse ? root.overlayBtnHoverBg : root.overlayBtnBg
-                border.color: root.overlayBtnBorder
-                border.width: 1
+            MirrorOverlayButton {
                 anchors.right: parent.right
                 anchors.rightMargin: Theme.spacingM + (Theme.buttonHeightXXS + Theme.spacingS) * 2
                 anchors.top: parent.top
                 anchors.topMargin: Theme.spacingM
-                opacity: windowHoverHandler.hovered ? 1.0 : 0.0
-                visible: opacity > 0.0
-                Behavior on opacity {
-                    NumberAnimation { duration: 200 }
-                }
-
-                DIcon {
-                    anchors.centerIn: parent
-                    name: root.cfg_screenFlash ? "flash_on" : "offline_bolt"
-                    size: Theme.iconSizeSmall
-                    color: root.cfg_screenFlash ? Theme.primary : root.overlayBtnBorder
-                }
-
-                MouseArea {
-                    id: flashAreaStandalone
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    onClicked: {
-                        root.toggleFlash();
-                    }
-                }
+                shown: windowHoverHandler.hovered
+                iconName: root.cfg_screenFlash ? "flash_on" : "offline_bolt"
+                iconColor: root.cfg_screenFlash ? Theme.primary : root.overlayBtnBorder
+                onClicked: root.toggleFlash()
             }
 
             // Snapshot button (top right of standalone window, next to flash)
-            StyledRect {
-                width: Theme.buttonHeightXXS
-                height: Theme.buttonHeightXXS
-                radius: height / 2
-                color: snapAreaStandalone.containsMouse ? root.overlayBtnHoverBg : root.overlayBtnBg
-                border.color: root.overlayBtnBorder
-                border.width: 1
+            MirrorOverlayButton {
                 anchors.right: parent.right
                 anchors.rightMargin: Theme.spacingM + (Theme.buttonHeightXXS + Theme.spacingS) * 3
                 anchors.top: parent.top
                 anchors.topMargin: Theme.spacingM
-                opacity: windowHoverHandler.hovered ? 1.0 : 0.0
-                visible: opacity > 0.0
-                Behavior on opacity {
-                    NumberAnimation { duration: 200 }
-                }
-
-                DIcon {
-                    anchors.centerIn: parent
-                    name: "photo_camera"
-                    size: Theme.iconSizeSmall
-                    color: root.overlayBtnBorder
-                }
-
-                MouseArea {
-                    id: snapAreaStandalone
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    onClicked: {
-                        if (standaloneLoader.item) {
-                            root.performCapture(standaloneLoader.item.videoOutput);
-                        }
+                shown: windowHoverHandler.hovered
+                iconName: "photo_camera"
+                onClicked: {
+                    if (standaloneLoader.item) {
+                        root.performCapture(standaloneLoader.item.videoOutput);
                     }
                 }
             }

@@ -64,12 +64,15 @@ Column {
                 wrapMode: Text.Wrap
             }
 
-            DButton {
+            DIconButton {
+                variant: "standard"
                 width: Theme.iconSize
                 height: Theme.iconSize
+                buttonSize: Theme.iconSize
+                iconSize: Theme.iconSize
                 iconName: root.isCopied ? "check" : "content_copy"
                 backgroundColor: "transparent"
-                textColor: root.isCopied ? Theme.success : Theme.primary
+                iconColor: root.isCopied ? Theme.success : Theme.primary
                 anchors.verticalCenter: parent.verticalCenter
                 onClicked: root.triggerCopy()
             }

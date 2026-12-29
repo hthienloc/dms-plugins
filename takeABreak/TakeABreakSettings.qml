@@ -1,7 +1,6 @@
 import "./shared"
 import QtQuick
 import Quickshell
-import Quickshell.Io
 import qs.Common
 import qs.DCommon.Widgets
 import qs.Modules.Plugins
@@ -58,21 +57,6 @@ PluginSettings {
         preWarningAlignment = loadValue("preWarningAlignment", defaultPreWarningAlignment);
         preWarningOpacity = loadValue("preWarningOpacity", defaultPreWarningOpacity);
         overlayOpacity = loadValue("overlayOpacity", defaultOverlayOpacity);
-    }
-
-    Process {
-        id: previewPreWarningProc
-        command: ["dms", "ipc", "call", "takeABreak", "preview", "prewarning"]
-    }
-
-    Process {
-        id: previewOverlayProc
-        command: ["dms", "ipc", "call", "takeABreak", "preview", "overlay"]
-    }
-
-    Process {
-        id: previewSoundProc
-        command: ["dms", "ipc", "call", "takeABreak", "play_sound", "start"]
     }
 
     Timer {
@@ -142,9 +126,7 @@ PluginSettings {
                         if (!root.livePlugin)
                             return "0:00";
                         let total = root.livePlugin.isBreakActive ? root.livePlugin.breakTimeRemaining : root.livePlugin.timeToNextBreak;
-                        let m = Math.floor(total / 60);
-                        let s = total % 60;
-                        return `${m}:${s < 10 ? "0" : ""}${s}`;
+                        return root.livePlugin.formatCountdown(total);
                     }
                     active: root.livePlugin ? root.livePlugin.isBreakActive : false
                     progress: {
@@ -154,7 +136,7 @@ PluginSettings {
                             let duration = root.livePlugin.nextBreakType === 1 ? root.livePlugin.shortBreakDuration : root.livePlugin.longBreakDuration * 60;
                             return root.livePlugin.breakTimeRemaining / duration;
                         }
-                        let interval = root.livePlugin.nextBreakType === 1 ? root.livePlugin.shortBreakInterval * 60 : root.livePlugin.longBreakInterval * 60;
+                        let interval = root.livePlugin.shortBreakInterval * 60;
                         return 1 - (root.livePlugin.timeToNextBreak / interval);
                     }
                 }
@@ -512,104 +494,71 @@ PluginSettings {
                 width: parent.width
                 spacing: Theme.spacingS
 
-                Row {
+                Grid {
+                    id: statsGrid
                     width: parent.width
+                    columns: 2
                     spacing: Theme.spacingS
 
-                    InfoTile {
-                        width: (parent.width - parent.spacing) / 2
-                        label: I18n.trFor("takeABreak", "Today")
-                        value: {
-                            var s = root.livePlugin ? root.livePlugin._stats : null;
-                            if (!s || s.todayRate < 0)
-                                return "—";
-                            return s.todayCompleted + "/" + s.todayTotal + " (" + s.todayRate + "%)";
-                        }
-                        iconName: "today"
-                        accentColor: {
-                            var s = root.livePlugin ? root.livePlugin._stats : null;
-                            if (!s || s.todayRate < 0)
-                                return Theme.primary;
-                            return s.todayRate >= 80 ? Theme.success : (s.todayRate >= 50 ? Theme.warning : Theme.error);
-                        }
+                    readonly property var statsData: root.livePlugin ? root.livePlugin._stats : null
+
+                    function rateColor(rate) {
+                        if (rate < 0)
+                            return Theme.primary;
+                        return rate >= 80 ? Theme.success : (rate >= 50 ? Theme.warning : Theme.error);
                     }
 
-                    InfoTile {
-                        width: (parent.width - parent.spacing) / 2
-                        label: I18n.trFor("takeABreak", "This Week")
-                        value: {
-                            var s = root.livePlugin ? root.livePlugin._stats : null;
-                            if (!s || s.weekRate < 0)
-                                return "—";
-                            return s.weekCompleted + "/" + s.weekTotal + " (" + s.weekRate + "%)";
+                    Repeater {
+                        model: {
+                            const s = statsGrid.statsData;
+                            return [
+                                {
+                                    label: I18n.trFor("takeABreak", "Today"),
+                                    value: (!s || s.todayRate < 0) ? "—" : (s.todayCompleted + "/" + s.todayTotal + " (" + s.todayRate + "%)"),
+                                    icon: "today",
+                                    accent: statsGrid.rateColor(s ? s.todayRate : -1)
+                                },
+                                {
+                                    label: I18n.trFor("takeABreak", "This Week"),
+                                    value: (!s || s.weekRate < 0) ? "—" : (s.weekCompleted + "/" + s.weekTotal + " (" + s.weekRate + "%)"),
+                                    icon: "date_range",
+                                    accent: statsGrid.rateColor(s ? s.weekRate : -1)
+                                },
+                                {
+                                    label: I18n.trFor("takeABreak", "Completed"),
+                                    value: (!s || s.todayRate < 0) ? "0" : (s.todayCompleted + " / " + s.weekCompleted),
+                                    icon: "check_circle",
+                                    accent: Theme.success
+                                },
+                                {
+                                    label: I18n.trFor("takeABreak", "Skipped"),
+                                    value: (!s || s.todayRate < 0) ? "0" : (s.todaySkipped + " / " + s.weekSkipped),
+                                    icon: "skip_next",
+                                    accent: Theme.warning
+                                },
+                                {
+                                    label: I18n.trFor("takeABreak", "Snoozed"),
+                                    value: (!s || s.todayRate < 0) ? "0" : (I18n.trFor("takeABreak", "Today: ") + s.todaySnoozed + " — " + I18n.trFor("takeABreak", "Week: ") + s.weekSnoozed),
+                                    icon: "snooze",
+                                    accent: Theme.primary
+                                },
+                                {
+                                    label: I18n.trFor("takeABreak", "Total Breaks Logged"),
+                                    value: s ? String(s.totalAll) : "0",
+                                    icon: "analytics",
+                                    accent: Theme.primary
+                                }
+                            ];
                         }
-                        iconName: "date_range"
-                        accentColor: {
-                            var s = root.livePlugin ? root.livePlugin._stats : null;
-                            if (!s || s.weekRate < 0)
-                                return Theme.primary;
-                            return s.weekRate >= 80 ? Theme.success : (s.weekRate >= 50 ? Theme.warning : Theme.error);
+
+                        delegate: InfoTile {
+                            required property var modelData
+                            width: (statsGrid.width - statsGrid.spacing) / 2
+                            label: modelData.label
+                            value: modelData.value
+                            iconName: modelData.icon
+                            accentColor: modelData.accent
                         }
-                    }
-                }
-
-                Row {
-                    width: parent.width
-                    spacing: Theme.spacingS
-
-                    InfoTile {
-                        width: (parent.width - parent.spacing) / 2
-                        label: I18n.trFor("takeABreak", "Completed")
-                        value: {
-                            var s = root.livePlugin ? root.livePlugin._stats : null;
-                            if (!s || s.todayRate < 0)
-                                return "0";
-                            return s.todayCompleted + " / " + s.weekCompleted;
-                        }
-                        iconName: "check_circle"
-                        accentColor: Theme.success
-                    }
-
-                    InfoTile {
-                        width: (parent.width - parent.spacing) / 2
-                        label: I18n.trFor("takeABreak", "Skipped")
-                        value: {
-                            var s = root.livePlugin ? root.livePlugin._stats : null;
-                            if (!s || s.todayRate < 0)
-                                return "0";
-                            return s.todaySkipped + " / " + s.weekSkipped;
-                        }
-                        iconName: "skip_next"
-                        accentColor: Theme.warning
-                    }
-                }
-
-                Row {
-                    width: parent.width
-                    spacing: Theme.spacingS
-
-                    InfoTile {
-                        width: (parent.width - parent.spacing) / 2
-                        label: I18n.trFor("takeABreak", "Snoozed")
-                        value: {
-                            var s = root.livePlugin ? root.livePlugin._stats : null;
-                            if (!s || s.todayRate < 0)
-                                return "0";
-                            return I18n.trFor("takeABreak", "Today: ") + s.todaySnoozed + " — " + I18n.trFor("takeABreak", "Week: ") + s.weekSnoozed;
-                        }
-                        iconName: "snooze"
-                        accentColor: Theme.primary
-                    }
-
-                    InfoTile {
-                        width: (parent.width - parent.spacing) / 2
-                        label: I18n.trFor("takeABreak", "Total Breaks Logged")
-                        value: {
-                            var s = root.livePlugin ? root.livePlugin._stats : null;
-                            return s ? String(s.totalAll) : "0";
-                        }
-                        iconName: "analytics"
-                        accentColor: Theme.primary
                     }
                 }
 
@@ -678,7 +627,8 @@ PluginSettings {
                         textColor: (root.livePlugin && root.livePlugin.isPreWarning) ? Theme.primary : Theme.surfaceText
                         width: (parent.width - parent.spacing) / 2
                         buttonHeight: 36
-                        onClicked: previewPreWarningProc.running = true
+                        enabled: root.livePlugin !== null
+                        onClicked: root.livePlugin.togglePreview("prewarning")
                     }
 
                     DButton {
@@ -688,7 +638,8 @@ PluginSettings {
                         textColor: (root.livePlugin && root.livePlugin.isBreakActive) ? Theme.primary : Theme.surfaceText
                         width: (parent.width - parent.spacing) / 2
                         buttonHeight: 36
-                        onClicked: previewOverlayProc.running = true
+                        enabled: root.livePlugin !== null
+                        onClicked: root.livePlugin.togglePreview("overlay")
                     }
                 }
 
@@ -699,7 +650,8 @@ PluginSettings {
                     textColor: Theme.surfaceText
                     width: parent.width
                     buttonHeight: 36
-                    onClicked: previewSoundProc.running = true
+                    enabled: root.livePlugin !== null
+                    onClicked: root.livePlugin.playSound("start")
                 }
             }
         }

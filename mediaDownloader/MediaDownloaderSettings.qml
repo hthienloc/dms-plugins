@@ -42,7 +42,7 @@ PluginSettings {
     function cleanPath(path) {
         if (!path)
             return "";
-        return String(path).replace(/^file:\/\//, "");
+        return Paths.strip(path);
     }
 
     function loadSettings() {

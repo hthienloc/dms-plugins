@@ -82,67 +82,14 @@ PluginSettings {
         pluginData: root.liveData
     }
 
-    Flow {
+    DFilterChips {
         width: parent.width
-        spacing: Theme.spacingS
-
-        Repeater {
-            model: root.tabs
-
-            delegate: Rectangle {
-                id: chip
-                required property var modelData
-                required property int index
-                readonly property bool active: root.currentTab === index
-
-                height: 32
-                width: chipRow.implicitWidth + Theme.spacingL * 1.5
-                radius: height / 2
-                color: active ? Theme.withAlpha(Theme.primary, 0.18) : (chipArea.containsMouse ? Theme.withAlpha(Theme.primary, 0.08) : Theme.withAlpha(Theme.outline, 0.12))
-                border.color: active ? Theme.primary : (chipArea.containsMouse ? Theme.withAlpha(Theme.primary, 0.6) : "transparent")
-                border.width: 1
-
-                Behavior on color {
-                    ColorAnimation {
-                        duration: Theme.shortDuration
-                    }
-                }
-                Behavior on border.color {
-                    ColorAnimation {
-                        duration: Theme.shortDuration
-                    }
-                }
-
-                Row {
-                    id: chipRow
-                    anchors.centerIn: parent
-                    spacing: Theme.spacingXS + 2
-
-                    DIcon {
-                        name: chip.modelData.icon
-                        size: Theme.iconSizeSmall - 1
-                        color: chip.active ? Theme.primary : Theme.surfaceVariantText
-                        anchors.verticalCenter: parent.verticalCenter
-                    }
-
-                    StyledText {
-                        text: chip.modelData.label
-                        font.pixelSize: Theme.fontSizeMedium
-                        font.weight: chip.active ? Font.Medium : Font.Normal
-                        color: chip.active ? Theme.primary : Theme.surfaceVariantText
-                        anchors.verticalCenter: parent.verticalCenter
-                    }
-                }
-
-                MouseArea {
-                    id: chipArea
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: root.currentTab = chip.index
-                }
-            }
-        }
+        model: root.tabs
+        currentIndex: root.currentTab
+        showCheck: false
+        chipHeight: 32
+        chipRadius: 16
+        onSelectionChanged: index => root.currentTab = index
     }
 
     Loader {

@@ -1,6 +1,5 @@
 import QtQuick
 import QtQuick.Layouts
-import Quickshell
 import qs.Common
 import qs.DCommon.Widgets
 import qs.Services
@@ -101,6 +100,7 @@ DesktopPluginComponent {
                     anchors.centerIn: parent
                     skin: root.catSkin
                     glyphText: catCtrl.currentCatGlyph
+                    fontFamily: bongoFont.name
                     targetPixelSize: root.catGlyphPixelSize
                     catColor: catCtrl.resolvedCatColor
                     catOpacity: catCtrl.forceSleep ? 0.5 : 1.0

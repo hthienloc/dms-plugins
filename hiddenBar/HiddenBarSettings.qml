@@ -1,6 +1,5 @@
 import "./shared"
 import QtQuick
-import QtQuick.Controls
 import qs.Common
 import qs.DCommon.Widgets
 import qs.Modules.Plugins
@@ -92,7 +91,6 @@ PluginSettings {
         excludeClock = loadValue("excludeClock", defaultExcludeClock);
         hideCount = loadValue("hideCount", defaultHideCount);
         widgetList.loadValue();
-        ipcSection.expanded = loadValue("ipcCommandsExpanded", false);
     }
 
     Component.onCompleted: loadSettings()
@@ -692,31 +690,38 @@ PluginSettings {
 
                 Repeater {
                     model: widgetList.widgetModel
-                    delegate: Item {
+                    delegate: DListRow {
+                        id: widgetRow
+                        required property var modelData
+                        required property int index
                         width: widgetList.width
                         height: 40
+                        firstInGroup: index === 0
+                        lastInGroup: index === widgetList.widgetModel.length - 1
 
                         MouseArea {
                             anchors.fill: parent
                             cursorShape: Qt.PointingHandCursor
-                            onClicked: widgetList.setSelected(modelData.id, !widgetList.isSelected(modelData.id))
+                            onClicked: widgetList.setSelected(widgetRow.modelData.id, !widgetList.isSelected(widgetRow.modelData.id))
                         }
 
                         DIcon {
                             id: rowIcon
                             anchors.left: parent.left
+                            anchors.leftMargin: Theme.spacingS
                             anchors.verticalCenter: parent.verticalCenter
-                            name: modelData.icon
+                            name: widgetRow.modelData.icon
                             size: Theme.iconSizeSmall
-                            color: Theme.surfaceText
+                            color: widgetRow.contentColor
                         }
 
                         DToggle {
                             id: rowToggle
                             anchors.right: parent.right
+                            anchors.rightMargin: Theme.spacingS
                             anchors.verticalCenter: parent.verticalCenter
-                            checked: widgetList.isSelected(modelData.id)
-                            onToggled: isChecked => widgetList.setSelected(modelData.id, isChecked)
+                            checked: widgetList.isSelected(widgetRow.modelData.id)
+                            onToggled: isChecked => widgetList.setSelected(widgetRow.modelData.id, isChecked)
                         }
 
                         StyledText {
@@ -725,9 +730,9 @@ PluginSettings {
                             anchors.right: rowToggle.left
                             anchors.rightMargin: Theme.spacingM
                             anchors.verticalCenter: parent.verticalCenter
-                            text: modelData.name
+                            text: widgetRow.modelData.name
                             font.pixelSize: Theme.fontSizeMedium
-                            color: Theme.surfaceText
+                            color: widgetRow.contentColor
                             elide: Text.ElideRight
                         }
                     }
@@ -765,60 +770,18 @@ PluginSettings {
         }
     }
 
-    Column {
-        id: ipcSection
-        width: parent ? parent.width : 0
-        spacing: 0
-
-        property bool expanded: false
-
-        SettingsSectionLabel {
-            width: parent.width
-            text: I18n.trFor("hiddenBar", "IPC Commands")
-            collapsible: true
-            expanded: ipcSection.expanded
-            onToggleRequested: {
-                ipcSection.expanded = !ipcSection.expanded;
-                if (root.pluginService)
-                    root.saveValue("ipcCommandsExpanded", ipcSection.expanded);
-            }
-        }
-
-        SettingsGroup {
-            width: parent.width
-            slotColor: SettingsMetrics.controlColor
-            visible: ipcSection.expanded
-
-            Column {
-                width: parent.width
-                spacing: Theme.spacingM
-
-                CopyBox {
-                    label: I18n.trFor("hiddenBar", "Toggle Expansion")
-                    text: "dms ipc call hiddenBar toggle"
-                }
-
-                CopyBox {
-                    label: I18n.trFor("hiddenBar", "Expand Area")
-                    text: "dms ipc call hiddenBar expand"
-                }
-
-                CopyBox {
-                    label: I18n.trFor("hiddenBar", "Collapse Area")
-                    text: "dms ipc call hiddenBar collapse"
-                }
-
-                CopyBox {
-                    label: I18n.trFor("hiddenBar", "Pin Expansion")
-                    text: "dms ipc call hiddenBar pin"
-                }
-
-                CopyBox {
-                    label: I18n.trFor("hiddenBar", "Unpin Expansion")
-                    text: "dms ipc call hiddenBar unpin"
-                }
-            }
-        }
+    IpcCommandsSection {
+        settingsRoot: root
+        title: I18n.trFor("hiddenBar", "IPC Commands")
+        defaultExpanded: false
+        items: [
+            { label: I18n.trFor("hiddenBar", "Toggle Expansion"), text: "dms ipc call hiddenBar toggle" },
+            { label: I18n.trFor("hiddenBar", "Expand Area"), text: "dms ipc call hiddenBar expand" },
+            { label: I18n.trFor("hiddenBar", "Collapse Area"), text: "dms ipc call hiddenBar collapse" },
+            { label: I18n.trFor("hiddenBar", "Pin Expansion"), text: "dms ipc call hiddenBar pin" },
+            { label: I18n.trFor("hiddenBar", "Unpin Expansion"), text: "dms ipc call hiddenBar unpin" },
+            { label: I18n.trFor("hiddenBar", "Toggle Pin"), text: "dms ipc call hiddenBar togglePin" }
+        ]
     }
 
     UsageGuideSection {

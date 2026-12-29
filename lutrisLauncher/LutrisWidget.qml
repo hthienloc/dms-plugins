@@ -5,11 +5,11 @@ import Quickshell
 import qs.Common
 import qs.DCommon.Widgets
 import qs.Modules.Plugins
+import "./LutrisLogic.js" as Logic
 
 PluginComponent {
     id: root
 
-    property var games: []
     property bool isLoading: false
     property string statusMessage: ""
 
@@ -20,13 +20,11 @@ PluginComponent {
 
     Component.onCompleted: {
         console.log("Lutris Launcher: Plugin initialized")
-        // Load cached list instantly, then fetch update in background
         const cached = pluginData.cachedGames
         if (cached && cached.length > 0) {
             gamesModel.clear()
-            for (var i = 0; i < cached.length; i++) {
+            for (let i = 0; i < cached.length; i++)
                 gamesModel.append(cached[i])
-            }
             updateFilteredModel()
             statusMessage = cached.length + " games (cached)"
         }
@@ -42,7 +40,6 @@ PluginComponent {
     }
 
     property string searchQuery: ""
-    property string filteredStatus: ""
     property bool favoriteOnly: false
     property bool blacklistOnly: false
 
@@ -53,42 +50,19 @@ PluginComponent {
     property string dateFormat: pluginData.dateFormat ?? "YYYY - MM - DD"
 
     function getFormattedDate(timestamp) {
-        if (!timestamp) return "Never played"
-        var d = new Date(timestamp)
-        
-        if (dateFormat === "relative") {
-            var now = Date.now()
-            var diff = now - timestamp
-            var seconds = Math.floor(diff / 1000)
-            var minutes = Math.floor(seconds / 60)
-            var hours = Math.floor(minutes / 60)
-            var days = Math.floor(hours / 24)
-            
-            if (days > 0) return days + "d ago"
-            if (hours > 0) return hours + "h ago"
-            if (minutes > 0) return minutes + "m ago"
-            return "Just now"
-        }
-
-        var y = d.getFullYear()
-        var m = (d.getMonth() + 1).toString().padStart(2, '0')
-        var day = d.getDate().toString().padStart(2, '0')
-
-        if (dateFormat === "DD / MM / YYYY") return day + " / " + m + " / " + y
-        if (dateFormat === "MM / DD / YYYY") return m + " / " + day + " / " + y
-        return y + " - " + m + " - " + day // Default YYYY - MM - DD
+        return Logic.getFormattedDate(timestamp, root.dateFormat)
     }
 
     onPluginDataChanged: {
         if (pluginData.blacklist !== undefined) {
-            var blacklistChanged = false;
+            let blacklistChanged = false
             if (!root.blacklist || root.blacklist.length !== pluginData.blacklist.length) {
-                blacklistChanged = true;
+                blacklistChanged = true
             } else {
-                for (var i = 0; i < pluginData.blacklist.length; i++) {
+                for (let i = 0; i < pluginData.blacklist.length; i++) {
                     if (root.blacklist[i] !== pluginData.blacklist[i]) {
-                        blacklistChanged = true;
-                        break;
+                        blacklistChanged = true
+                        break
                     }
                 }
             }
@@ -97,9 +71,8 @@ PluginComponent {
                 updateFilteredModel()
             }
         }
-        if (pluginData.dateFormat !== undefined) {
+        if (pluginData.dateFormat !== undefined)
             dateFormat = pluginData.dateFormat
-        }
     }
 
     readonly property var sortModes: [
@@ -112,24 +85,10 @@ PluginComponent {
         console.log("Lutris Launcher: Fetching games from SQLite DB...")
         isLoading = true
         statusMessage = "Loading games..."
-        
-        const pyScript =
-            "import sqlite3,json,os;" +
-            "db=os.path.expanduser('~/.local/share/lutris/pga.db');" +
-            "conn=sqlite3.connect('file:'+db+'?mode=ro',uri=True);" +
-            "conn.row_factory=sqlite3.Row;" +
-            "rows=conn.execute('SELECT id,name,slug,runner,platform,lastplayed,playtime FROM games WHERE installed=1 ORDER BY name COLLATE NOCASE').fetchall();" +
-            "cover=os.path.expanduser('~/.local/share/lutris/coverart/');" +
-            "out=[{" +
-              "'id':r['id'],'name':r['name'],'slug':r['slug'],'runner':r['runner'],'platform':r['platform']," +
-              "'lastplayed':r['lastplayed'] or 0,'playtimeSeconds':float(r['playtime'] or 0)," +
-              "'coverPath':cover+r['slug']+'.jpg' if os.path.exists(cover+r['slug']+'.jpg') else ''" +
-            "} for r in rows];" +
-            "print(json.dumps(out))"
 
         Proc.runCommand(
             "lutris-launcher-fetch",
-            ["python3", "-c", pyScript],
+            ["python3", "-c", Logic.fetchScript],
             function(output, exitCode) {
                 isLoading = false
                 if (exitCode !== 0 || !output || output.trim() === "") {
@@ -138,28 +97,20 @@ PluginComponent {
                     return
                 }
                 try {
-                    var parsedGames = JSON.parse(output.trim())
+                    const parsedGames = JSON.parse(output.trim())
                     console.log("Lutris Launcher: Loaded " + parsedGames.length + " games from DB")
 
-                    sortGames(parsedGames)
+                    Logic.sortGames(parsedGames, root.sortMode, root.favorites, root.playCounts)
 
                     gamesModel.clear()
-                    var gamesListForSettings = []
-                    for (var i = 0; i < parsedGames.length; i++) {
+                    for (let i = 0; i < parsedGames.length; i++)
                         gamesModel.append(parsedGames[i])
-                        gamesListForSettings.push({
-                            "name": parsedGames[i].name,
-                            "slug": parsedGames[i].slug
-                        })
-                    }
-                    if (pluginService) {
-                        pluginService.savePluginData(pluginId, "cachedGames", parsedGames);
-                        pluginService.savePluginData(pluginId, "allGames", gamesListForSettings);
-                    }
+                    if (pluginService)
+                        pluginService.savePluginData(pluginId, "cachedGames", parsedGames)
 
                     updateFilteredModel()
                     statusMessage = parsedGames.length + " games found"
-                } catch(e) {
+                } catch (e) {
                     console.error("Lutris Launcher: Error parsing DB output:", e)
                     statusMessage = "Error parsing game list"
                 }
@@ -171,13 +122,15 @@ PluginComponent {
     }
 
     function launchGame(gameId, slug) {
-        if (isLaunching) return
+        if (isLaunching)
+            return
 
         console.log("Lutris Launcher: Launching " + slug)
         launchingId = gameId
 
-        var newCounts = Object.assign({}, playCounts)
-        if (!newCounts[slug]) newCounts[slug] = { count: 0, lastPlayed: 0 }
+        const newCounts = Object.assign({}, playCounts)
+        if (!newCounts[slug])
+            newCounts[slug] = { count: 0, lastPlayed: 0 }
         newCounts[slug].count++
         newCounts[slug].lastPlayed = Date.now()
         playCounts = newCounts
@@ -185,7 +138,6 @@ PluginComponent {
 
         Quickshell.execDetached(["xdg-open", "lutris:rungameid/" + gameId])
 
-        // Reset launching state after a delay
         launchResetTimer.restart()
     }
 
@@ -198,62 +150,49 @@ PluginComponent {
 
     function updateFilteredModel() {
         root._internalUpdate = true
-        var previousSlug = root.currentSlug
+        const previousSlug = root.currentSlug
         filteredGamesModel.clear()
-        var query = searchQuery.toLowerCase().trim()
-        
-        var currentBlacklist = root.blacklist || []
-        var blackSet = new Set()
-        for (var b = 0; b < currentBlacklist.length; b++) {
-            blackSet.add(currentBlacklist[b])
-        }
+        const query = searchQuery.toLowerCase().trim()
 
-        var foundIndex = -1
-        var currentCount = 0
+        const blackSet = new Set(root.blacklist || [])
+        let foundIndex = -1
+        let currentCount = 0
 
-        for (var i = 0; i < gamesModel.count; i++) {
-            var game = gamesModel.get(i)
-            var isBlacklisted = blackSet.has(game.slug)
+        for (let i = 0; i < gamesModel.count; i++) {
+            const game = gamesModel.get(i)
+            const isBlacklisted = blackSet.has(game.slug)
 
-            if (blacklistOnly) {
-                if (!isBlacklisted) continue;
-            } else {
-                if (isBlacklisted) continue;
-            }
+            if (blacklistOnly ? !isBlacklisted : isBlacklisted)
+                continue
 
-            var matchesSearch = query === "" || (game.name && game.name.toLowerCase().includes(query))
-            var matchesFavorite = !favoriteOnly || root.isFavorite(game.slug)
+            const matchesSearch = query === "" || (game.name && game.name.toLowerCase().includes(query))
+            const matchesFavorite = !favoriteOnly || root.isFavorite(game.slug)
             if (matchesSearch && matchesFavorite) {
-                if (game.slug === previousSlug) foundIndex = currentCount
+                if (game.slug === previousSlug)
+                    foundIndex = currentCount
 
                 filteredGamesModel.append({
-                    "id": game.id,
-                    "name": game.name,
-                    "slug": game.slug,
-                    "coverPath": game.coverPath,
-                    "isVirtual": false,
-                    "isBlacklisted": isBlacklisted
+                    id: game.id,
+                    name: game.name,
+                    slug: game.slug,
+                    coverPath: game.coverPath,
+                    isBlacklisted: isBlacklisted
                 })
                 currentCount++
             }
         }
-        
-        console.log("Lutris Launcher: Filtered model updated. Count: " + filteredGamesModel.count)
-        filteredStatus = query === "" ? "" : filteredGamesModel.count + " of " + gamesModel.count + " games"
 
-        // Restore highlight
-        if (foundIndex === -1 && filteredGamesModel.count > 0) {
+        console.log("Lutris Launcher: Filtered model updated. Count: " + filteredGamesModel.count)
+
+        if (foundIndex === -1 && filteredGamesModel.count > 0)
             foundIndex = 0
-        }
 
         if (foundIndex !== -1) {
             Qt.callLater(() => {
                 if (typeof gamesGrid !== "undefined" && gamesGrid) {
                     gamesGrid.currentIndex = foundIndex
-                    // Explicitly update currentSlug to ensure it's in sync even if currentIndex didn't "change"
-                    if (gamesGrid.currentIndex >= 0 && gamesGrid.currentIndex < gamesGrid.model.count) {
+                    if (gamesGrid.currentIndex >= 0 && gamesGrid.currentIndex < gamesGrid.model.count)
                         root.currentSlug = gamesGrid.model.get(gamesGrid.currentIndex).slug
-                    }
                 }
                 root._internalUpdate = false
             })
@@ -271,56 +210,25 @@ PluginComponent {
     function saveStats() {
         try {
             if (pluginService) {
-                pluginService.savePluginData(pluginId, "favorites", favorites);
-                pluginService.savePluginData(pluginId, "playCounts", playCounts);
-                pluginService.savePluginData(pluginId, "sortMode", sortMode);
-                pluginService.savePluginData(pluginId, "blacklist", blacklist);
+                pluginService.savePluginData(pluginId, "favorites", favorites)
+                pluginService.savePluginData(pluginId, "playCounts", playCounts)
+                pluginService.savePluginData(pluginId, "sortMode", sortMode)
+                pluginService.savePluginData(pluginId, "blacklist", blacklist)
             }
-        } catch(e) {
+        } catch (e) {
             console.log("Lutris Launcher: Failed to save stats", e)
         }
     }
 
-    function sortGames(games) {
-        var favSet = new Set(favorites)
-        if (sortMode === 0) {
-            games.sort((a, b) => {
-                var aFav = favSet.has(a.slug) ? 0 : 1
-                var bFav = favSet.has(b.slug) ? 0 : 1
-                if (aFav !== bFav) return aFav - bFav
-                return (a.name || "").localeCompare(b.name || "")
-            })
-        } else if (sortMode === 1) {
-            games.sort((a, b) => {
-                var aFav = favSet.has(a.slug) ? 0 : 1
-                var bFav = favSet.has(b.slug) ? 0 : 1
-                if (aFav !== bFav) return aFav - bFav
-                var aTime = (playCounts[a.slug] && playCounts[a.slug].lastPlayed) || 0
-                var bTime = (playCounts[b.slug] && playCounts[b.slug].lastPlayed) || 0
-                return bTime - aTime
-            })
-        } else if (sortMode === 2) {
-            games.sort((a, b) => {
-                var aFav = favSet.has(a.slug) ? 0 : 1
-                var bFav = favSet.has(b.slug) ? 0 : 1
-                if (aFav !== bFav) return aFav - bFav
-                var aCount = (playCounts[a.slug] && playCounts[a.slug].count) || 0
-                var bCount = (playCounts[b.slug] && playCounts[b.slug].count) || 0
-                return bCount - aCount
-            })
-        }
-    }
-
     function toggleFavorite(slug) {
-        var newFavs = favorites.slice()
-        var idx = newFavs.indexOf(slug)
+        const newFavs = favorites.slice()
+        const idx = newFavs.indexOf(slug)
         if (idx >= 0) {
             newFavs.splice(idx, 1)
         } else {
             newFavs.push(slug)
-            // If adding to favorites, remove from blacklist automatically
-            var newBlacklist = (root.blacklist || []).slice()
-            var bIdx = newBlacklist.indexOf(slug)
+            const newBlacklist = (root.blacklist || []).slice()
+            const bIdx = newBlacklist.indexOf(slug)
             if (bIdx >= 0) {
                 newBlacklist.splice(bIdx, 1)
                 root.blacklist = newBlacklist
@@ -336,32 +244,30 @@ PluginComponent {
     }
 
     function toggleBlacklist(slug) {
-        var currentBlacklist = (pluginData.blacklist || []).slice()
-        var idx = currentBlacklist.indexOf(slug)
-        if (idx >= 0) {
+        const currentBlacklist = (pluginData.blacklist || []).slice()
+        const idx = currentBlacklist.indexOf(slug)
+        if (idx >= 0)
             currentBlacklist.splice(idx, 1)
-        } else {
+        else
             currentBlacklist.push(slug)
-        }
         pluginService.savePluginData(pluginId, "blacklist", currentBlacklist)
     }
 
     function sortGamesInternal() {
-        var games = []
-        for (var i = 0; i < gamesModel.count; i++) {
-            var g = gamesModel.get(i)
+        const games = []
+        for (let i = 0; i < gamesModel.count; i++) {
+            const g = gamesModel.get(i)
             games.push({
-                "id": g.id,
-                "name": g.name,
-                "slug": g.slug,
-                "coverPath": g.coverPath
+                id: g.id,
+                name: g.name,
+                slug: g.slug,
+                coverPath: g.coverPath
             })
         }
-        sortGames(games)
+        Logic.sortGames(games, root.sortMode, root.favorites, root.playCounts)
         gamesModel.clear()
-        for (var j = 0; j < games.length; j++) {
+        for (let j = 0; j < games.length; j++)
             gamesModel.append(games[j])
-        }
         updateFilteredModel()
     }
 
@@ -371,57 +277,49 @@ PluginComponent {
         sortGamesInternal()
     }
 
+    component BarPillIcon: DIcon {
+        readonly property bool busy: root.isLaunching || root.isLoading
+
+        name: busy ? "refresh" : "sports_esports"
+        size: Theme.iconSizeSmall
+        color: busy ? Theme.warning : Theme.primary
+
+        NumberAnimation on rotation {
+            from: 0
+            to: 360
+            duration: 1000
+            loops: Animation.Infinite
+            running: busy
+        }
+
+        Behavior on rotation {
+            enabled: !busy
+            NumberAnimation {
+                duration: 300
+                easing.type: Easing.OutQuad
+            }
+        }
+
+        onBusyChanged: {
+            if (!busy)
+                rotation = 0
+        }
+
+        Component.onCompleted: {
+            if (!busy)
+                rotation = 0
+        }
+    }
+
     horizontalBarPill: Component {
-        DIcon {
-            name: (root.isLaunching || root.isLoading) ? "refresh" : "sports_esports"
-            size: Theme.iconSizeSmall
-            color: (root.isLaunching || root.isLoading) ? Theme.warning : Theme.primary
+        BarPillIcon {
             anchors.verticalCenter: parent.verticalCenter
-            
-            rotation: (root.isLaunching || root.isLoading) ? 0 : 0 // Placeholder to trigger binding if needed
-
-            NumberAnimation on rotation {
-                from: 0; to: 360; duration: 1000
-                loops: Animation.Infinite
-                running: root.isLaunching || root.isLoading
-            }
-
-            Behavior on rotation {
-                enabled: !root.isLaunching && !root.isLoading
-                NumberAnimation { duration: 300; easing.type: Easing.OutQuad }
-            }
-            
-            onRotationChanged: {
-                if (!root.isLaunching && !root.isLoading && rotation !== 0) {
-                    rotation = 0
-                }
-            }
         }
     }
 
     verticalBarPill: Component {
-        DIcon {
-            name: (root.isLaunching || root.isLoading) ? "refresh" : "sports_esports"
-            size: Theme.iconSizeSmall
-            color: (root.isLaunching || root.isLoading) ? Theme.warning : Theme.primary
+        BarPillIcon {
             anchors.horizontalCenter: parent.horizontalCenter
-
-            NumberAnimation on rotation {
-                from: 0; to: 360; duration: 1000
-                loops: Animation.Infinite
-                running: root.isLaunching || root.isLoading
-            }
-
-            Behavior on rotation {
-                enabled: !root.isLaunching && !root.isLoading
-                NumberAnimation { duration: 300; easing.type: Easing.OutQuad }
-            }
-            
-            onRotationChanged: {
-                if (!root.isLaunching && !root.isLoading && rotation !== 0) {
-                    rotation = 0
-                }
-            }
         }
     }
 
@@ -434,21 +332,19 @@ PluginComponent {
 
             property var parentPopout: null
             Connections {
-                target: parentPopout
+                target: contentFocusScope.parentPopout
                 function onOpened() {
-                    Qt.callLater(() => {
-                        searchField.forceActiveFocus();
-                    });
+                    Qt.callLater(() => searchField.forceActiveFocus())
                 }
             }
 
             PopoutComponent {
                 id: mainContent
                 width: parent.width
-                
+
                 Component.onDestruction: {
-                    root.searchQuery = "";
-                    root.updateFilteredModel();
+                    root.searchQuery = ""
+                    root.updateFilteredModel()
                 }
 
                 Column {
@@ -460,37 +356,32 @@ PluginComponent {
                         height: 44
                         spacing: Theme.spacingS
 
-                        DTextField {
+                        function focusGrid() {
+                            if (root.isLaunching)
+                                return
+                            if (filteredGamesModel.count > 0) {
+                                gamesGrid.currentIndex = 0
+                                gamesGrid.forceActiveFocus()
+                            }
+                        }
+
+                        DSearchField {
                             id: searchField
                             width: Math.max(120, parent.width - (statusBadge.visible ? statusBadge.width + Theme.spacingS : 0) - actionsRow.width - Theme.spacingS)
                             height: parent.height
-                            leftIconName: "search"
                             placeholderText: "Search your library..."
                             backgroundColor: Theme.surfaceContainerLow
                             normalBorderColor: "transparent"
                             focusedBorderColor: Theme.primary
-                            showClearButton: true
                             onTextEdited: root.onSearchTextChanged(text)
                             onTextChanged: {
                                 if (text === "") {
-                                    root.searchQuery = "";
-                                    root.updateFilteredModel();
+                                    root.searchQuery = ""
+                                    root.updateFilteredModel()
                                 }
                             }
-                            Keys.onDownPressed: {
-                                if (root.isLaunching) return;
-                                if (filteredGamesModel.count > 0) {
-                                    gamesGrid.currentIndex = 0;
-                                    gamesGrid.forceActiveFocus();
-                                }
-                            }
-                            Keys.onTabPressed: {
-                                if (root.isLaunching) return;
-                                if (filteredGamesModel.count > 0) {
-                                    gamesGrid.currentIndex = 0;
-                                    gamesGrid.forceActiveFocus();
-                                }
-                            }
+                            Keys.onDownPressed: parent.focusGrid()
+                            Keys.onTabPressed: parent.focusGrid()
                         }
 
                         StyledText {
@@ -507,39 +398,61 @@ PluginComponent {
                             anchors.verticalCenter: parent.verticalCenter
                             spacing: Theme.spacingXS
 
-                            DButton {
-                                width: 36; height: 36; iconName: sortModes[sortMode].icon
-                                backgroundColor: Theme.surfaceContainerHigh
-                                textColor: Theme.surfaceText
+                            DIconButton {
+                                width: 36
+                                height: 36
+                                buttonSize: 36
+                                round: false
+                                variant: "tonal"
+                                iconName: root.sortModes[root.sortMode].icon
+                                containerColor: Theme.surfaceContainerHigh
+                                contentColor: Theme.surfaceText
+                                tooltipText: root.sortModes[root.sortMode].label
                                 onClicked: root.cycleSortMode()
                             }
 
-                            DButton {
-                                width: 36; height: 36; iconName: "star"
-                                backgroundColor: root.favoriteOnly ? Theme.warning : Theme.surfaceContainerHigh
-                                textColor: root.favoriteOnly ? Theme.onPrimary : Theme.surfaceText
+                            DIconButton {
+                                width: 36
+                                height: 36
+                                buttonSize: 36
+                                round: false
+                                variant: "tonal"
+                                iconName: "star"
+                                containerColor: root.favoriteOnly ? Theme.warning : Theme.surfaceContainerHigh
+                                contentColor: root.favoriteOnly ? Theme.onPrimary : Theme.surfaceText
                                 onClicked: {
                                     root.favoriteOnly = !root.favoriteOnly
-                                    if (root.favoriteOnly) root.blacklistOnly = false
+                                    if (root.favoriteOnly)
+                                        root.blacklistOnly = false
                                     root.updateFilteredModel()
                                 }
                             }
 
-                            DButton {
-                                width: 36; height: 36; iconName: "visibility_off"
-                                backgroundColor: root.blacklistOnly ? Theme.error : Theme.surfaceContainerHigh
-                                textColor: root.blacklistOnly ? Theme.onPrimary : Theme.surfaceText
+                            DIconButton {
+                                width: 36
+                                height: 36
+                                buttonSize: 36
+                                round: false
+                                variant: "tonal"
+                                iconName: "visibility_off"
+                                containerColor: root.blacklistOnly ? Theme.error : Theme.surfaceContainerHigh
+                                contentColor: root.blacklistOnly ? Theme.onPrimary : Theme.surfaceText
                                 onClicked: {
                                     root.blacklistOnly = !root.blacklistOnly
-                                    if (root.blacklistOnly) root.favoriteOnly = false
+                                    if (root.blacklistOnly)
+                                        root.favoriteOnly = false
                                     root.updateFilteredModel()
                                 }
                             }
 
-                            DButton {
-                                width: 36; height: 36; iconName: "refresh"
+                            DRefreshButton {
+                                width: 36
+                                height: 36
+                                buttonSize: 36
+                                circular: false
+                                busy: root.isLoading
                                 backgroundColor: Theme.surfaceContainerHigh
-                                textColor: root.isLoading ? Theme.surfaceVariantText : Theme.surfaceText
+                                iconColor: root.isLoading ? Theme.surfaceVariantText : Theme.surfaceText
                                 onClicked: root.fetchGames()
                             }
                         }
@@ -558,67 +471,59 @@ PluginComponent {
                             cellWidth: Math.floor(parent.width / 4)
                             cellHeight: 220
                             boundsBehavior: Flickable.StopAtBounds
-                            focus: false // Only gains focus via Tab or navigation
-                            
+                            focus: false
+
                             highlightFollowsCurrentItem: true
                             highlightMoveDuration: 0
                             keyNavigationEnabled: !root.isLaunching
 
                             onCurrentIndexChanged: {
-                                if (!root._internalUpdate && currentIndex >= 0 && currentIndex < model.count) {
+                                if (!root._internalUpdate && currentIndex >= 0 && currentIndex < model.count)
                                     root.currentSlug = model.get(currentIndex).slug
-                                }
                             }
-                            
+
                             highlight: null
-                            
+
                             Keys.onTabPressed: {
-                                if (root.isLaunching) return;
-                                if (currentIndex < count - 1) {
-                                    currentIndex++;
-                                } else {
-                                    currentIndex = 0;
-                                }
+                                if (root.isLaunching)
+                                    return
+                                currentIndex = (currentIndex < count - 1) ? currentIndex + 1 : 0
                             }
 
                             Keys.onUpPressed: {
-                                if (root.isLaunching) return;
-                                if (currentIndex < 4) {
-                                    searchField.forceActiveFocus();
-                                } else {
-                                    currentIndex -= 4;
-                                }
+                                if (root.isLaunching)
+                                    return
+                                if (currentIndex < 4)
+                                    searchField.forceActiveFocus()
+                                else
+                                    currentIndex -= 4
                             }
 
                             Keys.onBacktabPressed: {
-                                if (root.isLaunching) return;
-                                if (currentIndex > 0) {
-                                    currentIndex--;
-                                } else {
-                                    searchField.forceActiveFocus();
-                                }
+                                if (root.isLaunching)
+                                    return
+                                if (currentIndex > 0)
+                                    currentIndex--
+                                else
+                                    searchField.forceActiveFocus()
                             }
-                            
+
                             Keys.onReturnPressed: launchCurrent()
                             Keys.onEnterPressed: launchCurrent()
                             Keys.onSpacePressed: launchCurrent()
-                            
+
                             function launchCurrent() {
-                                var item = model.get(currentIndex);
-                                if (item) {
-                                    if (item.isVirtual) {
-                                        Proc.runCommand("lutris-launcher-open", ["sh", "-c", "nohup /usr/bin/lutris > /dev/null 2>&1 &"], function() {}, 0);
-                                    } else {
-                                        root.launchGame(item.id, item.slug);
-                                    }
-                                }
+                                const item = model.get(currentIndex)
+                                if (item)
+                                    root.launchGame(item.id, item.slug)
                             }
 
                             delegate: Item {
                                 id: delegateItem
+
                                 width: gamesGrid.cellWidth
                                 height: gamesGrid.cellHeight
-                                
+
                                 readonly property bool isCurrent: GridView.isCurrentItem
 
                                 Column {
@@ -636,8 +541,12 @@ PluginComponent {
                                         opacity: (root.isLaunching && model.id !== root.launchingId) ? 0.5 : 1.0
                                         scale: delegateItem.isCurrent ? 1.03 : 1.0
                                         z: delegateItem.isCurrent ? 5 : 1
-                                        
-                                        Behavior on scale { NumberAnimation { duration: 150 } }
+
+                                        Behavior on scale {
+                                            NumberAnimation {
+                                                duration: 150
+                                            }
+                                        }
 
                                         SequentialAnimation {
                                             id: clickAnimation
@@ -653,19 +562,13 @@ PluginComponent {
                                             radius: parent.radius
                                             visible: model.id === root.launchingId
 
-                                            DIcon {
+                                            DSpinner {
                                                 anchors.centerIn: parent
-                                                name: "sync"
                                                 size: 48
                                                 color: Theme.warning
-                                                
-                                                RotationAnimator on rotation {
-                                                    from: 0; to: 360; duration: 1000
-                                                    loops: Animation.Infinite
-                                                    running: model.id === root.launchingId
-                                                }
+                                                running: model.id === root.launchingId
                                             }
-                                            
+
                                             SequentialAnimation on opacity {
                                                 loops: Animation.Infinite
                                                 running: model.id === root.launchingId
@@ -677,9 +580,9 @@ PluginComponent {
                                         Image {
                                             id: coverImage
                                             anchors.fill: parent
-                                            source: (model.coverPath && !model.isVirtual) ? "file://" + model.coverPath : ""
+                                            source: model.coverPath ? "file://" + model.coverPath : ""
                                             fillMode: Image.PreserveAspectCrop
-                                            visible: model.coverPath && !model.isVirtual
+                                            visible: Boolean(model.coverPath)
                                             layer.enabled: visible
                                             layer.effect: MultiEffect {
                                                 maskEnabled: true
@@ -693,7 +596,6 @@ PluginComponent {
                                             }
                                         }
 
-                                        // Focus Highlight Border (On top of image)
                                         Rectangle {
                                             anchors.fill: parent
                                             color: Theme.withAlpha(Theme.primary, 0.1)
@@ -702,36 +604,34 @@ PluginComponent {
                                             radius: parent.radius
                                             z: 2
                                             opacity: delegateItem.isCurrent ? 1.0 : 0.0
-                                            Behavior on opacity { NumberAnimation { duration: 150 } }
+                                            Behavior on opacity {
+                                                NumberAnimation {
+                                                    duration: 150
+                                                }
+                                            }
                                         }
 
                                         DIcon {
                                             anchors.centerIn: parent
-                                            name: model.isVirtual ? "add" : "image"
+                                            name: "image"
                                             size: 32
                                             color: Theme.surfaceVariantText
-                                            visible: !model.coverPath || model.isVirtual
+                                            visible: !model.coverPath
                                         }
 
                                         MouseArea {
+                                            id: tileMouseArea
                                             anchors.fill: parent
                                             acceptedButtons: Qt.LeftButton | Qt.RightButton
                                             hoverEnabled: true
-                                            cursorShape: (root.isLaunching && !model.isVirtual) ? Qt.ArrowCursor : Qt.PointingHandCursor
-                                            enabled: !root.isLaunching || (model.isVirtual && !root.isLaunching)
+                                            cursorShape: root.isLaunching ? Qt.ArrowCursor : Qt.PointingHandCursor
+                                            enabled: !root.isLaunching
 
-                                            onClicked: (mouse) => {
-                                                if (root.isLaunching) return;
-                                                
-                                                gamesGrid.currentIndex = index
-                                                
-                                                if (model.isVirtual) {
-                                                    if (mouse.button === Qt.LeftButton) {
-                                                        clickAnimation.start()
-                                                        Proc.runCommand("lutris-launcher-open", ["sh", "-c", "nohup /usr/bin/lutris > /dev/null 2>&1 &"], function() {}, 0)
-                                                    }
+                                            onClicked: mouse => {
+                                                if (root.isLaunching)
                                                     return
-                                                }
+
+                                                gamesGrid.currentIndex = index
 
                                                 if (mouse.button === Qt.LeftButton) {
                                                     clickAnimation.start()
@@ -742,16 +642,18 @@ PluginComponent {
                                             }
                                         }
 
-                                        // Hover Highlight
                                         Rectangle {
                                             anchors.fill: parent
                                             color: Theme.primary
-                                            opacity: parent.containsMouse ? 0.1 : 0
+                                            opacity: tileMouseArea.containsMouse ? 0.1 : 0
                                             radius: parent.radius
-                                            Behavior on opacity { NumberAnimation { duration: 200 } }
+                                            Behavior on opacity {
+                                                NumberAnimation {
+                                                    duration: 200
+                                                }
+                                            }
                                         }
 
-                                        // Custom Info Panel (Glassmorphism)
                                         Rectangle {
                                             id: infoPanel
                                             anchors.fill: parent
@@ -759,7 +661,6 @@ PluginComponent {
                                             visible: false
                                             radius: parent.radius
                                             z: 10
-                                            
                                             border.width: 1
                                             border.color: Theme.withAlpha(Theme.outline, 0.2)
 
@@ -798,17 +699,13 @@ PluginComponent {
                                                     backgroundColor: Theme.surfaceContainerHigh
                                                     textColor: model.isBlacklisted ? Theme.primary : Theme.error
                                                     enabled: model.isBlacklisted || !root.isFavorite(model.slug)
-                                                    
-                                                    // Explicitly handle clicks and prevent propagation
                                                     onClicked: {
                                                         root.toggleBlacklist(model.slug)
                                                         infoPanel.visible = false
                                                     }
-                                                    
-                                                    // Ensure the button is above the panel's close-MouseArea
                                                     z: 11
                                                 }
-                                                
+
                                                 StyledText {
                                                     visible: !model.isBlacklisted && root.isFavorite(model.slug)
                                                     text: I18n.trFor("lutrisLauncher", "Can't hide favorites")
@@ -831,17 +728,18 @@ PluginComponent {
                                             }
                                         }
 
-                                        DButton {
+                                        DIconButton {
                                             width: 32
                                             height: 32
+                                            buttonSize: 32
                                             anchors.left: parent.left
                                             anchors.top: parent.top
                                             anchors.margins: Theme.spacingS
+                                            round: true
+                                            variant: "tonal"
                                             iconName: root.isFavorite(model.slug) ? "star" : "star_border"
-                                            backgroundColor: root.isFavorite(model.slug) ? Theme.warning : Theme.surfaceContainerHigh
-                                            textColor: root.isFavorite(model.slug) ? Theme.onPrimary : Theme.surfaceVariantText
-                                            radius: width / 2
-                                            visible: !model.isVirtual
+                                            containerColor: root.isFavorite(model.slug) ? Theme.warning : Theme.surfaceContainerHigh
+                                            contentColor: root.isFavorite(model.slug) ? Theme.onPrimary : Theme.surfaceVariantText
                                             enabled: !root.isLaunching
                                             onClicked: root.toggleFavorite(model.slug)
                                         }
@@ -858,28 +756,23 @@ PluginComponent {
                                         maximumLineCount: 1
                                     }
                                 }
-
-                                opacity: 1.0
                             }
 
-                            ScrollIndicator.vertical: ScrollIndicator { }
+                            ScrollIndicator.vertical: ScrollIndicator {}
                         }
 
                         Column {
                             anchors.centerIn: parent
                             spacing: Theme.spacingM
                             visible: root.isLoading
-                            
-                            DIcon {
-                                name: "refresh"
+
+                            DSpinner {
                                 size: 48
                                 color: Theme.primary
                                 anchors.horizontalCenter: parent.horizontalCenter
-                                RotationAnimator on rotation {
-                                    from: 0; to: 360; duration: 1000; loops: Animation.Infinite; running: root.isLoading
-                                }
+                                running: root.isLoading
                             }
-                            
+
                             StyledText {
                                 text: I18n.trFor("lutrisLauncher", "Synchronizing with Lutris...")
                                 font.pixelSize: Theme.fontSizeMedium
@@ -893,14 +786,14 @@ PluginComponent {
                             width: parent.width - 64
                             spacing: Theme.spacingM
                             visible: !root.isLoading && filteredGamesModel.count === 0
-                            
+
                             DIcon {
                                 name: root.searchQuery !== "" ? "search_off" : "sports_esports"
                                 size: 48
                                 color: Theme.surfaceContainerHighest
                                 anchors.horizontalCenter: parent.horizontalCenter
                             }
-                            
+
                             StyledText {
                                 text: root.searchQuery !== "" ? I18n.trFor("lutrisLauncher", "No matches for '") + root.searchQuery + "'" : I18n.trFor("lutrisLauncher", "Your library is empty")
                                 font.pixelSize: Theme.fontSizeMedium
@@ -908,7 +801,7 @@ PluginComponent {
                                 horizontalAlignment: Text.AlignHCenter
                                 width: parent.width
                             }
-                            
+
                             DButton {
                                 text: I18n.trFor("lutrisLauncher", "Clear Filters")
                                 visible: root.searchQuery !== "" || root.favoriteOnly || root.blacklistOnly

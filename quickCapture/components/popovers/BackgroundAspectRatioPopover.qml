@@ -49,31 +49,18 @@ PopoverSurface {
 
                 Repeater {
                     model: popoverRoot.presets
-                    delegate: Rectangle {
+                    delegate: DButton {
                         required property var modelData
+                        readonly property bool isSelected: popoverRoot.backgroundAspectRatio === modelData.value
                         width: Constants.presetBtnWidth
-                        height: Constants.presetBtnHeight
-                        radius: Theme.cornerRadius / 2
-                        color: popoverRoot.backgroundAspectRatio === modelData.value ? Theme.primary : Theme.withAlpha(Theme.surfaceVariant, 0.4)
-                        border.color: popoverRoot.backgroundAspectRatio === modelData.value ? "transparent" : Theme.withAlpha(Theme.outline, 0.15)
-                        border.width: 1
-
-                        StyledText {
-                            text: modelData.label
-                            width: parent.width - 4
-                            horizontalAlignment: Text.AlignHCenter
-                            elide: Text.ElideRight
-                            font.pixelSize: Constants.presetFontSize
-                            font.weight: popoverRoot.backgroundAspectRatio === modelData.value ? Font.DemiBold : Font.Normal
-                            color: popoverRoot.backgroundAspectRatio === modelData.value ? Theme.onPrimary : Theme.surfaceVariantText
-                            anchors.centerIn: parent
-                        }
-
-                        MouseArea {
-                            anchors.fill: parent
-                            cursorShape: Qt.PointingHandCursor
-                            onClicked: popoverRoot.changeBackgroundAspectRatio(modelData.value)
-                        }
+                        minimumWidth: Constants.presetBtnWidth
+                        buttonHeight: Constants.presetBtnHeight
+                        horizontalPadding: 4
+                        shape: "square"
+                        text: modelData.label
+                        backgroundColor: isSelected ? Theme.primary : Theme.withAlpha(Theme.surfaceVariant, 0.4)
+                        textColor: isSelected ? Theme.onPrimary : Theme.surfaceVariantText
+                        onClicked: popoverRoot.changeBackgroundAspectRatio(modelData.value)
                     }
                 }
             }

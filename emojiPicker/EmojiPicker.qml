@@ -2,7 +2,6 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import Quickshell
 import Quickshell.Io
 import qs.Common
 import qs.Modals.Common
@@ -95,10 +94,6 @@ PluginComponent {
     function skinToneIcon(tone) {
         const idx = root.skinToneValues.indexOf(tone);
         return idx >= 0 ? root.skinToneOptions[idx] : "✋";
-    }
-
-    function skinToneToOption(tone) {
-        return root.skinToneIcon(tone);
     }
 
     function optionToSkinTone(option) {
@@ -570,10 +565,6 @@ PluginComponent {
                     button.forceActiveFocus(Qt.TabFocusReason);
             }
 
-            function focusSelectedCategory() {
-                pickerView.focusCategory(root.categoryOrder.indexOf(root.selectedCategory));
-            }
-
             function focusFirstEmoji() {
                 if (root.visibleEntries.length === 0)
                     return;
@@ -829,7 +820,7 @@ PluginComponent {
                 popupWidth: 68
                 alignPopupRight: true
                 options: root.skinToneOptions
-                currentValue: root.skinToneToOption(root.activeSkinTone)
+                currentValue: root.skinToneIcon(root.activeSkinTone)
                 onValueChanged: value => {
                     root.setSkinTone(root.optionToSkinTone(value));
                     searchField.forceActiveFocus();
@@ -845,7 +836,7 @@ PluginComponent {
                     Layout.fillWidth: true
                     spacing: Theme.spacingS
 
-                    DankSearchField {
+                    DSearchField {
                         id: searchField
                         Layout.fillWidth: true
                         placeholderText: root.selectedCategory === "recent" || !root.categoryNames[root.selectedCategory]
@@ -878,16 +869,19 @@ PluginComponent {
                         }
                     }
 
-                    Rectangle {
+                    StyledButton {
                         id: skinToneBtn
                         Layout.preferredWidth: Math.max(searchField.implicitHeight, searchField.height)
                         Layout.preferredHeight: Math.max(searchField.implicitHeight, searchField.height)
                         radius: height / 2
-                        color: skinToneBtnMouse.containsMouse || skinToneDropdown.menuVisible
+                        color: skinToneDropdown.menuVisible
                             ? (typeof Theme.foregroundColor === "function" ? Theme.foregroundColor(Theme.surfaceContainerHigh) : Theme.surfaceContainerHigh)
                             : (typeof Theme.foregroundColor === "function" ? Theme.foregroundColor(Theme.chipSurface) : Theme.chipSurface)
                         border.width: 1
                         border.color: skinToneDropdown.menuVisible ? Theme.primary : Theme.outlineVariant
+                        Accessible.role: Accessible.Button
+                        Accessible.name: I18n.trFor("emojiPicker", "Skin Tone")
+                        onClicked: skinToneDropdown.openDropdownMenu()
 
                         Behavior on color {
                             ColorAnimation {
@@ -901,14 +895,6 @@ PluginComponent {
                             font.family: "Noto Color Emoji"
                             font.pixelSize: 20
                             color: Theme.surfaceText
-                        }
-
-                        MouseArea {
-                            id: skinToneBtnMouse
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            cursorShape: Qt.PointingHandCursor
-                            onClicked: skinToneDropdown.openDropdownMenu()
                         }
                     }
                 }

@@ -1,6 +1,4 @@
 import QtQuick
-import QtQuick.Controls
-import Quickshell
 import qs.Common
 import qs.Modules.Plugins
 import qs.DCommon.Widgets
@@ -171,20 +169,17 @@ PluginComponent {
             }
 
             // Progress Bar (Horizontal)
-            StyledRect {
+            M3WaveProgress {
                 visible: root.showProgressBar
                 width: 60
                 height: 6
-                radius: 3
-                color: Theme.surfaceContainerHighest
+                lineWidth: 6
+                amp: 0
+                isPlaying: false
+                value: root.progress
+                fillColor: Theme.primary
+                trackColor: Theme.surfaceContainerHighest
                 anchors.verticalCenter: parent.verticalCenter
-
-                Rectangle {
-                    width: Math.max(height, parent.width * root.progress)
-                    height: parent.height
-                    radius: parent.radius
-                    color: Theme.primary
-                }
             }
         }
     }
@@ -238,7 +233,6 @@ PluginComponent {
 
             property var parentPopout: null
 
-            onParentPopoutChanged: root.activePopoutReference = parentPopout
             width: parent ? parent.width : 0
             headerText: "Hydration Tracker"
 
@@ -275,11 +269,12 @@ PluginComponent {
                             anchors.horizontalCenter: parent.horizontalCenter
                             clip: true
 
-                            // Background wave (Parallax Back Layer)
-                            Canvas {
-                                id: backWave
-
+                            component WaveLayer: Canvas {
+                                id: waveLayer
                                 property real phase: 0
+                                property real layerAlpha: 0.5
+                                property real phaseDirection: 1
+                                property int durationMs: 2000
                                 property int mlLoggedRef: root.mlLogged
 
                                 anchors.fill: parent
@@ -291,12 +286,12 @@ PluginComponent {
                                     var w = width;
                                     var h = height;
                                     ctx.fillStyle = Theme.primary;
-                                    ctx.globalAlpha = 0.4;
+                                    ctx.globalAlpha = layerAlpha;
                                     ctx.beginPath();
                                     ctx.moveTo(0, h);
                                     var isFilled = (root.mlLogged >= root.dailyGoal);
                                     for (var x = 0; x <= w; x += 2) {
-                                        var y = isFilled ? 0 : (5 * Math.sin((x / w) * 2 * Math.PI + phase));
+                                        var y = isFilled ? 0 : (5 * Math.sin((x / w) * 2 * Math.PI + phase * phaseDirection));
                                         ctx.lineTo(x, y + (isFilled ? 0 : 8));
                                     }
                                     ctx.lineTo(w, h);
@@ -304,58 +299,28 @@ PluginComponent {
                                     ctx.closePath();
                                     ctx.fill();
                                 }
-                            }
 
-                            // Foreground wave (Front Layer)
-                            Canvas {
-                                id: frontWave
-
-                                property real phase: 0
-                                property int mlLoggedRef: root.mlLogged
-
-                                anchors.fill: parent
-                                onPhaseChanged: requestPaint()
-                                onMlLoggedRefChanged: requestPaint()
-                                onPaint: {
-                                    var ctx = getContext("2d");
-                                    ctx.reset();
-                                    var w = width;
-                                    var h = height;
-                                    ctx.fillStyle = Theme.primary;
-                                    ctx.globalAlpha = 0.75;
-                                    ctx.beginPath();
-                                    ctx.moveTo(0, h);
-                                    var isFilled = (root.mlLogged >= root.dailyGoal);
-                                    for (var x = 0; x <= w; x += 2) {
-                                        var y = isFilled ? 0 : (5 * Math.sin((x / w) * 2 * Math.PI - phase));
-                                        ctx.lineTo(x, y + (isFilled ? 0 : 8));
-                                    }
-                                    ctx.lineTo(w, h);
-                                    ctx.lineTo(0, h);
-                                    ctx.closePath();
-                                    ctx.fill();
+                                NumberAnimation {
+                                    target: waveLayer
+                                    property: "phase"
+                                    from: 0
+                                    to: 2 * Math.PI
+                                    duration: waveLayer.durationMs
+                                    loops: Animation.Infinite
+                                    running: root.mlLogged > 0 && root.mlLogged < root.dailyGoal
                                 }
                             }
 
-                            // Infinite wave animations
-                            NumberAnimation {
-                                target: backWave
-                                property: "phase"
-                                from: 0
-                                to: 2 * Math.PI
-                                duration: 2400
-                                loops: Animation.Infinite
-                                running: root.mlLogged > 0 && root.mlLogged < root.dailyGoal
+                            WaveLayer {
+                                layerAlpha: 0.4
+                                phaseDirection: 1
+                                durationMs: 2400
                             }
 
-                            NumberAnimation {
-                                target: frontWave
-                                property: "phase"
-                                from: 0
-                                to: 2 * Math.PI
-                                duration: 1400
-                                loops: Animation.Infinite
-                                running: root.mlLogged > 0 && root.mlLogged < root.dailyGoal
+                            WaveLayer {
+                                layerAlpha: 0.75
+                                phaseDirection: -1
+                                durationMs: 1400
                             }
 
                             Behavior on height {

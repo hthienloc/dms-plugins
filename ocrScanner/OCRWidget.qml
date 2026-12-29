@@ -1,6 +1,4 @@
 import QtQuick
-import QtQuick.Controls
-import Quickshell.Io
 import qs.Common
 import qs.Services
 import qs.DCommon.Widgets
@@ -23,7 +21,6 @@ PluginComponent {
     property string resultText: ""
     property bool isScanning: false
     property bool isSaving: false
-    property bool isAutoScanning: false
     property string sourceImage: ""
     property int imageTrigger: 0
     property int lastScanTime: 0
@@ -58,7 +55,7 @@ PluginComponent {
     }
 
     function scanFromClipboard() {
-        if (isScanning || isAutoScanning) return;
+        if (isScanning) return;
         
         const now = Date.now();
         if (now - lastScanTime < 2000) return;
@@ -77,7 +74,6 @@ PluginComponent {
                         (checkOut, checkCode) => {
                             if (checkCode === 0 && checkOut.trim().startsWith("image/")) {
                                 isScanning = true;
-                                isAutoScanning = true;
                                 runTesseract(tempImage, true);
                             } else {
                                 ToastService.showError("No image found in clipboard!");
@@ -138,7 +134,7 @@ PluginComponent {
                     } else {
                         Proc.runCommand(
                             "svg-convert-fallback",
-                            ["convert", "-background", "white", "-alpha", "remove", inputPath, outputPath],
+                            ["magick", "-background", "white", "-alpha", "remove", inputPath, outputPath],
                             (stdout2, exitCode2) => {
                                 if (exitCode2 === 0) {
                                     callback(outputPath, cleanupInput ? [inputPath, outputPath] : [outputPath]);
@@ -207,7 +203,6 @@ PluginComponent {
             ["tesseract", imagePath, "-", "-l", lang],
             (stdout, exitCode) => {
                 isScanning = false;
-                isAutoScanning = false;
                 if (Array.isArray(cleanupFiles) && cleanupFiles.length > 0) {
                     Proc.runCommand("ocr-cleanup", ["rm", "-f"].concat(cleanupFiles), null, 0);
                 }
@@ -430,13 +425,21 @@ PluginComponent {
                                 }
                             }
 
+                            DLoadingIndicator {
+                                anchors.centerIn: parent
+                                size: 48
+                                color: Theme.primary
+                                visible: pluginRoot.isScanning
+                                running: pluginRoot.isScanning
+                            }
+
                             // Clear Image Button inside Card
-                            DButton {
+                            DActionButton {
                                 anchors.top: parent.top
                                 anchors.right: parent.right
                                 anchors.margins: Theme.spacingS
-                                width: 32
-                                height: 32
+                                buttonSize: 32
+                                circular: true
                                 iconName: "close"
                                 tooltipText: I18n.trFor("ocrScanner", "Clear Image & Text")
                                 onClicked: {
@@ -445,7 +448,7 @@ PluginComponent {
                                 }
                                 visible: (pluginRoot.sourceImage !== "" || pluginRoot.resultText !== "") && !pluginRoot.isScanning
                                 backgroundColor: Theme.withAlpha(Theme.surfaceContainerHighest, 0.8)
-                                textColor: Theme.surfaceText
+                                iconColor: Theme.surfaceText
                             }
                         }
 

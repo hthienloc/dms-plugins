@@ -205,91 +205,15 @@ PluginSettings {
                     visible: currentGroup !== null
                     onCurrentGroupChanged: root.loadCurrentGroupAutoDismiss()
 
-                    Rectangle {
+                    DTabBar {
                         width: parent.width
-                        height: Theme.buttonHeightXS
-                        radius: height / 2
-                        color: Theme.withAlpha(Theme.surfaceText, 0.05)
-                        border.color: Theme.withAlpha(Theme.outline, 0.1)
-                        border.width: 1
-
-                        Row {
-                            anchors.fill: parent
-                            anchors.margins: 2
-
-                            MouseArea {
-                                id: tabGroupBtn
-                                width: parent.width / 2
-                                height: parent.height
-                                hoverEnabled: true
-                                cursorShape: Qt.PointingHandCursor
-                                onClicked: root.selectedGroupSubTabIndex = 0
-
-                                Rectangle {
-                                    anchors.fill: parent
-                                    radius: height / 2
-                                    color: root.selectedGroupSubTabIndex === 0 ? Theme.primary : "transparent"
-
-                                    Row {
-                                        anchors.centerIn: parent
-                                        spacing: Theme.spacingXS
-
-                                        DIcon {
-                                            name: "settings"
-                                            size: Theme.iconSizeSmall
-                                            color: root.selectedGroupSubTabIndex === 0 ? Theme.onPrimary : Theme.surfaceText
-                                            opacity: tabGroupBtn.containsMouse ? 0.9 : 0.6
-                                            anchors.verticalCenter: parent.verticalCenter
-                                        }
-
-                                        StyledText {
-                                            text: I18n.trFor("desktopWidgetToggle", "Group")
-                                            font.bold: true
-                                            font.pixelSize: Theme.fontSizeSmall
-                                            color: root.selectedGroupSubTabIndex === 0 ? Theme.onPrimary : Theme.surfaceText
-                                            opacity: tabGroupBtn.containsMouse ? 0.9 : 0.6
-                                            anchors.verticalCenter: parent.verticalCenter
-                                        }
-                                    }
-                                }
-                            }
-
-                            MouseArea {
-                                id: tabWidgetsBtn
-                                width: parent.width / 2
-                                height: parent.height
-                                hoverEnabled: true
-                                cursorShape: Qt.PointingHandCursor
-                                onClicked: root.selectedGroupSubTabIndex = 1
-
-                                Rectangle {
-                                    anchors.fill: parent
-                                    radius: height / 2
-                                    color: root.selectedGroupSubTabIndex === 1 ? Theme.primary : "transparent"
-
-                                    Row {
-                                        anchors.centerIn: parent
-                                        spacing: Theme.spacingXS
-
-                                        DIcon {
-                                            name: "widgets"
-                                            size: Theme.iconSizeSmall
-                                            color: root.selectedGroupSubTabIndex === 1 ? Theme.onPrimary : Theme.surfaceText
-                                            opacity: tabWidgetsBtn.containsMouse ? 0.9 : 0.6
-                                            anchors.verticalCenter: parent.verticalCenter
-                                        }
-
-                                        StyledText {
-                                            text: I18n.trFor("desktopWidgetToggle", "Widgets")
-                                            font.bold: true
-                                            font.pixelSize: Theme.fontSizeSmall
-                                            color: root.selectedGroupSubTabIndex === 1 ? Theme.onPrimary : Theme.surfaceText
-                                            opacity: tabWidgetsBtn.containsMouse ? 0.9 : 0.6
-                                            anchors.verticalCenter: parent.verticalCenter
-                                        }
-                                    }
-                                }
-                            }
+                        tabHeight: 40
+                        model: root.subTabModel
+                        currentIndex: root.selectedGroupSubTabIndex
+                        equalWidthTabs: true
+                        showIcons: true
+                        onTabClicked: index => {
+                            root.selectedGroupSubTabIndex = index;
                         }
                     }
 
@@ -582,12 +506,22 @@ PluginSettings {
                                     }
 
                                     // ── Individual Overrides Selection Bar ───────────
-                                    Row {
+                                    DButtonGroup {
                                         id: behaviorBar
                                         width: parent.width - Theme.spacingXL - Theme.spacingM
                                         x: Theme.spacingXL
                                         visible: widgetItem.isSelected && activeGroupDetails.currentGroup && !!activeGroupDetails.currentGroup.overrideIndividual
+                                        selectionMode: "multi"
+                                        size: "small"
+                                        fillWidth: true
+                                        checkEnabled: false
                                         spacing: Theme.spacingXS
+                                        minButtonWidth: 0
+                                        buttonPadding: Theme.spacingXS
+                                        selectedColor: Theme.withAlpha(Theme.primary, 0.15)
+                                        selectedContentColor: Theme.primary
+                                        unselectedColor: Theme.surfaceContainerHigh
+                                        unselectedContentColor: Theme.surfaceVariantText
 
                                         readonly property var activeModel: [
                                             { key: "toggleOverlay", label: I18n.trFor("desktopWidgetToggle", "Overlay") },
@@ -597,45 +531,17 @@ PluginSettings {
                                             { key: "hideWhenInactive", label: I18n.trFor("desktopWidgetToggle", "Hide inactive") }
                                         ].filter(m => m.visible !== false)
 
-                                        property var overrides: (activeGroupDetails.currentGroup && activeGroupDetails.currentGroup.widgetOverrides && activeGroupDetails.currentGroup.widgetOverrides[widgetItem.modelData.id]) || {}
+                                        readonly property var overrides: (activeGroupDetails.currentGroup && activeGroupDetails.currentGroup.widgetOverrides && activeGroupDetails.currentGroup.widgetOverrides[widgetItem.modelData.id]) || ({})
+                                        readonly property var selectedLabels: activeModel.filter(m => m.key === "toggleOverlay" ? overrides.toggleOverlay !== false : !!overrides[m.key]).map(m => m.label)
 
-                                        Repeater {
-                                            model: behaviorBar.activeModel
+                                        model: activeModel.map(m => m.label)
+                                        currentSelection: selectedLabels
 
-                                            delegate: StyledRect {
-                                                id: overrideBtn
-                                                required property var modelData
-                                                visible: modelData.visible !== false
-                                                width: (behaviorBar.width - (behaviorBar.spacing * (behaviorBar.activeModel.length - 1))) / behaviorBar.activeModel.length
-                                                height: Theme.buttonHeightXS
-                                                radius: Theme.cornerRadiusXS
-
-                                                readonly property bool active: {
-                                                    if (modelData.key === "toggleOverlay")
-                                                        return behaviorBar.overrides.toggleOverlay !== false;
-                                                    return !!behaviorBar.overrides[modelData.key];
-                                                }
-
-                                                color: active ? Theme.withAlpha(Theme.primary, 0.15) : Theme.surfaceContainerHigh
-                                                border.color: active ? Theme.primary : "transparent"
-                                                border.width: 1
-
-                                                StyledText {
-                                                    anchors.centerIn: parent
-                                                    text: overrideBtn.modelData.label
-                                                    font.pixelSize: Math.max(9, Math.round(Theme.fontSizeSmall * 0.8))
-                                                    color: overrideBtn.active ? Theme.primary : Theme.surfaceVariantText
-                                                }
-
-                                                MouseArea {
-                                                    anchors.fill: parent
-                                                    cursorShape: Qt.PointingHandCursor
-                                                    onClicked: {
-                                                        const currentVal = (overrideBtn.modelData.key === "toggleOverlay") ? (behaviorBar.overrides.toggleOverlay !== false) : !!behaviorBar.overrides[overrideBtn.modelData.key];
-                                                        root.updateWidgetOverride(root.selectedGroupIndex, widgetItem.modelData.id, overrideBtn.modelData.key, !currentVal);
-                                                    }
-                                                }
-                                            }
+                                        onSelectionChanged: (index, selected) => {
+                                            const item = behaviorBar.activeModel[index];
+                                            if (item)
+                                                root.updateWidgetOverride(root.selectedGroupIndex, widgetItem.modelData.id, item.key, selected);
+                                            behaviorBar.currentSelection = Qt.binding(() => behaviorBar.selectedLabels);
                                         }
                                     }
 
@@ -656,29 +562,6 @@ PluginSettings {
                         }
                     }
 
-                    Rectangle {
-                        width: parent.width
-                        height: 1
-                        color: Theme.outline
-                        opacity: 0.15
-                    }
-
-                    Column {
-                        width: parent.width
-                        spacing: Theme.spacingXS
-
-                        StyledText {
-                            text: I18n.trFor("desktopWidgetToggle", "IPC Command")
-                            font.pixelSize: Theme.fontSizeSmall
-                            font.weight: Font.Medium
-                            color: Theme.surfaceText
-                        }
-
-                        CopyBox {
-                            width: parent.width
-                            text: "dms ipc call desktopWidgetToggle toggle \"" + (activeGroupDetails.currentGroup ? activeGroupDetails.currentGroup.id : "") + "\""
-                        }
-                    }
                 }
             }
         }
@@ -755,6 +638,21 @@ PluginSettings {
                     }
                 }
             }
+        }
+    }
+
+    IpcCommandsSection {
+        settingsRoot: root
+        title: I18n.trFor("desktopWidgetToggle", "IPC Commands")
+        defaultExpanded: false
+        items: {
+            const gid = (activeGroupDetails.currentGroup ? activeGroupDetails.currentGroup.id : "");
+            return [
+                { label: I18n.trFor("desktopWidgetToggle", "Toggle Selected Group"), text: "dms ipc call desktopWidgetToggle toggle \"" + gid + "\"" },
+                { label: I18n.trFor("desktopWidgetToggle", "Activate Selected Group"), text: "dms ipc call desktopWidgetToggle activate \"" + gid + "\"" },
+                { label: I18n.trFor("desktopWidgetToggle", "Deactivate Selected Group"), text: "dms ipc call desktopWidgetToggle deactivate \"" + gid + "\"" },
+                { label: I18n.trFor("desktopWidgetToggle", "List Groups"), text: "dms ipc call desktopWidgetToggle list" }
+            ];
         }
     }
 

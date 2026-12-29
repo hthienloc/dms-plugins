@@ -1,5 +1,4 @@
 import QtQuick
-import Quickshell
 import qs.Services
 import qs.Modules.Plugins
 import "."
@@ -23,26 +22,7 @@ PluginComponent {
         root.toggleMenu();
     }
 
-    Connections {
-        target: NiriDS
-        function onModalVisibleChanged() {
-            if (NiriDS.modalVisible) {
-                NiriDS.setDisplays();
-                NiriDS.modal?.openCentered();
-            } else {
-                NiriDS.modal?.close();
-            }
-        }
-    }
-
     function toggleMenu() {
-        if (NiriDS.modalVisible) {
-            NiriDS.modal?.close();
-            NiriDS.modalVisible = false;
-        } else {
-            NiriDS.setDisplays();
-            NiriDS.modal?.openCentered();
-            NiriDS.modalVisible = true;
-        }
+        NiriDS.toggleModal();
     }
 }

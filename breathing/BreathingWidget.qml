@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Controls
 import Quickshell
 import qs.Common
 import qs.Services
@@ -20,11 +19,7 @@ PluginComponent {
 
     readonly property string socketPath: (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/dms-breathing-mpv.sock"
 
-    readonly property real cellWidth: Math.floor((root.popoutWidth - (Theme.spacingL * 2) - root.gridSpacing) / 2)
     readonly property real cellHeight: 100
-    readonly property int labelFontSize: Theme.fontSizeSmall
-    readonly property int timerFontSize: Theme.fontSizeLarge
-    readonly property int spacing: Theme.spacingM
     readonly property int gridSpacing: Theme.spacingS
 
     readonly property var exercises: [
@@ -171,13 +166,66 @@ PluginComponent {
     property bool isPaused: false
     property int currentExerciseIndex: -1
     property int currentCycle: 0
-    function sendIpcCommand(commandObj) {
-        var payload = JSON.stringify(commandObj) + "\n";
+    function sendIpcCommands(commandObjs) {
+        var payload = commandObjs.map(c => JSON.stringify(c)).join("\n") + "\n";
         Proc.runCommand("breathing-ipc", [
             "sh", "-c",
             "printf '%s' \"$1\" | socat - \"UNIX-CONNECT:$2\" 2>/dev/null",
             "sh", payload, root.socketPath
         ], null, 0, -1);
+    }
+
+    function sendIpcCommand(commandObj) {
+        sendIpcCommands([commandObj]);
+    }
+
+    function launchMpv(tag, extraArgs, onExit, afterLaunch) {
+        var soundFile = getSoundFile();
+        var args = [
+            "mpv",
+            "--no-video",
+            "--no-config",
+            "--loop=inf",
+            "--audio-pitch-correction=no",
+            "--volume=" + root.effectiveVolume,
+            "--audio-samplerate=48000"
+        ].concat(extraArgs || [], [
+            "--input-ipc-server=" + root.socketPath,
+            soundFile
+        ]);
+        Proc.runCommand("rm-" + tag + "-sock", ["rm", "-f", root.socketPath], function() {
+            Proc.runCommand("start-" + tag, args, onExit || null, 0, -1);
+            if (afterLaunch)
+                afterLaunch();
+        }, 0, -1);
+    }
+
+    function phaseLabel() {
+        if (root.isPaused)
+            return I18n.trFor("breathing", "Paused");
+        if (breathPhase === "inhale")
+            return I18n.trFor("breathing", "Breathe In");
+        if (breathPhase === "hold" || breathPhase === "holdAfterExhale")
+            return I18n.trFor("breathing", "Hold");
+        if (breathPhase === "exhale")
+            return I18n.trFor("breathing", "Breathe Out");
+        return "---";
+    }
+
+    function phaseIcon() {
+        if (root.isPaused)
+            return "pause";
+        if (breathPhase === "inhale")
+            return "trending_up";
+        if (breathPhase === "hold" || breathPhase === "holdAfterExhale")
+            return "horizontal_rule";
+        if (breathPhase === "exhale")
+            return "trending_down";
+        return "air";
+    }
+
+    function formatMs(ms) {
+        return Math.floor(ms / 60000) + ":" + ((Math.floor((ms % 60000) / 1000) + "").padStart(2, "0"));
     }
 
     function getSoundFile() {
@@ -201,7 +249,6 @@ PluginComponent {
     property string breathPhase: ""
     property int phaseTimeRemaining: 0
     property int totalTimeRemaining: 0
-    property bool enableHaptic: pluginData.enableHaptic !== undefined ? pluginData.enableHaptic : true
     property int selectedDuration: 5
     property int calculatedCycles: 0
 
@@ -277,23 +324,9 @@ PluginComponent {
             stopExercise();
         }
         isTestingSound = true;
-        var soundFile = getSoundFile();
-        Proc.runCommand("rm-breathing-test-sock", ["rm", "-f", root.socketPath], function() {
-            Proc.runCommand("start-breathing-test-sound", [
-                "mpv",
-                "--no-video",
-                "--no-config",
-                "--loop=inf",
-                "--audio-pitch-correction=no",
-                "--volume=" + root.effectiveVolume,
-                "--audio-samplerate=48000",
-                "--speed=1.0",
-                "--input-ipc-server=" + root.socketPath,
-                soundFile
-            ], function(output, exitCode) {
-                isTestingSound = false;
-            }, 0, -1);
-        }, 0, -1);
+        launchMpv("breathing-test-sound", ["--speed=1.0"], function() {
+            isTestingSound = false;
+        });
     }
 
     function stopTestSound() {
@@ -339,35 +372,16 @@ PluginComponent {
 
         if (isPlayerRunning) {
             var cmds = [
-                JSON.stringify({ "command": ["set_property", "speed", speed] }),
-                JSON.stringify({ "command": ["set_property", "volume", root.effectiveVolume] }),
-                JSON.stringify({ "command": ["set_property", "pause", false] })
+                { "command": ["set_property", "speed", speed] },
+                { "command": ["set_property", "volume", root.effectiveVolume] },
+                { "command": ["set_property", "pause", false] }
             ];
-            if (shouldStrike) {
-                cmds.push(JSON.stringify({ "command": ["seek", 0, "absolute"] }));
-            }
-            var payload = cmds.join("\n") + "\n";
-            Proc.runCommand("play-breathing-sound", [
-                "sh", "-c",
-                "printf '%s' \"$1\" | socat - \"UNIX-CONNECT:$2\" 2>/dev/null",
-                "sh", payload, root.socketPath
-            ], null, 0, -1);
+            if (shouldStrike)
+                cmds.push({ "command": ["seek", 0, "absolute"] });
+            sendIpcCommands(cmds);
         } else {
             isPlayerRunning = true;
-            var soundFile = getSoundFile();
-            Proc.runCommand("rm-breathing-sock", ["rm", "-f", root.socketPath], function() {
-                Proc.runCommand("start-breathing-sound", [
-                    "mpv",
-                    "--no-video",
-                    "--no-config",
-                    "--loop=inf",
-                    "--audio-pitch-correction=no",
-                    "--volume=" + root.effectiveVolume,
-                    "--audio-samplerate=48000",
-                    "--input-ipc-server=" + root.socketPath,
-                    soundFile
-                ], null, 0, -1);
-
+            launchMpv("breathing-sound", [], null, function() {
                 var strikeCmd = shouldStrike ? "printf '%s\\n' '{\"command\":[\"seek\",0,\"absolute\"]}' | socat - \"UNIX-CONNECT:$1\" 2>/dev/null; " : "";
                 var setCmd = "for i in {1..30}; do if [ -S \"$1\" ]; then " +
                              "printf '%s\\n' '{\"command\":[\"set_property\",\"speed\"," + speed + "]}' | socat - \"UNIX-CONNECT:$1\" 2>/dev/null && " +
@@ -375,7 +389,7 @@ PluginComponent {
                              "printf '%s\\n' '{\"command\":[\"set_property\",\"pause\",false]}' | socat - \"UNIX-CONNECT:$1\" 2>/dev/null && break; " +
                              "fi; sleep 0.05; done";
                 Proc.runCommand("init-breathing-sound", ["sh", "-c", setCmd, "sh", root.socketPath], null, 0, -1);
-            }, 0, -1);
+            });
         }
     }
 
@@ -445,13 +459,6 @@ PluginComponent {
         phaseTimeRemaining = 0;
         totalTimeRemaining = 0;
         exerciseTimer.stop();
-    }
-
-    function calculateTotalTime() {
-        if (currentExerciseIndex < 0) return 0;
-        var ex = exercises[currentExerciseIndex];
-        var cycleTime = (ex.inhaleDuration + ex.holdDuration + ex.exhaleDuration + (ex.holdAfterExhale || 0)) * 1000;
-        return cycleTime * ex.cycles;
     }
 
     Timer {
@@ -559,10 +566,7 @@ PluginComponent {
                 spacing: Theme.spacingXS
 
                 DIcon {
-                    name: root.isPaused ? "pause" : 
-                          (breathPhase === "inhale" ? "trending_up" : 
-                           breathPhase === "hold" || breathPhase === "holdAfterExhale" ? "horizontal_rule" :
-                           breathPhase === "exhale" ? "trending_down" : "air")
+                    name: root.phaseIcon()
                     size: Theme.chipIconSize
                     color: (root.isRunning || root.breathPhase !== "") ? Theme.primary : Theme.surfaceVariantText
                     anchors.verticalCenter: parent.verticalCenter
@@ -655,12 +659,7 @@ PluginComponent {
                                 spacing: 4
 
                                 StyledText {
-                                    text: root.isPaused ? I18n.trFor("breathing", "Paused") : (
-                                        breathPhase === "inhale" ? I18n.trFor("breathing", "Breathe In") : 
-                                        breathPhase === "hold" ? I18n.trFor("breathing", "Hold") : 
-                                        breathPhase === "exhale" ? I18n.trFor("breathing", "Breathe Out") :
-                                        breathPhase === "holdAfterExhale" ? I18n.trFor("breathing", "Hold") : "---"
-                                    )
+                                    text: root.phaseLabel()
                                     font.pixelSize: Theme.fontSizeMedium
                                     font.bold: true
                                     color: Theme.surfaceText
@@ -715,7 +714,7 @@ PluginComponent {
                             }
 
                             Timer {
-                                running: root.isRunning && !root.isPaused && root.animationStyle === "wave"
+                                running: root.isRunning && !root.isPaused && root.animationStyle === "wave" && waveCanvas.visible
                                 interval: 16
                                 repeat: true
                                 onTriggered: {
@@ -731,12 +730,7 @@ PluginComponent {
                             spacing: 4
 
                             StyledText {
-                                text: root.isPaused ? I18n.trFor("breathing", "Paused") : (
-                                    breathPhase === "inhale" ? I18n.trFor("breathing", "Breathe In") : 
-                                    breathPhase === "hold" ? I18n.trFor("breathing", "Hold") : 
-                                    breathPhase === "exhale" ? I18n.trFor("breathing", "Breathe Out") :
-                                    breathPhase === "holdAfterExhale" ? I18n.trFor("breathing", "Hold") : "---"
-                                )
+                                text: root.phaseLabel()
                                 font.pixelSize: Theme.fontSizeXLarge
                                 font.bold: true
                                 color: Theme.surfaceText
@@ -788,23 +782,14 @@ PluginComponent {
                                 spacing: 2
 
                                 DIcon {
-                                    name: root.isPaused ? "pause" : (
-                                        breathPhase === "inhale" ? "trending_up" : 
-                                        breathPhase === "hold" || breathPhase === "holdAfterExhale" ? "horizontal_rule" :
-                                        breathPhase === "exhale" ? "trending_down" : "air"
-                                    )
+                                    name: root.phaseIcon()
                                     size: Theme.iconSize
                                     color: Theme.surfaceText
                                     anchors.horizontalCenter: parent.horizontalCenter
                                 }
 
                                 StyledText {
-                                    text: root.isPaused ? I18n.trFor("breathing", "Paused") : (
-                                        breathPhase === "inhale" ? I18n.trFor("breathing", "Breathe In") : 
-                                        breathPhase === "hold" ? I18n.trFor("breathing", "Hold") : 
-                                        breathPhase === "exhale" ? I18n.trFor("breathing", "Breathe Out") :
-                                        breathPhase === "holdAfterExhale" ? I18n.trFor("breathing", "Hold") : "---"
-                                    )
+                                    text: root.phaseLabel()
                                     font.pixelSize: Theme.fontSizeMedium
                                     font.bold: true
                                     color: Theme.surfaceText
@@ -833,16 +818,10 @@ PluginComponent {
                             width: parent.width
                             large: true
                             active: root.isRunning || root.breathPhase !== ""
-                            iconName: root.isPaused ? "pause" : 
-                                     (breathPhase === "inhale" ? "trending_up" : 
-                                      breathPhase === "hold" || breathPhase === "holdAfterExhale" ? "horizontal_rule" :
-                                      breathPhase === "exhale" ? "trending_down" : "air")
-                            title: root.isPaused ? "Paused" : (breathPhase === "inhale" ? "Breathe In" : 
-                                       breathPhase === "hold" ? "Hold" : 
-                                       breathPhase === "exhale" ? "Breathe Out" :
-                                       breathPhase === "holdAfterExhale" ? "Hold" : "---")
+                            iconName: root.phaseIcon()
+                            title: root.phaseLabel()
                             subtitle: (Math.ceil(phaseTimeRemaining / 1000)) + "s"
-                            infoText: "/ " + Math.floor(totalTimeRemaining / 60000) + ":" + ((Math.floor((totalTimeRemaining % 60000) / 1000) + "").padStart(2, "0"))
+                            infoText: "/ " + root.formatMs(totalTimeRemaining)
                         }
                     }
 
@@ -851,7 +830,7 @@ PluginComponent {
                         anchors.top: parent.top
                         anchors.right: parent.right
                         anchors.margins: Theme.spacingM
-                        text: Math.floor(totalTimeRemaining / 60000) + ":" + ((Math.floor((totalTimeRemaining % 60000) / 1000) + "").padStart(2, "0"))
+                        text: root.formatMs(totalTimeRemaining)
                         font.pixelSize: Theme.fontSizeSmall
                         color: Theme.surfaceVariantText
                         visible: root.animationStyle !== "classic"
@@ -899,21 +878,25 @@ PluginComponent {
                     spacing: Theme.spacingS
 
                     // Duration presets
-                    Row {
+                    DButtonGroup {
                         width: parent.width
-                        spacing: Theme.spacingXS
                         visible: !root.isRunning
-
-                        Repeater {
-                            model: root.timePresets
-                            delegate: DButton {
-                                width: (parent.width - (parent.spacing * (root.timePresets.length - 1))) / root.timePresets.length
-                                height: Theme.buttonHeightXXS
-                                text: modelData.label
-                                backgroundColor: root.selectedDuration === modelData.minutes ? Theme.primary : Theme.surfaceContainerHigh
-                                textColor: root.selectedDuration === modelData.minutes ? Theme.onPrimary : Theme.surfaceText
-                                onClicked: root.selectedDuration = modelData.minutes
-                            }
+                        size: "small"
+                        fillWidth: true
+                        checkEnabled: false
+                        spacing: Theme.spacingXS
+                        buttonHeight: Theme.buttonHeightXXS
+                        minButtonWidth: 0
+                        buttonPadding: Theme.spacingXS
+                        selectedColor: Theme.primary
+                        selectedContentColor: Theme.onPrimary
+                        unselectedColor: Theme.surfaceContainerHigh
+                        unselectedContentColor: Theme.surfaceText
+                        model: root.timePresets.map(p => p.label)
+                        currentIndex: root.timePresets.findIndex(p => p.minutes === root.selectedDuration)
+                        onSelectionChanged: (index, selected) => {
+                            if (selected && index >= 0 && index < root.timePresets.length)
+                                root.selectedDuration = root.timePresets[index].minutes;
                         }
                     }
 

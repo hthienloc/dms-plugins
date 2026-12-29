@@ -20,30 +20,3 @@ function shiftLightness(color, amount) {
                    srgb(-1.2684380046*ll + 2.6097574011*mm - 0.3413193965*ss),
                    srgb(-0.0041960863*ll - 0.7034186147*mm + 1.707614701*ss), color.a);
 }
-
-function cssToRgba(value) {
-    if (typeof value !== "string") return null;
-    let hex = value.trim();
-    if (/^#[0-9a-f]{4}$/i.test(hex)) hex = "#" + hex.slice(1).split("").map(c => c + c).join("");
-    const rgb = /^#[0-9a-f]{6}$/i.test(hex);
-    const rgba = /^#[0-9a-f]{8}$/i.test(hex);
-    if (!rgb && !rgba) return null;
-    return {
-        r: parseInt(hex.slice(1, 3), 16) / 255,
-        g: parseInt(hex.slice(3, 5), 16) / 255,
-        b: parseInt(hex.slice(5, 7), 16) / 255,
-        a: rgba ? parseInt(hex.slice(7, 9), 16) / 255 : 1
-    };
-}
-
-function toCss(r, g, b, a) {
-    const pair = v => ("0" + Math.round(Math.max(0, Math.min(1, v)) * 255).toString(16)).slice(-2);
-    const rgb = "#" + pair(r) + pair(g) + pair(b);
-    return (a === undefined || a === null || a >= 1) ? rgb : rgb + pair(a);
-}
-
-function cssColor(value) {
-    if (typeof value !== "string") return value;
-    const c = cssToRgba(value);
-    return c ? Qt.rgba(c.r, c.g, c.b, c.a) : Qt.color(value);
-}

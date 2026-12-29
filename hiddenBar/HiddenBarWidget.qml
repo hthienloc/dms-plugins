@@ -1,5 +1,5 @@
+import "./shared"
 import QtQuick
-import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
 import qs.Common
@@ -23,9 +23,6 @@ PluginComponent {
         return val <= 100 ? val * 1000 : val;
     }
     property bool isPinned: false
-    readonly property int expandedHeight: Theme.iconSizeLarge + Theme.spacingM
-    readonly property int collapsedHeight: 4
-    readonly property int spacing: Theme.spacingS
     readonly property bool extendedTrigger: pluginData.extendedTrigger ?? true
     readonly property int hideCount: pluginData.hideCount ?? 0
     // Granular widget control: "auto" hides everything eligible (respecting the
@@ -97,18 +94,6 @@ PluginComponent {
                 anyHovered = false;
             }
         }
-    }
-
-    // Helper to get screen coordinates of the main bar pill.
-    // This MUST be called from the bar window context to get correct global coordinates.
-    function getMainPillScreenPos() {
-        const pill = isVertical ? verticalPill : horizontalPill;
-        if (!pill || !pill.visualContent) return { x: 0, y: 0, width: 0 };
-        
-        const globalPos = pill.visualContent.mapToItem(null, 0, 0);
-        const currentScreen = parentScreen || Screen;
-        const barPosition = (axis ? axis.edge : "") === "left" ? 2 : ((axis ? axis.edge : "") === "right" ? 3 : ((axis ? axis.edge : "") === "top" ? 0 : 1));
-        return SettingsData.getPopupTriggerPosition(globalPos, currentScreen, barThickness, pill.visualWidth, barSpacing, barPosition, barConfig);
     }
 
     function handleHover(hovered) {
@@ -379,15 +364,22 @@ PluginComponent {
         updateAnyHovered();
     }
     onAnyHoveredChanged: handleHover(anyHovered)
-    pillClickAction: pluginRoot.usePopout ? null : function() {
-        pluginRoot.isExpanded = !pluginRoot.isExpanded;
-        pluginRoot.isPinned = false;
-        updateWidgets();
-        // Only start collapse timer if expanded AND mouse is NOT in zone AND not pinned
+    function syncCollapseTimer() {
         if (pluginRoot.isExpanded && pluginRoot.autoCollapse && !pluginRoot.anyHovered && !pluginRoot.isPinned)
             collapseTimer.restart();
         else
             collapseTimer.stop();
+    }
+
+    function setExpandedState(expanded, pinned) {
+        pluginRoot.isExpanded = expanded;
+        pluginRoot.isPinned = pinned;
+        updateWidgets();
+        syncCollapseTimer();
+    }
+
+    pillClickAction: pluginRoot.usePopout ? null : function() {
+        pluginRoot.setExpandedState(!pluginRoot.isExpanded, false);
     }
     verticalBarPill: horizontalBarPill
 
@@ -639,64 +631,39 @@ PluginComponent {
         target: "hiddenBar"
 
         function toggle() : string {
-            pluginRoot.isExpanded = !pluginRoot.isExpanded;
-            pluginRoot.isPinned = false;
-            updateWidgets();
-            if (pluginRoot.isExpanded && pluginRoot.autoCollapse && !pluginRoot.anyHovered && !pluginRoot.isPinned)
-                collapseTimer.restart();
-            else
-                collapseTimer.stop();
+            pluginRoot.setExpandedState(!pluginRoot.isExpanded, false);
             return pluginRoot.isExpanded ? "EXPANDED" : "COLLAPSED";
         }
 
         function expand() : string {
-            if (!pluginRoot.isExpanded) {
-                pluginRoot.isExpanded = true;
-                pluginRoot.isPinned = false;
-                updateWidgets();
-                if (pluginRoot.autoCollapse && !pluginRoot.anyHovered)
-                    collapseTimer.restart();
-            }
+            if (!pluginRoot.isExpanded)
+                pluginRoot.setExpandedState(true, false);
             return "EXPANDED";
         }
 
         function collapse() : string {
-            if (pluginRoot.isExpanded) {
-                pluginRoot.isExpanded = false;
-                pluginRoot.isPinned = false;
-                collapseTimer.stop();
-                updateWidgets();
-            }
+            if (pluginRoot.isExpanded)
+                pluginRoot.setExpandedState(false, false);
             return "COLLAPSED";
         }
 
         function pin() : string {
-            pluginRoot.isExpanded = true;
-            pluginRoot.isPinned = true;
-            collapseTimer.stop();
-            updateWidgets();
+            pluginRoot.setExpandedState(true, true);
             return "PINNED";
         }
 
         function unpin() : string {
             pluginRoot.isPinned = false;
-            if (pluginRoot.autoCollapse && !pluginRoot.anyHovered)
-                collapseTimer.restart();
+            pluginRoot.syncCollapseTimer();
             return "UNPINNED";
         }
 
         function togglePin() : string {
-            if (!pluginRoot.isExpanded) {
-                pluginRoot.isExpanded = true;
-                pluginRoot.isPinned = true;
-                updateWidgets();
-                collapseTimer.stop();
-            } else {
+            if (!pluginRoot.isExpanded)
+                pluginRoot.setExpandedState(true, true);
+            else {
                 pluginRoot.isPinned = !pluginRoot.isPinned;
-                if (!pluginRoot.isPinned && pluginRoot.autoCollapse && !pluginRoot.anyHovered)
-                    collapseTimer.restart();
-                else
-                    collapseTimer.stop();
+                pluginRoot.syncCollapseTimer();
             }
             return pluginRoot.isPinned ? "PINNED" : "UNPINNED";
         }
@@ -822,13 +789,14 @@ PluginComponent {
                 color: Theme.surfaceText
             }
 
-            Rectangle {
+            StatusDot {
                 id: pinIndicator
 
                 width: Theme.spacingXS
                 height: Theme.spacingXS
                 radius: width / 2
-                color: Theme.primary
+                active: pluginRoot.isPinned
+                activeColor: Theme.primary
                 visible: pluginRoot.isPinned
 
                 anchors {
@@ -837,7 +805,6 @@ PluginComponent {
                     top: parent.top
                     topMargin: Theme.spacingXS / 2
                 }
-
             }
 
             MouseArea {

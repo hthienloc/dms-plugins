@@ -142,34 +142,19 @@ DesktopPluginComponent {
             }
 
             // Layer 2: Weather animation frames (Pre-loaded to prevent texture swapping flash)
-            Image {
-                anchors.fill: parent
-                visible: root.showWeather && root.weatherCode !== "" && (!root.animateWeather || root.animFrame === 0)
-                source: (root.showWeather && root.weatherCode !== "")
-                    ? "assets/Weather/icons" + (root.weatherBaseFolder + 0) + "/" + root.effectiveVersion + "/" + root.weatherCode + ".png"
-                    : ""
-                cache: true
-                smooth: true
-            }
+            Repeater {
+                model: 3
 
-            Image {
-                anchors.fill: parent
-                visible: root.showWeather && root.weatherCode !== "" && root.animateWeather && root.animFrame === 1
-                source: (root.showWeather && root.weatherCode !== "")
-                    ? "assets/Weather/icons" + (root.weatherBaseFolder + 1) + "/" + root.effectiveVersion + "/" + root.weatherCode + ".png"
-                    : ""
-                cache: true
-                smooth: true
-            }
-
-            Image {
-                anchors.fill: parent
-                visible: root.showWeather && root.weatherCode !== "" && root.animateWeather && root.animFrame === 2
-                source: (root.showWeather && root.weatherCode !== "")
-                    ? "assets/Weather/icons" + (root.weatherBaseFolder + 2) + "/" + root.effectiveVersion + "/" + root.weatherCode + ".png"
-                    : ""
-                cache: true
-                smooth: true
+                delegate: Image {
+                    required property int index
+                    anchors.fill: parent
+                    visible: root.showWeather && root.weatherCode !== "" && (root.animateWeather ? root.animFrame === index : index === 0)
+                    source: (root.showWeather && root.weatherCode !== "")
+                        ? "assets/Weather/icons" + (root.weatherBaseFolder + index) + "/" + root.effectiveVersion + "/" + root.weatherCode + ".png"
+                        : ""
+                    cache: true
+                    smooth: true
+                }
             }
 
             // Layer 3: Midground silhouettes

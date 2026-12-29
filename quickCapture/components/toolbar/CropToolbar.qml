@@ -77,121 +77,54 @@ Rectangle {
         }
 
         // Divider
-        Rectangle {
+        ToolbarSeparator {
             Layout.leftMargin: 2
             Layout.rightMargin: 2
-            width: 1
-            height: 20
-            color: Theme.outlineVariant
-            opacity: 0.35
+            vertical: true
         }
 
         // Reset button
-        Rectangle {
-            implicitHeight: 30
-            implicitWidth: resetRow.implicitWidth + 14
-            radius: 15
-            color: resetMouse.containsMouse ? Theme.withAlpha(Theme.surfaceText, 0.08) : "transparent"
-
-            RowLayout {
-                id: resetRow
-                anchors.centerIn: parent
-                spacing: 4
-
-                DIcon {
-                    name: "refresh"
-                    size: 16
-                    color: Theme.surfaceText
-                }
-
-                Text {
-                    text: I18n.trFor("quickCapture", "Reset")
-                    font.family: Theme.fontFamily
-                    font.pixelSize: Theme.fontSizeSmall
-                    font.weight: Font.Medium
-                    color: Theme.surfaceText
-                }
-            }
-
-            MouseArea {
-                id: resetMouse
-                anchors.fill: parent
-                hoverEnabled: true
-                cursorShape: Qt.PointingHandCursor
-                onClicked: root.resetRequested()
-            }
+        DButton {
+            iconName: "refresh"
+            iconSize: 16
+            text: I18n.trFor("quickCapture", "Reset")
+            buttonHeight: 30
+            horizontalPadding: 10
+            minimumWidth: 0
+            backgroundColor: "transparent"
+            textColor: Theme.surfaceText
+            onClicked: root.resetRequested()
         }
 
         // Divider
-        Rectangle {
+        ToolbarSeparator {
             Layout.leftMargin: 2
             Layout.rightMargin: 2
-            width: 1
-            height: 20
-            color: Theme.outlineVariant
-            opacity: 0.35
+            vertical: true
         }
 
         // Cancel button
-        Rectangle {
-            implicitHeight: 30
-            implicitWidth: cancelText.implicitWidth + 18
-            radius: 15
-            color: cancelMouse.containsMouse ? Theme.withAlpha(Theme.surfaceText, 0.08) : "transparent"
-
-            Text {
-                id: cancelText
-                anchors.centerIn: parent
-                text: I18n.trFor("quickCapture", "Cancel")
-                font.family: Theme.fontFamily
-                font.pixelSize: Theme.fontSizeSmall
-                font.weight: Font.Medium
-                color: Theme.surfaceVariantText
-            }
-
-            MouseArea {
-                id: cancelMouse
-                anchors.fill: parent
-                hoverEnabled: true
-                cursorShape: Qt.PointingHandCursor
-                onClicked: root.cancelRequested()
-            }
+        DButton {
+            text: I18n.trFor("quickCapture", "Cancel")
+            buttonHeight: 30
+            horizontalPadding: 10
+            minimumWidth: 0
+            backgroundColor: "transparent"
+            textColor: Theme.surfaceVariantText
+            onClicked: root.cancelRequested()
         }
 
         // Done button
-        Rectangle {
-            implicitHeight: 30
-            implicitWidth: doneRow.implicitWidth + 16
-            radius: 15
-            color: doneMouse.containsMouse ? Qt.darker(Theme.primary, 1.1) : Theme.primary
-
-            RowLayout {
-                id: doneRow
-                anchors.centerIn: parent
-                spacing: 4
-
-                DIcon {
-                    name: "check"
-                    size: 16
-                    color: Theme.surfaceContainerHigh
-                }
-
-                Text {
-                    text: I18n.trFor("quickCapture", "Done")
-                    font.family: Theme.fontFamily
-                    font.pixelSize: Theme.fontSizeSmall
-                    font.weight: Font.Bold
-                    color: Theme.surfaceContainerHigh
-                }
-            }
-
-            MouseArea {
-                id: doneMouse
-                anchors.fill: parent
-                hoverEnabled: true
-                cursorShape: Qt.PointingHandCursor
-                onClicked: root.doneRequested()
-            }
+        DButton {
+            iconName: "check"
+            iconSize: 16
+            text: I18n.trFor("quickCapture", "Done")
+            buttonHeight: 30
+            horizontalPadding: 10
+            minimumWidth: 0
+            backgroundColor: Theme.primary
+            textColor: Theme.onPrimary
+            onClicked: root.doneRequested()
         }
     }
 }

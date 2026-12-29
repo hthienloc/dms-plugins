@@ -1,6 +1,6 @@
 import QtQuick
 import qs.Common
-import qs.Widgets
+import qs.DCommon.Widgets
 
 Item {
     id: root
@@ -28,25 +28,20 @@ Item {
             width: 110
             height: parent.height
 
-            Rectangle {
+            StyledText {
                 anchors.centerIn: parent
-                width: Math.max(90, keyLabel.implicitWidth + Theme.spacingM)
-                height: 22
-                radius: Theme.cornerRadius / 2
-                color: root.isHeader ? "transparent" : Theme.surfaceContainerHighest
-                border.color: root.isHeader ? "transparent" : Theme.outline
-                border.width: root.isHeader ? 0 : 1
-                visible: root.keyText !== ""
+                text: root.keyText
+                font.pixelSize: Theme.fontSizeSmall
+                font.weight: Font.Bold
+                isMonospace: true
+                color: Theme.primary
+                visible: root.isHeader && root.keyText !== ""
+            }
 
-                StyledText {
-                    id: keyLabel
-                    text: root.keyText
-                    font.pixelSize: Theme.fontSizeSmall
-                    font.weight: Font.Bold
-                    isMonospace: true
-                    color: root.isHeader ? Theme.primary : Theme.surfaceText
-                    anchors.centerIn: parent
-                }
+            DKeycap {
+                anchors.centerIn: parent
+                text: root.keyText
+                visible: !root.isHeader && root.keyText !== ""
             }
         }
 

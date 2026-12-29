@@ -1,3 +1,4 @@
+import "./shared"
 import QtQuick
 import qs.Common
 import qs.DCommon.Widgets
@@ -65,7 +66,6 @@ PluginSettings {
         soundPath = loadValue("soundPath", defaultSoundPath);
         useSystemNotificationSound = loadValue("useSystemNotificationSound", defaultUseSystemNotificationSound);
         showTimeoutActions = loadValue("showTimeoutActions", defaultShowTimeoutActions);
-        usageSection.expanded = loadValue("usageGuideExpanded", true);
     }
 
     Component.onCompleted: loadSettings()
@@ -441,58 +441,26 @@ PluginSettings {
         }
     }
 
-    Column {
-        id: usageSection
-        width: parent ? parent.width : 0
-        spacing: 0
-
-        property bool expanded: true
-
-        SettingsSectionLabel {
-            width: parent.width
-            text: I18n.trFor("timer", "How to Use")
-            collapsible: true
-            expanded: usageSection.expanded
-            onToggleRequested: {
-                usageSection.expanded = !usageSection.expanded;
-                if (root.pluginService)
-                    root.saveValue("usageGuideExpanded", usageSection.expanded);
+    UsageGuideSection {
+        settingsRoot: root
+        title: I18n.trFor("timer", "How to Use")
+        items: [
+            {
+                icon: "play_arrow",
+                title: I18n.trFor("timer", "Left-click"),
+                subtitle: I18n.trFor("timer", "Pause or resume the active timer from the pill.")
+            },
+            {
+                icon: "refresh",
+                title: I18n.trFor("timer", "Right-click"),
+                subtitle: I18n.trFor("timer", "Reset the timer or quick-start when ready.")
+            },
+            {
+                icon: "timer",
+                title: I18n.trFor("timer", "Popout"),
+                subtitle: I18n.trFor("timer", "Open the popout to pick presets or enter custom minutes.")
             }
-        }
-
-        SettingsGroup {
-            width: parent.width
-            slotColor: SettingsMetrics.controlColor
-            visible: usageSection.expanded
-
-            Repeater {
-                model: [
-                    {
-                        icon: "play_arrow",
-                        title: I18n.trFor("timer", "Left-click"),
-                        subtitle: I18n.trFor("timer", "Pause or resume the active timer from the pill.")
-                    },
-                    {
-                        icon: "refresh",
-                        title: I18n.trFor("timer", "Right-click"),
-                        subtitle: I18n.trFor("timer", "Reset the timer or quick-start when ready.")
-                    },
-                    {
-                        icon: "timer",
-                        title: I18n.trFor("timer", "Popout"),
-                        subtitle: I18n.trFor("timer", "Open the popout to pick presets or enter custom minutes.")
-                    }
-                ]
-
-                delegate: SettingsRow {
-                    required property var modelData
-                    iconName: modelData.icon
-                    iconBox: true
-                    title: modelData.title
-                    subtitle: modelData.subtitle
-                }
-            }
-        }
+        ]
     }
 
     FileBrowserSurfaceModal {

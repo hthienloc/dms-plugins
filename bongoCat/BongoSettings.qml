@@ -4,6 +4,7 @@ import qs.DCommon.Widgets
 import qs.Modules.Plugins
 import qs.Modules.Settings.Widgets
 import "./shared"
+import "BongoOptions.js" as BongoOptions
 
 PluginSettings {
     id: root
@@ -53,6 +54,10 @@ PluginSettings {
     property int desktopBackgroundOpacity: defaultDesktopBackgroundOpacity
     property bool desktopShowMetrics: defaultDesktopShowMetrics
 
+    function tr(key) {
+        return I18n.trFor("bongoCat", key);
+    }
+
     function loadSettings() {
         if (!pluginService)
             return;
@@ -81,6 +86,24 @@ PluginSettings {
     Component.onCompleted: loadSettings()
     onPluginServiceChanged: loadSettings()
 
+    UsageGuideSection {
+        settingsRoot: root
+        title: I18n.trFor("bongoCat", "How to Use")
+        slotColor: root.groupSlotColor
+        items: [
+            {
+                icon: "tune",
+                title: I18n.trFor("bongoCat", "Left-click"),
+                subtitle: I18n.trFor("bongoCat", "Open the settings popout.")
+            },
+            {
+                icon: "bedtime",
+                title: I18n.trFor("bongoCat", "Right-click"),
+                subtitle: I18n.trFor("bongoCat", "Manually toggle Sleep Mode.")
+            }
+        ]
+    }
+
     Column {
         width: parent ? parent.width : 0
         spacing: 0
@@ -96,11 +119,8 @@ PluginSettings {
 
             SettingsDropdownRow {
                 text: I18n.trFor("bongoCat", "Cat Skin")
-                options: [
-                    I18n.trFor("bongoCat", "Classic (Vector)"),
-                    I18n.trFor("bongoCat", "Pixel Doodle")
-                ]
-                optionValues: ["classic", "pixel"]
+                options: BongoOptions.labels(BongoOptions.SKINS, root.tr)
+                optionValues: BongoOptions.values(BongoOptions.SKINS)
                 currentValue: root.catSkin
                 modified: root.catSkin !== root.defaultCatSkin
                 resetByKeys: false
@@ -155,17 +175,8 @@ PluginSettings {
             SettingsDropdownRow {
                 visible: root.catSkin === "pixel"
                 text: I18n.trFor("bongoCat", "Cat Color")
-                options: [
-                    I18n.trFor("bongoCat", "Classic White"),
-                    I18n.trFor("bongoCat", "Midnight Black"),
-                    I18n.trFor("bongoCat", "Ginger Orange"),
-                    I18n.trFor("bongoCat", "Calico"),
-                    I18n.trFor("bongoCat", "Siamese"),
-                    I18n.trFor("bongoCat", "Sakura Pink"),
-                    I18n.trFor("bongoCat", "Cyberpunk"),
-                    I18n.trFor("bongoCat", "Zombie")
-                ]
-                optionValues: ["white", "black", "orange", "calico", "siamese", "pink", "cyberpunk", "zombie"]
+                options: BongoOptions.labels(BongoOptions.PIXEL_COLORS, root.tr)
+                optionValues: BongoOptions.values(BongoOptions.PIXEL_COLORS)
                 currentValue: root.pixelSkinColor
                 modified: root.pixelSkinColor !== root.defaultPixelSkinColor
                 resetByKeys: false
@@ -182,12 +193,8 @@ PluginSettings {
             SettingsDropdownRow {
                 visible: root.catSkin !== "pixel"
                 text: I18n.trFor("bongoCat", "Cat Color")
-                options: [
-                    I18n.trFor("bongoCat", "Classic B/W"),
-                    I18n.trFor("bongoCat", "Theme Primary"),
-                    I18n.trFor("bongoCat", "Custom")
-                ]
-                optionValues: ["classic", "primary", "custom"]
+                options: BongoOptions.labels(BongoOptions.COLOR_MODES, root.tr)
+                optionValues: BongoOptions.values(BongoOptions.COLOR_MODES)
                 currentValue: root.catColorMode
                 modified: root.catColorMode !== root.defaultCatColorMode
                 resetByKeys: false
@@ -487,21 +494,9 @@ PluginSettings {
                 text: I18n.trFor("bongoCat", "Add your user to the 'input' group to detect keyboard activity:")
             }
 
-            Column {
-                width: parent.width
-                spacing: Theme.spacingS
-
-                Repeater {
-                    model: [
-                        { cmd: "sudo usermod -aG input $USER", label: I18n.trFor("bongoCat", "Add to input group") }
-                    ]
-
-                    delegate: CopyBox {
-                        required property var modelData
-                        label: modelData.label
-                        text: modelData.cmd
-                    }
-                }
+            CopyBox {
+                label: I18n.trFor("bongoCat", "Add to input group")
+                text: "sudo usermod -aG input $USER"
             }
 
             SettingsNoteRow {
@@ -560,24 +555,6 @@ PluginSettings {
                 }
             }
         }
-    }
-
-    UsageGuideSection {
-        settingsRoot: root
-        title: I18n.trFor("bongoCat", "How to Use")
-        slotColor: root.groupSlotColor
-        items: [
-            {
-                icon: "tune",
-                title: I18n.trFor("bongoCat", "Left-click"),
-                subtitle: I18n.trFor("bongoCat", "Open the settings popout.")
-            },
-            {
-                icon: "bedtime",
-                title: I18n.trFor("bongoCat", "Right-click"),
-                subtitle: I18n.trFor("bongoCat", "Manually toggle Sleep Mode.")
-            }
-        ]
     }
 
     CreditsSection {

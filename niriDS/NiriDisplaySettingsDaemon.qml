@@ -1,5 +1,4 @@
 import QtQuick
-import Quickshell
 import Quickshell.Io
 import qs.Services
 import qs.Modules.Plugins
@@ -25,27 +24,17 @@ PluginComponent {
         enabled: true
 
         function open(): string {
-            NiriDS.setDisplays();
-            modal.openCentered();
-            NiriDS.modalVisible = true;
+            NiriDS.openModal();
             return "SUCCESS";
         }
 
         function close(): string {
-            modal.close();
-            NiriDS.modalVisible = false;
+            NiriDS.closeModal();
             return "SUCCESS";
         }
 
         function toggle(): string {
-            if (NiriDS.modalVisible) {
-                modal.close();
-                NiriDS.modalVisible = false;
-            } else {
-                NiriDS.setDisplays();
-                modal.openCentered();
-                NiriDS.modalVisible = true;
-            }
+            NiriDS.toggleModal();
             return "SUCCESS";
         }
 
@@ -110,8 +99,7 @@ PluginComponent {
                 : "show_menu";
 
             if (action === "show_menu") {
-                modal.openCentered();
-                NiriDS.modalVisible = true;
+                NiriDS.openModal();
             } else if (action !== "none") {
                 NiriDS.apply(action);
             }

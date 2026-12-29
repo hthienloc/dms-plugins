@@ -13,7 +13,6 @@ PluginSettings {
     readonly property bool defaultEnableAutoStart: false
     readonly property string defaultAutoStartExercise: "0"
     readonly property int defaultDefaultDuration: 5
-    readonly property bool defaultEnableHaptic: true
     readonly property bool defaultEnableSound: true
     readonly property bool defaultEnableTwoTone: false
     readonly property string defaultSoundType: "chime"
@@ -24,7 +23,6 @@ PluginSettings {
     property bool enableAutoStart: defaultEnableAutoStart
     property string autoStartExercise: defaultAutoStartExercise
     property int defaultDuration: defaultDefaultDuration
-    property bool enableHaptic: defaultEnableHaptic
     property bool enableSound: defaultEnableSound
     property bool enableTwoTone: defaultEnableTwoTone
     property string soundType: defaultSoundType
@@ -44,7 +42,6 @@ PluginSettings {
         enableAutoStart = loadValue("enableAutoStart", defaultEnableAutoStart);
         autoStartExercise = loadValue("autoStartExercise", defaultAutoStartExercise);
         defaultDuration = loadValue("defaultDuration", defaultDefaultDuration);
-        enableHaptic = loadValue("enableHaptic", defaultEnableHaptic);
         enableSound = loadValue("enableSound", defaultEnableSound);
         enableTwoTone = loadValue("enableTwoTone", defaultEnableTwoTone);
         soundType = loadValue("soundType", defaultSoundType);
@@ -143,21 +140,6 @@ PluginSettings {
         SettingsGroup {
             width: parent.width
             slotColor: SettingsMetrics.controlColor
-
-            SettingsToggleRow {
-                text: I18n.trFor("breathing", "Haptic Feedback")
-                checked: root.enableHaptic
-                modified: root.enableHaptic !== root.defaultEnableHaptic
-                resetByKeys: false
-                onResetRequested: {
-                    root.enableHaptic = root.defaultEnableHaptic;
-                    root.saveValue("enableHaptic", root.defaultEnableHaptic);
-                }
-                onToggled: isChecked => {
-                    root.enableHaptic = isChecked;
-                    root.saveValue("enableHaptic", isChecked);
-                }
-            }
 
             SettingsToggleRow {
                 text: I18n.trFor("breathing", "Sound Cues")

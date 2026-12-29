@@ -1,3 +1,4 @@
+import "./shared"
 import QtQuick
 import qs.Common
 import qs.DCommon.Widgets
@@ -22,7 +23,6 @@ PluginSettings {
         dailyGoal = loadValue("dailyGoal", defaultDailyGoal);
         interval = loadValue("interval", defaultInterval);
         displayMode = loadValue("displayMode", defaultDisplayMode);
-        usageSection.expanded = loadValue("usageGuideExpanded", true);
     }
 
     Component.onCompleted: loadSettings()
@@ -121,57 +121,25 @@ PluginSettings {
         }
     }
 
-    Column {
-        id: usageSection
-        width: parent ? parent.width : 0
-        spacing: 0
-
-        property bool expanded: true
-
-        SettingsSectionLabel {
-            width: parent.width
-            text: I18n.trFor("hydrate", "How to Use")
-            collapsible: true
-            expanded: usageSection.expanded
-            onToggleRequested: {
-                usageSection.expanded = !usageSection.expanded;
-                if (root.pluginService)
-                    root.saveValue("usageGuideExpanded", usageSection.expanded);
+    UsageGuideSection {
+        settingsRoot: root
+        title: I18n.trFor("hydrate", "How to Use")
+        items: [
+            {
+                icon: "water_drop",
+                title: I18n.trFor("hydrate", "Left-click"),
+                subtitle: I18n.trFor("hydrate", "Open the hydration dashboard from the bar pill.")
+            },
+            {
+                icon: "add_circle",
+                title: I18n.trFor("hydrate", "Right-click"),
+                subtitle: I18n.trFor("hydrate", "Instantly log one cup of water from the pill.")
+            },
+            {
+                icon: "notifications_active",
+                title: I18n.trFor("hydrate", "Drink Reminders"),
+                subtitle: I18n.trFor("hydrate", "Watch for the icon to pulse or shift shape when it is time to drink.")
             }
-        }
-
-        SettingsGroup {
-            width: parent.width
-            slotColor: SettingsMetrics.controlColor
-            visible: usageSection.expanded
-
-            Repeater {
-                model: [
-                    {
-                        icon: "water_drop",
-                        title: I18n.trFor("hydrate", "Left-click"),
-                        subtitle: I18n.trFor("hydrate", "Open the hydration dashboard from the bar pill.")
-                    },
-                    {
-                        icon: "add_circle",
-                        title: I18n.trFor("hydrate", "Right-click"),
-                        subtitle: I18n.trFor("hydrate", "Instantly log one cup of water from the pill.")
-                    },
-                    {
-                        icon: "notifications_active",
-                        title: I18n.trFor("hydrate", "Drink Reminders"),
-                        subtitle: I18n.trFor("hydrate", "Watch for the icon to pulse or shift shape when it is time to drink.")
-                    }
-                ]
-
-                delegate: SettingsRow {
-                    required property var modelData
-                    iconName: modelData.icon
-                    iconBox: true
-                    title: modelData.title
-                    subtitle: modelData.subtitle
-                }
-            }
-        }
+        ]
     }
 }

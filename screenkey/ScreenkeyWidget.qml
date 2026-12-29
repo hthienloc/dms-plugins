@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import Quickshell
 import qs.Common
 import qs.DCommon.Widgets
 import qs.Services
@@ -21,17 +20,6 @@ PluginComponent {
     property var deviceOptions: []
     property bool devicesScanning: true
     readonly property string autoDeviceLabel: I18n.trFor("screenkey", "All Keyboards (Auto)")
-
-    readonly property string currentDeviceLabel: {
-        if (root.devicesScanning)
-            return I18n.trFor("screenkey", "Scanning devices…");
-        const cur = root.daemon ? root.daemon.selectedDevicePath : "all";
-        for (let i = 0; i < root.deviceOptions.length; i++) {
-            if (root.deviceOptions[i].value === cur)
-                return root.deviceOptions[i].label;
-        }
-        return root.autoDeviceLabel;
-    }
 
     function scanDevices() {
         root.devicesScanning = true;

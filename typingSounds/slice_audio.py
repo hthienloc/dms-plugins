@@ -35,10 +35,20 @@ def main():
     parser.add_argument("--cache-dir", required=True, help="Absolute path to the cache output directory")
     parser.add_argument("--pack-gain", type=float, default=DEFAULT_PACK_GAIN,
                         help="Linear gain before limiting (default: 2.0)")
+    parser.add_argument("--if-needed", action="store_true",
+                        help="Skip slicing if cache marker already matches CACHE_FORMAT_VERSION")
     args = parser.parse_args()
 
     pack_dir = os.path.abspath(args.pack_dir)
     cache_dir = os.path.abspath(args.cache_dir)
+    if args.if_needed:
+        marker = os.path.join(cache_dir, ".complete")
+        try:
+            with open(marker, "r", encoding="utf-8") as f:
+                if f.read().strip() == CACHE_FORMAT_VERSION:
+                    sys.exit(0)
+        except OSError:
+            pass
     config_path = os.path.join(pack_dir, "config.json")
 
     if not os.path.exists(config_path):

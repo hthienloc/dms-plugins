@@ -1,13 +1,12 @@
 import "./shared"
 import QtQuick
-import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
 import qs.Common
 import qs.DCommon.Widgets
+import qs.Widgets
 import qs.Modules.Plugins
 import qs.Services
-import qs.Widgets
 
 PluginComponent {
     id: root
@@ -24,10 +23,6 @@ PluginComponent {
     readonly property bool useSystemNotificationSound: pluginData.useSystemNotificationSound ?? true
     readonly property bool showNotification: pluginData.showNotification ?? true
     readonly property string notificationTitle: pluginData.notificationTitle || "Timer"
-    readonly property int buttonHeight: Theme.iconSizeLarge + Theme.spacingS
-    readonly property int padding: Theme.spacingS
-    readonly property int spacing: Theme.spacingS
-    readonly property int fontSize: Theme.fontSizeMedium
     readonly property string notificationBody: pluginData.notificationBody || "Timeout!"
     readonly property string timeoutBehavior: pluginData.timeoutBehavior || "stay"
     readonly property string displayFormat: pluginData.displayFormat || "full"
@@ -58,8 +53,6 @@ PluginComponent {
         const val = parseInt(pluginData.quickStartMinutes);
         return (!isNaN(val) && val > 0) ? val : 25;
     }
-    property var activePopoutReference: null
-    property var manualInputInput: null
 
     function formatTime(totalSeconds) {
         const hours = Math.floor(totalSeconds / 3600);
@@ -219,12 +212,6 @@ PluginComponent {
 
     property bool previousDNDState: false
 
-    Connections {
-        target: root.autoDND ? SessionData : null
-        function onDoNotDisturbChanged() {
-        }
-    }
-
     onAutoDNDChanged: {
         if (autoDND && globalIsRunning.value) {
             root.previousDNDState = SessionData.doNotDisturb;
@@ -365,25 +352,17 @@ PluginComponent {
                     visible: !root._pillIsIconOnly && !root._pillIsProgress && (!root.isReady || root.showReadyPlaceholder)
                 }
 
-                Item {
+                M3WaveProgress {
                     width: Theme.navigationIndicatorWidth
                     height: Theme.spacingXS + Theme.spacingXXS
+                    lineWidth: Theme.spacingXS + Theme.spacingXXS
+                    amp: 0
+                    isPlaying: false
+                    value: 1 - (globalRemainingMilliseconds.value / Math.max(1, globalTotalSeconds.value * 1000))
+                    fillColor: root.pillColor
+                    trackColor: Theme.withAlpha(root.pillColor, 0.2)
                     anchors.verticalCenter: parent.verticalCenter
                     visible: root._pillIsProgress && !root.isReady
-
-                    Rectangle {
-                        anchors.fill: parent
-                        radius: parent.height / 2
-                        color: root.pillColor
-                        opacity: 0.2
-                    }
-
-                    Rectangle {
-                        width: parent.width * (1 - (globalRemainingMilliseconds.value / Math.max(1, globalTotalSeconds.value * 1000)))
-                        height: parent.height
-                        radius: height / 2
-                        color: root.pillColor
-                    }
                 }
             }
 
@@ -457,11 +436,7 @@ PluginComponent {
                             width: (parent.width - (Theme.spacingS * 3)) / 4
                             backgroundColor: Theme.primary
                             textColor: Theme.onPrimary
-                            onClicked: {
-                                root.setTimer(modelData);
-                                globalIsRunning.set(true);
-                                root.closePopout();
-                            }
+                            onClicked: root.setTimer(modelData)
                         }
                     }
                 }
@@ -476,10 +451,7 @@ PluginComponent {
                         placeholderText: "Minutes..."
                         width: parent.width - setBtn.width - parent.spacing
                         validator: IntValidator { bottom: 1; top: 1440 }
-                        Component.onCompleted: {
-                            root.manualInputInput = customInput;
-                            customInput.forceActiveFocus();
-                        }
+                        Component.onCompleted: customInput.forceActiveFocus()
                         onAccepted: setBtn.clicked()
                     }
 
@@ -489,11 +461,8 @@ PluginComponent {
                         iconName: "play_arrow"
                         onClicked: {
                             const mins = parseInt(customInput.text);
-                            if (!isNaN(mins) && mins > 0) {
+                            if (!isNaN(mins) && mins > 0)
                                 root.setTimer(mins);
-                                globalIsRunning.set(true);
-                                root.closePopout();
-                            }
                         }
                     }
                 }

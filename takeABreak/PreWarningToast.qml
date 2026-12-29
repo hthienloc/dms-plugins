@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Wayland
 import qs.Common
 import qs.DCommon.Widgets
+import "ScreenInsetHelper.js" as ScreenInsetHelper
 
 PanelWindow {
     id: root
@@ -54,67 +55,10 @@ PanelWindow {
     }
 
     function getOffset(edge) {
-        if (typeof SettingsData === "undefined") return 0;
-        let offset = 0;
-
-        // Bars
-        if (SettingsData.barConfigs) {
-            SettingsData.barConfigs.forEach(cfg => {
-                if (!cfg.enabled || !cfg.visible) return;
-                
-                let onThisScreen = false;
-                if (!cfg.screenPreferences || cfg.screenPreferences.includes("all")) onThisScreen = true;
-                else onThisScreen = cfg.screenPreferences.includes(root.screen.name);
-                
-                if (!onThisScreen) return;
-
-                // Position: 0=Top, 1=Bottom, 2=Left, 3=Right
-                let edgeMatch = false;
-                if (edge === "top" && cfg.position === 0) edgeMatch = true;
-                else if (edge === "bottom" && cfg.position === 1) edgeMatch = true;
-                else if (edge === "left" && cfg.position === 2) edgeMatch = true;
-                else if (edge === "right" && cfg.position === 3) edgeMatch = true;
-
-                if (edgeMatch) {
-                    const innerPadding = cfg.innerPadding ?? 4;
-                    const spacing = cfg.spacing ?? 4;
-                    const bottomGap = (typeof Theme !== "undefined" && Theme.isConnectedEffect) ? 0 : (cfg.bottomGap ?? 0);
-                    let thickness = 0;
-                    if (SettingsData.frameEnabled) {
-                        thickness = SettingsData.frameBarSize;
-                    } else {
-                        const widgetThickness = Math.max(20, 26 + innerPadding * 0.6);
-                        const barHeight = typeof Theme !== "undefined" ? Theme.barHeight : 48;
-                        const effectiveBarThickness = Math.max(widgetThickness + innerPadding + 4, barHeight - 4 - (8 - innerPadding));
-                        thickness = effectiveBarThickness + spacing + bottomGap;
-                    }
-                    offset = Math.max(offset, thickness);
-                }
-            });
-        }
-
-        // Dock
-        if (SettingsData.dockEnabled && root.screen === Quickshell.screens[0]) {
-            let edgeMatch = false;
-            // Dock Position: 0=Top, 1=Bottom, 2=Left, 3=Right
-            if (edge === "top" && SettingsData.dockPosition === 0) edgeMatch = true;
-            else if (edge === "bottom" && SettingsData.dockPosition === 1) edgeMatch = true;
-            else if (edge === "left" && SettingsData.dockPosition === 2) edgeMatch = true;
-            else if (edge === "right" && SettingsData.dockPosition === 3) edgeMatch = true;
-
-            if (edgeMatch) {
-                const iconSize = SettingsData.dockIconSize ?? 40;
-                const spacing = SettingsData.dockSpacing ?? 4;
-                const borderThickness = SettingsData.dockBorderEnabled ? (SettingsData.dockBorderThickness ?? 1) : 0;
-                const bodyThickness = iconSize + spacing * 2 + borderThickness * 2;
-                const reserveOffset = SettingsData.dockBottomGap ?? 0;
-                const effectiveMargin = (typeof Theme !== "undefined" && Theme.isConnectedEffect) ? 0 : (SettingsData.dockMargin ?? 0);
-                const dockThickness = bodyThickness + reserveOffset + effectiveMargin + 8;
-                offset = Math.max(offset, dockThickness);
-            }
-        }
-
-        return offset;
+        const isPrimary = root.screen === Quickshell.screens[0];
+        const sd = (typeof SettingsData !== "undefined") ? SettingsData : null;
+        const sdForDock = (sd && !isPrimary) ? Object.assign({}, sd, { dockEnabled: false }) : sd;
+        return ScreenInsetHelper.getOffset(edge, root.screen, sdForDock, (typeof Theme !== "undefined") ? Theme : null);
     }
 
     Connections {
@@ -181,22 +125,16 @@ PanelWindow {
                     onClicked: pluginRoot.snoozeBreak()
                 }
 
-                MouseArea {
+                DButton {
                     id: skipBtn
-                    width: 60
-                    height: 36
-                    cursorShape: Qt.PointingHandCursor
-                    hoverEnabled: true
+                    text: I18n.trFor("takeABreak", "Skip")
+                    backgroundColor: "transparent"
+                    textColor: Theme.surfaceVariantText
+                    buttonHeight: 36
+                    minimumWidth: 60
+                    opacity: hovered ? 1.0 : 0.6
+                    Behavior on opacity { NumberAnimation { duration: 150 } }
                     onClicked: pluginRoot.skipBreak()
-
-                    StyledText {
-                        anchors.centerIn: parent
-                        text: I18n.trFor("takeABreak", "Skip")
-                        font.pixelSize: Theme.fontSizeSmall
-                        color: Theme.surfaceVariantText
-                        opacity: parent.containsMouse ? 1.0 : 0.5
-                        Behavior on opacity { NumberAnimation { duration: 150 } }
-                    }
                 }
             }
         }

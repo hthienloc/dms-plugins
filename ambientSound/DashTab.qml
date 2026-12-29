@@ -3,10 +3,9 @@ import Quickshell.Widgets
 import qs.Common
 import qs.Services
 import qs.DCommon.Widgets
+import qs.Widgets
 import qs.Modules.Plugins
 import qs.Modules.DDash
-import qs.Widgets
-import "./shared"
 import "SoundsCatalog.js" as SoundsCatalog
 
 DashTabComponent {
@@ -25,14 +24,6 @@ DashTabComponent {
     readonly property bool isMuted: root.pluginData?.isMuted ?? false
     readonly property int masterVolume: Number(root.pluginData?.masterVolume ?? 100)
     readonly property string selectedPresetName: root.pluginData?.selectedPreset || ""
-
-    // Primary sound info
-    readonly property var primarySoundData: {
-        if (!root.isPlayingActive)
-            return null;
-        const currentName = root.playingSounds[0];
-        return root.allSounds.find(s => s.name === currentName || s.id === currentName) || null;
-    }
 
     // Interactive UI toggles
     property bool soundListOpen: false
@@ -53,7 +44,6 @@ DashTabComponent {
 
     // Local optimistic sound volume cache for instantaneous, smooth wheel scrolling
     property var localSoundVolumes: ({})
-    property var pendingVolumeTimers: ({})
 
     readonly property var backendSoundVolumes: root.pluginData?.soundVolumes || ({})
     onBackendSoundVolumesChanged: {
@@ -84,10 +74,7 @@ DashTabComponent {
     readonly property bool isTimerActive: timerRemainingMs > 0
 
     function formatTimer(ms) {
-        const totalSec = Math.max(0, Math.floor(ms / 1000));
-        const mins = Math.floor(totalSec / 60);
-        const secs = totalSec % 60;
-        return mins + ":" + (secs < 10 ? "0" : "") + secs;
+        return SoundsCatalog.formatTimer(ms);
     }
 
     function sendAction(actionObj) {
@@ -158,20 +145,12 @@ DashTabComponent {
         sendAction({ type: "togglePlayPause" });
     }
 
-    function stopAllSounds() {
-        sendAction({ type: "stopAll" });
-    }
-
     function startSleepTimer(minutes) {
         sendAction({ type: "timerStart", minutes: minutes });
     }
 
     function cancelSleepTimer() {
         sendAction({ type: "timerCancel" });
-    }
-
-    function toggleWhenDone(value) {
-        sendAction({ type: "toggleWhenDone", value: value });
     }
 
     focusTarget: playTransportBtn
@@ -1096,17 +1075,17 @@ DashTabComponent {
                                 spacing: Theme.spacingXS
 
                                 Repeater {
-                                    model: [15, 30, 45, 60, 90, 120]
+                                    model: SoundsCatalog.SLEEP_PRESETS
                                     delegate: DButton {
                                         required property var modelData
-                                        width: Math.floor((parent.width - parent.spacing * 5) / 6)
+                                        width: Math.floor((parent.width - parent.spacing * (SoundsCatalog.SLEEP_PRESETS.length - 1)) / SoundsCatalog.SLEEP_PRESETS.length)
                                         height: Theme.buttonHeightXXS
                                         radius: Theme.fullRadius(Theme.buttonHeightXXS, Theme.buttonHeightXXS)
                                         buttonHeight: Theme.buttonHeightXXS
-                                        text: I18n.trFor("ambientSound", "%1m").arg(modelData)
-                                        backgroundColor: (root.isTimerActive && Math.round(root.timerRemainingMs / 60000) === modelData) ? Theme.primary : Theme.surfaceContainerHigh
-                                        textColor: (root.isTimerActive && Math.round(root.timerRemainingMs / 60000) === modelData) ? Theme.primaryText : Theme.surfaceText
-                                        onClicked: root.startSleepTimer(modelData)
+                                        text: modelData.label
+                                        backgroundColor: (root.isTimerActive && Math.round(root.timerRemainingMs / 60000) === modelData.minutes) ? Theme.primary : Theme.surfaceContainerHigh
+                                        textColor: (root.isTimerActive && Math.round(root.timerRemainingMs / 60000) === modelData.minutes) ? Theme.primaryText : Theme.surfaceText
+                                        onClicked: root.startSleepTimer(modelData.minutes)
                                     }
                                 }
                             }

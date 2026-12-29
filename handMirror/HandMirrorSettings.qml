@@ -434,9 +434,7 @@ PluginSettings {
         revealPath: root.saveDirectory !== "" ? root.saveDirectory : ""
         onAccepted: paths => {
             if (paths && paths.length > 0) {
-                let p = paths[0].toString();
-                if (p.startsWith("file://"))
-                    p = p.slice(7);
+                const p = Paths.strip(paths[0]);
                 root.saveDirectory = p;
                 saveDirectoryField.value = p;
                 root.saveValue("saveDirectory", p);

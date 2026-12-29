@@ -23,7 +23,6 @@ PluginComponent {
     readonly property alias actions: captureActions
     readonly property bool isRecording: recorder.isRecording
     readonly property bool isAnnotating: modal.shouldBeVisible
-    readonly property bool isMenuOpen: menuModal.shouldBeVisible || compactToolbar.shouldBeVisible
     readonly property string leftClickAction: Defaults.get(pluginData, "leftClickAction")
     readonly property bool useCompactBottomToolbar: leftClickAction === "compactToolbar"
     readonly property var allowedModes: ["region", "window", "full", "output", "all", "last", "scroll"]
@@ -35,11 +34,6 @@ PluginComponent {
         const sections = ["leftWidgets", "centerWidgets", "rightWidgets"];
         return bars.some(bar => (bar.enabled ?? true) && sections.some(sec => (bar[sec] || []).some(w => typeof w === "string" ? w === "quickCapture" : (w && w.id === "quickCapture" && w.enabled !== false))));
     }
-    readonly property bool hasCcWidget: {
-        const ccWidgets = SettingsData.controlCenterWidgets || [];
-        return ccWidgets.some(w => w && w.id === "quickCapture" && w.enabled !== false);
-    }
-    readonly property bool hasSurfaceWidget: hasBarWidget || hasCcWidget
 
     property string widgetMode: "photo"
     property bool isCapturing: false

@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Controls
 import Quickshell
 import qs.Common
 import qs.DCommon.Widgets
@@ -16,6 +15,7 @@ import "components/toolbar"
 import "components/core/Helpers.js" as Helpers
 import "components/core/DrawingRenderer.js" as DrawingRenderer
 import "components/core/Constants.js" as Constants
+import "components/floating/FloatLayoutUtils.js" as FloatLayoutUtils
 
 Item {
     id: window
@@ -1837,31 +1837,7 @@ Item {
     }
 
     function screenEdgeInset(side) {
-        const scr = window.presentationScreen;
-        if (!scr)
-            return 0;
-        let inset = 0;
-        if (typeof ShellLayout !== "undefined" && ShellLayout && typeof ShellLayout.edge === "function") {
-            void ShellLayout.layouts;
-            const band = ShellLayout.edge(scr, side);
-            if (band)
-                inset = Math.max(band.reservation ?? 0, band.island ? (band.islandThickness ?? 0) : 0);
-        } else {
-            const posMap = {
-                "top": 0,
-                "bottom": 1,
-                "left": 2,
-                "right": 3
-            };
-            const pos = posMap[side];
-            const bars = SettingsData.barConfigs || [];
-            const hasBar = bars.some(b => (b.enabled ?? true) && (b.visible ?? true) && !b.autoHide && (b.position ?? 0) === pos);
-            if (hasBar)
-                inset = Theme.barHeight + Theme.spacingS;
-        }
-        if (typeof SettingsData.dockReservationForEdge === "function")
-            inset = Math.max(inset, SettingsData.dockReservationForEdge(scr, side));
-        return inset;
+        return FloatLayoutUtils.screenEdgeInset(window.presentationScreen, side, typeof ShellLayout !== "undefined" ? ShellLayout : undefined, SettingsData, Theme);
     }
 
     readonly property real _topChromeInset: screenEdgeInset("top")
@@ -5287,8 +5263,9 @@ Item {
                         drawMouseArea: drawMouseArea
                     }
 
-                    BusyIndicator {
+                    DLoadingIndicator {
                         anchors.centerIn: parent
+                        size: 36
                         running: window.backgroundBlurLoading && window.backgroundBlurShowIndicator
                         visible: running
                         z: 100

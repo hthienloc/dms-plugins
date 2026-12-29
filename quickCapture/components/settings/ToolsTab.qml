@@ -616,65 +616,20 @@ Column {
                 width: parent.width
                 height: ocrLangFlow.implicitHeight + Theme.spacingM * 2
 
-                Flow {
+                DFilterChips {
                     id: ocrLangFlow
                     anchors.left: parent.left
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
                     anchors.margins: Theme.spacingM
-                    spacing: Theme.spacingS
-
-                    Repeater {
-                        model: root.availableOcrLangs
-
-                        delegate: Rectangle {
-                            id: langChip
-                            required property string modelData
-                            readonly property bool isSelected: root.selectedOcrLangs.indexOf(modelData) >= 0
-
-                            width: (ocrLangFlow.width - (Theme.spacingS * 2)) / 3
-                            height: 36
-                            radius: Theme.cornerRadius
-                            color: isSelected ? Theme.primary : (chipMouseArea.containsMouse ? Theme.surfaceContainerHighest : Theme.surfaceContainerHigh)
-                            border.color: activeFocus ? Theme.primary : "transparent"
-                            border.width: 2
-
-                            focus: true
-                            activeFocusOnTab: true
-                            Keys.onReturnPressed: root.toggleOcrLang(langChip.modelData)
-                            Keys.onEnterPressed: root.toggleOcrLang(langChip.modelData)
-                            Keys.onSpacePressed: root.toggleOcrLang(langChip.modelData)
-
-                            Row {
-                                anchors.centerIn: parent
-                                spacing: Theme.spacingXS
-
-                                DIcon {
-                                    name: langChip.isSelected ? "check_circle" : "radio_button_unchecked"
-                                    size: 14
-                                    color: langChip.isSelected ? Theme.onPrimary : Theme.surfaceVariantText
-                                }
-
-                                StyledText {
-                                    text: langChip.modelData.toUpperCase()
-                                    font.pixelSize: Theme.fontSizeSmall
-                                    font.weight: langChip.isSelected ? Font.Bold : Font.Normal
-                                    color: langChip.isSelected ? Theme.onPrimary : Theme.surfaceText
-                                }
-                            }
-
-                            MouseArea {
-                                id: chipMouseArea
-                                anchors.fill: parent
-                                hoverEnabled: true
-                                cursorShape: Qt.PointingHandCursor
-                                onClicked: {
-                                    langChip.forceActiveFocus();
-                                    root.toggleOcrLang(langChip.modelData);
-                                }
-                            }
-                        }
-                    }
+                    multiSelect: true
+                    selectedValues: root.selectedOcrLangs
+                    chipHeight: 36
+                    model: root.availableOcrLangs.map(lang => ({
+                                label: lang.toUpperCase(),
+                                value: lang
+                            }))
+                    onSelectionToggled: index => root.toggleOcrLang(root.availableOcrLangs[index])
                 }
             }
         }

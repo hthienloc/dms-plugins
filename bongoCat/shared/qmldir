@@ -5,6 +5,6 @@ CopyBox 1.0 CopyBox.qml
 CreditsSection 1.0 CreditsSection.qml
 singleton InputDeviceScanner 1.0 InputDeviceScanner.qml
 InputEventListener 1.0 InputEventListener.qml
+InputWarningBanner 1.0 InputWarningBanner.qml
 singleton M3E 1.0 M3E.qml
-NumericText 1.0 NumericText.qml
 UsageGuideSection 1.0 UsageGuideSection.qml

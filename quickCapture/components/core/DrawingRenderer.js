@@ -12,23 +12,66 @@
  * @param {number} ty - Target Y.
  * @returns {object} Edge point { x, y }.
  */
+function appendRoundedRectPath(ctx, rx, ry, rw, rh, radius) {
+    const r = Math.min(radius || 0, Math.min(rw, rh) / 2);
+    if (r <= 0) {
+        ctx.rect(rx, ry, rw, rh);
+        return;
+    }
+    ctx.moveTo(rx + r, ry);
+    ctx.lineTo(rx + rw - r, ry);
+    ctx.arcTo(rx + rw, ry, rx + rw, ry + r, r);
+    ctx.lineTo(rx + rw, ry + rh - r);
+    ctx.arcTo(rx + rw, ry + rh, rx + rw - r, ry + rh, r);
+    ctx.lineTo(rx + r, ry + rh);
+    ctx.arcTo(rx, ry + rh, rx, ry + rh - r, r);
+    ctx.lineTo(rx, ry + r);
+    ctx.arcTo(rx, ry, rx + r, ry, r);
+    ctx.closePath();
+}
+
 function fillRoundedRect(ctx, rx, ry, rw, rh, radius) {
     if (radius > 0) {
         ctx.beginPath();
-        ctx.moveTo(rx + radius, ry);
-        ctx.lineTo(rx + rw - radius, ry);
-        ctx.quadraticCurveTo(rx + rw, ry, rx + rw, ry + radius);
-        ctx.lineTo(rx + rw, ry + rh - radius);
-        ctx.quadraticCurveTo(rx + rw, ry + rh, rx + rw - radius, ry + rh);
-        ctx.lineTo(rx + radius, ry + rh);
-        ctx.quadraticCurveTo(rx, ry + rh, rx, ry + rh - radius);
-        ctx.lineTo(rx, ry + radius);
-        ctx.quadraticCurveTo(rx, ry, rx + radius, ry);
-        ctx.closePath();
+        appendRoundedRectPath(ctx, rx, ry, rw, rh, radius);
         ctx.fill();
     } else {
         ctx.fillRect(rx, ry, rw, rh);
     }
+}
+
+function applyDashStyle(ctx, style, width) {
+    if (style === "dashed") {
+        ctx.setLineDash([width * Constants.lineDashMultiplier, width * Constants.lineGapMultiplier]);
+    } else if (style === "dotted") {
+        ctx.setLineDash([width * Constants.lineDashMultiplier, width * Constants.dottedGapMultiplier, 0.01, width * Constants.dottedGapMultiplier]);
+    } else {
+        ctx.setLineDash([]);
+    }
+}
+
+function computeWatermarkOrigin(pos, canvasW, canvasH, itemW, itemH, margin) {
+    let x = margin;
+    let y = margin;
+    if (pos === "bottom_right" || pos === "top_right" || pos === "right")
+        x = canvasW - itemW - margin;
+    else if (pos === "center" || pos === "top" || pos === "bottom")
+        x = (canvasW - itemW) / 2;
+
+    if (pos === "bottom_right" || pos === "bottom_left" || pos === "bottom")
+        y = canvasH - itemH - margin;
+    else if (pos === "center" || pos === "left" || pos === "right")
+        y = (canvasH - itemH) / 2;
+
+    return { x: x, y: y };
+}
+
+function computeWatermarkTextBaseline(pos, canvasH, fontSize, lineHeight, lineCount, totalH, totalTextHeight, margin) {
+    if (pos === "top_right" || pos === "top_left" || pos === "top")
+        return fontSize + margin;
+    if (pos === "bottom_right" || pos === "bottom_left" || pos === "bottom")
+        return canvasH - (lineCount - 1) * lineHeight - margin;
+    return (canvasH - totalH) / 2 + fontSize + (totalH - totalTextHeight) / 2;
 }
 
 function drawTextLinesAndUnderline(ctx, lines, x, y, lineHeight, color, fontSize, isUnderline, underlineOffsetFactor) {
@@ -337,33 +380,15 @@ function drawSpotlightOverlay(ctx, spotlights, config) {
     const cropX = config.hasActiveCropSelection ? config.cropRect.x : 0;
     const cropY = config.hasActiveCropSelection ? config.cropRect.y : 0;
 
-    function appendRectPath(x, y, w, h, radius) {
-        if (radius <= 0) {
-            ctx.rect(x, y, w, h);
-            return;
-        }
-
-        ctx.moveTo(x + radius, y);
-        ctx.lineTo(x + w - radius, y);
-        ctx.arcTo(x + w, y, x + w, y + radius, radius);
-        ctx.lineTo(x + w, y + h - radius);
-        ctx.arcTo(x + w, y + h, x + w - radius, y + h, radius);
-        ctx.lineTo(x + radius, y + h);
-        ctx.arcTo(x, y + h, x, y + h - radius, radius);
-        ctx.lineTo(x, y + radius);
-        ctx.arcTo(x, y, x + radius, y, radius);
-        ctx.closePath();
-    }
-
     ctx.save();
     ctx.beginPath();
 
     // Outer rectangle covering the whole view (rounded if background active)
     if (config.effectiveBackgroundMode !== "none" && config.backgroundCornerRadius > 0) {
         const r = Math.min(config.backgroundCornerRadius, sw / 2, sh / 2);
-        appendRectPath(cropX, cropY, sw, sh, r);
+        appendRoundedRectPath(ctx, cropX, cropY, sw, sh, r);
     } else {
-        appendRectPath(cropX, cropY, sw, sh, 0);
+        appendRoundedRectPath(ctx, cropX, cropY, sw, sh, 0);
     }
 
     // Decompose the spotlight union into non-overlapping vertical bands.
@@ -402,7 +427,7 @@ function drawSpotlightOverlay(ctx, spotlights, config) {
             const rect = rawRects[i];
             const radius = config.roundRect ? Math.min(config.cornerRadius,
                 (rect.x2 - rect.x1) / 2, (rect.y2 - rect.y1) / 2) : 0;
-            appendRectPath(rect.x1, rect.y1, rect.x2 - rect.x1, rect.y2 - rect.y1, radius);
+            appendRoundedRectPath(ctx, rect.x1, rect.y1, rect.x2 - rect.x1, rect.y2 - rect.y1, radius);
         }
     } else {
         const xEdges = [];
@@ -621,15 +646,8 @@ function drawRoundedArrowHead(ctx, tipX, tipY, angle, headLength, spreadAngle, s
  * @param {object} Theme - The Theme object.
  * @param {object} config - Configuration parameters (roundRect, roundHighlighter, etc.)
  */
-function drawStroke(ctx, stroke, Helpers, Qt, Theme, config) {
-    if (!stroke || !stroke.points || stroke.points.length === 0) return;
-
-    ctx.setLineDash([]);
-    ctx.lineDashOffset = 0;
-
-    const rgb = Helpers.hexToRgb(stroke.color, Qt);
-
-    if (stroke.tool === "pen") {
+const strokeRenderers = {
+    pen: function(ctx, stroke, Helpers, Qt, Theme, config, rgb) {
         ctx.strokeStyle = stroke.color;
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
@@ -720,7 +738,8 @@ function drawStroke(ctx, stroke, Helpers, Qt, Theme, config) {
         }
         ctx.stroke();
 
-    } else if (stroke.tool === "line") {
+    },
+    line: function(ctx, stroke, Helpers, Qt, Theme, config, rgb) {
         ctx.strokeStyle = stroke.color;
         ctx.lineWidth = stroke.width;
         ctx.lineCap = "round";
@@ -729,13 +748,7 @@ function drawStroke(ctx, stroke, Helpers, Qt, Theme, config) {
         const p1 = stroke.points[stroke.points.length - 1];
 
         ctx.save();
-        if (stroke.lineStyle === "dashed") {
-            ctx.setLineDash([stroke.width * Constants.lineDashMultiplier, stroke.width * Constants.lineGapMultiplier]);
-        } else if (stroke.lineStyle === "dotted") {
-            ctx.setLineDash([stroke.width * Constants.lineDashMultiplier, stroke.width * Constants.dottedGapMultiplier, 0.01, stroke.width * Constants.dottedGapMultiplier]);
-        } else {
-            ctx.setLineDash([]);
-        }
+        applyDashStyle(ctx, stroke.lineStyle, stroke.width);
 
         ctx.beginPath();
         ctx.moveTo(p0.x, p0.y);
@@ -743,7 +756,8 @@ function drawStroke(ctx, stroke, Helpers, Qt, Theme, config) {
         ctx.stroke();
         ctx.restore();
 
-    } else if (stroke.tool === "highlighter") {
+    },
+    highlighter: function(ctx, stroke, Helpers, Qt, Theme, config, rgb) {
         ctx.strokeStyle = Qt.rgba(rgb.r, rgb.g, rgb.b, 0.4);
         ctx.lineWidth = stroke.width * Constants.highlighterScale;
         ctx.lineCap = config.roundHighlighter ? "round" : "square";
@@ -755,7 +769,8 @@ function drawStroke(ctx, stroke, Helpers, Qt, Theme, config) {
         }
         ctx.stroke();
 
-    } else if (stroke.tool === "rect") {
+    },
+    rect: function(ctx, stroke, Helpers, Qt, Theme, config, rgb) {
         ctx.strokeStyle = stroke.color;
         ctx.lineWidth = stroke.width;
         ctx.lineCap = "round";
@@ -768,22 +783,12 @@ function drawStroke(ctx, stroke, Helpers, Qt, Theme, config) {
         const rw = bounds.x2 - bounds.x1;
         const rh = bounds.y2 - bounds.y1;
         const baseRadius = config.roundRect ? (Theme.cornerRadius + (stroke.width / 2)) : 0;
-        const radius = Math.min(baseRadius, Math.min(rw, rh) / 2);
-
         ctx.beginPath();
-        ctx.moveTo(rx + radius, ry);
-        ctx.lineTo(rx + rw - radius, ry);
-        ctx.arcTo(rx + rw, ry, rx + rw, ry + radius, radius);
-        ctx.lineTo(rx + rw, ry + rh - radius);
-        ctx.arcTo(rx + rw, ry + rh, rx + rw - radius, ry + rh, radius);
-        ctx.lineTo(rx + radius, ry + rh);
-        ctx.arcTo(rx, ry + rh, rx, ry + rh - radius, radius);
-        ctx.lineTo(rx, ry + radius);
-        ctx.arcTo(rx, ry, rx + radius, ry, radius);
-        ctx.closePath();
+        appendRoundedRectPath(ctx, rx, ry, rw, rh, baseRadius);
         ctx.stroke();
 
-    } else if (stroke.tool === "ellipse") {
+    },
+    ellipse: function(ctx, stroke, Helpers, Qt, Theme, config, rgb) {
         ctx.strokeStyle = stroke.color;
         ctx.lineWidth = stroke.width;
         ctx.lineCap = "round";
@@ -806,7 +811,8 @@ function drawStroke(ctx, stroke, Helpers, Qt, Theme, config) {
             ctx.stroke();
         }
 
-    } else if (stroke.tool === "arrow") {
+    },
+    arrow: function(ctx, stroke, Helpers, Qt, Theme, config, rgb) {
         ctx.strokeStyle = stroke.color;
         ctx.fillStyle = stroke.color;
         ctx.lineWidth = stroke.width;
@@ -840,13 +846,7 @@ function drawStroke(ctx, stroke, Helpers, Qt, Theme, config) {
 
             // Draw arrow shaft
             ctx.save();
-            if (stroke.arrowLineStyle === "dashed") {
-                ctx.setLineDash([stroke.width * Constants.lineDashMultiplier, stroke.width * Constants.lineGapMultiplier]);
-            } else if (stroke.arrowLineStyle === "dotted") {
-                ctx.setLineDash([stroke.width * Constants.lineDashMultiplier, stroke.width * Constants.dottedGapMultiplier, 0.01, stroke.width * Constants.dottedGapMultiplier]);
-            } else {
-                ctx.setLineDash([]);
-            }
+            applyDashStyle(ctx, stroke.arrowLineStyle, stroke.width);
 
             ctx.beginPath();
             ctx.moveTo(shaftStartX, shaftStartY);
@@ -872,7 +872,8 @@ function drawStroke(ctx, stroke, Helpers, Qt, Theme, config) {
             }
         }
 
-    } else if (stroke.tool === "redact") {
+    },
+    redact: function(ctx, stroke, Helpers, Qt, Theme, config, rgb) {
         const p0 = stroke.points[0];
         const p1 = stroke.points[stroke.points.length - 1];
         const bounds = Helpers.getRectBounds(p0, p1);
@@ -887,25 +888,10 @@ function drawStroke(ctx, stroke, Helpers, Qt, Theme, config) {
             ctx.save();
 
             if (shape === "ellipse") {
-                ctx.save();
-                ctx.translate(rx + rw / 2, ry + rh / 2);
-                ctx.scale(rw / 2, rh / 2);
-                ctx.beginPath();
-                ctx.arc(0, 0, 1, 0, 2 * Math.PI);
-                ctx.restore();
+                drawEllipsePath(ctx, rx + rw / 2, ry + rh / 2, rw / 2, rh / 2);
             } else if (shape === "roundRect") {
-                const radius = Math.min(Theme.cornerRadius, Math.min(rw, rh) / 2);
                 ctx.beginPath();
-                ctx.moveTo(rx + radius, ry);
-                ctx.lineTo(rx + rw - radius, ry);
-                ctx.arcTo(rx + rw, ry, rx + rw, ry + radius, radius);
-                ctx.lineTo(rx + rw, ry + rh - radius);
-                ctx.arcTo(rx + rw, ry + rh, rx + rw - radius, ry + rh, radius);
-                ctx.lineTo(rx + radius, ry + rh);
-                ctx.arcTo(rx, ry + rh, rx, ry + rh - radius, radius);
-                ctx.lineTo(rx, ry + radius);
-                ctx.arcTo(rx, ry, rx + radius, ry, radius);
-                ctx.closePath();
+                appendRoundedRectPath(ctx, rx, ry, rw, rh, Theme.cornerRadius);
             } else {
                 ctx.beginPath();
                 ctx.rect(rx, ry, rw, rh);
@@ -941,7 +927,8 @@ function drawStroke(ctx, stroke, Helpers, Qt, Theme, config) {
             ctx.restore();
         }
 
-    } else if (stroke.tool === "pixelate") {
+    },
+    pixelate: function(ctx, stroke, Helpers, Qt, Theme, config, rgb) {
         if (stroke.points.length >= 2) {
             const p0 = stroke.points[0];
             const p1 = stroke.points[stroke.points.length - 1];
@@ -1003,7 +990,8 @@ function drawStroke(ctx, stroke, Helpers, Qt, Theme, config) {
             }
         }
 
-    } else if (stroke.tool === "stamp") {
+    },
+    stamp: function(ctx, stroke, Helpers, Qt, Theme, config, rgb) {
         const radius = stroke.width * Constants.stampRadiusMultiplier;
         const textColor = Helpers.getContrastingColor(stroke.color, Qt);
         const hasLeader = stroke.hasLeaderLine && stroke.points.length >= 2;
@@ -1066,7 +1054,8 @@ function drawStroke(ctx, stroke, Helpers, Qt, Theme, config) {
         ctx.fillText(text, -textW / 2, Math.round(fontSize * Constants.stampTextOffsetMultiplier));
         ctx.restore();
 
-    } else if (stroke.tool === "callout") {
+    },
+    callout: function(ctx, stroke, Helpers, Qt, Theme, config, rgb) {
         if (stroke.points.length === 4 || stroke.points.length >= 2) {
             let srcP0, srcP1, dstP0, dstP1;
             if (stroke.points.length === 4) {
@@ -1249,7 +1238,8 @@ function drawStroke(ctx, stroke, Helpers, Qt, Theme, config) {
             }
         }
 
-    } else if (stroke.tool === "text") {
+    },
+    text: function(ctx, stroke, Helpers, Qt, Theme, config, rgb) {
         const pt = (stroke.isSpeechBubble && stroke.points.length >= 2) ? stroke.points[1] : stroke.points[0];
         ctx.fillStyle = stroke.color;
         
@@ -1448,7 +1438,8 @@ function drawStroke(ctx, stroke, Helpers, Qt, Theme, config) {
         }
         ctx.restore();
 
-    } else if (stroke.tool === "image") {
+    },
+    image: function(ctx, stroke, Helpers, Qt, Theme, config, rgb) {
         if (stroke.points && stroke.points.length >= 2) {
             const p0 = stroke.points[0];
             const p1 = stroke.points[stroke.points.length - 1];
@@ -1468,6 +1459,19 @@ function drawStroke(ctx, stroke, Helpers, Qt, Theme, config) {
             }
         }
     }
+};
+
+function drawStroke(ctx, stroke, Helpers, Qt, Theme, config) {
+    if (!stroke || !stroke.points || stroke.points.length === 0) return;
+
+    const renderer = strokeRenderers[stroke.tool];
+    if (!renderer) return;
+
+    ctx.setLineDash([]);
+    ctx.lineDashOffset = 0;
+
+    const rgb = Helpers.hexToRgb(stroke.color, Qt);
+    renderer(ctx, stroke, Helpers, Qt, Theme, config, rgb);
 }
 
 /**
@@ -1708,163 +1712,6 @@ function drawSelectionHandles(ctx, stroke, Theme, Qt, Helpers) {
 }
 
 /**
- * Draws the selection (crop) overlay with dimming and handles.
- * @param {object} ctx - The Canvas 2D context.
- * @param {object} options - Selection options (cropRect, canvasWidth, canvasHeight, isCropMode)
- * @param {object} Theme - The Theme object.
- */
-function drawSelectionOverlay(ctx, options, Theme) {
-    if (!options.isCropMode && !options.isOcrMode) return;
-
-    ctx.save();
-    const rect = options.isOcrMode ? options.ocrRect : options.cropRect;
-    const borderColor = options.isOcrMode ? "#4CAF50" : Theme.primary;
-    const overlayColor = options.isOcrMode ? "rgba(76, 175, 80, 0.15)" : "rgba(0, 0, 0, 0.4)";
-
-
-
-    if (rect.width > 0 && rect.height > 0) {
-        ctx.fillStyle = overlayColor;
-        const cr = rect;
-        const cw = options.canvasWidth;
-        const ch = options.canvasHeight;
-
-        // Dim outside selection
-        ctx.fillRect(0, 0, cr.x, ch);
-        ctx.fillRect(cr.x + cr.width, 0, cw - (cr.x + cr.width), ch);
-        ctx.fillRect(cr.x, 0, cr.width, cr.y);
-        ctx.fillRect(cr.x, cr.y + cr.height, cr.width, ch - (cr.y + cr.height));
-
-        // Selection border
-        ctx.strokeStyle = borderColor;
-        ctx.lineWidth = options.isOcrMode ? 2 : 1.5;
-        ctx.setLineDash(options.isOcrMode ? [6, 4] : []);
-        ctx.strokeRect(cr.x, cr.y, cr.width, cr.height);
-        ctx.setLineDash([]);
-
-        if (!options.isOcrMode) {
-            const refW = options.canvasWidth || Constants.fallbackCanvasWidth;
-            const arm = Math.max(10, Math.min(24, refW * 0.025));
-            const edgeLen = Math.max(14, Math.min(30, refW * 0.03));
-            const sw = Math.max(1.5, Math.min(3, refW * 0.0035));
-
-            const x1 = cr.x;
-            const y1 = cr.y;
-            const x2 = cr.x + cr.width;
-            const y2 = cr.y + cr.height;
-            const cx = (x1 + x2) / 2;
-            const cy = (y1 + y2) / 2;
-
-            // Helper: draw a path twice for contrast (white outline + primary fill)
-            function drawHandlePath(drawFn) {
-                ctx.save();
-                ctx.strokeStyle = "#ffffff";
-                ctx.lineWidth = sw + 2;
-                drawFn();
-                ctx.stroke();
-                ctx.strokeStyle = Theme.primary;
-                ctx.lineWidth = sw;
-                drawFn();
-                ctx.stroke();
-                ctx.restore();
-            }
-
-            // 4 Corners — L-shape brackets
-            drawHandlePath(() => {
-                // Top-left
-                ctx.beginPath();
-                ctx.moveTo(x1, y1 + arm);
-                ctx.lineTo(x1, y1);
-                ctx.lineTo(x1 + arm, y1);
-                // Top-right
-                ctx.moveTo(x2 - arm, y1);
-                ctx.lineTo(x2, y1);
-                ctx.lineTo(x2, y1 + arm);
-                // Bottom-left
-                ctx.moveTo(x1, y2 - arm);
-                ctx.lineTo(x1, y2);
-                ctx.lineTo(x1 + arm, y2);
-                // Bottom-right
-                ctx.moveTo(x2 - arm, y2);
-                ctx.lineTo(x2, y2);
-                ctx.lineTo(x2, y2 - arm);
-            });
-
-            // Helper: draw a pill (rounded rectangle)
-            function drawPill(px, py, pw, ph, pr) {
-                const radius = Math.min(pr !== undefined ? pr : Math.min(pw, ph) / 2, Math.min(pw, ph) / 2);
-                ctx.beginPath();
-                if (radius <= 0) {
-                    ctx.rect(px, py, pw, ph);
-                    return;
-                }
-                ctx.moveTo(px + radius, py);
-                ctx.lineTo(px + pw - radius, py);
-                ctx.arcTo(px + pw, py, px + pw, py + radius, radius);
-                ctx.lineTo(px + pw, py + ph - radius);
-                ctx.arcTo(px + pw, py + ph, px + pw - radius, py + ph, radius);
-                ctx.lineTo(px + radius, py + ph);
-                ctx.arcTo(px, py + ph, px, py + ph - radius, radius);
-                ctx.lineTo(px, py + radius);
-                ctx.arcTo(px, py, px + radius, py, radius);
-                ctx.closePath();
-            }
-
-            // 4 Edge handles — pill bars (N, S, E, W)
-            function drawEdgePill(px, py, pw, ph) {
-                ctx.save();
-                ctx.fillStyle = "#ffffff";
-                ctx.strokeStyle = "rgba(0, 0, 0, 0.45)";
-                ctx.lineWidth = 1;
-                const pr = Math.min(pw, ph) / 2;
-                drawPill(px, py, pw, ph, pr);
-                ctx.fill();
-                ctx.stroke();
-                ctx.restore();
-            }
-
-            // Top (tc)
-            drawEdgePill(cx - 12, y1 - 3, 24, 6);
-            // Bottom (bc)
-            drawEdgePill(cx - 12, y2 - 3, 24, 6);
-            // Left (lc)
-            drawEdgePill(x1 - 3, cy - 12, 6, 24);
-            // Right (rc)
-            drawEdgePill(x2 - 3, cy - 12, 6, 24);
-
-            // Live dimension badge floating near the crop rect
-            const badgeText = Math.round(cr.width) + " × " + Math.round(cr.height) + " px";
-            ctx.save();
-            const monoFamily = (typeof Theme !== "undefined" && Theme.monoFontFamily) ? Theme.monoFontFamily : "monospace";
-            ctx.font = `bold 15px ${canvasFontFamily(monoFamily, "monospace")}`;
-            const badgeMetrics = ctx.measureText(badgeText);
-            const badgeW = badgeMetrics.width + 24;
-            const badgeH = 30;
-            const badgeX = Math.max(8, Math.min(cw - badgeW - 8, cx - badgeW / 2));
-            const badgeY = (y1 - badgeH - 8 >= 8) ? (y1 - badgeH - 8) : (y2 + 8);
-
-            ctx.fillStyle = "rgba(0, 0, 0, 0.75)";
-            ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
-            ctx.lineWidth = 1;
-            drawPill(badgeX, badgeY, badgeW, badgeH, badgeH / 2);
-            ctx.fill();
-            ctx.stroke();
-
-            ctx.fillStyle = "#ffffff";
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.fillText(badgeText, badgeX + badgeW / 2, badgeY + badgeH / 2);
-            ctx.restore();
-        }
-    } else {
-        // Dim full canvas slightly before selection
-        ctx.fillStyle = overlayColor;
-        ctx.fillRect(0, 0, options.canvasWidth, options.canvasHeight);
-    }
-    ctx.restore();
-}
-
-/**
  * Draws the watermark overlay.
  * @param {object} ctx - The Canvas 2D context.
  * @param {object} options - Watermark options and dimensions.
@@ -1915,39 +1762,9 @@ function drawWatermark(ctx, options, config) {
 
         const totalW = (hasImage ? targetW + spacing : 0) + maxTextWidth;
         const totalH = Math.max(targetH, totalTextHeight);
-
-        let tx = margin;
-        let ty = fontSize + margin;
-
-        const pos = options.position;
-        if (pos === "bottom_right") {
-            tx = options.canvasWidth - totalW - margin;
-            ty = options.canvasHeight - (lines.length - 1) * lineHeight - margin;
-        } else if (pos === "bottom_left") {
-            tx = margin;
-            ty = options.canvasHeight - (lines.length - 1) * lineHeight - margin;
-        } else if (pos === "top_right") {
-            tx = options.canvasWidth - totalW - margin;
-            ty = fontSize + margin;
-        } else if (pos === "top_left") {
-            tx = margin;
-            ty = fontSize + margin;
-        } else if (pos === "center") {
-            tx = (options.canvasWidth - totalW) / 2;
-            ty = (options.canvasHeight - totalH) / 2 + fontSize + (totalH - totalTextHeight) / 2;
-        } else if (pos === "top") {
-            tx = (options.canvasWidth - totalW) / 2;
-            ty = fontSize + margin;
-        } else if (pos === "bottom") {
-            tx = (options.canvasWidth - totalW) / 2;
-            ty = options.canvasHeight - (lines.length - 1) * lineHeight - margin;
-        } else if (pos === "left") {
-            tx = margin;
-            ty = (options.canvasHeight - totalH) / 2 + fontSize + (totalH - totalTextHeight) / 2;
-        } else if (pos === "right") {
-            tx = options.canvasWidth - totalW - margin;
-            ty = (options.canvasHeight - totalH) / 2 + fontSize + (totalH - totalTextHeight) / 2;
-        }
+        const origin = computeWatermarkOrigin(options.position, options.canvasWidth, options.canvasHeight, totalW, totalH, margin);
+        const tx = origin.x;
+        const ty = computeWatermarkTextBaseline(options.position, options.canvasHeight, fontSize, lineHeight, lines.length, totalH, totalTextHeight, margin);
 
         if (hasImage) {
             const iy = ty - fontSize + (totalTextHeight - targetH) / 2;
@@ -1969,40 +1786,8 @@ function drawWatermark(ctx, options, config) {
         const targetH = imgH * scale;
 
         const margin = 20;
-        let ix = margin;
-        let iy = margin;
-
-        const pos = options.position;
-        if (pos === "bottom_right") {
-            ix = options.canvasWidth - targetW - margin;
-            iy = options.canvasHeight - targetH - margin;
-        } else if (pos === "bottom_left") {
-            ix = margin;
-            iy = options.canvasHeight - targetH - margin;
-        } else if (pos === "top_right") {
-            ix = options.canvasWidth - targetW - margin;
-            iy = margin;
-        } else if (pos === "top_left") {
-            ix = margin;
-            iy = margin;
-        } else if (pos === "center") {
-            ix = (options.canvasWidth - targetW) / 2;
-            iy = (options.canvasHeight - targetH) / 2;
-        } else if (pos === "top") {
-            ix = (options.canvasWidth - targetW) / 2;
-            iy = margin;
-        } else if (pos === "bottom") {
-            ix = (options.canvasWidth - targetW) / 2;
-            iy = options.canvasHeight - targetH - margin;
-        } else if (pos === "left") {
-            ix = margin;
-            iy = (options.canvasHeight - targetH) / 2;
-        } else if (pos === "right") {
-            ix = options.canvasWidth - targetW - margin;
-            iy = (options.canvasHeight - targetH) / 2;
-        }
-
-        ctx.drawImage(options.imageLoader, ix, iy, targetW, targetH);
+        const origin = computeWatermarkOrigin(options.position, options.canvasWidth, options.canvasHeight, targetW, targetH, margin);
+        ctx.drawImage(options.imageLoader, origin.x, origin.y, targetW, targetH);
     }
     ctx.restore();
 }

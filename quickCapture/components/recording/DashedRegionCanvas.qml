@@ -1,54 +1,37 @@
 import QtQuick
+import QtQuick.Shapes
 import qs.Common
 
-Canvas {
-    id: canvas
+Shape {
+    id: root
 
     anchors.fill: parent
+    preferredRendererType: Shape.CurveRenderer
 
-    onPaint: {
-        var ctx = getContext("2d");
-        ctx.clearRect(0, 0, width, height);
-        ctx.strokeStyle = Theme.primary;
-        ctx.lineWidth = 2.5;
-        ctx.setLineDash([6, 5]);
+    readonly property real strokeWidth: 2.5
+    readonly property real inset: strokeWidth / 2
+    readonly property real bw: Math.max(0, width - strokeWidth)
+    readonly property real bh: Math.max(0, height - strokeWidth)
+    readonly property real r: Math.max(0, Math.min(8, Math.min(bw, bh) / 2))
 
-        var strokeOffset = 1.25;
-        var bx = strokeOffset;
-        var by = strokeOffset;
-        var bw = width - (strokeOffset * 2);
-        var bh = height - (strokeOffset * 2);
-        var r = 8;
+    ShapePath {
+        strokeColor: Theme.primary
+        strokeWidth: root.strokeWidth
+        fillColor: "transparent"
+        strokeStyle: ShapePath.DashLine
+        dashPattern: [6 / root.strokeWidth, 5 / root.strokeWidth]
+        capStyle: ShapePath.FlatCap
 
-        if (bw < r * 2 || bh < r * 2) {
-            r = Math.max(0, Math.min(bw, bh) / 2);
-        }
+        startX: root.inset + root.r
+        startY: root.inset
 
-        ctx.beginPath();
-        ctx.moveTo(bx + r, by);
-        ctx.lineTo(bx + bw - r, by);
-        ctx.quadraticCurveTo(bx + bw, by, bx + bw, by + r);
-        ctx.lineTo(bx + bw, by + bh - r);
-        ctx.quadraticCurveTo(bx + bw, by + bh, bx + bw - r, by + bh);
-        ctx.lineTo(bx + r, by + bh);
-        ctx.quadraticCurveTo(bx, by + bh, bx, by + bh - r);
-        ctx.lineTo(bx, by + r);
-        ctx.quadraticCurveTo(bx, by, bx + r, by);
-        ctx.closePath();
-        ctx.stroke();
-    }
-
-    onWidthChanged: requestPaint()
-    onHeightChanged: requestPaint()
-    onVisibleChanged: {
-        if (visible)
-            requestPaint();
-    }
-
-    Connections {
-        target: Theme
-        function onPrimaryChanged() {
-            canvas.requestPaint();
-        }
+        PathLine { x: root.inset + root.bw - root.r; y: root.inset }
+        PathQuad { x: root.inset + root.bw; y: root.inset + root.r; controlX: root.inset + root.bw; controlY: root.inset }
+        PathLine { x: root.inset + root.bw; y: root.inset + root.bh - root.r }
+        PathQuad { x: root.inset + root.bw - root.r; y: root.inset + root.bh; controlX: root.inset + root.bw; controlY: root.inset + root.bh }
+        PathLine { x: root.inset + root.r; y: root.inset + root.bh }
+        PathQuad { x: root.inset; y: root.inset + root.bh - root.r; controlX: root.inset; controlY: root.inset + root.bh }
+        PathLine { x: root.inset; y: root.inset + root.r }
+        PathQuad { x: root.inset + root.r; y: root.inset; controlX: root.inset; controlY: root.inset }
     }
 }

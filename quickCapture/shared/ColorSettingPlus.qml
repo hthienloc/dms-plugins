@@ -119,31 +119,21 @@ Item {
                 }
             }
 
-            Item {
+            DIconButton {
                 id: individualReset
-                width: 28; height: 28
+                variant: "standard"
+                round: true
+                width: 28
+                height: 28
+                buttonSize: 28
+                iconSize: 16
+                iconName: "restart_alt"
+                iconColor: Theme.primary
+                backgroundColor: "transparent"
                 visible: root.isDirty
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
-                Rectangle {
-                    anchors.fill: parent
-                    radius: 14
-                    color: resetArea.containsMouse ? Theme.primaryHoverLight : "transparent"
-                }
-                DIcon {
-                    name: "restart_alt"
-                    size: 16
-                    color: Theme.primary
-                    anchors.centerIn: parent
-                    opacity: 0.8
-                }
-                MouseArea {
-                    id: resetArea
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: root.resetToDefault()
-                }
+                onClicked: root.resetToDefault()
             }
         }
 

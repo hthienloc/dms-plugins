@@ -47,6 +47,18 @@ Column {
     onSettingsChanged: loadValue()
     Component.onCompleted: loadValue()
 
+    function applyToolChange(val) {
+        const oldDefault = root.meta.defaultValue;
+        root.presetTool = val;
+        root.save("preset_" + root.presetIndex + "_tool", val);
+        const newMeta = Constants.getToolMeta(val);
+        const inRange = root.presetThickness >= newMeta.min && root.presetThickness <= newMeta.max;
+        if (!inRange || root.presetThickness === oldDefault) {
+            root.presetThickness = newMeta.defaultValue;
+            root.save("preset_" + root.presetIndex + "_thickness", newMeta.defaultValue);
+        }
+    }
+
     SettingsDropdownRow {
         text: I18n.trFor("quickCapture", "Tool")
         options: root.toolOptions.map(o => o.label)
@@ -54,28 +66,8 @@ Column {
         currentValue: root.presetTool
         modified: root.presetTool !== root.defaultTool
         resetByKeys: false
-        onResetRequested: {
-            const oldDefault = root.meta.defaultValue;
-            root.presetTool = root.defaultTool;
-            root.save("preset_" + root.presetIndex + "_tool", root.defaultTool);
-            const newMeta = Constants.getToolMeta(root.defaultTool);
-            const inRange = root.presetThickness >= newMeta.min && root.presetThickness <= newMeta.max;
-            if (!inRange || root.presetThickness === oldDefault) {
-                root.presetThickness = newMeta.defaultValue;
-                root.save("preset_" + root.presetIndex + "_thickness", newMeta.defaultValue);
-            }
-        }
-        onValueChanged: val => {
-            const oldDefault = root.meta.defaultValue;
-            root.presetTool = val;
-            root.save("preset_" + root.presetIndex + "_tool", val);
-            const newMeta = Constants.getToolMeta(val);
-            const inRange = root.presetThickness >= newMeta.min && root.presetThickness <= newMeta.max;
-            if (!inRange || root.presetThickness === oldDefault) {
-                root.presetThickness = newMeta.defaultValue;
-                root.save("preset_" + root.presetIndex + "_thickness", newMeta.defaultValue);
-            }
-        }
+        onResetRequested: root.applyToolChange(root.defaultTool)
+        onValueChanged: val => root.applyToolChange(val)
     }
 
     Item {

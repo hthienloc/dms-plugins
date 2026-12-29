@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
 import qs.Common
@@ -45,9 +44,6 @@ PluginComponent {
     readonly property bool embedMetadata: pluginData.embedMetadata ?? true
     readonly property bool embedSubs: pluginData.embedSubs ?? false
 
-    readonly property real tileHeight: Theme.listItemHeight + Theme.spacingS
-    readonly property real thumbSize: Theme.listItemHeight - Theme.spacingXS
-
     // State variables
     property string activeUrl: ""
     property int activeDownloadsCount: 0
@@ -56,11 +52,6 @@ PluginComponent {
 
     // Version check variables
     property string ytdlpVersion: ""
-    property string ytdlpLatestVersion: ""
-    property bool ytdlpOutdated: false
-    property bool updatingYtdlp: false
-    property bool ytdlpPkgManaged: false
-    property string ytdlpPkgCmd: ""
 
     // Custom configuration states
     property string customFormat: ""
@@ -123,54 +114,37 @@ PluginComponent {
         }, undefined, undefined, root);
     }
 
-    function detectPkgManager() {
-        Proc.runCommand("mediaDownloader.detectPkg", ["sh", "-c", "\
-            if command -v pacman >/dev/null 2>&1; then \
-                echo 'sudo pacman -Syu yt-dlp'; \
-            elif command -v apt-get >/dev/null 2>&1; then \
-                echo 'sudo apt update && sudo apt install yt-dlp'; \
-            elif command -v dnf >/dev/null 2>&1; then \
-                echo 'sudo dnf update yt-dlp'; \
-            elif command -v pip3 >/dev/null 2>&1 && pip3 show yt-dlp >/dev/null 2>&1; then \
-                echo 'pip3 install -U yt-dlp'; \
-            elif command -v pip >/dev/null 2>&1 && pip show yt-dlp >/dev/null 2>&1; then \
-                echo 'pip install -U yt-dlp'; \
-            else \
-                echo 'your package manager'; \
-            fi"], (stdout) => {
-            root.ytdlpPkgCmd = stdout.trim();
-        }, undefined, undefined, root);
+    function extractOutputPath(line) {
+        var prefixes = [
+            "[download] Destination:",
+            "[ExtractAudio] Destination:",
+            "[ffmpeg] Destination:",
+            "[Metadata] Adding metadata to",
+            "[Merger] Merging formats into"
+        ];
+        for (var i = 0; i < prefixes.length; i++) {
+            if (line.indexOf(prefixes[i]) === 0) {
+                var fullP = line.substring(prefixes[i].length).replace(/"/g, "").trim();
+                var name = fullP.indexOf("/") !== -1 ? fullP.substring(fullP.lastIndexOf("/") + 1) : fullP;
+                return { fullPath: fullP, title: name };
+            }
+        }
+        return null;
     }
 
-    function updateYtdlp() {
-        root.updatingYtdlp = true;
-        if (typeof ToastService !== "undefined" && ToastService) {
-            ToastService.showInfo("Updating yt-dlp...");
+    function handleDrop(drop) {
+        var urlStr = "";
+        if (drop.hasUrls && drop.urls.length > 0) {
+            urlStr = drop.urls[0].toString();
+        } else if (drop.hasText) {
+            urlStr = drop.text;
         }
-        
-        Proc.runCommand("mediaDownloader.doUpdate", ["yt-dlp", "-U"], (stdout, exitCode) => {
-            root.updatingYtdlp = false;
-            var output = stdout.trim();
-            if (exitCode === 0) {
-                if (typeof ToastService !== "undefined" && ToastService) {
-                    ToastService.showSuccess("yt-dlp updated successfully");
-                }
-                root.checkYtdlpVersion();
-            } else {
-                var isPkgManager = output.indexOf("package manager") !== -1 || output.indexOf("manual build") !== -1;
-                if (isPkgManager) {
-                    root.ytdlpPkgManaged = true;
-                    root.ytdlpOutdated = false;
-                }
-                var errorMsg = isPkgManager 
-                    ? "Cannot update: yt-dlp was installed via package manager." 
-                    : "Failed to update: " + (output.substring(0, 100) || "Unknown error");
-                
-                if (typeof ToastService !== "undefined" && ToastService) {
-                    ToastService.showError(errorMsg);
-                }
-            }
-        }, undefined, undefined, root);
+        urlStr = urlStr.trim();
+
+        if (urlStr.indexOf("http://") === 0 || urlStr.indexOf("https://") === 0 || urlStr.indexOf("www.") === 0) {
+            root.activeUrl = urlStr;
+            root.triggerPopout();
+        }
     }
 
     Component.onCompleted: {
@@ -371,46 +345,12 @@ PluginComponent {
                             downloadsModel.setProperty(index, "progress", percent);
                             downloadsModel.setProperty(index, "speed", root.formatSpeed(speed));
                             downloadsModel.setProperty(index, "eta", root.formatEta(eta));
-                        } else if (line.indexOf("[download] Destination:") === 0) {
-                            var dest = line.substring(23).replace(/"/g, "").trim();
-                            var fullP = dest;
-                            if (dest.indexOf("/") !== -1) {
-                                dest = dest.substring(dest.lastIndexOf("/") + 1);
+                        } else {
+                            var outInfo = root.extractOutputPath(line);
+                            if (outInfo) {
+                                downloadsModel.setProperty(index, "title", outInfo.title);
+                                downloadsModel.setProperty(index, "fullPath", outInfo.fullPath);
                             }
-                            downloadsModel.setProperty(index, "title", dest);
-                            downloadsModel.setProperty(index, "fullPath", fullP);
-                        } else if (line.indexOf("[ExtractAudio] Destination:") === 0) {
-                            var dest = line.substring(27).replace(/"/g, "").trim();
-                            var fullP = dest;
-                            if (dest.indexOf("/") !== -1) {
-                                dest = dest.substring(dest.lastIndexOf("/") + 1);
-                            }
-                            downloadsModel.setProperty(index, "title", dest);
-                            downloadsModel.setProperty(index, "fullPath", fullP);
-                        } else if (line.indexOf("[ffmpeg] Destination:") === 0) {
-                            var dest = line.substring(21).replace(/"/g, "").trim();
-                            var fullP = dest;
-                            if (dest.indexOf("/") !== -1) {
-                                dest = dest.substring(dest.lastIndexOf("/") + 1);
-                            }
-                            downloadsModel.setProperty(index, "title", dest);
-                            downloadsModel.setProperty(index, "fullPath", fullP);
-                        } else if (line.indexOf("[Metadata] Adding metadata to") === 0) {
-                            var dest = line.substring(29).replace(/"/g, "").trim();
-                            var fullP = dest;
-                            if (dest.indexOf("/") !== -1) {
-                                dest = dest.substring(dest.lastIndexOf("/") + 1);
-                            }
-                            downloadsModel.setProperty(index, "title", dest);
-                            downloadsModel.setProperty(index, "fullPath", fullP);
-                        } else if (line.indexOf("[Merger] Merging formats into") === 0) {
-                            var merger = line.substring(30).replace(/"/g, "").trim();
-                            var fullM = merger;
-                            if (merger.indexOf("/") !== -1) {
-                                merger = merger.substring(merger.lastIndexOf("/") + 1);
-                            }
-                            downloadsModel.setProperty(index, "title", merger);
-                            downloadsModel.setProperty(index, "fullPath", fullM);
                         }
                     }
                 }
@@ -507,18 +447,7 @@ PluginComponent {
                 onExited: draggingOver = false
                 onDropped: (drop) => {
                     draggingOver = false;
-                    var urlStr = "";
-                    if (drop.hasUrls && drop.urls.length > 0) {
-                        urlStr = drop.urls[0].toString();
-                    } else if (drop.hasText) {
-                        urlStr = drop.text;
-                    }
-                    urlStr = urlStr.trim();
-                    
-                    if (urlStr.indexOf("http://") === 0 || urlStr.indexOf("https://") === 0 || urlStr.indexOf("www.") === 0) {
-                        root.activeUrl = urlStr;
-                        root.triggerPopout();
-                    }
+                    root.handleDrop(drop);
                 }
             }
         }
@@ -562,18 +491,7 @@ PluginComponent {
                 onExited: draggingOver = false
                 onDropped: (drop) => {
                     draggingOver = false;
-                    var urlStr = "";
-                    if (drop.hasUrls && drop.urls.length > 0) {
-                        urlStr = drop.urls[0].toString();
-                    } else if (drop.hasText) {
-                        urlStr = drop.text;
-                    }
-                    urlStr = urlStr.trim();
-                    
-                    if (urlStr.indexOf("http://") === 0 || urlStr.indexOf("https://") === 0 || urlStr.indexOf("www.") === 0) {
-                        root.activeUrl = urlStr;
-                        root.triggerPopout();
-                    }
+                    root.handleDrop(drop);
                 }
             }
         }
@@ -857,20 +775,20 @@ PluginComponent {
                                 visible: root.previewThumbnail !== ""
                             }
 
-                            DIcon {
+                            DSpinner {
                                 anchors.centerIn: parent
-                                visible: root.previewThumbnail === ""
-                                name: root.fetchingPreview ? "sync" : "smart_display"
+                                visible: root.previewThumbnail === "" && root.fetchingPreview
+                                running: visible && previewCard.visible
                                 size: Theme.iconSizeMedium
                                 color: Theme.surfaceVariantText
+                            }
 
-                                RotationAnimation on rotation {
-                                    running: root.fetchingPreview && previewCard.visible
-                                    loops: Animation.Infinite
-                                    from: 0
-                                    to: 360
-                                    duration: 1200
-                                }
+                            DIcon {
+                                anchors.centerIn: parent
+                                visible: root.previewThumbnail === "" && !root.fetchingPreview
+                                name: "smart_display"
+                                size: Theme.iconSizeMedium
+                                color: Theme.surfaceVariantText
                             }
                         }
 
@@ -1079,22 +997,12 @@ PluginComponent {
                             anchors.verticalCenter: parent.verticalCenter
                         }
 
-                        Rectangle {
+                        DBadge {
                             visible: downloadsModel.count > 0
-                            width: countBadgeText.implicitWidth + 10
-                            height: 16
-                            radius: 8
+                            text: String(downloadsModel.count)
                             color: Theme.surfaceContainerHighest
+                            textColor: Theme.surfaceVariantText
                             anchors.verticalCenter: parent.verticalCenter
-
-                            StyledText {
-                                id: countBadgeText
-                                anchors.centerIn: parent
-                                text: downloadsModel.count
-                                font.pixelSize: Theme.fontSizeSmall - 2
-                                font.weight: Font.Bold
-                                color: Theme.surfaceVariantText
-                            }
                         }
                     }
 
@@ -1495,20 +1403,10 @@ PluginComponent {
                     ConnectedFooterButton {
                         width: footerRow.availW - footerRow.colW * 2
                         isLast: true
-                        hasAccent: root.ytdlpOutdated
-                        accentColor: Theme.error
-                        iconName: root.updatingYtdlp ? "sync" : (root.ytdlpOutdated ? "system_update" : "info")
-                        label: {
-                            if (root.updatingYtdlp) return I18n.trFor("mediaDownloader", "Updating...");
-                            if (root.ytdlpOutdated) return I18n.trFor("mediaDownloader", "Update Engine");
-                            return "v" + (root.ytdlpVersion || "---");
-                        }
+                        iconName: "info"
+                        label: "v" + (root.ytdlpVersion || "---")
                         onClicked: {
-                            if (root.ytdlpOutdated && !root.updatingYtdlp && !root.ytdlpPkgManaged) {
-                                root.updateYtdlp();
-                            } else {
-                                root.checkYtdlpVersion();
-                            }
+                            root.checkYtdlpVersion();
                         }
                     }
                 }

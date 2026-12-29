@@ -5,8 +5,7 @@ import qs.Services
 import qs.DCommon.Widgets
 import qs.Modules.Plugins
 import qs.Modules.DDash
-import qs.Widgets
-import "./shared"
+import "SoundsCatalog.js" as SoundsCatalog
 
 DashCardComponent {
     id: root
@@ -76,68 +75,31 @@ DashCardComponent {
             height: 48
             anchors.verticalCenter: parent.verticalCenter
 
-            Canvas {
-                id: arcCanvas
+            DRingGauge {
                 anchors.fill: parent
-                antialiasing: true
+                value: root.isMuted ? 0 : Math.max(0.0, Math.min(1.0, root.masterVolume / 100.0))
+                startAngle: 135
+                spanAngle: 270
+                strokeWidth: 3.2
+                ringColor: root.isPlayingActive ? Theme.primary : Theme.withAlpha(Theme.surfaceVariantText, 0.75)
+                trackColor: Theme.withAlpha(Theme.surfaceVariantText, 0.22)
 
-                Connections {
-                    target: root
-                    function onMasterVolumeChanged() { arcCanvas.requestPaint(); }
-                    function onIsPlayingActiveChanged() { arcCanvas.requestPaint(); }
-                    function onIsMutedChanged() { arcCanvas.requestPaint(); }
-                }
-
-                onPaint: {
-                    var ctx = getContext("2d");
-                    ctx.reset();
-                    ctx.clearRect(0, 0, width, height);
-
-                    var cx = width / 2;
-                    var cy = height / 2;
-                    var radius = (Math.min(width, height) - 6) / 2;
-                    var lw = 3.2;
-
-                    var startAngle = Math.PI * 0.75; // 135 deg
-                    var endAngle = Math.PI * 2.25;   // 405 deg
-                    var span = Math.PI * 1.5;        // 270 deg
-
-                    ctx.lineWidth = lw;
-                    ctx.lineCap = "round";
-
-                    // Track
-                    ctx.beginPath();
-                    ctx.strokeStyle = Theme.withAlpha(Theme.surfaceVariantText, 0.22);
-                    ctx.arc(cx, cy, radius, startAngle, endAngle, false);
-                    ctx.stroke();
-
-                    // Progress
-                    var progress = root.isMuted ? 0 : Math.max(0.0, Math.min(1.0, root.masterVolume / 100.0));
-                    if (progress > 0) {
-                        ctx.beginPath();
-                        ctx.strokeStyle = root.isPlayingActive ? Theme.primary : Theme.withAlpha(Theme.surfaceVariantText, 0.75);
-                        var progEnd = startAngle + (progress * span);
-                        ctx.arc(cx, cy, radius, startAngle, progEnd, false);
-                        ctx.stroke();
-                    }
-                }
-            }
-
-            // Central Play / Pause Button
-            Rectangle {
-                width: 32
-                height: 32
-                radius: 16
-                anchors.centerIn: parent
-                color: root.isPlayingActive ? Theme.primary : (playMouse.containsMouse ? Theme.surfaceContainerHighest : Theme.surfaceContainerHigh)
-
-                Behavior on color { ColorAnimation { duration: 120 } }
-
-                DIcon {
+                // Central Play / Pause Button
+                Rectangle {
+                    width: 32
+                    height: 32
+                    radius: 16
                     anchors.centerIn: parent
-                    name: root.isPlayingActive ? "pause" : "play_arrow"
-                    size: 18
-                    color: root.isPlayingActive ? Theme.primaryText : Theme.surfaceText
+                    color: root.isPlayingActive ? Theme.primary : (playMouse.containsMouse ? Theme.surfaceContainerHighest : Theme.surfaceContainerHigh)
+
+                    Behavior on color { ColorAnimation { duration: 120 } }
+
+                    DIcon {
+                        anchors.centerIn: parent
+                        name: root.isPlayingActive ? "pause" : "play_arrow"
+                        size: 18
+                        color: root.isPlayingActive ? Theme.primaryText : Theme.surfaceText
+                    }
                 }
             }
 
@@ -231,12 +193,7 @@ DashCardComponent {
                     }
 
                     NumericText {
-                        text: {
-                            const totalSec = Math.max(0, Math.floor(root.timerRemainingMs / 1000));
-                            const mins = Math.floor(totalSec / 60);
-                            const secs = totalSec % 60;
-                            return mins + ":" + (secs < 10 ? "0" : "") + secs;
-                        }
+                        text: SoundsCatalog.formatTimer(root.timerRemainingMs)
                         reserveText: "00:00"
                         font.pixelSize: Theme.fontSizeSmall
                         font.weight: Font.Bold

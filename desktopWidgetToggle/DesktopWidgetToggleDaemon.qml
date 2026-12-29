@@ -18,7 +18,26 @@ PluginComponent {
     property string conflictMode: pluginData.conflictMode ?? "single"
     property var activeGroupIds: pluginData.activeGroupIds ?? []
 
-    property var _groupTimers: ({})
+    property var _groupDeadlines: ({})
+
+    Timer {
+        id: autoDismissTimer
+        interval: 250
+        repeat: true
+        running: Object.keys(rootDaemon._groupDeadlines).length > 0
+        onTriggered: {
+            const now = Date.now();
+            const expired = [];
+            for (const gid of Object.keys(rootDaemon._groupDeadlines)) {
+                if (now >= rootDaemon._groupDeadlines[gid])
+                    expired.push(gid);
+            }
+            for (const gid of expired) {
+                rootDaemon.stopGroupTimer(gid);
+                rootDaemon.deactivateGroup(gid);
+            }
+        }
+    }
 
     IpcHandler {
         target: "desktopWidgetToggle"
@@ -83,11 +102,7 @@ PluginComponent {
     }
 
     Component.onDestruction: {
-        // Stop all timers
-        const keys = Object.keys(_groupTimers);
-        for (let k of keys) {
-            if (_groupTimers[k]) _groupTimers[k].stop();
-        }
+        _groupDeadlines = ({});
 
         if (pluginService && pluginId) {
             if (pluginService.pluginInstances[pluginId] === rootDaemon) {
@@ -99,26 +114,23 @@ PluginComponent {
     }
 
     function startGroupTimer(groupId, seconds) {
-        if (_groupTimers[groupId]) {
-            _groupTimers[groupId].stop();
-            _groupTimers[groupId].destroy();
-        }
-
-        const timer = Qt.createQmlObject("import QtQuick; Timer { interval: " + (seconds * 1000) + "; repeat: false; running: true }", rootDaemon, "dismissTimer_" + groupId);
-        timer.triggered.connect(function() {
-            deactivateGroup(groupId);
-            timer.destroy();
-            delete _groupTimers[groupId];
-        });
-        _groupTimers[groupId] = timer;
+        const next = Object.assign({}, _groupDeadlines);
+        next[groupId] = Date.now() + seconds * 1000;
+        _groupDeadlines = next;
     }
 
     function stopGroupTimer(groupId) {
-        if (_groupTimers[groupId]) {
-            _groupTimers[groupId].stop();
-            _groupTimers[groupId].destroy();
-            delete _groupTimers[groupId];
-        }
+        if (!(groupId in _groupDeadlines))
+            return;
+        const next = Object.assign({}, _groupDeadlines);
+        delete next[groupId];
+        _groupDeadlines = next;
+    }
+
+    function maybeStartGroupTimer(groupId) {
+        const duration = pluginData["autoDismissDuration_" + groupId] || 0;
+        if (duration > 0)
+            startGroupTimer(groupId, duration);
     }
 
     function deactivateGroup(groupId) {
@@ -140,10 +152,7 @@ PluginComponent {
                 currentActive = [];
             } else {
                 currentActive = [groupId];
-                let duration = pluginData["autoDismissDuration_" + groupId] || 0;
-                if (duration > 0) {
-                    startGroupTimer(groupId, duration);
-                }
+                maybeStartGroupTimer(groupId);
             }
         } else if (conflictMode === "overlap") {
             if (isCurrentlyActive) {
@@ -152,10 +161,7 @@ PluginComponent {
             } else {
                 if (!hasOverlapWithActive(groupId, currentActive)) {
                     currentActive.push(groupId);
-                    let duration = pluginData["autoDismissDuration_" + groupId] || 0;
-                    if (duration > 0) {
-                        startGroupTimer(groupId, duration);
-                    }
+                    maybeStartGroupTimer(groupId);
                 }
             }
         } else {
@@ -164,10 +170,7 @@ PluginComponent {
                 stopGroupTimer(groupId);
             } else {
                 currentActive.push(groupId);
-                let duration = pluginData["autoDismissDuration_" + groupId] || 0;
-                if (duration > 0) {
-                    startGroupTimer(groupId, duration);
-                }
+                maybeStartGroupTimer(groupId);
             }
         }
 

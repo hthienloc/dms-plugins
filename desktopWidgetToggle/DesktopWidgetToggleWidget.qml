@@ -19,6 +19,18 @@ PluginComponent {
     property var activeGroupIds: pluginData.activeGroupIds ?? []
     readonly property string displayMode: rootWidget.pluginData?.displayMode ?? "all"
 
+    function isGroupDisabled(groupId) {
+        if (rootWidget.activeGroupIds.includes(groupId))
+            return false;
+        if (rootWidget.conflictMode === "single")
+            return rootWidget.activeGroupIds.length > 0;
+        if (rootWidget.conflictMode === "overlap") {
+            const daemon = pluginService.pluginInstances[rootWidget.pluginId];
+            return daemon ? daemon.hasOverlapWithActive(groupId, rootWidget.activeGroupIds) : false;
+        }
+        return false;
+    }
+
     // Popout settings
     popoutWidth: 320
     popoutHeight: 0 // auto from content
@@ -49,17 +61,7 @@ PluginComponent {
                         radius: Theme.cornerRadius
 
                         readonly property bool isActive: rootWidget.activeGroupIds.includes(modelData.id)
-                        readonly property bool isDisabled: {
-                            if (isActive) return false;
-                            if (rootWidget.conflictMode === "single") {
-                                return rootWidget.activeGroupIds.length > 0;
-                            }
-                            if (rootWidget.conflictMode === "overlap") {
-                                const daemon = pluginService.pluginInstances[rootWidget.pluginId];
-                                return daemon ? daemon.hasOverlapWithActive(modelData.id, rootWidget.activeGroupIds) : false;
-                            }
-                            return false;
-                        }
+                        readonly property bool isDisabled: rootWidget.isGroupDisabled(modelData.id)
 
                         color: isActive 
                             ? Theme.withAlpha(Theme.primary, 0.15) 
@@ -149,17 +151,7 @@ PluginComponent {
                         radius: Theme.cornerRadius
 
                         readonly property bool isActive: rootWidget.activeGroupIds.includes(modelData.id)
-                        readonly property bool isDisabled: {
-                            if (isActive) return false;
-                            if (rootWidget.conflictMode === "single") {
-                                return rootWidget.activeGroupIds.length > 0;
-                            }
-                            if (rootWidget.conflictMode === "overlap") {
-                                const daemon = pluginService.pluginInstances[rootWidget.pluginId];
-                                return daemon ? daemon.hasOverlapWithActive(modelData.id, rootWidget.activeGroupIds) : false;
-                            }
-                            return false;
-                        }
+                        readonly property bool isDisabled: rootWidget.isGroupDisabled(modelData.id)
 
                         color: isActive ? Theme.primary : (isDisabled ? Theme.surfaceContainerLow : Theme.surfaceContainerHigh)
                         opacity: isDisabled ? 0.4 : 1.0
@@ -253,17 +245,7 @@ PluginComponent {
                         radius: Theme.cornerRadius
 
                         readonly property bool isActive: rootWidget.activeGroupIds.includes(modelData.id)
-                        readonly property bool isDisabled: {
-                            if (isActive) return false;
-                            if (rootWidget.conflictMode === "single") {
-                                return rootWidget.activeGroupIds.length > 0;
-                            }
-                            if (rootWidget.conflictMode === "overlap") {
-                                const daemon = pluginService.pluginInstances[rootWidget.pluginId];
-                                return daemon ? daemon.hasOverlapWithActive(modelData.id, rootWidget.activeGroupIds) : false;
-                            }
-                            return false;
-                        }
+                        readonly property bool isDisabled: rootWidget.isGroupDisabled(modelData.id)
 
                         color: isActive ? Theme.primary : (isDisabled ? Theme.surfaceContainerLow : Theme.surfaceContainerHigh)
                         opacity: isDisabled ? 0.4 : 1.0

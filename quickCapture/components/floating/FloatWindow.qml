@@ -8,6 +8,7 @@ import qs.Services
 import qs.DCommon.Widgets
 import "../core/Helpers.js" as Helpers
 import "../core/Defaults.js" as Defaults
+import "FloatLayoutUtils.js" as FloatLayoutUtils
 
 PanelWindow {
     id: window
@@ -54,7 +55,6 @@ PanelWindow {
     property string portalKey: ""
     property string prevPortalKey: ""
     property bool portalReady: false
-    property int dndGeneration: 0
     property int supersededPortalExits: 0
     readonly property int dragThreshold: 6
     readonly property int dragPreviewMaxSize: 256
@@ -174,93 +174,16 @@ PanelWindow {
     }
 
     function getWorkArea() {
-        let area = {
-            x: 0,
-            y: 0,
-            width: window.screen.width,
-            height: window.screen.height
+        const top = FloatLayoutUtils.screenEdgeInset(window.screen, "top", typeof ShellLayout !== "undefined" ? ShellLayout : undefined, SettingsData, Theme);
+        const bottom = FloatLayoutUtils.screenEdgeInset(window.screen, "bottom", typeof ShellLayout !== "undefined" ? ShellLayout : undefined, SettingsData, Theme);
+        const left = FloatLayoutUtils.screenEdgeInset(window.screen, "left", typeof ShellLayout !== "undefined" ? ShellLayout : undefined, SettingsData, Theme);
+        const right = FloatLayoutUtils.screenEdgeInset(window.screen, "right", typeof ShellLayout !== "undefined" ? ShellLayout : undefined, SettingsData, Theme);
+        return {
+            x: left,
+            y: top,
+            width: Math.max(0, window.screen.width - left - right),
+            height: Math.max(0, window.screen.height - top - bottom)
         };
-
-        if (SettingsData.barConfigs) {
-            SettingsData.barConfigs.forEach(cfg => {
-                if (!cfg.enabled || !cfg.visible)
-                    return;
-
-                let onThisScreen = false;
-                if (!cfg.screenPreferences || cfg.screenPreferences.includes("all")) {
-                    onThisScreen = true;
-                } else {
-                    onThisScreen = cfg.screenPreferences.includes(window.screen.name);
-                }
-
-                if (!onThisScreen)
-                    return;
-
-                const innerPadding = cfg.innerPadding ?? 4;
-                const spacing = cfg.spacing ?? 4;
-                const bottomGap = Theme.isConnectedEffect ? 0 : (cfg.bottomGap ?? 0);
-
-                let thickness = 0;
-                if (SettingsData.frameEnabled) {
-                    thickness = SettingsData.frameBarSize;
-                } else {
-                    const widgetThickness = Math.max(20, 26 + innerPadding * 0.6);
-                    const barHeight = Theme.barHeight;
-                    const effectiveBarThickness = Math.max(widgetThickness + innerPadding + 4, barHeight - 4 - (8 - innerPadding));
-                    thickness = effectiveBarThickness + spacing + bottomGap;
-                }
-
-                switch (cfg.position) {
-                case 0:
-                    area.y += thickness;
-                    area.height -= thickness;
-                    break;
-                case 1:
-                    area.height -= thickness;
-                    break;
-                case 2:
-                    area.x += thickness;
-                    area.width -= thickness;
-                    break;
-                case 3:
-                    area.width -= thickness;
-                    break;
-                }
-            });
-        }
-
-        if (SettingsData.dockEnabled) {
-            if (window.screen === Quickshell.screens[0]) {
-                const iconSize = SettingsData.dockIconSize ?? 40;
-                const spacing = SettingsData.dockSpacing ?? 4;
-                const borderThickness = SettingsData.dockBorderEnabled ? (SettingsData.dockBorderThickness ?? 1) : 0;
-                const bodyThickness = iconSize + spacing * 2 + borderThickness * 2;
-
-                const reserveOffset = SettingsData.dockBottomGap ?? 0;
-                const effectiveMargin = Theme.isConnectedEffect ? 0 : (SettingsData.dockMargin ?? 0);
-
-                const dockThickness = bodyThickness + reserveOffset + effectiveMargin + 8;
-
-                switch (SettingsData.dockPosition) {
-                case 0:
-                    area.y += dockThickness;
-                    area.height -= dockThickness;
-                    break;
-                case 1:
-                    area.height -= dockThickness;
-                    break;
-                case 2:
-                    area.x += dockThickness;
-                    area.width -= dockThickness;
-                    break;
-                case 3:
-                    area.width -= dockThickness;
-                    break;
-                }
-            }
-        }
-
-        return area;
     }
 
     function yPosForPosition(pos, winHeight, workArea) {
@@ -613,7 +536,6 @@ PanelWindow {
             stopPortalTransfer();
             window.portalKey = "";
             window.portalReady = false;
-            ++window.dndGeneration;
             if (!window.localFilePath) {
                 window.portalReady = true;
                 return;
