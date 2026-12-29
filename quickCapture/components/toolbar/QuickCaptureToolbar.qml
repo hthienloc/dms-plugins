@@ -101,8 +101,13 @@ Rectangle {
 
     readonly property color activeBackgroundColor: root.backgroundMode === "solid" ? root.backgroundSolidColor : (root.gradientActiveSlot === "start" ? root.backgroundGradientStart : root.backgroundGradientEnd)
 
-    width: isVertical ? 56 : (contentLayout.width + Theme.spacingM * 2)
-    height: isVertical ? (contentLayout.height + Theme.spacingM * 2) : 56
+    readonly property real maxAvailableWidth: parent ? Math.max(56, parent.width - Theme.spacingM * 2) : Number.MAX_VALUE
+    readonly property real maxAvailableHeight: parent ? Math.max(56, parent.height - Theme.spacingM * 2) : Number.MAX_VALUE
+    readonly property real desiredWidth: isVertical ? 56 : (contentLayout.width + Theme.spacingM * 2)
+    readonly property real desiredHeight: isVertical ? (contentLayout.height + Theme.spacingM * 2) : 56
+
+    width: isVertical ? 56 : Math.min(desiredWidth, maxAvailableWidth)
+    height: isVertical ? Math.min(desiredHeight, maxAvailableHeight) : 56
     radius: Theme.cornerRadius
 
     readonly property bool showBorder: root.pluginData["showToolbarBorder"] ?? false
@@ -144,19 +149,86 @@ Rectangle {
         }
     }
 
-    Item {
-        id: contentLayout
-        width: toolbarLoader.item ? toolbarLoader.item.width : 0
-        height: toolbarLoader.item ? toolbarLoader.item.height : 0
-        anchors.centerIn: parent
+    Flickable {
+        id: toolbarFlickable
+        anchors.fill: parent
+        anchors.leftMargin: root.isVertical ? 0 : Theme.spacingM
+        anchors.rightMargin: root.isVertical ? 0 : Theme.spacingM
+        anchors.topMargin: root.isVertical ? Theme.spacingM : 0
+        anchors.bottomMargin: root.isVertical ? Theme.spacingM : 0
+        clip: true
+        interactive: root.isVertical ? contentHeight > height : contentWidth > width
+        boundsBehavior: Flickable.StopAtBounds
+        flickableDirection: root.isVertical ? Flickable.VerticalFlick : Flickable.HorizontalFlick
+        contentWidth: root.isVertical ? width : Math.max(width, contentLayout.width)
+        contentHeight: root.isVertical ? Math.max(height, contentLayout.height) : height
 
-        Loader {
-            id: toolbarLoader
-            anchors.centerIn: parent
-            sourceComponent: {
-                if (root.currentTool === "background" || (root.currentTool === "colorpicker" && root.backgroundColorPickingSlot !== "none"))
-                    return backgroundLayout;
-                return annotationLayout;
+        function clampScroll() {
+            if (!interactive) {
+                contentX = 0;
+                contentY = 0;
+                return;
+            }
+            const maxX = Math.max(0, contentWidth - width);
+            const maxY = Math.max(0, contentHeight - height);
+            contentX = Math.max(0, Math.min(maxX, contentX));
+            contentY = Math.max(0, Math.min(maxY, contentY));
+        }
+
+        onWidthChanged: clampScroll()
+        onHeightChanged: clampScroll()
+        onContentWidthChanged: clampScroll()
+        onContentHeightChanged: clampScroll()
+        onInteractiveChanged: {
+            if (!interactive) {
+                contentX = 0;
+                contentY = 0;
+            }
+        }
+
+        Connections {
+            target: root
+            function onIsVerticalChanged() {
+                toolbarFlickable.clampScroll();
+            }
+        }
+
+        WheelHandler {
+            enabled: toolbarFlickable.interactive
+            onWheel: event => {
+                const pixelDelta = event.pixelDelta.y !== 0 ? event.pixelDelta.y : event.pixelDelta.x;
+                const angleDelta = event.angleDelta.y !== 0 ? event.angleDelta.y : event.angleDelta.x;
+                const delta = pixelDelta !== 0 ? pixelDelta : angleDelta * 0.5;
+                if (root.isVertical) {
+                    const maxY = Math.max(0, toolbarFlickable.contentHeight - toolbarFlickable.height);
+                    toolbarFlickable.contentY = Math.max(0, Math.min(maxY, toolbarFlickable.contentY - delta));
+                } else {
+                    const maxX = Math.max(0, toolbarFlickable.contentWidth - toolbarFlickable.width);
+                    toolbarFlickable.contentX = Math.max(0, Math.min(maxX, toolbarFlickable.contentX - delta));
+                }
+                event.accepted = true;
+            }
+        }
+
+        Item {
+            id: contentLayout
+            width: toolbarLoader.item ? toolbarLoader.item.width : 0
+            height: toolbarLoader.item ? toolbarLoader.item.height : 0
+            x: root.isVertical ? (toolbarFlickable.width - width) / 2 : (toolbarFlickable.contentWidth > toolbarFlickable.width ? 0 : (toolbarFlickable.width - width) / 2)
+            y: root.isVertical ? (toolbarFlickable.contentHeight > toolbarFlickable.height ? 0 : (toolbarFlickable.height - height) / 2) : (toolbarFlickable.height - height) / 2
+
+            Loader {
+                id: toolbarLoader
+                anchors.centerIn: parent
+                sourceComponent: {
+                    if (root.currentTool === "background" || (root.currentTool === "colorpicker" && root.backgroundColorPickingSlot !== "none"))
+                        return backgroundLayout;
+                    return annotationLayout;
+                }
+                onSourceComponentChanged: {
+                    toolbarFlickable.contentX = 0;
+                    toolbarFlickable.contentY = 0;
+                }
             }
         }
     }
