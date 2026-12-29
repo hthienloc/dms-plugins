@@ -171,8 +171,8 @@ Item {
             const screen = screens[i];
             if (!screen)
                 continue;
-            const sx = screen.x ?? 0;
-            const sy = screen.y ?? 0;
+            const sx = screen.x ?? screen.geometry?.x ?? 0;
+            const sy = screen.y ?? screen.geometry?.y ?? 0;
             const sw = screen.width ?? 0;
             const sh = screen.height ?? 0;
             if (sw <= 0 || sh <= 0)
@@ -214,8 +214,8 @@ Item {
             return false;
         setRegion(x, y, w, h);
         root.regionMonitorName = screen.name || "";
-        root.regionMonitorX = screen.x ?? 0;
-        root.regionMonitorY = screen.y ?? 0;
+        root.regionMonitorX = screen.x ?? screen.geometry?.x ?? 0;
+        root.regionMonitorY = screen.y ?? screen.geometry?.y ?? 0;
         root.regionMonitorW = screen.width ?? 0;
         root.regionMonitorH = screen.height ?? 0;
         root.regionMonitorScale = root.screenScaleFor(screen);
@@ -322,6 +322,32 @@ Item {
         };
     }
 
+    // Portal ScreenCast does not report which compositor output was selected.
+    // Detect when multiple connected screens share the captured output's dimensions.
+    function hasAmbiguousMonitorDimensions(region) {
+        if (!region || !region.monitorName || region.monitorW <= 0 || region.monitorH <= 0 || region.scale <= 0)
+            return false;
+        const expectedW = Math.round(region.monitorW * region.scale);
+        const expectedH = Math.round(region.monitorH * region.scale);
+        const screens = Quickshell.screens || [];
+        let matchCount = 0;
+        for (let i = 0; i < screens.length; i++) {
+            const screen = screens[i];
+            if (!screen)
+                continue;
+            const scale = root.screenScaleFor(screen);
+            const sw = Math.round((screen.width ?? 0) * scale);
+            const sh = Math.round((screen.height ?? 0) * scale);
+            if ((Math.abs(sw - expectedW) <= 1 && Math.abs(sh - expectedH) <= 1)
+                || (Math.abs(sw - expectedH) <= 1 && Math.abs(sh - expectedW) <= 1)) {
+                matchCount++;
+                if (matchCount > 1)
+                    return true;
+            }
+        }
+        return false;
+    }
+
     function portalTokenDirectory() {
         return Paths.strip(Paths.cache) + "/quickCapture/portal-tokens";
     }
@@ -333,10 +359,10 @@ Item {
 
     function portalTokenKey(activeMode, source) {
         if (activeMode === "region")
-            return root.regionMonitorName || "region";
+            return root.regionMonitorName ? "region-" + root.regionMonitorName : "region";
         if (activeMode === "screen") {
             const target = root.screenSource();
-            return target || "screen";
+            return target ? "screen-" + target : "screen";
         }
         return activeMode || source || "portal";
     }
@@ -440,8 +466,9 @@ Item {
         onTriggered: {
             if (root.outputPath === "")
                 return;
+            const checkToken = root.operationToken;
             Proc.runCommand("quickCapture.checkRecordingFile", ["sh", "-c", 'test -f "$1"', "_", root.outputPath], (stdout, exitCode) => {
-                if (exitCode !== 0 || root.recordingState !== "starting")
+                if (checkToken !== root.operationToken || exitCode !== 0 || root.recordingState !== "starting")
                     return;
                 fileCheckTimer.stop();
                 safetyTimer.stop();
@@ -540,6 +567,7 @@ Item {
                     Proc.runCommand("quickCapture.cleanupGif", ["rm", "-f", "--", gifTarget]);
                     root.targetGifPath = "";
                 }
+                root.operationToken += 1;
                 root.executeRecordingProcess(prevMode, prevGeom, true);
                 return;
             }
@@ -557,7 +585,8 @@ Item {
                     }
                 }
                 root.isFlatpakActive = true;
-                root.executeRecordingProcess(prevMode, prevGeom);
+                root.operationToken += 1;
+                root.executeRecordingProcess(prevMode, prevGeom, wasPortalCapture);
                 return;
             }
 
@@ -722,11 +751,20 @@ Item {
             safetyTimer.interval = usesPortal ? 120000 : 20000;
             safetyTimer.restart();
         };
-        Proc.runCommand("quickCapture.mkdirRecording", ["mkdir", "-p", resolvedDir], () => {
+        Proc.runCommand("quickCapture.mkdirRecording", ["mkdir", "-p", "--", resolvedDir], () => {
             if (token !== root.operationToken || root.recordingState !== "idle")
                 return;
             if (usesPortal) {
-                Proc.runCommand("quickCapture.mkdirPortalTokens", ["sh", "-c", 'umask 077 && mkdir -p -- "$1" && chmod 700 -- "$1"', "sh", root.portalTokenDirectory()], launch);
+                Proc.runCommand("quickCapture.mkdirPortalTokens", ["sh", "-c", 'umask 077 && mkdir -p -- "$1" && chmod 700 -- "$1"', "sh", root.portalTokenDirectory()], (out, exitCode) => {
+                    if (token !== root.operationToken || root.recordingState !== "idle")
+                        return;
+                    if (exitCode !== 0) {
+                        console.warn("quickCapture: failed to prepare portal token directory (exit " + exitCode + ")");
+                        root.sendNotification(I18n.trFor("quickCapture", "Failed to prepare secure portal token directory."), true);
+                        return;
+                    }
+                    launch();
+                });
                 return;
             }
             launch();
@@ -781,7 +819,7 @@ Item {
                 return;
             }
             const escapedPath = Helpers.escapeRegex(targetOutput);
-            Proc.runCommand("quickCapture.signalRecorderByPath", ["pkill", "-" + sig, "-f", "--", "^gpu-screen-recorder .*-o " + escapedPath + "(\\s|$)"], (stdout, exitCode) => {
+            Proc.runCommand("quickCapture.signalRecorderByPath", ["pkill", "-" + sig, "-f", "--", "^([^ ]*/)?gpu-screen-recorder .*-o " + escapedPath + "([[:space:]]|$)"], (stdout, exitCode) => {
                 const success = exitCode === 0;
                 if (!success)
                     console.warn("quickCapture: failed to signal recorder via scoped pkill (exit " + exitCode + ")");
@@ -819,11 +857,13 @@ Item {
             if (token !== root.operationToken || root.recordingState !== "stopping")
                 return;
             if (!success) {
-                safetyTimer.stop();
                 if (root.isFlatpakActive && recorderProcess.running) {
                     console.warn("quickCapture: Flatpak pkill failed; falling back to direct process signal");
+                    safetyTimer.interval = 5000;
+                    safetyTimer.restart();
                     recorderProcess.signal(2);
                 } else {
+                    safetyTimer.stop();
                     root.recordingState = root.isPaused ? "paused" : "recording";
                 }
             }
@@ -841,6 +881,7 @@ Item {
         const gifTarget = root.targetGifPath;
 
         root.operationToken += 1;
+        const cancelToken = root.operationToken;
         root.activeProcessingKind = "";
         root.activeProcessingFiles = [];
         root.isProcessing = false;
@@ -866,7 +907,7 @@ Item {
         if (gifTarget)
             Proc.runCommand("quickCapture.cleanupGif", ["rm", "-f", "--", gifTarget]);
         signalRecorder("KILL", success => {
-            if (!success && recorderProcess.running)
+            if (!success && cancelToken === root.operationToken && recorderProcess.running)
                 recorderProcess.signal(9);
             if (output)
                 Proc.runCommand("quickCapture.cleanupRecording", ["rm", "-f", "--", output]);
@@ -931,17 +972,31 @@ Item {
             return;
         const recoveryPath = root.uncroppedRecoveryPath(videoPath);
         const recoveryDir = recoveryPath.slice(0, recoveryPath.lastIndexOf("/")) || "/";
+        const recoveryFile = recoveryPath.slice(recoveryPath.lastIndexOf("/") + 1);
+        const dotIdx = recoveryFile.lastIndexOf(".");
+        const recoveryBase = dotIdx > 0 ? recoveryFile.slice(0, dotIdx) : recoveryFile;
+        const recoveryExt = dotIdx > 0 ? recoveryFile.slice(dotIdx) : "";
         root.activeProcessingFiles = (root.activeProcessingFiles || []).concat([recoveryPath]);
-        Proc.runCommand("quickCapture.recoverUncropped." + token, ["sh", "-c", 'umask 077; chmod 600 -- "$1" 2>/dev/null; mkdir -p -- "$3" || exit 2; if mv -f -- "$1" "$2"; then chmod 600 -- "$2" 2>/dev/null; exit 0; fi; exit 1', "sh", videoPath, recoveryPath, recoveryDir], (out, code) => {
+        const script = 'umask 077; chmod_failed=0; chmod 600 -- "$1" || chmod_failed=1; mkdir -p -- "$2" || { [ "$chmod_failed" -ne 0 ] && exit 4; exit 2; }; dest="$2/$3$4"; if [ -e "$dest" ]; then i=1; while [ -e "$2/$3_$i$4" ]; do i=$((i + 1)); done; dest="$2/$3_$i$4"; fi; if mv -n -- "$1" "$dest" && [ -e "$dest" ] && [ ! -e "$1" ]; then chmod 600 -- "$dest" || chmod_failed=1; printf "%s" "$dest"; [ "$chmod_failed" -ne 0 ] && exit 3; exit 0; fi; [ "$chmod_failed" -ne 0 ] && exit 4; exit 1';
+        Proc.runCommand("quickCapture.recoverUncropped." + token, ["sh", "-c", script, "sh", videoPath, recoveryDir, recoveryBase, recoveryExt], (out, code) => {
+            const movedOk = code === 0 || code === 3;
+            const chmodFailed = code === 3 || code === 4;
+            const reportedDest = String(out || "").replace(/\n$/, "");
+            const actualDest = movedOk && reportedDest ? reportedDest : recoveryPath;
             if (token !== root.operationToken) {
-                if (code === 0)
-                    Proc.runCommand("quickCapture.recoveryCleanup." + token, ["rm", "-f", "--", recoveryPath]);
+                if (movedOk)
+                    Proc.runCommand("quickCapture.recoveryCleanup." + token, ["rm", "-f", "--", actualDest]);
                 return;
             }
-            const savedTo = code === 0 ? recoveryPath : videoPath;
+            const savedTo = movedOk ? actualDest : videoPath;
             if (root.endProcessing(token)) {
                 root.outputPath = savedTo;
-                root.sendNotification(I18n.trFor("quickCapture", "Failed to crop region recording. Full recording saved to %1").arg(savedTo), true);
+                if (chmodFailed) {
+                    console.warn("quickCapture: failed to restrict permissions (chmod 600) on preserved recording " + savedTo);
+                    root.sendNotification(I18n.trFor("quickCapture", "Failed to crop region recording. Full recording saved to %1, but permissions could not be restricted (chmod 600 failed).").arg(savedTo), true);
+                } else {
+                    root.sendNotification(I18n.trFor("quickCapture", "Failed to crop region recording. Full recording saved to %1").arg(savedTo), true);
+                }
             }
         });
     }
@@ -1009,6 +1064,10 @@ Item {
                 failCrop();
                 return;
             }
+            // Do not reject same-size multi-monitor setups (e.g. dual 1080p) because portal output
+            // identity cannot be verified solely from dimensions; rely on the per-monitor restore token.
+            if (root.hasAmbiguousMonitorDimensions(region))
+                console.warn("quickCapture: multiple monitors match " + videoW + "x" + videoH + "; cannot verify portal captured " + region.monitorName + " from dimensions alone");
 
             const cropX = Math.round(mapped.x);
             const cropY = Math.round(mapped.y);
@@ -1080,7 +1139,7 @@ Item {
                     root.sendNotification(I18n.trFor("quickCapture", "Failed to convert recording to GIF."), true);
                     return;
                 }
-                root.extractThumbnailAndNotify(gifTarget, durationSecs);
+                root.extractThumbnailAndNotify(gifTarget, durationSecs, token);
             });
         });
     }
@@ -1093,20 +1152,25 @@ Item {
                 if (token !== root.operationToken)
                     return;
                 root.recordedAudioCount = 1;
-                root.extractThumbnailAndNotify(videoPath, durationSecs);
+                root.extractThumbnailAndNotify(videoPath, durationSecs, token);
             }, token);
             return;
         }
-        root.extractThumbnailAndNotify(videoPath, durationSecs);
+        root.extractThumbnailAndNotify(videoPath, durationSecs, token);
     }
 
-    function extractThumbnailAndNotify(targetPath, durationSecs) {
+    function extractThumbnailAndNotify(targetPath, durationSecs, token) {
+        const notifyToken = token !== undefined ? token : root.operationToken;
+        if (notifyToken !== root.operationToken)
+            return;
         const thumbPath = "/tmp/dms_recording_thumb_" + Date.now() + ".png";
         const ffmpegArgs = ["ffmpeg", "-y"];
         if (durationSecs >= 1)
             ffmpegArgs.push("-ss", "00:00:01");
         ffmpegArgs.push("-i", targetPath, "-vf", "crop='min(iw,ih)':'min(iw,ih)',scale='min(256,iw)':'min(256,ih)'", "-vframes", "1", thumbPath);
         Proc.runCommand("quickCapture.thumbnail", ffmpegArgs, (stdout, exitCode) => {
+            if (notifyToken !== root.operationToken)
+                return;
             const icon = exitCode === 0 ? thumbPath : "video-x-generic";
             const filename = targetPath.split("/").pop();
             root.sendNotification(I18n.trFor("quickCapture", "Saved %1 (%2)").arg(filename).arg(formatDuration(durationSecs)), false, icon, targetPath);

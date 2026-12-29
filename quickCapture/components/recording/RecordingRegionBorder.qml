@@ -27,6 +27,7 @@ Variants {
         WlrLayershell.exclusiveZone: -1
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
 
+        // Use an off-screen 1x1 input mask because an empty Region {} may be ignored by some compositors.
         mask: Region { x: -10; y: -10; width: 1; height: 1 }
 
         anchors {
