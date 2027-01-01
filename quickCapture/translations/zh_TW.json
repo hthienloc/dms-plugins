@@ -1,123 +1,129 @@
 {
   "%1 Font": {
-    "%1 Font": ""
+    "%1 Font": "%1 字型"
   },
   "%1 is not installed": {
-    "%1 is not installed": ""
+    "%1 is not installed": "未安裝 %1"
   },
   "1 Connecting Line": {
-    "1 Connecting Line": ""
+    "1 Connecting Line": "1 條連線線"
   },
   "2 Connecting Lines": {
-    "2 Connecting Lines": ""
+    "2 Connecting Lines": "2 條連線線"
   },
   "Action": {
-    "Action": "動作"
+    "Action": "操作"
   },
   "Action on %1": {
-    "Action on %1": ""
+    "Action on %1": "對 %1 的操作"
   },
   "Active": {
-    "Active": ""
+    "Active": "活動"
   },
   "Adaptive": {
-    "Adaptive": ""
+    "Adaptive": "自適應"
   },
   "Add": {
     "Add": "新增"
   },
   "Add Text Note": {
-    "Add Text Note": ""
+    "Add Text Note": "新增文字備註"
   },
   "Alignment": {
-    "Alignment": ""
+    "Alignment": "對齊方式"
   },
   "All Outputs": {
-    "All Outputs": ""
+    "All Outputs": "所有顯示器"
   },
   "Annotating": {
-    "Annotating": ""
+    "Annotating": "標註中"
   },
   "Annotation Tools": {
-    "Annotation Tools": ""
+    "Annotation Tools": "標註工具"
   },
   "Anonymous Copy": {
-    "Anonymous Copy": ""
+    "Anonymous Copy": "匿名複製"
   },
   "Applies to panel-triggered captures.": {
-    "Applies to panel-triggered captures.": ""
+    "Applies to panel-triggered captures.": "適用於從面板觸發的截圖。"
   },
   "Arrow": {
-    "Arrow": ""
+    "Arrow": "箭頭"
   },
   "Aspect Ratio": {
-    "Aspect Ratio": ""
+    "Aspect Ratio": "寬高比"
   },
   "Audio": {
     "Audio": "音訊"
   },
   "Audio & Overlay": {
-    "Audio & Overlay": ""
+    "Audio & Overlay": "音訊與覆蓋層"
   },
   "Audio Codec": {
     "Audio Codec": "音訊編解碼器"
+  },
+  "Audio recording is disabled when using the %1 backend.": {
+    "Audio recording is disabled when using the %1 backend.": "使用 %1 後端時已停用音訊錄製。"
   },
   "Auto": {
     "Auto": "自動"
   },
   "Auto (Screen Scale)": {
-    "Auto (Screen Scale)": ""
+    "Auto (Screen Scale)": "自動（螢幕縮放）"
   },
   "Auto Balance": {
-    "Auto Balance": ""
+    "Auto Balance": "自動平衡"
   },
   "Auto prefers DankBar.": {
-    "Auto prefers DankBar.": ""
+    "Auto prefers DankBar.": "自動模式優先使用 Dank 狀態列。"
+  },
+  "Auto prefers GPU and falls back to %1 (no pause support).": {
+    "Auto prefers GPU and falls back to %1 (no pause support).": "自動模式優先使用 GPU，失敗時改用 %1（不支援暫停）。"
   },
   "Auto prefers native %1 and falls back to Flatpak.": {
     "Auto prefers native %1 and falls back to Flatpak.": ""
   },
   "Auto-apply background defaults": {
-    "Auto-apply background defaults": ""
+    "Auto-apply background defaults": "自動套用背景預設值"
   },
   "Auto-close the loop when ending near the start point.": {
-    "Auto-close the loop when ending near the start point.": ""
+    "Auto-close the loop when ending near the start point.": "當結束點靠近起點時自動閉合。"
   },
   "Auto-minimize": {
-    "Auto-minimize": ""
+    "Auto-minimize": "自動最小化"
   },
   "Auto-select a tool preset on hover, without releasing the mouse.": {
-    "Auto-select a tool preset on hover, without releasing the mouse.": ""
+    "Auto-select a tool preset on hover, without releasing the mouse.": "懸停時自動選擇工具預設，無需鬆開滑鼠。"
   },
   "Auto-tiling": {
-    "Auto-tiling": ""
+    "Auto-tiling": "自動平鋪"
   },
   "Automatically minimize the float window after a delay": {
-    "Automatically minimize the float window after a delay": ""
+    "Automatically minimize the float window after a delay": "延遲後自動最小化浮動視窗"
   },
   "Automatically stack windows to avoid overlap": {
-    "Automatically stack windows to avoid overlap": ""
+    "Automatically stack windows to avoid overlap": "自動堆疊視窗以避免重疊"
   },
   "Back": {
-    "Back": ""
+    "Back": "返回"
   },
   "Back to Annotation": {
-    "Back to Annotation": ""
+    "Back to Annotation": "返回標註"
   },
   "Background": {
     "Background": "背景"
   },
   "Background Defaults": {
-    "Background Defaults": ""
+    "Background Defaults": "背景預設值"
   },
   "Background Images": {
-    "Background Images": ""
+    "Background Images": "背景圖片"
   },
   "Background Mode": {
-    "Background Mode": ""
+    "Background Mode": "背景模式"
   },
   "Background Presets": {
-    "Background Presets": ""
+    "Background Presets": "背景預設"
   },
   "Background image": {
     "Background image": "背景圖片"
@@ -126,13 +132,13 @@
     "Balanced": "平衡"
   },
   "Bar Interactions": {
-    "Bar Interactions": ""
+    "Bar Interactions": "狀態列互動"
   },
   "Blink Recording Dot": {
-    "Blink Recording Dot": ""
+    "Blink Recording Dot": "錄製紅點閃爍"
   },
   "Blur Background Image": {
-    "Blur Background Image": ""
+    "Blur Background Image": "模糊背景圖片"
   },
   "Bold": {
     "Bold": "粗體"
@@ -144,13 +150,13 @@
     "Border Width": "邊框寬度"
   },
   "Both": {
-    "Both": ""
+    "Both": "兩者"
   },
   "Bottom": {
-    "Bottom": "下方"
+    "Bottom": "底部"
   },
   "Bottom Center": {
-    "Bottom Center": "底部中央"
+    "Bottom Center": "中下"
   },
   "Bottom Left": {
     "Bottom Left": "左下"
@@ -159,64 +165,64 @@
     "Bottom Right": "右下"
   },
   "Browse": {
-    "Browse": ""
+    "Browse": "瀏覽"
   },
   "Callout": {
-    "Callout": ""
+    "Callout": "標註框"
   },
   "Callout Zoom": {
-    "Callout Zoom": ""
+    "Callout Zoom": "標註框縮放"
   },
   "Cancel": {
     "Cancel": "取消"
   },
   "Capture": {
-    "Capture": ""
+    "Capture": "截圖"
   },
   "Capture Actions": {
-    "Capture Actions": ""
+    "Capture Actions": "截圖操作"
   },
   "Capture Fullscreen": {
-    "Capture Fullscreen": ""
+    "Capture Fullscreen": "全螢幕截圖"
   },
   "Capture Options": {
-    "Capture Options": ""
+    "Capture Options": "截圖選項"
   },
   "Capture Region": {
-    "Capture Region": ""
+    "Capture Region": "區域截圖"
   },
   "Capture Window": {
-    "Capture Window": ""
+    "Capture Window": "視窗截圖"
   },
   "Capturing...": {
-    "Capturing...": ""
+    "Capturing...": "正在截圖…"
   },
   "Center": {
-    "Center": ""
+    "Center": "置中"
   },
   "Choose Color": {
     "Choose Color": "選擇顏色"
   },
   "Choose notifications shown after copy or save.": {
-    "Choose notifications shown after copy or save.": ""
+    "Choose notifications shown after copy or save.": "選擇複製或儲存後顯示的通知。"
   },
   "Choose the editor shape for portrait or landscape screens.": {
-    "Choose the editor shape for portrait or landscape screens.": ""
+    "Choose the editor shape for portrait or landscape screens.": "為直向或橫向螢幕選擇編輯器形狀。"
   },
   "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": {
-    "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": ""
+    "Choose where the recording status and controls appear: Auto (DankBar if present, otherwise Floating Pill), DankBar, Floating Pill, or Both.": "選擇錄製狀態和控制項的顯示位置：自動（如果有 Dank 狀態列則使用 Dank 狀態列，否則使用懸浮膠囊）、Dank 狀態列、懸浮膠囊或兩者。"
   },
   "Choose whether the editor opens as a modal overlay or a movable floating window.": {
-    "Choose whether the editor opens as a modal overlay or a movable floating window.": ""
+    "Choose whether the editor opens as a modal overlay or a movable floating window.": "選擇編輯器以模態覆蓋層還是可移動的浮動視窗開啟。"
   },
   "Choose which monitor to capture during full screen recording.": {
-    "Choose which monitor to capture during full screen recording.": ""
+    "Choose which monitor to capture during full screen recording.": "選擇全螢幕錄製期間要錄製的顯示器。"
   },
   "Clean Text Eraser": {
-    "Clean Text Eraser": ""
+    "Clean Text Eraser": "文字擦除工具"
   },
   "Clear saved region selection before each capture": {
-    "Clear saved region selection before each capture": ""
+    "Clear saved region selection before each capture": "每次截圖前清除已儲存的區域選擇"
   },
   "Clipboard": {
     "Clipboard": "剪貼簿"
@@ -225,1152 +231,1173 @@
     "Close": "關閉"
   },
   "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": {
-    "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": ""
+    "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": "在控制中心面板中觸發截圖操作時，先關閉控制中心。透過快速鍵或 IPC 進行的截圖操作不受此影響。"
   },
   "Close Control Center before panel-triggered captures.": {
-    "Close Control Center before panel-triggered captures.": ""
+    "Close Control Center before panel-triggered captures.": "從面板觸發截圖前先關閉控制中心。"
   },
   "Color": {
     "Color": "顏色"
   },
   "Color %1 copied": {
-    "Color %1 copied": "顏色 %1 已複製"
+    "Color %1 copied": "已複製 HEX 顏色 %1"
   },
   "Color Palette": {
-    "Color Palette": ""
+    "Color Palette": "調色盤"
   },
   "Color Picker": {
-    "Color Picker": "顏色選擇器"
+    "Color Picker": "取色器"
   },
   "Compact Bottom Toolbar": {
-    "Compact Bottom Toolbar": ""
+    "Compact Bottom Toolbar": "緊湊底部工具列"
   },
   "Configure up to %1 quick-access tool presets. Right-click during capture to open the radial menu.": {
-    "Configure up to %1 quick-access tool presets. Right-click during capture to open the radial menu.": ""
+    "Configure up to %1 quick-access tool presets. Right-click during capture to open the radial menu.": "設定最多 %1 個快速存取工具預設。截圖時右鍵點選可開啟環形選單。"
   },
   "Conic Gradient": {
-    "Conic Gradient": ""
+    "Conic Gradient": "錐形漸層"
   },
   "Container Format": {
-    "Container Format": ""
+    "Container Format": "容器格式"
   },
   "Controls the preview pixel budget while editing. Lower it if you experience lag. Does not affect the final saved image quality.": {
-    "Controls the preview pixel budget while editing. Lower it if you experience lag. Does not affect the final saved image quality.": ""
+    "Controls the preview pixel budget while editing. Lower it if you experience lag. Does not affect the final saved image quality.": "控制編輯時的預覽畫素預算。如果卡頓請調低。不影響最終儲存的圖片品質。"
   },
   "Converting recording to GIF...": {
-    "Converting recording to GIF...": ""
+    "Converting recording to GIF...": "正在將錄影轉換為 GIF…"
   },
   "Copied Anonymously": {
-    "Copied Anonymously": ""
+    "Copied Anonymously": "已匿名複製"
   },
   "Copied to clipboard": {
-    "Copied to clipboard": "複製到剪貼簿"
+    "Copied to clipboard": "已複製到剪貼簿"
   },
   "Copied!": {
-    "Copied!": "已複製!"
+    "Copied!": "已複製！"
   },
   "Copy": {
     "Copy": "複製"
   },
   "Copy & Save": {
-    "Copy & Save": ""
+    "Copy & Save": "複製並儲存"
   },
   "Copy Color": {
-    "Copy Color": ""
+    "Copy Color": "複製顏色"
   },
   "Copy Current Palette": {
-    "Copy Current Palette": ""
+    "Copy Current Palette": "複製目前調色盤"
   },
   "Copy and customize this preset": {
-    "Copy and customize this preset": ""
+    "Copy and customize this preset": "複製並自訂此預設"
   },
   "Copy vector / Paste / Duplicate": {
-    "Copy vector / Paste / Duplicate": ""
+    "Copy vector / Paste / Duplicate": "複製向量 / 貼上 / 建立副本"
   },
   "Corner Radius": {
     "Corner Radius": "圓角半徑"
   },
   "Could not crop image": {
-    "Could not crop image": ""
+    "Could not crop image": "無法裁切圖片"
   },
   "Credits": {
-    "Credits": ""
+    "Credits": "致謝"
   },
   "Crop / Resize": {
-    "Crop / Resize": ""
+    "Crop / Resize": "裁切/調整大小"
   },
   "Custom": {
     "Custom": "自訂"
   },
   "DankBar": {
-    "DankBar": ""
+    "DankBar": "Dank 狀態列"
   },
   "Dark": {
-    "Dark": ""
+    "Dark": "深色"
   },
   "Darken the image to improve foreground contrast": {
-    "Darken the image to improve foreground contrast": ""
+    "Darken the image to improve foreground contrast": "壓暗圖片以提高前景對比度"
   },
   "Dashed Line": {
-    "Dashed Line": ""
+    "Dashed Line": "虛線"
   },
   "Default Microphone": {
-    "Default Microphone": ""
+    "Default Microphone": "預設麥克風"
   },
   "Default Output": {
-    "Default Output": ""
+    "Default Output": "預設輸出"
   },
   "Default Watermark": {
-    "Default Watermark": ""
+    "Default Watermark": "預設浮水印"
   },
   "Delete": {
     "Delete": "刪除"
   },
   "Dim Background Image": {
-    "Dim Background Image": ""
+    "Dim Background Image": "調暗背景圖片"
   },
   "Dim Intensity": {
-    "Dim Intensity": ""
+    "Dim Intensity": "調暗強度"
   },
   "Dim Pill When Unhovered": {
-    "Dim Pill When Unhovered": ""
+    "Dim Pill When Unhovered": "未懸停時調暗膠囊"
   },
   "Discard & Close": {
-    "Discard & Close": ""
+    "Discard & Close": "放棄並關閉"
   },
   "Display": {
-    "Display": "顯示"
+    "Display": "顯示器"
   },
   "Display Mode": {
-    "Display Mode": ""
+    "Display Mode": "顯示模式"
   },
   "Done": {
-    "Done": ""
+    "Done": "完成"
   },
   "Dotted Line": {
-    "Dotted Line": ""
+    "Dotted Line": "點線"
   },
   "Drag Image": {
-    "Drag Image": ""
+    "Drag Image": "拖曳圖片"
   },
   "Draw an outer ring using the stamp number color": {
-    "Draw an outer ring using the stamp number color": ""
+    "Draw an outer ring using the stamp number color": "用數字印章的顏色繪製外環"
   },
   "Drop an image onto the bar icon to annotate it.": {
-    "Drop an image onto the bar icon to annotate it.": ""
+    "Drop an image onto the bar icon to annotate it.": "將圖片拖放到狀態列圖示上進行標註。"
   },
   "Drop image onto bar icon to annotate it": {
-    "Drop image onto bar icon to annotate it": ""
+    "Drop image onto bar icon to annotate it": "將圖片拖放到狀態列圖示上進行標註。"
   },
   "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": {
-    "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": ""
+    "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": "每個命令都接受操作引數：%1（開啟編輯器）或 %2（置頂視窗）。"
   },
   "Edge Spacing": {
     "Edge Spacing": "邊緣間距"
   },
   "Edit": {
-    "Edit": ""
+    "Edit": "編輯"
   },
   "Edit Color Palette": {
-    "Edit Color Palette": ""
+    "Edit Color Palette": "編輯調色盤"
   },
   "Edit Text Note": {
-    "Edit Text Note": ""
+    "Edit Text Note": "編輯文字備註"
   },
   "Editor": {
-    "Editor": ""
+    "Editor": "編輯器"
   },
   "Ellipse": {
-    "Ellipse": ""
+    "Ellipse": "橢圓"
   },
   "Enable background automatically when opening the editor": {
-    "Enable background automatically when opening the editor": ""
+    "Enable background automatically when opening the editor": "開啟編輯器時自動啟用背景"
   },
   "Eraser": {
-    "Eraser": ""
+    "Eraser": "橡皮擦"
   },
   "Experimental": {
-    "Experimental": ""
+    "Experimental": "實驗性"
   },
   "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.": {
-    "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.": ""
+    "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.": "實驗性：將編輯器和固定的浮動視窗交給 dux-annotate 處理。不可用時改用內建編輯器。"
   },
   "Fade the floating pill when not hovered.": {
-    "Fade the floating pill when not hovered.": ""
+    "Fade the floating pill when not hovered.": "未懸停時淡化懸浮膠囊。"
   },
   "Failed to convert recording to GIF.": {
-    "Failed to convert recording to GIF.": ""
+    "Failed to convert recording to GIF.": "錄影轉換為 GIF 失敗。"
   },
   "Failed to copy screenshot": {
-    "Failed to copy screenshot": ""
+    "Failed to copy screenshot": "無法複製截圖"
   },
   "Failed to create float window.": {
-    "Failed to create float window.": ""
+    "Failed to create float window.": "無法建立浮動視窗。"
+  },
+  "Failed to crop region recording. Full recording saved to %1": {
+    "Failed to crop region recording. Full recording saved to %1": ""
+  },
+  "Failed to crop region recording. Full recording saved to %1, but permissions could not be restricted (chmod 600 failed).": {
+    "Failed to crop region recording. Full recording saved to %1, but permissions could not be restricted (chmod 600 failed).": ""
   },
   "Failed to download image.": {
-    "Failed to download image.": ""
+    "Failed to download image.": "無法下載圖片。"
   },
   "Failed to generate blurred background image": {
-    "Failed to generate blurred background image": ""
+    "Failed to generate blurred background image": "生成模糊背景圖片失敗"
   },
   "Failed to load image: %1": {
-    "Failed to load image: %1": ""
+    "Failed to load image: %1": "無法載入圖片：%1"
+  },
+  "Failed to merge audio tracks.": {
+    "Failed to merge audio tracks.": ""
+  },
+  "Failed to prepare secure portal token directory.": {
+    "Failed to prepare secure portal token directory.": ""
   },
   "Failed to save screenshot": {
-    "Failed to save screenshot": ""
+    "Failed to save screenshot": "儲存截圖失敗"
   },
   "Fallback if no DankBar": {
-    "Fallback if no DankBar": ""
+    "Fallback if no DankBar": "沒有 Dank 狀態列時的後備方案"
   },
   "File": {
     "File": "檔案"
   },
   "Filename Pattern": {
-    "Filename Pattern": ""
+    "Filename Pattern": "檔名模式"
   },
   "Flip Horizontal": {
-    "Flip Horizontal": ""
+    "Flip Horizontal": "水平翻轉"
   },
   "Flip Vertical": {
-    "Flip Vertical": ""
+    "Flip Vertical": "垂直翻轉"
   },
   "Float": {
     "Float": "浮動"
   },
   "Float Window": {
-    "Float Window": ""
+    "Float Window": "浮動視窗"
   },
   "Float service not available.": {
-    "Float service not available.": ""
+    "Float service not available.": "浮動服務不可用。"
   },
   "Floating": {
     "Floating": "浮動"
   },
   "Floating Pill": {
-    "Floating Pill": ""
+    "Floating Pill": "懸浮膠囊"
   },
   "Floating window and continuous editing workflow.": {
-    "Floating window and continuous editing workflow.": ""
+    "Floating window and continuous editing workflow.": "浮動視窗與連續編輯工作流程。"
   },
   "Focused Screen": {
-    "Focused Screen": ""
+    "Focused Screen": "目前聚焦的螢幕"
   },
   "Folder": {
-    "Folder": ""
+    "Folder": "資料夾"
   },
   "Font Size": {
-    "Font Size": "字體大小"
+    "Font Size": "字型大小"
   },
   "Font family used for number stamp labels": {
-    "Font family used for number stamp labels": ""
+    "Font family used for number stamp labels": "數字印章標籤使用的字型族"
   },
   "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": {
-    "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": ""
+    "Format tokens: %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second), {zzz} (Ms)": "格式標記：%Y（年）、%y（兩位年份）、%m（月）、%d（日）、%H（小時）、%M（分鐘）、%S（秒）、{zzz}（毫秒）"
   },
   "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": {
-    "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": ""
+    "Format tokens: {user} (Username), \\n (New Line), %Y (Year), %y (2-digit year), %m (Month), %d (Day), %H (Hour), %M (Minute), %S (Second)": "格式標記：{user}（使用者名稱）、\\n（換行）、%Y（年）、%y（兩位年份）、%m（月）、%d（日）、%H（小時）、%M（分鐘）、%S（秒）"
   },
   "Format: %1 (%2 FPS)": {
-    "Format: %1 (%2 FPS)": ""
+    "Format: %1 (%2 FPS)": "格式：%1（%2 FPS）"
   },
   "Framerate": {
-    "Framerate": ""
+    "Framerate": "影格率"
   },
   "Free": {
-    "Free": ""
+    "Free": "自由"
   },
   "From Clipboard": {
-    "From Clipboard": ""
+    "From Clipboard": "從剪貼簿"
   },
   "Full": {
-    "Full": ""
+    "Full": "完整"
   },
   "Fullscreen": {
     "Fullscreen": "全螢幕"
   },
   "Fullscreen Target": {
-    "Fullscreen Target": ""
+    "Fullscreen Target": "全螢幕目標"
   },
   "GIF Framerate": {
-    "GIF Framerate": ""
+    "GIF Framerate": "GIF 影格率"
   },
   "GPU encoder failed. Retrying with %1...": {
-    "GPU encoder failed. Retrying with %1...": ""
+    "GPU encoder failed. Retrying with %1...": "GPU 編碼失敗。正在使用 %1 重試…"
   },
   "General": {
-    "General": ""
+    "General": "通用"
   },
   "General Shortcuts": {
-    "General Shortcuts": ""
+    "General Shortcuts": "通用快速鍵"
   },
   "Gradient Angle": {
-    "Gradient Angle": ""
+    "Gradient Angle": "漸層角度"
   },
   "Gradient End": {
-    "Gradient End": ""
+    "Gradient End": "漸層終點"
   },
   "Gradient Start": {
-    "Gradient Start": ""
+    "Gradient Start": "漸層起點"
   },
   "Help": {
     "Help": "說明"
   },
   "Hidden": {
-    "Hidden": ""
+    "Hidden": "已隱藏"
   },
   "Hide Annotations": {
-    "Hide Annotations": ""
+    "Hide Annotations": "隱藏標註"
   },
   "Hide Control Center": {
-    "Hide Control Center": ""
+    "Hide Control Center": "隱藏控制中心"
   },
   "Hide Control Center by Default": {
-    "Hide Control Center by Default": ""
+    "Hide Control Center by Default": "預設隱藏控制中心"
   },
   "Hide Control Center on Capture": {
-    "Hide Control Center on Capture": ""
+    "Hide Control Center on Capture": "截圖時隱藏控制中心"
   },
   "High": {
     "High": "高"
   },
   "Highlighter": {
-    "Highlighter": ""
+    "Highlighter": "螢光筆"
   },
   "History": {
     "History": "歷史記錄"
   },
   "Hold %1 for Loupe": {
-    "Hold %1 for Loupe": ""
+    "Hold %1 for Loupe": "按住 %1 使用放大鏡"
   },
   "Hover Trigger Delay": {
-    "Hover Trigger Delay": ""
+    "Hover Trigger Delay": "懸停觸發延遲"
   },
   "How to Use": {
-    "How to Use": ""
+    "How to Use": "使用方法"
   },
   "IPC Commands": {
-    "IPC Commands": ""
+    "IPC Commands": "IPC 命令"
   },
   "Icon only": {
-    "Icon only": ""
+    "Icon only": "僅圖示"
   },
   "Image": {
     "Image": "圖片"
   },
   "Image + Text": {
-    "Image + Text": ""
+    "Image + Text": "圖片 + 文字"
   },
   "Image Background": {
-    "Image Background": ""
+    "Image Background": "圖片背景"
   },
   "Image Error": {
-    "Image Error": ""
+    "Image Error": "圖片錯誤"
   },
   "Image Folder": {
-    "Image Folder": ""
+    "Image Folder": "圖片資料夾"
   },
   "Image Size": {
-    "Image Size": ""
+    "Image Size": "圖片大小"
   },
   "Image is too small (%1×%2). Minimum: %3px": {
-    "Image is too small (%1×%2). Minimum: %3px": ""
+    "Image is too small (%1×%2). Minimum: %3px": "圖片過小（%1×%2）。最小尺寸：%3px"
   },
   "Image selected automatically when using Image Background mode": {
-    "Image selected automatically when using Image Background mode": ""
+    "Image selected automatically when using Image Background mode": "使用圖片背景模式時自動選擇的圖片"
   },
   "Include Cursor": {
-    "Include Cursor": ""
+    "Include Cursor": "包含游標"
   },
   "Initial Width": {
-    "Initial Width": ""
+    "Initial Width": "初始寬度"
   },
   "Initial state for the Control Center toggle.": {
-    "Initial state for the Control Center toggle.": ""
+    "Initial state for the Control Center toggle.": "控制中心開關的初始狀態。"
   },
   "Inline": {
-    "Inline": ""
+    "Inline": "內嵌"
   },
   "Input Mode": {
-    "Input Mode": ""
+    "Input Mode": "輸入模式"
   },
   "Insert Image": {
-    "Insert Image": ""
+    "Insert Image": "插入圖片"
   },
   "Interaction / Result": {
-    "Interaction / Result": ""
+    "Interaction / Result": "互動 / 結果"
   },
   "Invalid or corrupted image file.": {
-    "Invalid or corrupted image file.": ""
+    "Invalid or corrupted image file.": "圖片檔案無效或已損壞。"
+  },
+  "Invalid region selection geometry.": {
+    "Invalid region selection geometry.": ""
   },
   "Italic": {
-    "Italic": ""
+    "Italic": "斜體"
   },
   "JPEG Quality": {
-    "JPEG Quality": ""
+    "JPEG Quality": "JPEG 品質"
   },
   "Key": {
-    "Key": "按鍵"
+    "Key": "鍵"
   },
   "Keybinding overlay size in interactive region selector.": {
-    "Keybinding overlay size in interactive region selector.": ""
+    "Keybinding overlay size in interactive region selector.": "互動式區域選擇器中的快速鍵疊加層大小。"
   },
   "Landscape": {
-    "Landscape": ""
+    "Landscape": "橫向"
   },
   "Last Region": {
-    "Last Region": ""
+    "Last Region": "上次區域"
   },
   "Left": {
-    "Left": "左"
+    "Left": "左側"
   },
   "Left Center": {
-    "Left Center": "左中央"
+    "Left Center": "左側中部"
   },
   "Left Click": {
-    "Left Click": ""
+    "Left Click": "左鍵點選"
   },
   "Left Click Action": {
-    "Left Click Action": ""
+    "Left Click Action": "左鍵點選操作"
   },
   "Left-click": {
-    "Left-click": ""
+    "Left-click": "左鍵點選"
   },
   "Light": {
-    "Light": "細"
+    "Light": "細體"
   },
   "Line": {
-    "Line": "線"
+    "Line": "線條"
   },
   "Linear Gradient": {
-    "Linear Gradient": ""
+    "Linear Gradient": "線性漸層"
   },
   "Live Preview": {
-    "Live Preview": ""
+    "Live Preview": "即時預覽"
   },
   "Low": {
     "Low": "低"
   },
   "Magnifier Loupe": {
-    "Magnifier Loupe": ""
+    "Magnifier Loupe": "放大鏡"
   },
   "Max Height (%1 = no limit)": {
-    "Max Height (%1 = no limit)": ""
+    "Max Height (%1 = no limit)": "最大高度（%1 = 無限制）"
   },
   "Medium": {
-    "Medium": "中"
+    "Medium": "中等"
   },
   "Menu Item Right Click": {
-    "Menu Item Right Click": ""
+    "Menu Item Right Click": "選單項目右鍵點選"
   },
   "Merging audio tracks...": {
-    "Merging audio tracks...": ""
+    "Merging audio tracks...": "正在合併音軌…"
   },
   "Mic": {
-    "Mic": ""
+    "Mic": "麥克風"
   },
   "Microphone": {
     "Microphone": "麥克風"
   },
   "Microphone Device": {
-    "Microphone Device": ""
+    "Microphone Device": "麥克風裝置"
   },
   "Middle Click": {
-    "Middle Click": ""
+    "Middle Click": "中鍵點選"
   },
   "Middle Click Action": {
-    "Middle Click Action": ""
+    "Middle Click Action": "中鍵點選操作"
   },
   "Middle-click": {
-    "Middle-click": ""
+    "Middle-click": "中鍵點選"
   },
   "Minimize Delay": {
-    "Minimize Delay": ""
+    "Minimize Delay": "最小化延遲"
   },
   "Modal": {
-    "Modal": ""
+    "Modal": "模態"
   },
   "More Options": {
-    "More Options": ""
+    "More Options": "更多選項"
   },
   "More Tools": {
-    "More Tools": ""
+    "More Tools": "更多工具"
   },
   "Niri Binding Example": {
-    "Niri Binding Example": ""
+    "Niri Binding Example": "Niri 按鍵繫結示例"
   },
   "No Background": {
-    "No Background": "部件無背景"
+    "No Background": "無背景"
   },
   "No Image Specified": {
-    "No Image Specified": ""
+    "No Image Specified": "未指定圖片"
   },
   "No QR code detected": {
-    "No QR code detected": ""
+    "No QR code detected": "未檢測到二維碼"
   },
   "No Tesseract language packs found. Ensure tesseract is installed and has language data packages.": {
-    "No Tesseract language packs found. Ensure tesseract is installed and has language data packages.": ""
+    "No Tesseract language packs found. Ensure tesseract is installed and has language data packages.": "未找到 Tesseract 語言包。請確保已安裝 tesseract，並包含語言資料包。"
   },
   "No output available": {
-    "No output available": ""
+    "No output available": "沒有可用輸出"
   },
   "No saved images yet": {
-    "No saved images yet": ""
+    "No saved images yet": "暫無已儲存的圖片"
   },
   "No supported images found": {
-    "No supported images found": ""
+    "No supported images found": "未找到受支援的圖片"
   },
   "No text detected": {
-    "No text detected": ""
+    "No text detected": "未檢測到文字"
   },
   "No valid image file or URL found in drop.": {
-    "No valid image file or URL found in drop.": ""
+    "No valid image file or URL found in drop.": "拖放內容中未找到有效的圖片檔案或 URL。"
   },
   "No valid image, URL, or path in clipboard.": {
-    "No valid image, URL, or path in clipboard.": ""
+    "No valid image, URL, or path in clipboard.": "剪貼簿中未找到有效的圖片、URL 或路徑。"
   },
   "None": {
     "None": "無"
   },
   "Note: Starting tool mode overrides tool thickness and color defaults if the starting tool matches it.": {
-    "Note: Starting tool mode overrides tool thickness and color defaults if the starting tool matches it.": ""
+    "Note: Starting tool mode overrides tool thickness and color defaults if the starting tool matches it.": "注意：如果起始工具與起始工具模式匹配，該模式會覆寫工具的粗細與顏色預設值。"
   },
   "Notification": {
-    "Notification": ""
+    "Notification": "通知"
   },
   "Notifications": {
     "Notifications": "通知"
   },
   "OCR": {
-    "OCR": ""
+    "OCR": "OCR"
   },
   "OCR Result": {
-    "OCR Result": ""
+    "OCR Result": "OCR 結果"
   },
   "OCR failed": {
-    "OCR failed": ""
+    "OCR failed": "OCR 失敗"
   },
   "Off": {
     "Off": "關閉"
   },
   "Off (Hidden)": {
-    "Off (Hidden)": ""
+    "Off (Hidden)": "關閉（隱藏）"
   },
   "On": {
-    "On": ""
+    "On": "開啟"
   },
   "Opacity": {
     "Opacity": "不透明度"
   },
   "Open": {
-    "Open": "打開"
+    "Open": "開啟"
   },
   "Open %1 menu (Popout)": {
-    "Open %1 menu (Popout)": ""
+    "Open %1 menu (Popout)": "開啟 %1 選單（彈窗）"
   },
   "Open Captures Folder": {
-    "Open Captures Folder": ""
+    "Open Captures Folder": "開啟截圖資料夾"
   },
   "Open Folder": {
-    "Open Folder": ""
+    "Open Folder": "開啟資料夾"
   },
   "Open Image": {
-    "Open Image": ""
+    "Open Image": "開啟圖片"
   },
   "Open folder": {
     "Open folder": "開啟資料夾"
   },
   "Open the Quick Capture menu popout.": {
-    "Open the Quick Capture menu popout.": ""
+    "Open the Quick Capture menu popout.": "開啟快速截圖選單彈窗。"
   },
   "Outline Variant": {
-    "Outline Variant": ""
+    "Outline Variant": "輪廓變體"
   },
   "Output Format": {
-    "Output Format": ""
+    "Output Format": "輸出格式"
   },
   "Output format applies only to disk saves. Clipboard copies are always PNG.": {
-    "Output format applies only to disk saves. Clipboard copies are always PNG.": ""
+    "Output format applies only to disk saves. Clipboard copies are always PNG.": "輸出格式僅適用於儲存到磁碟；複製到剪貼簿時始終使用 PNG。"
   },
   "Overlay Opacity": {
-    "Overlay Opacity": ""
+    "Overlay Opacity": "覆蓋層不透明度"
   },
   "Padding": {
-    "Padding": "內距"
+    "Padding": "內邊距"
   },
   "Palette Preset": {
-    "Palette Preset": ""
+    "Palette Preset": "調色盤預設"
   },
   "Paste from Clipboard": {
-    "Paste from Clipboard": ""
+    "Paste from Clipboard": "從剪貼簿貼上"
   },
   "Pause": {
     "Pause": "暫停"
   },
   "Pause / Resume": {
-    "Pause / Resume": ""
+    "Pause / Resume": "暫停 / 恢復"
   },
   "Paused": {
-    "Paused": "暫停"
+    "Paused": "已暫停"
+  },
+  "Pausing is not supported with %1.": {
+    "Pausing is not supported with %1.": "%1 不支援暫停。"
   },
   "Pen": {
-    "Pen": ""
+    "Pen": "畫筆"
   },
   "Pen Auto-Close": {
-    "Pen Auto-Close": ""
+    "Pen Auto-Close": "畫筆自動閉合"
   },
   "Pick Color": {
-    "Pick Color": ""
+    "Pick Color": "取色"
   },
   "Pick a palette preset or customize individual color slots.": {
-    "Pick a palette preset or customize individual color slots.": ""
+    "Pick a palette preset or customize individual color slots.": "選擇一個調色盤預設或自訂各個顏色槽位。"
   },
   "Pixelate": {
-    "Pixelate": "馬賽克"
+    "Pixelate": "畫素化"
   },
   "Pixelate Intensity": {
-    "Pixelate Intensity": ""
+    "Pixelate Intensity": "畫素化強度"
   },
   "Popout Menu": {
-    "Popout Menu": ""
+    "Popout Menu": "彈出選單"
   },
   "Popup": {
-    "Popup": ""
+    "Popup": "彈出"
   },
   "Portrait": {
-    "Portrait": ""
+    "Portrait": "直向"
   },
   "Position": {
     "Position": "位置"
   },
   "Post-Capture Notification": {
-    "Post-Capture Notification": ""
+    "Post-Capture Notification": "截圖後通知"
   },
   "Preset": {
-    "Preset": ""
+    "Preset": "預設"
   },
   "Preset %1": {
-    "Preset %1": ""
+    "Preset %1": "預設 %1"
   },
   "Presets": {
-    "Presets": ""
+    "Presets": "預設"
   },
   "Preview": {
     "Preview": "預覽"
   },
   "Preview Quality": {
-    "Preview Quality": ""
+    "Preview Quality": "預覽品質"
   },
   "Primary": {
-    "Primary": "主要"
+    "Primary": "主色"
   },
   "Primary Screen": {
-    "Primary Screen": ""
+    "Primary Screen": "主螢幕"
   },
   "QR Result": {
-    "QR Result": ""
+    "QR Result": "二維碼結果"
   },
   "QR scan failed": {
-    "QR scan failed": ""
+    "QR scan failed": "二維碼掃描失敗"
   },
   "Quality": {
     "Quality": "品質"
   },
   "Quick Capture": {
-    "Quick Capture": ""
+    "Quick Capture": "快速截圖"
   },
   "Quick Capture Error": {
-    "Quick Capture Error": ""
+    "Quick Capture Error": "快速截圖錯誤"
   },
   "Radial Gradient": {
-    "Radial Gradient": ""
+    "Radial Gradient": "徑向漸層"
   },
   "Radial Menu": {
-    "Radial Menu": ""
+    "Radial Menu": "環形選單"
   },
   "Radial menu and tool interaction patterns.": {
-    "Radial menu and tool interaction patterns.": ""
+    "Radial menu and tool interaction patterns.": "環形選單與工具互動模式。"
   },
   "Ratio": {
-    "Ratio": ""
+    "Ratio": "比例"
   },
   "Ready": {
-    "Ready": ""
+    "Ready": "就緒"
   },
   "Recent Edits": {
-    "Recent Edits": ""
+    "Recent Edits": "最近編輯"
   },
   "Recent History": {
-    "Recent History": ""
+    "Recent History": "最近歷史"
   },
   "Record": {
-    "Record": ""
+    "Record": "錄製"
   },
   "Record Fullscreen": {
-    "Record Fullscreen": ""
+    "Record Fullscreen": "錄製全螢幕"
   },
   "Record Microphone": {
-    "Record Microphone": ""
+    "Record Microphone": "錄製麥克風"
   },
   "Record Region": {
-    "Record Region": ""
+    "Record Region": "錄製區域"
   },
   "Record Screen": {
-    "Record Screen": ""
+    "Record Screen": "錄製螢幕"
   },
   "Record System Audio": {
-    "Record System Audio": ""
+    "Record System Audio": "錄製系統音訊"
   },
   "Recording": {
-    "Recording": ""
+    "Recording": "錄製"
   },
   "Recording Backend": {
-    "Recording Backend": ""
+    "Recording Backend": "錄製後端"
   },
   "Recording Folder": {
-    "Recording Folder": ""
+    "Recording Folder": "錄製資料夾"
   },
   "Recording Interface": {
-    "Recording Interface": ""
+    "Recording Interface": "錄製介面"
   },
   "Recording Paused": {
-    "Recording Paused": ""
+    "Recording Paused": "錄製已暫停"
   },
   "Recording Status Location": {
-    "Recording Status Location": ""
+    "Recording Status Location": "錄製狀態位置"
   },
   "Recording ended with error code %1.": {
-    "Recording ended with error code %1.": ""
+    "Recording ended with error code %1.": "錄製已結束，錯誤代碼：%1。"
   },
   "Recording...": {
-    "Recording...": ""
+    "Recording...": "正在錄製…"
   },
   "Rectangle": {
-    "Rectangle": ""
+    "Rectangle": "矩形"
   },
   "Redact": {
-    "Redact": ""
+    "Redact": "遮擋"
   },
   "Redo": {
-    "Redo": ""
+    "Redo": "重做"
   },
   "Refresh": {
     "Refresh": "重新整理"
   },
   "Region": {
-    "Region": ""
+    "Region": "區域"
   },
   "Region HUD Scale": {
-    "Region HUD Scale": ""
+    "Region HUD Scale": "區域 HUD 縮放比例"
   },
   "Reset": {
     "Reset": "重設"
   },
   "Reset Last Region": {
-    "Reset Last Region": ""
+    "Reset Last Region": "重設上次區域"
   },
   "Resume": {
-    "Resume": "恢復"
+    "Resume": "繼續"
   },
   "Right": {
-    "Right": "右方"
+    "Right": "右側"
   },
   "Right Center": {
-    "Right Center": "右中"
+    "Right Center": "右側中部"
   },
   "Right Click": {
-    "Right Click": ""
+    "Right Click": "右鍵點選"
   },
   "Right Click Action": {
-    "Right Click Action": ""
+    "Right Click Action": "右鍵點選操作"
   },
   "Right-click": {
-    "Right-click": ""
+    "Right-click": "右鍵點選"
   },
   "Rotate Left": {
-    "Rotate Left": ""
+    "Rotate Left": "向左旋轉"
   },
   "Rotate Right": {
-    "Rotate Right": ""
+    "Rotate Right": "向右旋轉"
   },
   "Round Highlighter Tips": {
-    "Round Highlighter Tips": ""
+    "Round Highlighter Tips": "圓頭螢光筆筆尖"
   },
   "Round Rectangle Corners": {
-    "Round Rectangle Corners": ""
+    "Round Rectangle Corners": "矩形圓角"
   },
   "Rounded Rectangle": {
-    "Rounded Rectangle": ""
+    "Rounded Rectangle": "圓角矩形"
   },
   "Save": {
     "Save": "儲存"
   },
   "Save As": {
-    "Save As": ""
+    "Save As": "另存為"
   },
   "Save Screenshot As": {
-    "Save Screenshot As": ""
+    "Save Screenshot As": "截圖另存為"
   },
   "Saved %1 (%2)": {
-    "Saved %1 (%2)": ""
+    "Saved %1 (%2)": "已儲存 %1（%2）"
   },
   "Scale Editor to Screenshot Size": {
-    "Scale Editor to Screenshot Size": ""
+    "Scale Editor to Screenshot Size": "將編輯器縮放到截圖大小"
   },
   "Scan QR": {
-    "Scan QR": ""
+    "Scan QR": "掃描二維碼"
   },
   "Screen Recording": {
-    "Screen Recording": ""
+    "Screen Recording": "螢幕錄製"
   },
   "Screen Recording Error": {
-    "Screen Recording Error": ""
+    "Screen Recording Error": "螢幕錄製錯誤"
   },
   "Screen Recording Saved": {
-    "Screen Recording Saved": ""
+    "Screen Recording Saved": "螢幕錄製已儲存"
+  },
+  "Screen capture failed. Retrying with portal...": {
+    "Screen capture failed. Retrying with portal...": ""
   },
   "Screen recording timed out or was cancelled.": {
-    "Screen recording timed out or was cancelled.": ""
+    "Screen recording timed out or was cancelled.": "螢幕錄製逾時或已取消。"
   },
   "Screenshot": {
-    "Screenshot": ""
+    "Screenshot": "截圖"
   },
   "Screenshot Copied": {
-    "Screenshot Copied": ""
+    "Screenshot Copied": "截圖已複製"
   },
   "Screenshot Folder": {
-    "Screenshot Folder": ""
+    "Screenshot Folder": "截圖資料夾"
   },
   "Screenshot Saved": {
-    "Screenshot Saved": ""
+    "Screenshot Saved": "截圖已儲存"
   },
   "Screenshot copied anonymously with randomized name and stripped metadata.": {
-    "Screenshot copied anonymously with randomized name and stripped metadata.": ""
+    "Screenshot copied anonymously with randomized name and stripped metadata.": "截圖已匿名複製，檔名已隨機化並移除後設資料。"
   },
   "Screenshot copied to clipboard and saved to %1": {
-    "Screenshot copied to clipboard and saved to %1": ""
+    "Screenshot copied to clipboard and saved to %1": "截圖已複製到剪貼簿並儲存至 %1"
   },
   "Screenshot copied to clipboard but failed to save file: %1": {
-    "Screenshot copied to clipboard but failed to save file: %1": ""
+    "Screenshot copied to clipboard but failed to save file: %1": "截圖已複製到剪貼簿，但儲存檔案失敗：%1"
   },
   "Screenshot copied with randomized name.": {
-    "Screenshot copied with randomized name.": ""
+    "Screenshot copied with randomized name.": "截圖已複製，檔名已隨機化。"
   },
   "Screenshot failed (mode: %1).": {
-    "Screenshot failed (mode: %1).": ""
+    "Screenshot failed (mode: %1).": "截圖失敗（模式：%1）。"
   },
   "Screenshot saved to %1": {
-    "Screenshot saved to %1": ""
+    "Screenshot saved to %1": "截圖已儲存至 %1"
   },
   "Scroll": {
-    "Scroll": ""
+    "Scroll": "捲動"
   },
   "Scroll Interval": {
-    "Scroll Interval": ""
+    "Scroll Interval": "捲動間隔"
   },
   "Scroll capture: select a region, scroll content, then press %1 to finish.": {
-    "Scroll capture: select a region, scroll content, then press %1 to finish.": ""
+    "Scroll capture: select a region, scroll content, then press %1 to finish.": "捲動截圖：選擇一個區域，捲動內容，然後按 %1 完成。"
   },
   "Scrolling": {
-    "Scrolling": "滾動"
+    "Scrolling": "捲動"
   },
   "Select": {
-    "Select": "選取"
+    "Select": "選擇"
   },
   "Select Color Slots %1": {
-    "Select Color Slots %1": ""
+    "Select Color Slots %1": "選擇顏色槽位 %1"
   },
   "Select Image File": {
-    "Select Image File": ""
+    "Select Image File": "選擇圖片檔案"
   },
   "Select Image to Annotate": {
-    "Select Image to Annotate": ""
+    "Select Image to Annotate": "選擇要標註的圖片"
   },
   "Select one or more installed Tesseract language packs for OCR text recognition.": {
-    "Select one or more installed Tesseract language packs for OCR text recognition.": ""
+    "Select one or more installed Tesseract language packs for OCR text recognition.": "選擇一個或多個已安裝的 Tesseract 語言包用於 OCR 文字識別。"
   },
   "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": {
-    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": ""
+    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": "選擇螢幕錄製後端。自動模式優先嘗試 GPU，失敗時改用 CPU（%1）。"
   },
   "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": {
-    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": ""
+    "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1). Note: %1 does not support pausing.": "選擇螢幕錄製後端。自動模式優先嘗試 GPU，失敗時改用 CPU（%1）。注意：%1 不支援暫停。"
   },
   "Selected Tool / Action": {
-    "Selected Tool / Action": ""
+    "Selected Tool / Action": "所選工具 / 操作"
   },
   "Settings": {
     "Settings": "設定"
   },
   "Shadow Strength": {
-    "Shadow Strength": ""
+    "Shadow Strength": "陰影強度"
   },
   "Shapes": {
-    "Shapes": ""
+    "Shapes": "形狀"
   },
   "Shortcut Action": {
-    "Shortcut Action": ""
+    "Shortcut Action": "快速鍵操作"
   },
   "Show Annotations": {
-    "Show Annotations": ""
+    "Show Annotations": "顯示標註"
   },
   "Show Control Center": {
-    "Show Control Center": ""
+    "Show Control Center": "顯示控制中心"
   },
   "Show Keyboard Shortcut Hints": {
-    "Show Keyboard Shortcut Hints": ""
+    "Show Keyboard Shortcut Hints": "顯示快速鍵提示"
   },
   "Show Pill Border": {
-    "Show Pill Border": ""
+    "Show Pill Border": "顯示膠囊邊框"
   },
   "Show Recording Controls": {
-    "Show Recording Controls": ""
+    "Show Recording Controls": "顯示錄製控制元件"
   },
   "Show Recording Dot": {
-    "Show Recording Dot": ""
+    "Show Recording Dot": "顯示錄製紅點"
   },
   "Show Recording Timer": {
-    "Show Recording Timer": ""
+    "Show Recording Timer": "顯示錄製計時器"
   },
   "Show Region Border": {
-    "Show Region Border": ""
+    "Show Region Border": "顯示區域邊框"
   },
   "Show Screenshot Border": {
-    "Show Screenshot Border": ""
+    "Show Screenshot Border": "顯示截圖邊框"
   },
   "Show Toolbar": {
-    "Show Toolbar": ""
+    "Show Toolbar": "顯示工具列"
   },
   "Show Toolbar Border": {
-    "Show Toolbar Border": ""
+    "Show Toolbar Border": "顯示工具列邊框"
   },
   "Show only the image on a transparent background": {
-    "Show only the image on a transparent background": ""
+    "Show only the image on a transparent background": "只在透明背景上顯示圖片"
   },
   "Shrink editor to match the captured region.": {
-    "Shrink editor to match the captured region.": ""
+    "Shrink editor to match the captured region.": "縮小編輯器以匹配擷取的區域。"
   },
   "Size": {
-    "Size": ""
+    "Size": "大小"
   },
   "Skip confirmation": {
     "Skip confirmation": "跳過確認"
   },
   "Slot %1": {
-    "Slot %1": ""
+    "Slot %1": "槽位 %1"
   },
   "Soften image details so screenshot content stands out": {
-    "Soften image details so screenshot content stands out": ""
+    "Soften image details so screenshot content stands out": "柔化圖片細節，讓截圖內容更突出"
   },
   "Solid Color": {
-    "Solid Color": ""
+    "Solid Color": "純色"
   },
   "Solid Fill": {
-    "Solid Fill": ""
+    "Solid Fill": "實心填充"
   },
   "Solid Line": {
-    "Solid Line": ""
+    "Solid Line": "實線"
   },
   "Spacebar Action": {
-    "Spacebar Action": ""
+    "Spacebar Action": "空白鍵操作"
   },
   "Spawn Position": {
-    "Spawn Position": ""
+    "Spawn Position": "彈出位置"
   },
   "Specific Output": {
-    "Specific Output": ""
+    "Specific Output": "指定輸出"
   },
   "Spotlight": {
-    "Spotlight": "聚焦"
+    "Spotlight": "聚光燈"
   },
   "Spotlight Opacity": {
-    "Spotlight Opacity": ""
+    "Spotlight Opacity": "聚光燈不透明度"
   },
   "Stamp": {
-    "Stamp": ""
+    "Stamp": "數字印章"
   },
   "Stamp Contrast Ring": {
-    "Stamp Contrast Ring": ""
+    "Stamp Contrast Ring": "印章對比環"
   },
   "Stamp Size": {
-    "Stamp Size": ""
+    "Stamp Size": "印章大小"
   },
   "Starting Preset": {
-    "Starting Preset": ""
+    "Starting Preset": "起始預設"
   },
   "Starting Tool": {
-    "Starting Tool": ""
+    "Starting Tool": "起始工具"
   },
   "Starting Tool Mode": {
-    "Starting Tool Mode": ""
+    "Starting Tool Mode": "起始工具模式"
   },
   "Stop & Save": {
-    "Stop & Save": ""
+    "Stop & Save": "停止並儲存"
   },
   "Stop Recording": {
-    "Stop Recording": ""
+    "Stop Recording": "停止錄製"
   },
   "Surface Container Highest": {
-    "Surface Container Highest": ""
+    "Surface Container Highest": "表面容器最高層"
   },
   "Switch to your custom preset": {
-    "Switch to your custom preset": ""
+    "Switch to your custom preset": "切換到你的自訂預設"
   },
   "System Audio Device": {
-    "System Audio Device": ""
+    "System Audio Device": "系統音訊裝置"
   },
   "Target Output Name": {
-    "Target Output Name": ""
+    "Target Output Name": "目標輸出名稱"
   },
   "Text": {
     "Text": "文字"
   },
   "Text Background": {
-    "Text Background": ""
+    "Text Background": "文字背景"
   },
   "Text Background Roundness": {
-    "Text Background Roundness": ""
+    "Text Background Roundness": "文字背景圓角"
   },
   "Text Size": {
-    "Text Size": ""
+    "Text Size": "文字大小"
   },
   "Thickness": {
     "Thickness": "粗細"
   },
   "This palette preset is read-only. Select one of the options below to switch to the Custom Palette and edit colors:": {
-    "This palette preset is read-only. Select one of the options below to switch to the Custom Palette and edit colors:": ""
+    "This palette preset is read-only. Select one of the options below to switch to the Custom Palette and edit colors:": "此調色盤預設為唯讀。選擇下方任一選項切換到自訂調色盤並編輯顏色："
   },
   "Toast": {
-    "Toast": ""
+    "Toast": "浮動通知"
   },
   "Toggle Annotations": {
-    "Toggle Annotations": ""
+    "Toggle Annotations": "切換標註"
   },
   "Toggle Menu (IPC)": {
-    "Toggle Menu (IPC)": ""
+    "Toggle Menu (IPC)": "切換選單（IPC）"
   },
   "Toggle Pan": {
-    "Toggle Pan": ""
+    "Toggle Pan": "切換平移"
   },
   "Toggle Start / Stop": {
-    "Toggle Start / Stop": ""
+    "Toggle Start / Stop": "切換開始 / 停止"
   },
   "Toggle between %1 latest presets": {
-    "Toggle between %1 latest presets": ""
+    "Toggle between %1 latest presets": "在最近 %1 個預設之間切換"
   },
   "Tool": {
-    "Tool": ""
+    "Tool": "工具"
   },
   "Tool Defaults": {
-    "Tool Defaults": ""
+    "Tool Defaults": "工具預設值"
   },
   "Toolbar": {
-    "Toolbar": ""
+    "Toolbar": "工具列"
   },
   "Toolbar Palette": {
-    "Toolbar Palette": ""
+    "Toolbar Palette": "工具列調色盤"
   },
   "Toolbar Position": {
-    "Toolbar Position": ""
+    "Toolbar Position": "工具列位置"
   },
   "Toolbar design and layout inspiration.": {
-    "Toolbar design and layout inspiration.": ""
+    "Toolbar design and layout inspiration.": "工具列設計與佈局靈感。"
   },
   "Tools": {
     "Tools": "工具"
   },
   "Top": {
-    "Top": "上方"
+    "Top": "頂部"
   },
   "Top Center": {
-    "Top Center": "頂端置中"
+    "Top Center": "中上"
   },
   "Top Left": {
-    "Top Left": "左上角"
+    "Top Left": "左上"
   },
   "Top Right": {
-    "Top Right": "右上角"
+    "Top Right": "右上"
   },
   "Transparent": {
-    "Transparent": ""
+    "Transparent": "透明"
   },
   "Transparent Background": {
-    "Transparent Background": ""
+    "Transparent Background": "透明背景"
   },
   "Trigger on Hover": {
-    "Trigger on Hover": ""
+    "Trigger on Hover": "懸停觸發"
   },
   "Trigger the configured middle-click capture action.": {
-    "Trigger the configured middle-click capture action.": ""
+    "Trigger the configured middle-click capture action.": "觸發已設定的中鍵點選截圖操作。"
   },
   "Trigger the configured right-click capture action.": {
-    "Trigger the configured right-click capture action.": ""
+    "Trigger the configured right-click capture action.": "觸發已設定的右鍵點選截圖操作。"
   },
   "Type note...": {
-    "Type note...": ""
+    "Type note...": "輸入備註…"
   },
   "Underline": {
-    "Underline": ""
+    "Underline": "底線"
   },
   "Undo": {
-    "Undo": ""
+    "Undo": "復原"
   },
   "Usage Guide": {
-    "Usage Guide": ""
+    "Usage Guide": "使用指南"
   },
   "Use Existing Custom": {
-    "Use Existing Custom": ""
+    "Use Existing Custom": "使用現有的自訂"
   },
   "Use Floating Editor": {
-    "Use Floating Editor": ""
+    "Use Floating Editor": "使用浮動編輯器"
   },
   "Use Modal Editor": {
-    "Use Modal Editor": ""
+    "Use Modal Editor": "使用模態編輯器"
   },
   "Use dux-annotate": {
-    "Use dux-annotate": ""
+    "Use dux-annotate": "使用 dux-annotate"
   },
   "Variant": {
-    "Variant": ""
+    "Variant": "變體"
   },
   "Very High": {
     "Very High": "非常高"
   },
   "Video": {
-    "Video": ""
+    "Video": "影片"
   },
   "Video Codec": {
-    "Video Codec": ""
+    "Video Codec": "影片編解碼器"
   },
   "Watermark": {
-    "Watermark": ""
+    "Watermark": "浮水印"
   },
   "Watermark Type": {
-    "Watermark Type": ""
+    "Watermark Type": "浮水印類型"
   },
   "WebP Quality": {
-    "WebP Quality": ""
+    "WebP Quality": "WebP 品質"
   },
   "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": {
-    "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": ""
+    "When enabled, the editor shrinks to match the captured region instead of filling %1% of the screen.": "啟用後，編輯器將縮小以匹配擷取的區域，而不是佔滿螢幕的 %1%。"
   },
   "Where recording status and controls appear. Auto prefers DankBar.": {
-    "Where recording status and controls appear. Auto prefers DankBar.": ""
+    "Where recording status and controls appear. Auto prefers DankBar.": "錄製狀態和控制項的顯示位置。自動模式優先使用 Dank 狀態列。"
   },
   "Window": {
-    "Window": ""
+    "Window": "視窗"
   },
   "Window / Portal": {
-    "Window / Portal": ""
+    "Window / Portal": "視窗 / 桌面門戶"
   },
   "built-in editor": {
-    "built-in editor": ""
+    "built-in editor": "內建編輯器"
   },
   "built-in floating window": {
-    "built-in floating window": ""
+    "built-in floating window": "內建浮動視窗"
   },
   "dux-annotate failed (exit %1). Falling back to %2.": {
-    "dux-annotate failed (exit %1). Falling back to %2.": ""
+    "dux-annotate failed (exit %1). Falling back to %2.": "dux-annotate 失敗（結束碼 %1）。正在改用 %2。"
   },
   "dux-annotate repository": {
-    "dux-annotate repository": ""
+    "dux-annotate repository": "dux-annotate 儲存庫"
   }
 }

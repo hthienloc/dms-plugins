@@ -62,6 +62,9 @@
   "Audio Codec": {
     "Audio Codec": "Ljudkodek"
   },
+  "Audio recording is disabled when using the %1 backend.": {
+    "Audio recording is disabled when using the %1 backend.": ""
+  },
   "Auto": {
     "Auto": "Automatisk"
   },
@@ -73,6 +76,9 @@
   },
   "Auto prefers DankBar.": {
     "Auto prefers DankBar.": ""
+  },
+  "Auto prefers GPU and falls back to %1 (no pause support).": {
+    "Auto prefers GPU and falls back to %1 (no pause support).": ""
   },
   "Auto prefers native %1 and falls back to Flatpak.": {
     "Auto prefers native %1 and falls back to Flatpak.": ""
@@ -407,6 +413,12 @@
   "Failed to create float window.": {
     "Failed to create float window.": ""
   },
+  "Failed to crop region recording. Full recording saved to %1": {
+    "Failed to crop region recording. Full recording saved to %1": ""
+  },
+  "Failed to crop region recording. Full recording saved to %1, but permissions could not be restricted (chmod 600 failed).": {
+    "Failed to crop region recording. Full recording saved to %1, but permissions could not be restricted (chmod 600 failed).": ""
+  },
   "Failed to download image.": {
     "Failed to download image.": ""
   },
@@ -415,6 +427,12 @@
   },
   "Failed to load image: %1": {
     "Failed to load image: %1": ""
+  },
+  "Failed to merge audio tracks.": {
+    "Failed to merge audio tracks.": ""
+  },
+  "Failed to prepare secure portal token directory.": {
+    "Failed to prepare secure portal token directory.": ""
   },
   "Failed to save screenshot": {
     "Failed to save screenshot": ""
@@ -601,6 +619,9 @@
   },
   "Invalid or corrupted image file.": {
     "Invalid or corrupted image file.": ""
+  },
+  "Invalid region selection geometry.": {
+    "Invalid region selection geometry.": ""
   },
   "Italic": {
     "Italic": ""
@@ -811,6 +832,9 @@
   },
   "Paused": {
     "Paused": "Pausad"
+  },
+  "Pausing is not supported with %1.": {
+    "Pausing is not supported with %1.": ""
   },
   "Pen": {
     "Pen": ""
@@ -1027,6 +1051,9 @@
   },
   "Screen Recording Saved": {
     "Screen Recording Saved": ""
+  },
+  "Screen capture failed. Retrying with portal...": {
+    "Screen capture failed. Retrying with portal...": ""
   },
   "Screen recording timed out or was cancelled.": {
     "Screen recording timed out or was cancelled.": ""

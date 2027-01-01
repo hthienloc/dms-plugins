@@ -62,6 +62,9 @@
   "Audio Codec": {
     "Audio Codec": "קודק אודיו"
   },
+  "Audio recording is disabled when using the %1 backend.": {
+    "Audio recording is disabled when using the %1 backend.": "הקלטת שמע מושבתת בעת שימוש בBackend מסוג %1."
+  },
   "Auto": {
     "Auto": "אוטומטי"
   },
@@ -73,6 +76,9 @@
   },
   "Auto prefers DankBar.": {
     "Auto prefers DankBar.": "במצב אוטומטי ניתנת עדיפות לDuxBar."
+  },
+  "Auto prefers GPU and falls back to %1 (no pause support).": {
+    "Auto prefers GPU and falls back to %1 (no pause support).": "מצב אוטומטי מעדיף את המעבד הגרפי (GPU) ועובר ל%1 במקרה הצורך (ללא תמיכה בהשהיה)."
   },
   "Auto prefers native %1 and falls back to Flatpak.": {
     "Auto prefers native %1 and falls back to Flatpak.": ""
@@ -407,6 +413,12 @@
   "Failed to create float window.": {
     "Failed to create float window.": "יצירת החלון הצף נכשלה."
   },
+  "Failed to crop region recording. Full recording saved to %1": {
+    "Failed to crop region recording. Full recording saved to %1": ""
+  },
+  "Failed to crop region recording. Full recording saved to %1, but permissions could not be restricted (chmod 600 failed).": {
+    "Failed to crop region recording. Full recording saved to %1, but permissions could not be restricted (chmod 600 failed).": ""
+  },
   "Failed to download image.": {
     "Failed to download image.": "הורדת התמונה נכשלה."
   },
@@ -415,6 +427,12 @@
   },
   "Failed to load image: %1": {
     "Failed to load image: %1": "טעינת התמונה נכשלה: %1"
+  },
+  "Failed to merge audio tracks.": {
+    "Failed to merge audio tracks.": ""
+  },
+  "Failed to prepare secure portal token directory.": {
+    "Failed to prepare secure portal token directory.": ""
   },
   "Failed to save screenshot": {
     "Failed to save screenshot": "שמירת צילום המסך נכשלה"
@@ -601,6 +619,9 @@
   },
   "Invalid or corrupted image file.": {
     "Invalid or corrupted image file.": "קובץ התמונה אינו תקין או פגום."
+  },
+  "Invalid region selection geometry.": {
+    "Invalid region selection geometry.": ""
   },
   "Italic": {
     "Italic": "נטוי"
@@ -811,6 +832,9 @@
   },
   "Paused": {
     "Paused": "מושהה"
+  },
+  "Pausing is not supported with %1.": {
+    "Pausing is not supported with %1.": "השהיה אינה נתמכת עם %1."
   },
   "Pen": {
     "Pen": "עט"
@@ -1027,6 +1051,9 @@
   },
   "Screen Recording Saved": {
     "Screen Recording Saved": "הקלטת המסך נשמרה"
+  },
+  "Screen capture failed. Retrying with portal...": {
+    "Screen capture failed. Retrying with portal...": ""
   },
   "Screen recording timed out or was cancelled.": {
     "Screen recording timed out or was cancelled.": "זמן הקלטת המסך עבר או שההקלטה בוטלה."

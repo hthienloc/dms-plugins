@@ -45,7 +45,7 @@
     "Anonymous Copy": "Анонімна копія"
   },
   "Applies to panel-triggered captures.": {
-    "Applies to panel-triggered captures.": "Застосовується до захоплень, активованих панеллю."
+    "Applies to panel-triggered captures.": "Застосовується до захоплень, активованих панеллю"
   },
   "Arrow": {
     "Arrow": "Стрілка"
@@ -62,6 +62,9 @@
   "Audio Codec": {
     "Audio Codec": "Аудіокодек"
   },
+  "Audio recording is disabled when using the %1 backend.": {
+    "Audio recording is disabled when using the %1 backend.": "Аудіозапис вимкнено під час використання бекенда %1"
+  },
   "Auto": {
     "Auto": "Авто"
   },
@@ -72,7 +75,10 @@
     "Auto Balance": "Автобаланс"
   },
   "Auto prefers DankBar.": {
-    "Auto prefers DankBar.": "Автоматично віддає перевагу DankBar."
+    "Auto prefers DankBar.": "Автоматично віддає перевагу DankBar"
+  },
+  "Auto prefers GPU and falls back to %1 (no pause support).": {
+    "Auto prefers GPU and falls back to %1 (no pause support).": "Автоматично віддає перевагу GPU та перемикається на %1 (підтримка паузи відсутня)"
   },
   "Auto prefers native %1 and falls back to Flatpak.": {
     "Auto prefers native %1 and falls back to Flatpak.": ""
@@ -390,10 +396,10 @@
     "Eraser": "Ластик"
   },
   "Experimental": {
-    "Experimental": ""
+    "Experimental": "Експериментальне"
   },
   "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.": {
-    "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.": ""
+    "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.": "Експериментальне: делегувати редактор та плаваючі вікна закріплених елементів до dux-annotate. Використовується вбудований редактор, якщо він недоступний"
   },
   "Fade the floating pill when not hovered.": {
     "Fade the floating pill when not hovered.": "Зменшити яскравість плаваючого індикатора, коли курсор не наведено"
@@ -407,6 +413,12 @@
   "Failed to create float window.": {
     "Failed to create float window.": "Не вдалося створити плаваюче вікно"
   },
+  "Failed to crop region recording. Full recording saved to %1": {
+    "Failed to crop region recording. Full recording saved to %1": ""
+  },
+  "Failed to crop region recording. Full recording saved to %1, but permissions could not be restricted (chmod 600 failed).": {
+    "Failed to crop region recording. Full recording saved to %1, but permissions could not be restricted (chmod 600 failed).": ""
+  },
   "Failed to download image.": {
     "Failed to download image.": "Не вдалося завантажити зображення"
   },
@@ -415,6 +427,12 @@
   },
   "Failed to load image: %1": {
     "Failed to load image: %1": "Не вдалося завантажити зображення: %1"
+  },
+  "Failed to merge audio tracks.": {
+    "Failed to merge audio tracks.": ""
+  },
+  "Failed to prepare secure portal token directory.": {
+    "Failed to prepare secure portal token directory.": ""
   },
   "Failed to save screenshot": {
     "Failed to save screenshot": "Не вдалося зберегти знімок екрану"
@@ -601,6 +619,9 @@
   },
   "Invalid or corrupted image file.": {
     "Invalid or corrupted image file.": "Недійсний або пошкоджений файл зображення"
+  },
+  "Invalid region selection geometry.": {
+    "Invalid region selection geometry.": ""
   },
   "Italic": {
     "Italic": "Курсив"
@@ -811,6 +832,9 @@
   },
   "Paused": {
     "Paused": "Призупинено"
+  },
+  "Pausing is not supported with %1.": {
+    "Pausing is not supported with %1.": "Пауза не підтримується для %1"
   },
   "Pen": {
     "Pen": "Перо"
@@ -1027,6 +1051,9 @@
   },
   "Screen Recording Saved": {
     "Screen Recording Saved": "Запис екрана збережено"
+  },
+  "Screen capture failed. Retrying with portal...": {
+    "Screen capture failed. Retrying with portal...": ""
   },
   "Screen recording timed out or was cancelled.": {
     "Screen recording timed out or was cancelled.": "Час запису екрана вийшов або запис було скасовано"
@@ -1326,7 +1353,7 @@
     "Use Modal Editor": "Використовувати модальний редактор"
   },
   "Use dux-annotate": {
-    "Use dux-annotate": ""
+    "Use dux-annotate": "Використовувати dux-annotate"
   },
   "Variant": {
     "Variant": "Варіант"
@@ -1362,15 +1389,15 @@
     "Window / Portal": "Вікно / Портал"
   },
   "built-in editor": {
-    "built-in editor": ""
+    "built-in editor": "вбудований редактор"
   },
   "built-in floating window": {
-    "built-in floating window": ""
+    "built-in floating window": "вбудоване плаваюче вікно"
   },
   "dux-annotate failed (exit %1). Falling back to %2.": {
-    "dux-annotate failed (exit %1). Falling back to %2.": ""
+    "dux-annotate failed (exit %1). Falling back to %2.": "dux-annotate завершився помилкою (вихід %1). Повернення до %2"
   },
   "dux-annotate repository": {
-    "dux-annotate repository": ""
+    "dux-annotate repository": "репозиторій dux-annotate"
   }
 }

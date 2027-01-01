@@ -62,6 +62,9 @@
   "Audio Codec": {
     "Audio Codec": "Codec Audio"
   },
+  "Audio recording is disabled when using the %1 backend.": {
+    "Audio recording is disabled when using the %1 backend.": "Perekaman audio dimatikan saat memakai backend %1."
+  },
   "Auto": {
     "Auto": "Otomatis"
   },
@@ -73,6 +76,9 @@
   },
   "Auto prefers DankBar.": {
     "Auto prefers DankBar.": "Pilihan Otomatis akan memilih DankBar."
+  },
+  "Auto prefers GPU and falls back to %1 (no pause support).": {
+    "Auto prefers GPU and falls back to %1 (no pause support).": "Pilihan Otomatis akan mengutamakan GPU lalu digantikan dgn %1 jika gagal (tdk bisa dijeda saat masih rekaman)."
   },
   "Auto prefers native %1 and falls back to Flatpak.": {
     "Auto prefers native %1 and falls back to Flatpak.": ""
@@ -225,10 +231,10 @@
     "Close": "Tutup"
   },
   "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": {
-    "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": "Tutup Pusat Kontrol sebelum menangkap ketika dipicu dari panel Pusat Kontrol. Pintasan dan tangkapan dari IPC tidak akan terpengaruh."
+    "Close Control Center before capturing when triggered from the Control Center panel. Shortcuts and IPC captures are unaffected.": "Tutup Pusat Kontrol sebelum merekam ketika dipicu dari panel Pusat Kontrol. Pintasan dan rekaman dari IPC tidak akan terpengaruh."
   },
   "Close Control Center before panel-triggered captures.": {
-    "Close Control Center before panel-triggered captures.": "Tutup Pusat Kontrol sebelum proses tangkapan yang di-trigger panel dimulai."
+    "Close Control Center before panel-triggered captures.": "Tutup Pusat Kontrol sebelum proses perekaman yang di-trigger panel dimulai."
   },
   "Color": {
     "Color": "Warna"
@@ -255,16 +261,16 @@
     "Container Format": "Format Kontainer"
   },
   "Controls the preview pixel budget while editing. Lower it if you experience lag. Does not affect the final saved image quality.": {
-    "Controls the preview pixel budget while editing. Lower it if you experience lag. Does not affect the final saved image quality.": "Atur jumlah piksel pada pratinjau saat mengedit. Kurangi saja jika terasa nge-lag. Tidak akan memengaruhi kualitas gambar yang disimpan nanti."
+    "Controls the preview pixel budget while editing. Lower it if you experience lag. Does not affect the final saved image quality.": "Atur jumlah piksel pada prantijau saat mengedit. Kurangi saja jika terasa nge-lag. Tidak akan memengaruhi kualitas gambar yang disimpan nanti."
   },
   "Converting recording to GIF...": {
     "Converting recording to GIF...": "Mengonversi rekaman menjadi GIF..."
   },
   "Copied Anonymously": {
-    "Copied Anonymously": "Disalin secara Anonim"
+    "Copied Anonymously": "Salin dgn Anonim"
   },
   "Copied to clipboard": {
-    "Copied to clipboard": "Disalin ke clipboard"
+    "Copied to clipboard": "Salin ke clipboard"
   },
   "Copied!": {
     "Copied!": "Disalin!"
@@ -363,7 +369,7 @@
     "Drop image onto bar icon to annotate it": "Taruh gambarnya ke ikon bar untuk memberi anotasi"
   },
   "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": {
-    "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": "Setiap perintah menerima tindakan: %1 (buka editor) atau %2 (window yang selalu ada di atas)."
+    "Each command accepts action: %1 (open editor) or %2 (always-on-top window).": "Setiap perintah menerima tindakan: %1 (buka editor) atau %2 (window yg selalu ada di atas)."
   },
   "Edge Spacing": {
     "Edge Spacing": "Jarak Pojokan"
@@ -390,10 +396,10 @@
     "Eraser": "Penghapus"
   },
   "Experimental": {
-    "Experimental": ""
+    "Experimental": "Eksperimental"
   },
   "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.": {
-    "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.": ""
+    "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.": "Eksperimental: delegasikan editor dan window ngambang yg selalu di atas kepada dux-annotate. Jika tidak tersedia, akan digantikan lagi ke editor bawaan."
   },
   "Fade the floating pill when not hovered.": {
     "Fade the floating pill when not hovered.": "Samarkan pil ngambang saat tidak di-hover."
@@ -407,6 +413,12 @@
   "Failed to create float window.": {
     "Failed to create float window.": "Gagal membuat window mengambang."
   },
+  "Failed to crop region recording. Full recording saved to %1": {
+    "Failed to crop region recording. Full recording saved to %1": ""
+  },
+  "Failed to crop region recording. Full recording saved to %1, but permissions could not be restricted (chmod 600 failed).": {
+    "Failed to crop region recording. Full recording saved to %1, but permissions could not be restricted (chmod 600 failed).": ""
+  },
   "Failed to download image.": {
     "Failed to download image.": "Gagal men-download gambar."
   },
@@ -415,6 +427,12 @@
   },
   "Failed to load image: %1": {
     "Failed to load image: %1": "Gagal memuat gambar: %1"
+  },
+  "Failed to merge audio tracks.": {
+    "Failed to merge audio tracks.": ""
+  },
+  "Failed to prepare secure portal token directory.": {
+    "Failed to prepare secure portal token directory.": ""
   },
   "Failed to save screenshot": {
     "Failed to save screenshot": "Gagal menyimpan screenshot"
@@ -453,7 +471,7 @@
     "Floating window and continuous editing workflow.": "Window ngambang dan kerjaan pengeditan yang berkelanjutan."
   },
   "Focused Screen": {
-    "Focused Screen": "Layar yang Difokuskan"
+    "Focused Screen": "Layar yg Difokuskan"
   },
   "Folder": {
     "Folder": "Folder"
@@ -602,6 +620,9 @@
   "Invalid or corrupted image file.": {
     "Invalid or corrupted image file.": "File gambar tidak sesuai atau rusak."
   },
+  "Invalid region selection geometry.": {
+    "Invalid region selection geometry.": ""
+  },
   "Italic": {
     "Italic": "Miring"
   },
@@ -702,7 +723,7 @@
     "No Background": "Tanpa Background"
   },
   "No Image Specified": {
-    "No Image Specified": "Tidak Ada Gambar yang Dipilih"
+    "No Image Specified": "Tidak Ada Gambar yg Dipilih"
   },
   "No QR code detected": {
     "No QR code detected": "Kode QR tidak terdeteksi"
@@ -765,7 +786,7 @@
     "Open": "Buka"
   },
   "Open %1 menu (Popout)": {
-    "Open %1 menu (Popout)": "Buka menu %1 (Popout)"
+    "Open %1 menu (Popout)": "Buka %1 menu (Popout)"
   },
   "Open Captures Folder": {
     "Open Captures Folder": "Buka Folder Jepretan"
@@ -780,7 +801,7 @@
     "Open folder": "Buka folder"
   },
   "Open the Quick Capture menu popout.": {
-    "Open the Quick Capture menu popout.": "Buka popout menu Quick Capture."
+    "Open the Quick Capture menu popout.": "Buka popout menu Quick Capture"
   },
   "Outline Variant": {
     "Outline Variant": "Varian Outline"
@@ -811,6 +832,9 @@
   },
   "Paused": {
     "Paused": "Dijeda"
+  },
+  "Pausing is not supported with %1.": {
+    "Pausing is not supported with %1.": "Jeda saat sdg merekam tidak didukung di %1."
   },
   "Pen": {
     "Pen": "Pulpen"
@@ -1014,7 +1038,7 @@
     "Saved %1 (%2)": "%1 Tersimpan (%2)"
   },
   "Scale Editor to Screenshot Size": {
-    "Scale Editor to Screenshot Size": "Sesuaikan Ukuran Editor dengan Ukuran Screenshot"
+    "Scale Editor to Screenshot Size": "Sesuaikan Ukuran Editor dgn Ukuran Screenshot"
   },
   "Scan QR": {
     "Scan QR": "Pindai QR"
@@ -1028,8 +1052,11 @@
   "Screen Recording Saved": {
     "Screen Recording Saved": "Rekaman Layar Disimpan"
   },
+  "Screen capture failed. Retrying with portal...": {
+    "Screen capture failed. Retrying with portal...": ""
+  },
   "Screen recording timed out or was cancelled.": {
-    "Screen recording timed out or was cancelled.": "Proses rekaman layar kelamaan untuk dimulai atau sudah dibatalkan."
+    "Screen recording timed out or was cancelled.": "Proses rekaman layar kelamaan utk dimulai atau sdh dibatalkan."
   },
   "Screenshot": {
     "Screenshot": "Screenshot"
@@ -1086,7 +1113,7 @@
     "Select Image to Annotate": "Pilih Gambar yang Mau Diberi Anotasi"
   },
   "Select one or more installed Tesseract language packs for OCR text recognition.": {
-    "Select one or more installed Tesseract language packs for OCR text recognition.": "Pilih satu atau lebih paket bahasa Tesseract yang terinstal untuk pengenalan teks OCR."
+    "Select one or more installed Tesseract language packs for OCR text recognition.": "Pilih satu atau lebih paket bahasa Tesseract yg terinstal untuk pengenalan teks OCR."
   },
   "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": {
     "Select screen recording backend. Auto attempts GPU first and falls back to CPU (%1).": "Pilih backend perekaman layar. Pilihan Otomatis akan mengutamakan GPU dulu, kemudian ke CPU jika gagal (%1)."
@@ -1176,7 +1203,7 @@
     "Spawn Position": "Posisi Muncul"
   },
   "Specific Output": {
-    "Specific Output": "Output yang Dipilih"
+    "Specific Output": "Output yg Dipilih"
   },
   "Spotlight": {
     "Spotlight": "Lampu Sorot"
@@ -1242,13 +1269,13 @@
     "Toast": "Toast"
   },
   "Toggle Annotations": {
-    "Toggle Annotations": "Nyalakan/Matikan Anotasi"
+    "Toggle Annotations": "Nyalakan/Matikan Animasi"
   },
   "Toggle Menu (IPC)": {
     "Toggle Menu (IPC)": "Buka/Tutup Menu (IPC)"
   },
   "Toggle Pan": {
-    "Toggle Pan": "Aktifkan/Nonaktifkan Geser"
+    "Toggle Pan": "Bolehkan/Jangan Digeser"
   },
   "Toggle Start / Stop": {
     "Toggle Start / Stop": "Mulai / Berhenti"
@@ -1299,10 +1326,10 @@
     "Trigger on Hover": "Trigger Saat Di-hover"
   },
   "Trigger the configured middle-click capture action.": {
-    "Trigger the configured middle-click capture action.": "Picu tindakan jepret/rekam klik tengah yang sudah diatur."
+    "Trigger the configured middle-click capture action.": "Picu tindakan jepret/rekam klik tengah yg sdh diatur."
   },
   "Trigger the configured right-click capture action.": {
-    "Trigger the configured right-click capture action.": "Picu tindakan jepret/rekam klik kanan yang sudah diatur."
+    "Trigger the configured right-click capture action.": "Picu tindakan jepret/rekam klik kanan yg sdh diatur."
   },
   "Type note...": {
     "Type note...": "Ketik catatan..."
@@ -1317,7 +1344,7 @@
     "Usage Guide": "Panduan Pemakaian"
   },
   "Use Existing Custom": {
-    "Use Existing Custom": "Gunakan Warna Kustom yang Ada"
+    "Use Existing Custom": "Gunakan Warna Kustom yg Ada"
   },
   "Use Floating Editor": {
     "Use Floating Editor": "Gunakan Editor Ngambang"
@@ -1326,7 +1353,7 @@
     "Use Modal Editor": "Gunakan Editor Modal"
   },
   "Use dux-annotate": {
-    "Use dux-annotate": ""
+    "Use dux-annotate": "Gunakan dux-annotate"
   },
   "Variant": {
     "Variant": "Varian"
@@ -1362,15 +1389,15 @@
     "Window / Portal": "Window / Portal"
   },
   "built-in editor": {
-    "built-in editor": ""
+    "built-in editor": "editor bawaan"
   },
   "built-in floating window": {
-    "built-in floating window": ""
+    "built-in floating window": "window ngambang bawaan"
   },
   "dux-annotate failed (exit %1). Falling back to %2.": {
-    "dux-annotate failed (exit %1). Falling back to %2.": ""
+    "dux-annotate failed (exit %1). Falling back to %2.": "dux-annotate gagal (kode exit %1). Digantikan dengan %2."
   },
   "dux-annotate repository": {
-    "dux-annotate repository": ""
+    "dux-annotate repository": "repositori dux-annotate"
   }
 }
