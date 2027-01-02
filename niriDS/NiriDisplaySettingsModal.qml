@@ -17,12 +17,60 @@ DModal {
     property int optionCount: NiriDS.displays ? NiriDS.displays.length : 0
     property rect parentBounds: Qt.rect(0, 0, 0, 0)
     readonly property bool hasExternal: NiriDS.hasExternal
-    readonly property var profileItems: [
-        { iconName: "tv", label: I18n.trFor("niriDS", "External Only"), shortcut: "1", profile: "external_only", needsExternal: true },
-        { iconName: "grid_view", label: I18n.trFor("niriDS", "Extended"), shortcut: "2", profile: "extend", needsExternal: true },
-        { iconName: "screen_share", label: I18n.trFor("niriDS", "Mirror"), shortcut: "3", profile: "mirror", needsExternal: true },
-        { iconName: "computer", label: I18n.trFor("niriDS", "Internal Only"), shortcut: "4", profile: "internal_only", needsExternal: false }
-    ]
+    readonly property var defaultProfileOrder: ["external_only", "extend", "mirror", "internal_only"]
+    property var profileOrder: defaultProfileOrder
+    readonly property var allProfileItems: ({
+        "external_only": { iconName: "tv", label: I18n.trFor("niriDS", "External Only"), profile: "external_only", needsExternal: true },
+        "extend": { iconName: "grid_view", label: I18n.trFor("niriDS", "Extended"), profile: "extend", needsExternal: true },
+        "mirror": { iconName: "screen_share", label: I18n.trFor("niriDS", "Mirror"), profile: "mirror", needsExternal: true },
+        "internal_only": { iconName: "computer", label: I18n.trFor("niriDS", "Internal Only"), profile: "internal_only", needsExternal: false }
+    })
+    readonly property var orderedProfileItems: {
+        const result = [];
+        for (let i = 0; i < profileOrder.length; i++) {
+            const base = allProfileItems[profileOrder[i]];
+            if (base)
+                result.push(Object.assign({}, base, { shortcut: String(result.length + 1) }));
+        }
+        return result;
+    }
+
+    function normalizeProfileOrder(raw) {
+        const seen = {};
+        const next = [];
+        if (Array.isArray(raw)) {
+            for (let i = 0; i < raw.length; i++) {
+                const key = raw[i];
+                if (allProfileItems[key] && !seen[key]) {
+                    seen[key] = true;
+                    next.push(key);
+                }
+            }
+        }
+        for (let i = 0; i < defaultProfileOrder.length; i++) {
+            const key = defaultProfileOrder[i];
+            if (!seen[key])
+                next.push(key);
+        }
+        return next;
+    }
+
+    function loadProfileOrder() {
+        const raw = PluginService ? PluginService.loadPluginData("niriDS", "profileOrder", defaultProfileOrder) : defaultProfileOrder;
+        profileOrder = normalizeProfileOrder(raw);
+    }
+
+    function applyProfileBySlot(slotIndex) {
+        const item = orderedProfileItems[slotIndex];
+        if (!item)
+            return;
+        if (item.needsExternal && !hasExternal)
+            return;
+        NiriDS.apply(item.profile);
+        root.close();
+    }
+
+    Component.onCompleted: loadProfileOrder()
 
     function isOnlyEnabled(item) {
         if (!item || item.disabled)
@@ -33,6 +81,7 @@ DModal {
 
     function openCentered() {
         parentBounds = Qt.rect(0, 0, 0, 0);
+        loadProfileOrder();
         open();
     }
 
@@ -103,20 +152,19 @@ DModal {
                 event.accepted = true;
                 break;
             case Qt.Key_1:
-                if (hasExternal) { NiriDS.apply("external_only"); root.close(); }
+                root.applyProfileBySlot(0);
                 event.accepted = true;
                 break;
             case Qt.Key_2:
-                if (hasExternal) { NiriDS.apply("extend"); root.close(); }
+                root.applyProfileBySlot(1);
                 event.accepted = true;
                 break;
             case Qt.Key_3:
-                if (hasExternal) { NiriDS.apply("mirror"); root.close(); }
+                root.applyProfileBySlot(2);
                 event.accepted = true;
                 break;
             case Qt.Key_4:
-                NiriDS.apply("internal_only");
-                root.close();
+                root.applyProfileBySlot(3);
                 event.accepted = true;
                 break;
         }
@@ -148,7 +196,7 @@ DModal {
                     }
 
                     Repeater {
-                        model: root.profileItems
+                        model: root.orderedProfileItems
 
                         delegate: ShortcutCard {
                             required property var modelData

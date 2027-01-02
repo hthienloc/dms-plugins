@@ -1,6 +1,7 @@
 import "./shared"
 import QtQuick
 import qs.Common
+import qs.DCommon.Widgets
 import qs.Modules.Plugins
 import qs.Modules.Settings.Widgets
 
@@ -11,10 +12,49 @@ PluginSettings {
     readonly property string defaultConnectionAction: "show_menu"
     readonly property bool defaultEnableFallback: true
     readonly property string defaultFallbackDisplay: ""
+    readonly property var defaultProfileOrder: ["external_only", "extend", "mirror", "internal_only"]
 
     property string connectionAction: defaultConnectionAction
     property bool enableFallback: defaultEnableFallback
     property string fallbackDisplay: defaultFallbackDisplay
+    property var profileOrder: defaultProfileOrder
+
+    readonly property var allProfileItems: ({
+        "external_only": { iconName: "tv", label: I18n.trFor("niriDS", "External Only"), profile: "external_only" },
+        "extend": { iconName: "grid_view", label: I18n.trFor("niriDS", "Extended"), profile: "extend" },
+        "mirror": { iconName: "screen_share", label: I18n.trFor("niriDS", "Mirror"), profile: "mirror" },
+        "internal_only": { iconName: "computer", label: I18n.trFor("niriDS", "Internal Only"), profile: "internal_only" }
+    })
+
+    readonly property var orderedProfileItems: {
+        const result = [];
+        for (let i = 0; i < profileOrder.length; i++) {
+            const base = allProfileItems[profileOrder[i]];
+            if (base)
+                result.push(Object.assign({}, base, { shortcut: String(result.length + 1) }));
+        }
+        return result;
+    }
+
+    function normalizeProfileOrder(raw) {
+        const seen = {};
+        const next = [];
+        if (Array.isArray(raw)) {
+            for (let i = 0; i < raw.length; i++) {
+                const key = raw[i];
+                if (allProfileItems[key] && !seen[key]) {
+                    seen[key] = true;
+                    next.push(key);
+                }
+            }
+        }
+        for (let i = 0; i < defaultProfileOrder.length; i++) {
+            const key = defaultProfileOrder[i];
+            if (!seen[key])
+                next.push(key);
+        }
+        return next;
+    }
 
     function setSetting(key, value) {
         root[key] = value;
@@ -27,6 +67,7 @@ PluginSettings {
         connectionAction = loadValue("connectionAction", defaultConnectionAction);
         enableFallback = loadValue("enableFallback", defaultEnableFallback);
         fallbackDisplay = loadValue("fallbackDisplay", defaultFallbackDisplay);
+        profileOrder = normalizeProfileOrder(loadValue("profileOrder", defaultProfileOrder));
     }
 
     Component.onCompleted: loadSettings()
@@ -85,6 +126,45 @@ PluginSettings {
                     fallbackDisplayField.value = root.defaultFallbackDisplay;
                 }
                 onValueEdited: newValue => root.setSetting("fallbackDisplay", newValue)
+            }
+        }
+    }
+
+    Column {
+        width: parent ? parent.width : 0
+        spacing: 0
+
+        SettingsSectionLabel {
+            width: parent.width
+            text: I18n.trFor("niriDS", "Project Order")
+        }
+
+        SettingsGroup {
+            width: parent.width
+            slotColor: SettingsMetrics.controlColor
+
+            SettingsReorderList {
+                id: orderList
+                width: parent.width
+                model: root.orderedProfileItems
+                onReordered: indices => {
+                    const next = root.normalizeProfileOrder(indices.map(i => root.orderedProfileItems[i]?.profile).filter(Boolean));
+                    root.setSetting("profileOrder", next);
+                }
+
+                delegate: SettingsReorderRow {
+                    id: orderRow
+                    required property var modelData
+                    reorderList: orderList
+                    iconName: orderRow.modelData.iconName
+                    title: orderRow.modelData.label
+
+                    DKeycap {
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: orderRow.modelData.shortcut
+                        color: Theme.blend(orderRow.rowColor, Theme.onSurface, Theme.stateLayerHover)
+                    }
+                }
             }
         }
     }
