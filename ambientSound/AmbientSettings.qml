@@ -322,7 +322,7 @@ PluginSettings {
                         required property var modelData
                         required property int index
                         width: parent.width
-                        height: 40
+                        height: Theme.buttonHeightS
                         color: Theme.surfaceContainerHigh
                         radius: Theme.cornerRadius
 
@@ -334,7 +334,7 @@ PluginSettings {
 
                             DIcon {
                                 name: "audiotrack"
-                                size: 16
+                                size: Theme.iconSizeSmall
                                 color: Theme.primary
                                 anchors.verticalCenter: parent.verticalCenter
                             }
@@ -349,9 +349,9 @@ PluginSettings {
                             }
 
                             DActionButton {
-                                buttonSize: 28
+                                buttonSize: Theme.buttonHeightXXS
                                 iconName: "delete"
-                                iconSize: 16
+                                iconSize: Theme.iconSizeSmall
                                 iconColor: Theme.error
                                 tooltipText: I18n.trFor("ambientSound", "Delete")
                                 anchors.verticalCenter: parent.verticalCenter

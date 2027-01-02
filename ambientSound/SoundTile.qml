@@ -7,13 +7,9 @@ Rectangle {
 
     property string iconName: ""
     property string title: ""
-    property string subtitle: ""
     property bool active: false
     property color activeColor: Theme.primary
     property color activeContentColor: Theme.primaryText
-    property color borderColor: "transparent"
-    property real borderWidth: 0
-    property color textColor: Theme.surfaceText
     property real titleFontSize: Theme.fontSizeSmall
     property real volumeProgress: 0.0 // from 0.0 to 1.0
     property real arcSize: 44
@@ -21,7 +17,6 @@ Rectangle {
     property real tileRadius: 16
 
     signal clicked()
-    signal pressAndHold()
     signal scrollUp()
     signal scrollDown()
 
@@ -29,10 +24,8 @@ Rectangle {
     color: root.active
         ? root.activeColor
         : (tileMouse.containsMouse ? Theme.surfaceContainerHighest : Theme.surfaceContainerHigh)
-    border.color: borderColor
-    border.width: borderWidth
 
-    Behavior on color { ColorAnimation { duration: 150 } }
+    Behavior on color { ColorAnimation { duration: Theme.mediumDuration } }
 
     Column {
         anchors.centerIn: parent
@@ -80,7 +73,6 @@ Rectangle {
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
         onClicked: root.clicked()
-        onPressAndHold: root.pressAndHold()
         onWheel: (wheel) => {
             if (wheel.angleDelta.y > 0) root.scrollUp();
             else root.scrollDown();

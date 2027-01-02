@@ -10,7 +10,6 @@ Item {
     required property string socketPath
     required property real effectiveVolume
 
-    readonly property bool running: player.running
     property bool stopping: false
     property bool restartPending: false
     property bool processActive: false

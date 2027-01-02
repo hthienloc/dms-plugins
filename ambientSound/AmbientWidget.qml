@@ -11,11 +11,8 @@ PluginComponent {
     readonly property var daemon: PluginService.pluginDaemonInstances[root.pluginId] ?? null
 
     // Layout constants
-    readonly property real cellWidth: Math.floor((root.popoutWidth - (Theme.spacingM * 2) - (root.gridSpacing * 3)) / 4)
     readonly property real cellHeight: 96
-    readonly property real iconSize: Theme.iconSize
-    readonly property real fontSize: Theme.fontSizeSmall
-    readonly property real gridSpacing: 8
+    readonly property real gridSpacing: Theme.spacingS
     readonly property real actionButtonSize: Theme.buttonHeightS
 
     // Delegated state from daemon
@@ -292,8 +289,10 @@ PluginComponent {
                                 } else {
                                     root.renamingPreset = true;
                                     renameField.text = root.activePresetName;
-                                    renameField.forceActiveFocus();
-                                    renameField.selectAll();
+                                    Qt.callLater(() => {
+                                        renameField.forceActiveFocus();
+                                        renameField.selectAll();
+                                    });
                                 }
                             }
                         }
@@ -460,8 +459,8 @@ PluginComponent {
                     border.width: 1
                     border.color: Theme.outlineVariant
 
-                    Behavior on opacity { NumberAnimation { duration: 120; easing.type: Easing.OutQuad } }
-                    Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutQuad } }
+                    Behavior on opacity { NumberAnimation { duration: Theme.shortDuration; easing.type: Easing.OutQuad } }
+                    Behavior on scale { NumberAnimation { duration: Theme.shortDuration; easing.type: Easing.OutQuad } }
 
                     Column {
                         id: timerDropdownContent

@@ -29,7 +29,7 @@ PluginSettings {
     property var packLabels: []
     property var packValues: []
     // Keyboard devices
-    property var deviceLabels: ["All Keyboards (Auto)"]
+    property var deviceLabels: [I18n.trFor("typingSounds", "All Keyboards (Auto)")]
     property var deviceValues: ["all"]
 
     function loadSettings() {
@@ -58,7 +58,7 @@ PluginSettings {
     }
 
     function scanDevices() {
-        InputDeviceScanner.scanKeyboardOptions("typingSounds.scanDevices", "All Keyboards (Auto)", (res) => {
+        InputDeviceScanner.scanKeyboardOptions("typingSounds.scanDevices", I18n.trFor("typingSounds", "All Keyboards (Auto)"), (res) => {
             root.deviceLabels = res.labels;
             root.deviceValues = res.values;
         }, root);

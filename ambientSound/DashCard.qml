@@ -85,21 +85,18 @@ DashCardComponent {
                 trackColor: Theme.withAlpha(Theme.surfaceVariantText, 0.22)
 
                 // Central Play / Pause Button
-                Rectangle {
+                DIconButton {
                     width: 32
                     height: 32
-                    radius: 16
+                    buttonSize: 32
                     anchors.centerIn: parent
-                    color: root.isPlayingActive ? Theme.primary : (playMouse.containsMouse ? Theme.surfaceContainerHighest : Theme.surfaceContainerHigh)
-
-                    Behavior on color { ColorAnimation { duration: 120 } }
-
-                    DIcon {
-                        anchors.centerIn: parent
-                        name: root.isPlayingActive ? "pause" : "play_arrow"
-                        size: 18
-                        color: root.isPlayingActive ? Theme.primaryText : Theme.surfaceText
-                    }
+                    round: true
+                    variant: root.isPlayingActive ? "filled" : "tonal"
+                    containerColor: root.isPlayingActive ? Theme.primary : (playMouse.containsMouse ? Theme.surfaceContainerHighest : Theme.surfaceContainerHigh)
+                    contentColor: root.isPlayingActive ? Theme.primaryText : Theme.surfaceText
+                    iconName: root.isPlayingActive ? "pause" : "play_arrow"
+                    iconSize: 18
+                    iconFilled: root.isPlayingActive
                 }
             }
 
@@ -155,7 +152,7 @@ DashCardComponent {
             anchors.verticalCenter: parent.verticalCenter
 
             Behavior on width {
-                NumberAnimation { duration: 150; easing.type: Easing.OutCubic }
+                NumberAnimation { duration: Theme.mediumDuration; easing.type: Easing.OutCubic }
             }
 
             // Inactive Timer Icon Button
@@ -183,7 +180,7 @@ DashCardComponent {
                 Row {
                     id: timerBadgeRow
                     anchors.centerIn: parent
-                    spacing: 4
+                    spacing: Theme.spacingXS
 
                     DIcon {
                         name: "timer"

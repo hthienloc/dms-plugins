@@ -328,11 +328,11 @@ PluginComponent {
 
     function startSound(sound) {
         if (!playerProbeComplete) {
-            ToastService.showWarning("Audio player check is still running.");
+            ToastService.showWarning(I18n.trFor("ambientSound", "Audio player check is still running."));
             return false;
         }
         if (!playerBackend) {
-            ToastService.showError("Install mpv or ffplay for playback.");
+            ToastService.showError(I18n.trFor("ambientSound", "Install mpv or ffplay for playback."));
             return false;
         }
         var existingSession = activeSessions[sound];
@@ -344,7 +344,7 @@ PluginComponent {
 
         var soundData = getSound(sound);
         if (!soundData) {
-            ToastService.showWarning("A sound in this preset is no longer available.");
+            ToastService.showWarning(I18n.trFor("ambientSound", "A sound in this preset is no longer available."));
             return false;
         }
 
@@ -392,7 +392,7 @@ PluginComponent {
 
         if (!session.stopping && exitCode !== 0) {
             var snd = getSound(sound);
-            ToastService.showError("Failed to play " + (snd ? snd.name : "sound") + ".");
+            ToastService.showError(I18n.trFor("ambientSound", "Failed to play %1.").arg(snd ? snd.name : I18n.trFor("ambientSound", "sound")));
         }
         Qt.callLater(() => session.destroy());
         finishStopCallbacks();

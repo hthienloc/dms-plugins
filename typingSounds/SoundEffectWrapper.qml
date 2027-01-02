@@ -4,8 +4,6 @@ import QtMultimedia
 Item {
     id: root
     property string keycode: ""
-    property alias source: player.source
-    property alias volume: player.volume
 
     // Define sourcePath and volumeValue aliases for clean dynamic loading
     property alias sourcePath: player.source

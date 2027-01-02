@@ -35,8 +35,8 @@ PluginComponent {
     readonly property real   cfg_smoothing:      (root.pluginData.smoothingAmount ?? 0) / 100.0
 
     readonly property color  sepiaColor:        "#704214"
-    readonly property color  overlayBtnBg:      Theme.withAlpha("#000000", 0.6)
-    readonly property color  overlayBtnHoverBg: Theme.withAlpha("#000000", 0.8)
+    readonly property color  overlayBtnBg:      Theme.withAlpha(Theme.scrimColor, 0.6)
+    readonly property color  overlayBtnHoverBg: Theme.withAlpha(Theme.scrimColor, 0.8)
     readonly property color  overlayBtnBorder:  Theme.onPrimary
 
     // Aspect ratio calculation
@@ -165,7 +165,7 @@ PluginComponent {
         });
     }
 
-    function performCapture(vOut, instant) {
+    function performCapture(vOut) {
         if (!vOut) return;
         var doCapture = function() {
             if (root.cfg_screenFlash) {
@@ -184,11 +184,7 @@ PluginComponent {
                 });
             });
         };
-        if (instant) {
-            doCapture();
-        } else {
-            root.startCapture(doCapture);
-        }
+        root.startCapture(doCapture);
     }
 
     // Shared camera components to prevent conflict between popout and standalone window
@@ -439,7 +435,6 @@ PluginComponent {
                 // Background MouseArea handling zoom scroll and drag move
                 MouseArea {
                     anchors.fill: parent
-                    hoverEnabled: true
                     acceptedButtons: Qt.LeftButton | Qt.RightButton
 
                     property real dragStartX: 0
@@ -552,7 +547,7 @@ PluginComponent {
                     }
 
                     readonly property var delays: ["0s", "3s", "5s", "10s"]
-                    property int delayIndex: 0
+                    readonly property int delayIndex: Math.max(0, delays.indexOf((root.pluginData.captureDelay ?? "0") + "s"))
 
                     StyledText {
                         text: timerBtn.delays[timerBtn.delayIndex]
@@ -567,8 +562,8 @@ PluginComponent {
                         anchors.fill: parent
                         hoverEnabled: true
                         onClicked: {
-                            timerBtn.delayIndex = (timerBtn.delayIndex + 1) % timerBtn.delays.length;
-                            root.pluginService.savePluginData(root.pluginId, "captureDelay", timerBtn.delays[timerBtn.delayIndex].replace("s", ""));
+                            const nextIndex = (timerBtn.delayIndex + 1) % timerBtn.delays.length;
+                            root.pluginService.savePluginData(root.pluginId, "captureDelay", timerBtn.delays[nextIndex].replace("s", ""));
                         }
                     }
                 }
@@ -592,7 +587,7 @@ PluginComponent {
                 // Countdown Visual Overlay
                 StyledRect {
                     anchors.fill: parent
-                    color: Theme.withAlpha("#000000", 0.4)
+                    color: Theme.withAlpha(Theme.scrimColor, 0.4)
                     visible: root.isCountingDown
                     radius: cameraViewPanel.radius
 

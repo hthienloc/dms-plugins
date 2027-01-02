@@ -334,7 +334,6 @@ PluginComponent {
                         var line = String(data).trim();
                         if (line.indexOf("[Progress];") === 0) {
                             var parts = line.split(";");
-                            var status = parts[1];
                             var downloadedBytes = parseInt(parts[2]) || 0;
                             var totalBytes = parseInt(parts[3]) || parseInt(parts[4]) || 0;
                             var speed = parts[5];
@@ -377,13 +376,13 @@ PluginComponent {
                         var fp = downloadsModel.get(index).fullPath || (downloadsModel.get(index).downloadPath + "/" + downloadsModel.get(index).title);
                         _extractThumbnail(fp, index);
                         if (typeof ToastService !== "undefined" && ToastService) {
-                            ToastService.showSuccess("Download Completed", downloadsModel.get(index).title || "File downloaded successfully");
+                            ToastService.showSuccess(I18n.trFor("mediaDownloader", "Download Completed"), downloadsModel.get(index).title || I18n.trFor("mediaDownloader", "File downloaded successfully"));
                         }
                     } else {
                         if (downloadsModel.get(index).status !== "cancelled") {
                             downloadsModel.setProperty(index, "status", "error");
                             if (typeof ToastService !== "undefined" && ToastService) {
-                                ToastService.showError("Download Failed", "Failed to download: " + downloadsModel.get(index).url);
+                                ToastService.showError(I18n.trFor("mediaDownloader", "Download Failed"), I18n.trFor("mediaDownloader", "Failed to download: %1").arg(downloadsModel.get(index).url));
                             }
                         }
                     }
@@ -422,7 +421,7 @@ PluginComponent {
                 spacing: Theme.spacingXS
                 anchors.verticalCenter: parent.verticalCenter
                 scale: draggingOver ? 1.2 : 1.0
-                Behavior on scale { NumberAnimation { duration: 200; easing.type: Easing.OutBack } }
+                Behavior on scale { NumberAnimation { duration: Theme.mediumDuration; easing.type: Easing.OutBack } }
 
                 DIcon {
                     name: "download"
@@ -463,10 +462,10 @@ PluginComponent {
 
             Column {
                 id: verticalCol
-                spacing: 2
+                spacing: Theme.spacingXXS
                 anchors.horizontalCenter: parent.horizontalCenter
                 scale: draggingOver ? 1.2 : 1.0
-                Behavior on scale { NumberAnimation { duration: 200; easing.type: Easing.OutBack } }
+                Behavior on scale { NumberAnimation { duration: Theme.mediumDuration; easing.type: Easing.OutBack } }
 
                 DIcon {
                     name: "download"
@@ -692,7 +691,7 @@ PluginComponent {
                     Column {
                         anchors.verticalCenter: parent.verticalCenter
                         width: parent.width - (tile.hovered || tile.active ? M3E.tileIconPillActiveWidth : M3E.tileIconPillWidth) - parent.spacing
-                        spacing: 2
+                        spacing: Theme.spacingXXS
 
                         StyledText {
                             width: parent.width
@@ -795,7 +794,7 @@ PluginComponent {
                         Column {
                             width: parent.width - 72 - Theme.spacingM
                             anchors.verticalCenter: parent.verticalCenter
-                            spacing: 2
+                            spacing: Theme.spacingXXS
 
                             StyledText {
                                 width: parent.width
@@ -913,7 +912,7 @@ PluginComponent {
                             // Format Dropdown
                             Column {
                                 width: (parent.width - Theme.spacingM) / 2
-                                spacing: 4
+                                spacing: Theme.spacingXS
 
                                 StyledText {
                                     text: I18n.trFor("mediaDownloader", "Format")
@@ -935,7 +934,7 @@ PluginComponent {
                             // Quality Dropdown
                             Column {
                                 width: (parent.width - Theme.spacingM) / 2
-                                spacing: 4
+                                spacing: Theme.spacingXS
 
                                 StyledText {
                                     text: I18n.trFor("mediaDownloader", "Quality")
@@ -1195,7 +1194,7 @@ PluginComponent {
                                     Column {
                                         width: parent.width - 44 - Theme.spacingM - actionButtonsRow.implicitWidth - Theme.spacingS
                                         anchors.verticalCenter: parent.verticalCenter
-                                        spacing: 2
+                                        spacing: Theme.spacingXXS
 
                                         StyledText {
                                             width: parent.width
@@ -1360,7 +1359,7 @@ PluginComponent {
 
                                         Behavior on width {
                                             NumberAnimation {
-                                                duration: 180
+                                                duration: Theme.mediumDuration
                                                 easing.type: Easing.OutQuad
                                             }
                                         }

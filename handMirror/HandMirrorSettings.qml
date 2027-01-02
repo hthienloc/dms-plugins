@@ -380,6 +380,7 @@ PluginSettings {
                 placeholderText: "~/Pictures/Snaps"
                 value: root.saveDirectory
                 modified: root.saveDirectory !== root.defaultSaveDirectory
+                resetByKeys: false
                 onResetRequested: {
                     root.saveDirectory = root.defaultSaveDirectory;
                     saveDirectoryField.value = root.defaultSaveDirectory;
