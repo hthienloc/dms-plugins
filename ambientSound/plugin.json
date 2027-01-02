@@ -9,11 +9,13 @@
   "icon": "music_note",
   "type": "composite",
   "capabilities": [
+    "daemon",
     "dankbar-widget",
     "dash-tab",
     "dash-card"
   ],
   "components": {
+    "daemon": "./AmbientDaemon.qml",
     "widget": "./AmbientWidget.qml",
     "dash": "./DashTab.qml",
     "dashCard": "./DashCard.qml"
