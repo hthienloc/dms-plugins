@@ -716,6 +716,7 @@ PluginComponent {
             function selectCategory(category) {
                 pickerView.hideVariantPopup();
                 const restoreGridFocus = emojiGrid.activeFocus;
+                const restoreSearchFocus = searchField.getActiveFocus();
                 root.selectedCategory = category;
                 root.query = "";
                 searchField.text = "";
@@ -726,6 +727,8 @@ PluginComponent {
                         emojiGrid.positionViewAtIndex(0, GridView.Beginning);
                     if (restoreGridFocus)
                         emojiGrid.forceActiveFocus();
+                    else if (restoreSearchFocus)
+                        searchField.forceActiveFocus();
                 });
             }
 
@@ -952,6 +955,7 @@ PluginComponent {
                                 iconSize: Theme.iconSizeMedium
                                 tooltipText: I18n.trFor("emojiPicker", root.categoryNames[modelData] || "")
                                 buttonSize: categoryStrip.buttonSize
+                                focusPolicy: Qt.TabFocus
                                 backgroundColor: root.selectedCategory === modelData ? Theme.primary : Theme.surfaceContainerHigh
                                 iconColor: root.selectedCategory === modelData ? Theme.onPrimary : Theme.surfaceText
                                 onClicked: pickerView.selectCategory(modelData)
