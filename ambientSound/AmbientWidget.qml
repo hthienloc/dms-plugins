@@ -507,6 +507,7 @@ PluginComponent {
                                 font.pixelSize: Theme.fontSizeSmall
                                 color: Theme.primary
                                 font.weight: Font.Medium
+                                font.features: ({ "tnum": 1 })
                                 anchors.verticalCenter: parent.verticalCenter
                                 width: parent.width - 80 - parent.spacing * 2 - Theme.iconSizeMedium
                             }

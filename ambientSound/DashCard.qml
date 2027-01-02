@@ -197,6 +197,7 @@ DashCardComponent {
                         reserveText: "00:00"
                         font.pixelSize: Theme.fontSizeSmall
                         font.weight: Font.Bold
+                        font.features: ({ "tnum": 1 })
                         color: Theme.primary
                         anchors.verticalCenter: parent.verticalCenter
                     }

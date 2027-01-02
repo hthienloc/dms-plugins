@@ -343,10 +343,11 @@ PluginComponent {
                     visible: root._pillHasIcon
                 }
 
-                StyledText {
+                NumericText {
                     text: formatTime(globalRemainingSeconds.value)
                     color: root.pillColor
                     font.pixelSize: Theme.fontSizeMedium
+                    font.features: ({ "tnum": 1 })
                     isMonospace: true
                     anchors.verticalCenter: parent.verticalCenter
                     visible: !root._pillIsIconOnly && !root._pillIsProgress && (!root.isReady || root.showReadyPlaceholder)
