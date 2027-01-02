@@ -62,6 +62,9 @@
   "Audio Codec": {
     "Audio Codec": "Audiocodec"
   },
+  "Audio recording is disabled when using the %1 backend.": {
+    "Audio recording is disabled when using the %1 backend.": "Bei Verwendung des %1-Backends ist die Audioaufnahme deaktiviert."
+  },
   "Auto": {
     "Auto": "Auto"
   },
@@ -72,7 +75,10 @@
     "Auto Balance": "Auto-Balance"
   },
   "Auto prefers DankBar.": {
-    "Auto prefers DankBar.": "\"Auto\" bevorzugt DankBar."
+    "Auto prefers DankBar.": "\"Auto\" bevorzugt \"DankBar\"."
+  },
+  "Auto prefers GPU and falls back to %1 (no pause support).": {
+    "Auto prefers GPU and falls back to %1 (no pause support).": "\"Auto\" bevorzugt die GPU und greift andernfalls auf %1 zurück (keine Unterstützung für Pausen)."
   },
   "Auto prefers native %1 and falls back to Flatpak.": {
     "Auto prefers native %1 and falls back to Flatpak.": ""
@@ -87,7 +93,7 @@
     "Auto-minimize": "Automatisch minimieren"
   },
   "Auto-select a tool preset on hover, without releasing the mouse.": {
-    "Auto-select a tool preset on hover, without releasing the mouse.": "Ein Werkzeug-Preset bei Hover automatisch auswählen, ohne die Maustaste loszulassen."
+    "Auto-select a tool preset on hover, without releasing the mouse.": "Ein Werkzeug-Preset beim Darüberfahren mit dem Cursor autom. auswählen, ohne die Maustaste loszulassen."
   },
   "Auto-tiling": {
     "Auto-tiling": "Automatische Kachelung"
@@ -96,7 +102,7 @@
     "Automatically minimize the float window after a delay": "Das Schwebefenster nach einer Verzögerung automatisch minimieren"
   },
   "Automatically stack windows to avoid overlap": {
-    "Automatically stack windows to avoid overlap": "Fenster automatisch stapeln, um Überlappungen zu vermeiden"
+    "Automatically stack windows to avoid overlap": "Fenster automatisch stapeln, um eine Überlappung zu vermeiden"
   },
   "Back": {
     "Back": "Zurück"
@@ -390,10 +396,10 @@
     "Eraser": "Radierer"
   },
   "Experimental": {
-    "Experimental": ""
+    "Experimental": "Experimentell"
   },
   "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.": {
-    "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.": ""
+    "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.": "Experimentell: Editor und schwebende Pin-Fenster an dux-annotate delegieren. Greift auf den integrierten Editor zurück, falls nicht verfügbar."
   },
   "Fade the floating pill when not hovered.": {
     "Fade the floating pill when not hovered.": "Ausblenden der \"Floating Pill\", wenn der Cursor nicht darüber schwebt."
@@ -407,6 +413,12 @@
   "Failed to create float window.": {
     "Failed to create float window.": "Schwebefenster konnte nicht erstellt werden."
   },
+  "Failed to crop region recording. Full recording saved to %1": {
+    "Failed to crop region recording. Full recording saved to %1": ""
+  },
+  "Failed to crop region recording. Full recording saved to %1, but permissions could not be restricted (chmod 600 failed).": {
+    "Failed to crop region recording. Full recording saved to %1, but permissions could not be restricted (chmod 600 failed).": ""
+  },
   "Failed to download image.": {
     "Failed to download image.": "Bild konnte nicht heruntergeladen werden."
   },
@@ -415,6 +427,12 @@
   },
   "Failed to load image: %1": {
     "Failed to load image: %1": "Bild konnte nicht geladen werden: %1"
+  },
+  "Failed to merge audio tracks.": {
+    "Failed to merge audio tracks.": ""
+  },
+  "Failed to prepare secure portal token directory.": {
+    "Failed to prepare secure portal token directory.": ""
   },
   "Failed to save screenshot": {
     "Failed to save screenshot": "Screenshot konnte nicht gespeichert werden"
@@ -543,7 +561,7 @@
     "Hold %1 for Loupe": "%1 für Lupe gedrückt halten"
   },
   "Hover Trigger Delay": {
-    "Hover Trigger Delay": "Trigger-Verzögerung bei Hover"
+    "Hover Trigger Delay": "Trigger-Verzögerung beim Darüberfahren mit dem Cursor"
   },
   "How to Use": {
     "How to Use": "Anwendung"
@@ -601,6 +619,9 @@
   },
   "Invalid or corrupted image file.": {
     "Invalid or corrupted image file.": "Ungültige oder beschädigte Bilddatei."
+  },
+  "Invalid region selection geometry.": {
+    "Invalid region selection geometry.": ""
   },
   "Italic": {
     "Italic": "Kursiv"
@@ -812,6 +833,9 @@
   "Paused": {
     "Paused": "Pausiert"
   },
+  "Pausing is not supported with %1.": {
+    "Pausing is not supported with %1.": "Pausieren wird mit %1 nicht unterstützt."
+  },
   "Pen": {
     "Pen": "Stift"
   },
@@ -936,7 +960,7 @@
     "Recording Paused": "Aufnahme pausiert"
   },
   "Recording Status Location": {
-    "Recording Status Location": "Ort für Aufnahmestatus"
+    "Recording Status Location": "Position für Aufnahmestatus"
   },
   "Recording ended with error code %1.": {
     "Recording ended with error code %1.": "Aufnahme mit Fehlercode %1 beendet."
@@ -1027,6 +1051,9 @@
   },
   "Screen Recording Saved": {
     "Screen Recording Saved": "Bildschirmaufzeichnung gespeichert"
+  },
+  "Screen capture failed. Retrying with portal...": {
+    "Screen capture failed. Retrying with portal...": ""
   },
   "Screen recording timed out or was cancelled.": {
     "Screen recording timed out or was cancelled.": "Bildschirmaufzeichnung zeitlich abgelaufen oder wurde abgebrochen."
@@ -1146,7 +1173,7 @@
     "Show only the image on a transparent background": "Nur das Bild auf einem transparenten Hintergrund zeigen"
   },
   "Shrink editor to match the captured region.": {
-    "Shrink editor to match the captured region.": "Editor so verkleienrn, dass er mit dem erfassten Bereich übereinstimmt."
+    "Shrink editor to match the captured region.": "Editor so verkleinern, dass er mit dem erfassten Bereich übereinstimmt."
   },
   "Size": {
     "Size": "Größe"
@@ -1236,7 +1263,7 @@
     "Thickness": "Dicke"
   },
   "This palette preset is read-only. Select one of the options below to switch to the Custom Palette and edit colors:": {
-    "This palette preset is read-only. Select one of the options below to switch to the Custom Palette and edit colors:": "Dieses Paletten-Preset ist schreibgeschützt. Wählen Sie eine der folgenden Optionen, um zur benutzerdefinierten Palette zu wechseln und Farben zu bearbeiten:"
+    "This palette preset is read-only. Select one of the options below to switch to the Custom Palette and edit colors:": "Dieses Paletten-Preset ist schreibgeschützt. Wählen Sie eine der untenstehenden Optionen aus, um zur benutzerdefinierten Palette zu wechseln und Farben zu bearbeiten:"
   },
   "Toast": {
     "Toast": "Toast"
@@ -1296,7 +1323,7 @@
     "Transparent Background": "Transparenter Hintergrund"
   },
   "Trigger on Hover": {
-    "Trigger on Hover": "Bei Hover auslösen"
+    "Trigger on Hover": "Beim Darüberfahren mit dem Cursor auslösen"
   },
   "Trigger the configured middle-click capture action.": {
     "Trigger the configured middle-click capture action.": "Die konfigurierte Mittelklick-Erfassungsaktion auslösen."
@@ -1326,7 +1353,7 @@
     "Use Modal Editor": "Modalen Editor verwenden"
   },
   "Use dux-annotate": {
-    "Use dux-annotate": ""
+    "Use dux-annotate": "dux-annote verwenden"
   },
   "Variant": {
     "Variant": "Variante"
@@ -1362,15 +1389,15 @@
     "Window / Portal": "Fenster / Portal"
   },
   "built-in editor": {
-    "built-in editor": ""
+    "built-in editor": "Integrierter Editor"
   },
   "built-in floating window": {
-    "built-in floating window": ""
+    "built-in floating window": "Integriertes schwebendes Fenster"
   },
   "dux-annotate failed (exit %1). Falling back to %2.": {
-    "dux-annotate failed (exit %1). Falling back to %2.": ""
+    "dux-annotate failed (exit %1). Falling back to %2.": "dux-annotate fehlgeschlagen (Exit %1). Zurückgreifend auf %2."
   },
   "dux-annotate repository": {
-    "dux-annotate repository": ""
+    "dux-annotate repository": "Repository dux-annotate"
   }
 }

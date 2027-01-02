@@ -62,6 +62,9 @@
   "Audio Codec": {
     "Audio Codec": "Códec de audio"
   },
+  "Audio recording is disabled when using the %1 backend.": {
+    "Audio recording is disabled when using the %1 backend.": "La grabación de audio está desactivada al usar el backend %1."
+  },
   "Auto": {
     "Auto": "Auto"
   },
@@ -73,6 +76,9 @@
   },
   "Auto prefers DankBar.": {
     "Auto prefers DankBar.": "Auto prefiere DankBar."
+  },
+  "Auto prefers GPU and falls back to %1 (no pause support).": {
+    "Auto prefers GPU and falls back to %1 (no pause support).": "Automático prefiere la GPU y recurre a %1 (no admite pausas)."
   },
   "Auto prefers native %1 and falls back to Flatpak.": {
     "Auto prefers native %1 and falls back to Flatpak.": ""
@@ -390,10 +396,10 @@
     "Eraser": "Borrador"
   },
   "Experimental": {
-    "Experimental": ""
+    "Experimental": "Experimental"
   },
   "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.": {
-    "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.": ""
+    "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.": "Experimental: delega el editor y las ventanas flotantes fijadas a dux-annotate. Si no está disponible, recurre al editor integrado."
   },
   "Fade the floating pill when not hovered.": {
     "Fade the floating pill when not hovered.": "Desvanecer la píldora flotante cuando no se pasa el cursor sobre ella."
@@ -407,6 +413,12 @@
   "Failed to create float window.": {
     "Failed to create float window.": "No se pudo crear la ventana flotante."
   },
+  "Failed to crop region recording. Full recording saved to %1": {
+    "Failed to crop region recording. Full recording saved to %1": ""
+  },
+  "Failed to crop region recording. Full recording saved to %1, but permissions could not be restricted (chmod 600 failed).": {
+    "Failed to crop region recording. Full recording saved to %1, but permissions could not be restricted (chmod 600 failed).": ""
+  },
   "Failed to download image.": {
     "Failed to download image.": "No se pudo descargar la imagen."
   },
@@ -415,6 +427,12 @@
   },
   "Failed to load image: %1": {
     "Failed to load image: %1": "No se pudo cargar la imagen: %1"
+  },
+  "Failed to merge audio tracks.": {
+    "Failed to merge audio tracks.": ""
+  },
+  "Failed to prepare secure portal token directory.": {
+    "Failed to prepare secure portal token directory.": ""
   },
   "Failed to save screenshot": {
     "Failed to save screenshot": "No se pudo guardar la captura"
@@ -601,6 +619,9 @@
   },
   "Invalid or corrupted image file.": {
     "Invalid or corrupted image file.": "Archivo de imagen no válido o dañado."
+  },
+  "Invalid region selection geometry.": {
+    "Invalid region selection geometry.": ""
   },
   "Italic": {
     "Italic": "Cursiva"
@@ -811,6 +832,9 @@
   },
   "Paused": {
     "Paused": "En pausa"
+  },
+  "Pausing is not supported with %1.": {
+    "Pausing is not supported with %1.": "%1 no admite pausar."
   },
   "Pen": {
     "Pen": "Pluma a mano alzada"
@@ -1027,6 +1051,9 @@
   },
   "Screen Recording Saved": {
     "Screen Recording Saved": "Grabación de pantalla guardada"
+  },
+  "Screen capture failed. Retrying with portal...": {
+    "Screen capture failed. Retrying with portal...": ""
   },
   "Screen recording timed out or was cancelled.": {
     "Screen recording timed out or was cancelled.": "La grabación de pantalla agotó el tiempo de espera o se canceló."
@@ -1326,7 +1353,7 @@
     "Use Modal Editor": "Usar el editor modal"
   },
   "Use dux-annotate": {
-    "Use dux-annotate": ""
+    "Use dux-annotate": "Usa dux-annotate"
   },
   "Variant": {
     "Variant": "Variante"
@@ -1362,15 +1389,15 @@
     "Window / Portal": "Ventana / Portal"
   },
   "built-in editor": {
-    "built-in editor": ""
+    "built-in editor": "editor integrado"
   },
   "built-in floating window": {
-    "built-in floating window": ""
+    "built-in floating window": "Ventana flotante integrada"
   },
   "dux-annotate failed (exit %1). Falling back to %2.": {
-    "dux-annotate failed (exit %1). Falling back to %2.": ""
+    "dux-annotate failed (exit %1). Falling back to %2.": "dux-annotate falló (código de salida %1). Cambiando a %2."
   },
   "dux-annotate repository": {
-    "dux-annotate repository": ""
+    "dux-annotate repository": "repositorio de dux-annotate"
   }
 }

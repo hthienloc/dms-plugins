@@ -62,6 +62,9 @@
   "Audio Codec": {
     "Audio Codec": "Audio-codec"
   },
+  "Audio recording is disabled when using the %1 backend.": {
+    "Audio recording is disabled when using the %1 backend.": "Audio-opname is uitgeschakeld bij gebruik van de %1-backend."
+  },
   "Auto": {
     "Auto": "Auto"
   },
@@ -73,6 +76,9 @@
   },
   "Auto prefers DankBar.": {
     "Auto prefers DankBar.": "Auto geeft de voorkeur aan DankBar."
+  },
+  "Auto prefers GPU and falls back to %1 (no pause support).": {
+    "Auto prefers GPU and falls back to %1 (no pause support).": "Auto geeft de voorkeur aan GPU en valt terug op %1 (geen ondersteuning voor pauzeren)."
   },
   "Auto prefers native %1 and falls back to Flatpak.": {
     "Auto prefers native %1 and falls back to Flatpak.": ""
@@ -390,10 +396,10 @@
     "Eraser": "Gum"
   },
   "Experimental": {
-    "Experimental": ""
+    "Experimental": "Experimenteel"
   },
   "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.": {
-    "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.": ""
+    "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.": "Experimenteel: laat de editor en zwevende vastgemaakte vensters over aan dux-annotate. Valt terug op de ingebouwde editor als dit niet beschikbaar is."
   },
   "Fade the floating pill when not hovered.": {
     "Fade the floating pill when not hovered.": "Vervaag de zwevende pil wanneer de aanwijzer er niet op staat."
@@ -407,6 +413,12 @@
   "Failed to create float window.": {
     "Failed to create float window.": "Aanmaken van zwevend venster mislukt."
   },
+  "Failed to crop region recording. Full recording saved to %1": {
+    "Failed to crop region recording. Full recording saved to %1": ""
+  },
+  "Failed to crop region recording. Full recording saved to %1, but permissions could not be restricted (chmod 600 failed).": {
+    "Failed to crop region recording. Full recording saved to %1, but permissions could not be restricted (chmod 600 failed).": ""
+  },
   "Failed to download image.": {
     "Failed to download image.": "Downloaden van afbeelding mislukt."
   },
@@ -415,6 +427,12 @@
   },
   "Failed to load image: %1": {
     "Failed to load image: %1": "Laden van afbeelding mislukt: %1"
+  },
+  "Failed to merge audio tracks.": {
+    "Failed to merge audio tracks.": ""
+  },
+  "Failed to prepare secure portal token directory.": {
+    "Failed to prepare secure portal token directory.": ""
   },
   "Failed to save screenshot": {
     "Failed to save screenshot": "Opslaan van schermafbeelding mislukt"
@@ -601,6 +619,9 @@
   },
   "Invalid or corrupted image file.": {
     "Invalid or corrupted image file.": "Ongeldig of beschadigd afbeeldingsbestand."
+  },
+  "Invalid region selection geometry.": {
+    "Invalid region selection geometry.": ""
   },
   "Italic": {
     "Italic": "Cursief"
@@ -811,6 +832,9 @@
   },
   "Paused": {
     "Paused": "Gepauzeerd"
+  },
+  "Pausing is not supported with %1.": {
+    "Pausing is not supported with %1.": "Pauzeren wordt niet ondersteund met %1."
   },
   "Pen": {
     "Pen": "Pen"
@@ -1027,6 +1051,9 @@
   },
   "Screen Recording Saved": {
     "Screen Recording Saved": "Schermopname opgeslagen"
+  },
+  "Screen capture failed. Retrying with portal...": {
+    "Screen capture failed. Retrying with portal...": ""
   },
   "Screen recording timed out or was cancelled.": {
     "Screen recording timed out or was cancelled.": "Schermopname is verlopen of geannuleerd."
@@ -1326,7 +1353,7 @@
     "Use Modal Editor": "Modale editor gebruiken"
   },
   "Use dux-annotate": {
-    "Use dux-annotate": ""
+    "Use dux-annotate": "dux-annotate gebruiken"
   },
   "Variant": {
     "Variant": "Variant"
@@ -1362,15 +1389,15 @@
     "Window / Portal": "Venster / portal"
   },
   "built-in editor": {
-    "built-in editor": ""
+    "built-in editor": "ingebouwde editor"
   },
   "built-in floating window": {
-    "built-in floating window": ""
+    "built-in floating window": "ingebouwd zwevend venster"
   },
   "dux-annotate failed (exit %1). Falling back to %2.": {
-    "dux-annotate failed (exit %1). Falling back to %2.": ""
+    "dux-annotate failed (exit %1). Falling back to %2.": "dux-annotate is mislukt (afsluitcode %1). Er wordt teruggevallen op %2."
   },
   "dux-annotate repository": {
-    "dux-annotate repository": ""
+    "dux-annotate repository": "dux-annotate-repository"
   }
 }

@@ -45,7 +45,7 @@
     "Anonymous Copy": "Copia anonima"
   },
   "Applies to panel-triggered captures.": {
-    "Applies to panel-triggered captures.": ""
+    "Applies to panel-triggered captures.": "Si applica alle catture avviate dal pannello."
   },
   "Arrow": {
     "Arrow": "Vettore della freccia"
@@ -62,6 +62,9 @@
   "Audio Codec": {
     "Audio Codec": "Codec audio"
   },
+  "Audio recording is disabled when using the %1 backend.": {
+    "Audio recording is disabled when using the %1 backend.": "La registrazione audio è disattivata quando si usa il backend %1."
+  },
   "Auto": {
     "Auto": "Automatico"
   },
@@ -72,7 +75,10 @@
     "Auto Balance": "Bilanciamento automatico"
   },
   "Auto prefers DankBar.": {
-    "Auto prefers DankBar.": ""
+    "Auto prefers DankBar.": "Auto dà la precedenza a DankBar."
+  },
+  "Auto prefers GPU and falls back to %1 (no pause support).": {
+    "Auto prefers GPU and falls back to %1 (no pause support).": "Automatico preferisce la GPU e passa a %1 in caso di fallback (senza supporto per la pausa)."
   },
   "Auto prefers native %1 and falls back to Flatpak.": {
     "Auto prefers native %1 and falls back to Flatpak.": ""
@@ -390,10 +396,10 @@
     "Eraser": "Gomma"
   },
   "Experimental": {
-    "Experimental": ""
+    "Experimental": "Sperimentale"
   },
   "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.": {
-    "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.": ""
+    "Experimental: delegate editor and floating pin windows to dux-annotate. Falls back to the built-in editor if unavailable.": "Sperimentale: affida l’editor e le finestre mobili fissate a dux-annotate. Se non è disponibile, viene usato l’editor integrato."
   },
   "Fade the floating pill when not hovered.": {
     "Fade the floating pill when not hovered.": "Attenua la pillola flottante quando il mouse non è sopra."
@@ -407,6 +413,12 @@
   "Failed to create float window.": {
     "Failed to create float window.": "Impossibile creare la finestra fluttuante."
   },
+  "Failed to crop region recording. Full recording saved to %1": {
+    "Failed to crop region recording. Full recording saved to %1": ""
+  },
+  "Failed to crop region recording. Full recording saved to %1, but permissions could not be restricted (chmod 600 failed).": {
+    "Failed to crop region recording. Full recording saved to %1, but permissions could not be restricted (chmod 600 failed).": ""
+  },
   "Failed to download image.": {
     "Failed to download image.": "Impossibile scaricare l'immagine."
   },
@@ -415,6 +427,12 @@
   },
   "Failed to load image: %1": {
     "Failed to load image: %1": "Impossibile caricare l'immagine: %1"
+  },
+  "Failed to merge audio tracks.": {
+    "Failed to merge audio tracks.": ""
+  },
+  "Failed to prepare secure portal token directory.": {
+    "Failed to prepare secure portal token directory.": ""
   },
   "Failed to save screenshot": {
     "Failed to save screenshot": "Impossibile salvare lo screenshot"
@@ -601,6 +619,9 @@
   },
   "Invalid or corrupted image file.": {
     "Invalid or corrupted image file.": "File immagine non valido o danneggiato."
+  },
+  "Invalid region selection geometry.": {
+    "Invalid region selection geometry.": ""
   },
   "Italic": {
     "Italic": "Corsivo"
@@ -811,6 +832,9 @@
   },
   "Paused": {
     "Paused": "In Pausa"
+  },
+  "Pausing is not supported with %1.": {
+    "Pausing is not supported with %1.": "La pausa non è supportata con %1."
   },
   "Pen": {
     "Pen": "Penna a mano libera"
@@ -1028,6 +1052,9 @@
   "Screen Recording Saved": {
     "Screen Recording Saved": "Registrazione schermo salvata"
   },
+  "Screen capture failed. Retrying with portal...": {
+    "Screen capture failed. Retrying with portal...": ""
+  },
   "Screen recording timed out or was cancelled.": {
     "Screen recording timed out or was cancelled.": "La registrazione dello schermo è scaduta o è stata annullata."
   },
@@ -1170,7 +1197,7 @@
     "Solid Line": "Linea piena"
   },
   "Spacebar Action": {
-    "Spacebar Action": ""
+    "Spacebar Action": "Azione barra spaziatrice"
   },
   "Spawn Position": {
     "Spawn Position": "Posizione di apertura"
@@ -1248,7 +1275,7 @@
     "Toggle Menu (IPC)": "Mostra/nascondi menu (IPC)"
   },
   "Toggle Pan": {
-    "Toggle Pan": ""
+    "Toggle Pan": "Attiva/disattiva panoramica"
   },
   "Toggle Start / Stop": {
     "Toggle Start / Stop": "Attiva/disattiva Avvio/Arresto"
@@ -1326,7 +1353,7 @@
     "Use Modal Editor": "Usa l'editor a finestra modale"
   },
   "Use dux-annotate": {
-    "Use dux-annotate": ""
+    "Use dux-annotate": "Usa dux-annotate"
   },
   "Variant": {
     "Variant": "Variante"
@@ -1362,15 +1389,15 @@
     "Window / Portal": "Finestra / Portale"
   },
   "built-in editor": {
-    "built-in editor": ""
+    "built-in editor": "editor integrato"
   },
   "built-in floating window": {
-    "built-in floating window": ""
+    "built-in floating window": "finestra mobile integrata"
   },
   "dux-annotate failed (exit %1). Falling back to %2.": {
-    "dux-annotate failed (exit %1). Falling back to %2.": ""
+    "dux-annotate failed (exit %1). Falling back to %2.": "dux-annotate non riuscito (uscita %1). Ripiego su: %2."
   },
   "dux-annotate repository": {
-    "dux-annotate repository": ""
+    "dux-annotate repository": "Repository di dux-annotate"
   }
 }

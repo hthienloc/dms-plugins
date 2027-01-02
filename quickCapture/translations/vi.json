@@ -62,6 +62,9 @@
   "Audio Codec": {
     "Audio Codec": "Codec âm thanh"
   },
+  "Audio recording is disabled when using the %1 backend.": {
+    "Audio recording is disabled when using the %1 backend.": "Ghi âm bị tắt khi dùng backend %1."
+  },
   "Auto": {
     "Auto": "Tự động"
   },
@@ -73,6 +76,9 @@
   },
   "Auto prefers DankBar.": {
     "Auto prefers DankBar.": ""
+  },
+  "Auto prefers GPU and falls back to %1 (no pause support).": {
+    "Auto prefers GPU and falls back to %1 (no pause support).": ""
   },
   "Auto prefers native %1 and falls back to Flatpak.": {
     "Auto prefers native %1 and falls back to Flatpak.": "Auto ưu tiên %1 bản native và tự chuyển sang Flatpak khi cần."
@@ -407,6 +413,12 @@
   "Failed to create float window.": {
     "Failed to create float window.": "Không thể tạo cửa sổ nổi."
   },
+  "Failed to crop region recording. Full recording saved to %1": {
+    "Failed to crop region recording. Full recording saved to %1": ""
+  },
+  "Failed to crop region recording. Full recording saved to %1, but permissions could not be restricted (chmod 600 failed).": {
+    "Failed to crop region recording. Full recording saved to %1, but permissions could not be restricted (chmod 600 failed).": ""
+  },
   "Failed to download image.": {
     "Failed to download image.": "Không thể tải ảnh xuống."
   },
@@ -415,6 +427,12 @@
   },
   "Failed to load image: %1": {
     "Failed to load image: %1": "Không thể tải ảnh: %1"
+  },
+  "Failed to merge audio tracks.": {
+    "Failed to merge audio tracks.": ""
+  },
+  "Failed to prepare secure portal token directory.": {
+    "Failed to prepare secure portal token directory.": ""
   },
   "Failed to save screenshot": {
     "Failed to save screenshot": "Không thể lưu ảnh chụp màn hình"
@@ -601,6 +619,9 @@
   },
   "Invalid or corrupted image file.": {
     "Invalid or corrupted image file.": "Tệp ảnh không hợp lệ hoặc bị hỏng."
+  },
+  "Invalid region selection geometry.": {
+    "Invalid region selection geometry.": ""
   },
   "Italic": {
     "Italic": "In nghiêng"
@@ -811,6 +832,9 @@
   },
   "Paused": {
     "Paused": "Đã tạm dừng"
+  },
+  "Pausing is not supported with %1.": {
+    "Pausing is not supported with %1.": "%1 không hỗ trợ tạm dừng."
   },
   "Pen": {
     "Pen": "Bút tự do"
@@ -1027,6 +1051,9 @@
   },
   "Screen Recording Saved": {
     "Screen Recording Saved": "Đã lưu bản quay màn hình"
+  },
+  "Screen capture failed. Retrying with portal...": {
+    "Screen capture failed. Retrying with portal...": ""
   },
   "Screen recording timed out or was cancelled.": {
     "Screen recording timed out or was cancelled.": "Quay màn hình đã hết thời gian chờ hoặc bị hủy."
