@@ -27,6 +27,11 @@ PluginSettings {
     property bool showShortcutBadges: defaultShowShortcutBadges
     property bool showUptime: defaultShowUptime
 
+    function setSetting(key, value) {
+        root[key] = value;
+        root.saveValue(key, value);
+    }
+
     function loadSettings() {
         if (!pluginService)
             return;
@@ -58,37 +63,37 @@ PluginSettings {
             SettingsToggleRow {
                 text: I18n.trFor("persona3PowerMenu", "Intro Frame Sequence")
                 checked: root.enableIntroSequence
-                onToggled: checked => {
-                    root.enableIntroSequence = checked;
-                    root.saveValue("enableIntroSequence", checked);
-                }
+                modified: root.enableIntroSequence !== root.defaultEnableIntroSequence
+                resetByKeys: false
+                onResetRequested: root.setSetting("enableIntroSequence", root.defaultEnableIntroSequence)
+                onToggled: checked => root.setSetting("enableIntroSequence", checked)
             }
 
             SettingsToggleRow {
                 text: I18n.trFor("persona3PowerMenu", "Background Video")
                 checked: root.enableBackgroundVideo
-                onToggled: checked => {
-                    root.enableBackgroundVideo = checked;
-                    root.saveValue("enableBackgroundVideo", checked);
-                }
+                modified: root.enableBackgroundVideo !== root.defaultEnableBackgroundVideo
+                resetByKeys: false
+                onResetRequested: root.setSetting("enableBackgroundVideo", root.defaultEnableBackgroundVideo)
+                onToggled: checked => root.setSetting("enableBackgroundVideo", checked)
             }
 
             SettingsToggleRow {
                 text: I18n.trFor("persona3PowerMenu", "Match Shell Palette")
                 checked: root.matchShellPalette
-                onToggled: checked => {
-                    root.matchShellPalette = checked;
-                    root.saveValue("matchShellPalette", checked);
-                }
+                modified: root.matchShellPalette !== root.defaultMatchShellPalette
+                resetByKeys: false
+                onResetRequested: root.setSetting("matchShellPalette", root.defaultMatchShellPalette)
+                onToggled: checked => root.setSetting("matchShellPalette", checked)
             }
 
             SettingsToggleRow {
                 text: I18n.trFor("persona3PowerMenu", "Transparent Water")
                 checked: root.transparentWater
-                onToggled: checked => {
-                    root.transparentWater = checked;
-                    root.saveValue("transparentWater", checked);
-                }
+                modified: root.transparentWater !== root.defaultTransparentWater
+                resetByKeys: false
+                onResetRequested: root.setSetting("transparentWater", root.defaultTransparentWater)
+                onToggled: checked => root.setSetting("transparentWater", checked)
             }
         }
 
@@ -104,28 +109,28 @@ PluginSettings {
             SettingsToggleRow {
                 text: I18n.trFor("persona3PowerMenu", "Show Shortcut Badges")
                 checked: root.showShortcutBadges
-                onToggled: checked => {
-                    root.showShortcutBadges = checked;
-                    root.saveValue("showShortcutBadges", checked);
-                }
+                modified: root.showShortcutBadges !== root.defaultShowShortcutBadges
+                resetByKeys: false
+                onResetRequested: root.setSetting("showShortcutBadges", root.defaultShowShortcutBadges)
+                onToggled: checked => root.setSetting("showShortcutBadges", checked)
             }
 
             SettingsToggleRow {
                 text: I18n.trFor("persona3PowerMenu", "Show Key Hints")
                 checked: root.showKeyHints
-                onToggled: checked => {
-                    root.showKeyHints = checked;
-                    root.saveValue("showKeyHints", checked);
-                }
+                modified: root.showKeyHints !== root.defaultShowKeyHints
+                resetByKeys: false
+                onResetRequested: root.setSetting("showKeyHints", root.defaultShowKeyHints)
+                onToggled: checked => root.setSetting("showKeyHints", checked)
             }
 
             SettingsToggleRow {
                 text: I18n.trFor("persona3PowerMenu", "Show Uptime")
                 checked: root.showUptime
-                onToggled: checked => {
-                    root.showUptime = checked;
-                    root.saveValue("showUptime", checked);
-                }
+                modified: root.showUptime !== root.defaultShowUptime
+                resetByKeys: false
+                onResetRequested: root.setSetting("showUptime", root.defaultShowUptime)
+                onToggled: checked => root.setSetting("showUptime", checked)
             }
         }
 

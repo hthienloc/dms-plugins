@@ -44,7 +44,7 @@ Singleton {
 
         let preferred = "";
         try {
-            preferred = PluginService.loadPluginData("niriDS", "fallbackDisplay", "");
+            preferred = PluginService ? PluginService.loadPluginData("niriDS", "fallbackDisplay", "") : "";
         } catch (e) {}
 
         if (preferred && display.name === preferred) return true;
@@ -60,7 +60,7 @@ Singleton {
             const raw = parsed[name];
             const internal = isInternal({ name: name });
             const hasLogical = raw.logical && typeof raw.logical === 'object';
-            let friendly = internal ? "Laptop Screen" : ((raw.make && raw.model) ? (raw.make + " " + raw.model) : name);
+            let friendly = internal ? I18n.trFor("niriDS", "Laptop Screen") : ((raw.make && raw.model) ? (raw.make + " " + raw.model) : name);
 
             arr.push({
                 name: name,
@@ -213,6 +213,11 @@ Singleton {
 
     function enableInternalDisplay() {
         root._pendingToggles = ({});
+        const pref = PluginService ? PluginService.loadPluginData("niriDS", "fallbackDisplay", "") : "";
+        if (pref) {
+            Proc.runCommand("niriDS:recover", ["niri", "msg", "output", pref, "on"], () => setDisplays());
+            return;
+        }
         const outputs = (NiriService.outputs && Object.keys(NiriService.outputs).length > 0)
             ? NiriService.outputs
             : root.rawOutputs;
@@ -224,10 +229,7 @@ Singleton {
                 }
             }
         }
-        const pref = PluginService ? PluginService.loadPluginData("niriDS", "fallbackDisplay", "") : "";
-        if (pref) {
-            Proc.runCommand("niriDS:recover", ["niri", "msg", "output", pref, "on"], () => setDisplays());
-        } else if (typeof NiriService.fetchOutputs === "function") {
+        if (typeof NiriService.fetchOutputs === "function") {
             NiriService.fetchOutputs();
         }
     }

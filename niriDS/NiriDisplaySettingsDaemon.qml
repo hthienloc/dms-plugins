@@ -68,7 +68,7 @@ PluginComponent {
     }
 
     function checkFallback() {
-        const enableFallback = PluginService.loadPluginData("niriDS", "enableFallback", true);
+        const enableFallback = PluginService ? PluginService.loadPluginData("niriDS", "enableFallback", true) : true;
         if (!enableFallback) return;
 
         // Kill wl-mirror first — its target output just disappeared

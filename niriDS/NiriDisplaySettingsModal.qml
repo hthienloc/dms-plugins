@@ -12,6 +12,7 @@ DModal {
     layerNamespace: "dms:plugins:niriDS"
     keepPopoutsOpen: true
     useOverlayLayer: true
+    readonly property int rowHeight: 60
     property int selectedIndex: 0
     property int optionCount: NiriDS.displays ? NiriDS.displays.length : 0
     property rect parentBounds: Qt.rect(0, 0, 0, 0)
@@ -143,9 +144,8 @@ DModal {
                     StyledText {
                         text: I18n.trFor("niriDS", "Project")
                         font.pixelSize: Theme.fontSizeMedium
-                        color: Theme.surfaceText
+                        color: Theme.surfaceVariantText
                         font.weight: Font.Medium
-                        opacity: 0.6
                         bottomPadding: Theme.spacingS
                     }
 
@@ -174,9 +174,8 @@ DModal {
                     StyledText {
                         text: I18n.trFor("niriDS", "Manual Control")
                         font.pixelSize: Theme.fontSizeMedium
-                        color: Theme.surfaceText
+                        color: Theme.surfaceVariantText
                         font.weight: Font.Medium
-                        opacity: 0.6
                         topPadding: Theme.spacingM
                         bottomPadding: Theme.spacingS
                     }
@@ -184,18 +183,11 @@ DModal {
                     DListView {
                         width: parent.width
                         spacing: Theme.spacingS
-                        height: (60 * root.optionCount) + Theme.spacingS
+                        height: root.optionCount > 0 ? (root.optionCount * root.rowHeight + (root.optionCount - 1) * Theme.spacingS) : 0
 
                         model: ScriptModel {
                             id: dispModel
                             values: NiriDS.displays
-                        }
-
-                        Connections {
-                            target: NiriDS
-                            function onDisplaysChanged() {
-                                dispModel.values = [...NiriDS.displays];
-                            }
                         }
 
                         delegate: DListItem {
@@ -206,7 +198,7 @@ DModal {
                             readonly property bool isOnlyEnabled: root.isOnlyEnabled(modelData)
 
                             width: ListView.view ? ListView.view.width : parent.width
-                            implicitHeight: 60
+                            implicitHeight: root.rowHeight
                             isSelected: root.selectedIndex === index
                             firstInGroup: index === 0
                             lastInGroup: index === root.optionCount - 1
@@ -227,7 +219,7 @@ DModal {
                             }
 
                             StyledText {
-                                text: outputRow.modelData ? (outputRow.modelData.friendlyName || "Unknown") : "Unknown"
+                                text: outputRow.modelData ? (outputRow.modelData.friendlyName || I18n.trFor("niriDS", "Unknown")) : I18n.trFor("niriDS", "Unknown")
                                 font.pixelSize: Theme.fontSizeMedium
                                 color: outputRow.contentColor
                                 font.weight: Font.Medium
@@ -252,8 +244,7 @@ DModal {
                     StyledText {
                         text: I18n.trFor("niriDS", "No displays detected...")
                         font.pixelSize: Theme.fontSizeSmall
-                        color: Theme.surfaceText
-                        opacity: 0.4
+                        color: Theme.surfaceVariantText
                         visible: root.optionCount === 0
                         anchors.horizontalCenter: parent.horizontalCenter
                     }

@@ -1,6 +1,5 @@
 import QtQuick
 import qs.Common
-import qs.DCommon.Widgets
 import qs.Modules.Plugins
 import qs.Modules.Settings.Widgets
 import "./shared"
@@ -24,6 +23,11 @@ PluginSettings {
     property bool animateWeather: defaultAnimateWeather
     property int animInterval: defaultAnimInterval
     property string clickAction: defaultClickAction
+
+    function setSetting(key, value) {
+        root[key] = value;
+        root.saveValue(key, value);
+    }
 
     function loadSettings() {
         if (!pluginService)
@@ -51,6 +55,7 @@ PluginSettings {
 
         SettingsGroup {
             width: parent.width
+            slotColor: SettingsMetrics.controlColor
 
             SettingsDropdownRow {
                 text: I18n.trFor("persona5Calendar", "Theme Palette")
@@ -63,14 +68,8 @@ PluginSettings {
                 currentValue: root.themeVersion
                 modified: root.themeVersion !== root.defaultThemeVersion
                 resetByKeys: false
-                onResetRequested: {
-                    root.themeVersion = root.defaultThemeVersion;
-                    root.saveValue("themeVersion", root.defaultThemeVersion);
-                }
-                onValueChanged: val => {
-                    root.themeVersion = val;
-                    root.saveValue("themeVersion", val);
-                }
+                onResetRequested: root.setSetting("themeVersion", root.defaultThemeVersion)
+                onValueChanged: val => root.setSetting("themeVersion", val)
             }
 
             SettingsSliderRow {
@@ -82,14 +81,8 @@ PluginSettings {
                 value: root.widgetOpacity
                 modified: root.widgetOpacity !== root.defaultWidgetOpacity
                 resetByKeys: false
-                onResetRequested: {
-                    root.widgetOpacity = root.defaultWidgetOpacity;
-                    root.saveValue("widgetOpacity", root.defaultWidgetOpacity);
-                }
-                onSliderDragFinished: finalValue => {
-                    root.widgetOpacity = finalValue;
-                    root.saveValue("widgetOpacity", finalValue);
-                }
+                onResetRequested: root.setSetting("widgetOpacity", root.defaultWidgetOpacity)
+                onSliderDragFinished: finalValue => root.setSetting("widgetOpacity", finalValue)
             }
         }
     }
@@ -105,6 +98,7 @@ PluginSettings {
 
         SettingsGroup {
             width: parent.width
+            slotColor: SettingsMetrics.controlColor
 
             SettingsDropdownRow {
                 text: I18n.trFor("persona5Calendar", "Time of Day Logic")
@@ -116,14 +110,8 @@ PluginSettings {
                 currentValue: root.todMode
                 modified: root.todMode !== root.defaultTodMode
                 resetByKeys: false
-                onResetRequested: {
-                    root.todMode = root.defaultTodMode;
-                    root.saveValue("todMode", root.defaultTodMode);
-                }
-                onValueChanged: val => {
-                    root.todMode = val;
-                    root.saveValue("todMode", val);
-                }
+                onResetRequested: root.setSetting("todMode", root.defaultTodMode)
+                onValueChanged: val => root.setSetting("todMode", val)
             }
 
             SettingsToggleRow {
@@ -131,14 +119,8 @@ PluginSettings {
                 checked: root.showWeather
                 modified: root.showWeather !== root.defaultShowWeather
                 resetByKeys: false
-                onResetRequested: {
-                    root.showWeather = root.defaultShowWeather;
-                    root.saveValue("showWeather", root.defaultShowWeather);
-                }
-                onToggled: isChecked => {
-                    root.showWeather = isChecked;
-                    root.saveValue("showWeather", isChecked);
-                }
+                onResetRequested: root.setSetting("showWeather", root.defaultShowWeather)
+                onToggled: isChecked => root.setSetting("showWeather", isChecked)
             }
 
             SettingsToggleRow {
@@ -147,14 +129,8 @@ PluginSettings {
                 enabled: root.showWeather
                 modified: root.animateWeather !== root.defaultAnimateWeather
                 resetByKeys: false
-                onResetRequested: {
-                    root.animateWeather = root.defaultAnimateWeather;
-                    root.saveValue("animateWeather", root.defaultAnimateWeather);
-                }
-                onToggled: isChecked => {
-                    root.animateWeather = isChecked;
-                    root.saveValue("animateWeather", isChecked);
-                }
+                onResetRequested: root.setSetting("animateWeather", root.defaultAnimateWeather)
+                onToggled: isChecked => root.setSetting("animateWeather", isChecked)
             }
 
             SettingsSliderRow {
@@ -167,14 +143,8 @@ PluginSettings {
                 enabled: root.showWeather && root.animateWeather
                 modified: root.animInterval !== root.defaultAnimInterval
                 resetByKeys: false
-                onResetRequested: {
-                    root.animInterval = root.defaultAnimInterval;
-                    root.saveValue("animInterval", root.defaultAnimInterval);
-                }
-                onSliderDragFinished: finalValue => {
-                    root.animInterval = finalValue;
-                    root.saveValue("animInterval", finalValue);
-                }
+                onResetRequested: root.setSetting("animInterval", root.defaultAnimInterval)
+                onSliderDragFinished: finalValue => root.setSetting("animInterval", finalValue)
             }
         }
     }
@@ -190,6 +160,7 @@ PluginSettings {
 
         SettingsGroup {
             width: parent.width
+            slotColor: SettingsMetrics.controlColor
 
             SettingsDropdownRow {
                 text: I18n.trFor("persona5Calendar", "Click Action")
@@ -202,14 +173,8 @@ PluginSettings {
                 currentValue: root.clickAction
                 modified: root.clickAction !== root.defaultClickAction
                 resetByKeys: false
-                onResetRequested: {
-                    root.clickAction = root.defaultClickAction;
-                    root.saveValue("clickAction", root.defaultClickAction);
-                }
-                onValueChanged: val => {
-                    root.clickAction = val;
-                    root.saveValue("clickAction", val);
-                }
+                onResetRequested: root.setSetting("clickAction", root.defaultClickAction)
+                onValueChanged: val => root.setSetting("clickAction", val)
             }
         }
     }

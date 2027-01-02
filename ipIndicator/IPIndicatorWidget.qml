@@ -98,7 +98,7 @@ PluginComponent {
         latencyError = "";
         Proc.runCommand("ping-" + target, ["ping", "-c", "1", "-W", "2", target], function(output, exitCode) {
             if (exitCode !== 0) {
-                latencyError = "Fail";
+                latencyError = I18n.trFor("ipIndicator", "Fail");
                 return;
             }
             const match = output.match(/time=([\d\.]+)\s*ms/);
@@ -140,7 +140,7 @@ PluginComponent {
     function tryProvider(index) {
         if (index >= IpLogic.providers.length) {
             isFetching = false;
-            statusMessage = "Error";
+            statusMessage = I18n.trFor("ipIndicator", "Error");
             return;
         }
 
@@ -207,7 +207,8 @@ PluginComponent {
             return;
 
         pillShowLocal = showLocal;
-        pluginService.savePluginData("ipIndicator", "pillShowLocal", showLocal);
+        if (pluginService)
+            pluginService.savePluginData(root.pluginId, "pillShowLocal", showLocal);
     }
 
     function getDisplayText() {
@@ -236,7 +237,7 @@ PluginComponent {
             statusMessage = "...";
             fetchIPInfo();
         } else {
-            statusMessage = "Click to fetch";
+            statusMessage = I18n.trFor("ipIndicator", "Click to fetch");
         }
     }
     pillRightClickAction: () => {
@@ -341,24 +342,20 @@ PluginComponent {
                 readonly property real cardTitleHeight: Math.max(24, Math.ceil(Theme.fontSizeMedium * 1.6))
 
                 width: parent.width
-                headerText: "IP Indicator" + (root.vpnActive ? " (VPN)" : "")
-                detailsText: root.privacyMode ? "Hidden" : root.statusMessage
+                headerText: I18n.trFor("ipIndicator", "IP Indicator") + (root.vpnActive ? " (" + I18n.trFor("ipIndicator", "VPN") + ")" : "")
+                detailsText: root.privacyMode ? I18n.trFor("ipIndicator", "Hidden") : root.statusMessage
 
                 Column {
                     width: parent.width
                     spacing: Theme.spacingM
 
                     // VPN badge
-                    Row {
-                        spacing: Theme.spacingS
+                    StyledText {
                         visible: root.vpnActive
                         anchors.horizontalCenter: parent.horizontalCenter
-
-                        StyledText {
-                            text: I18n.trFor("ipIndicator", "VPN: ") + root.vpnInterfaceName
-                            color: Theme.success
-                            font.pixelSize: Theme.fontSizeMedium
-                        }
+                        text: I18n.trFor("ipIndicator", "VPN: ") + root.vpnInterfaceName
+                        color: Theme.success
+                        font.pixelSize: Theme.fontSizeMedium
                     }
 
                     // Group 1: Public Connection Card
@@ -370,7 +367,7 @@ PluginComponent {
                         title: I18n.trFor("ipIndicator", "Public Connection")
                         color: Theme.surfaceContainerHigh
                         radius: Theme.cornerRadius
-                        border.color: Qt.rgba(Theme.outline.r, Theme.outline.g, Theme.outline.b, 0.1)
+                        border.color: Theme.withAlpha(Theme.outline, 0.1)
                         border.width: 1
 
                         Column {
@@ -431,7 +428,7 @@ PluginComponent {
                         title: I18n.trFor("ipIndicator", "Local Network")
                         color: Theme.surfaceContainerHigh
                         radius: Theme.cornerRadius
-                        border.color: Qt.rgba(Theme.outline.r, Theme.outline.g, Theme.outline.b, 0.1)
+                        border.color: Theme.withAlpha(Theme.outline, 0.1)
                         border.width: 1
 
                         Column {

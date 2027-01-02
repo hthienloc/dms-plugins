@@ -48,7 +48,7 @@ Row {
             iconName: "content_copy"
             iconSize: Theme.iconSizeSmall - 2
             iconColor: Theme.primary
-            buttonSize: Theme.iconSize
+            buttonSize: Theme.buttonHeightXXS
             anchors.verticalCenter: parent.verticalCenter
             tooltipText: row.copyTooltip
             onClicked: {

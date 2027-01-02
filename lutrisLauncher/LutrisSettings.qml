@@ -1,6 +1,5 @@
 import QtQuick
 import qs.Common
-import qs.DCommon.Widgets
 import qs.Modules.Plugins
 import qs.Modules.Settings.Widgets
 import "./shared"
@@ -12,6 +11,11 @@ PluginSettings {
     readonly property string defaultDateFormat: "YYYY - MM - DD"
 
     property string dateFormat: defaultDateFormat
+
+    function setSetting(key, value) {
+        root[key] = value;
+        root.saveValue(key, value);
+    }
 
     function loadSettings() {
         if (!pluginService)
@@ -52,14 +56,8 @@ PluginSettings {
                 currentValue: root.dateFormat
                 modified: root.dateFormat !== root.defaultDateFormat
                 resetByKeys: false
-                onResetRequested: {
-                    root.dateFormat = root.defaultDateFormat;
-                    root.saveValue("dateFormat", root.defaultDateFormat);
-                }
-                onValueChanged: val => {
-                    root.dateFormat = val;
-                    root.saveValue("dateFormat", val);
-                }
+                onResetRequested: root.setSetting("dateFormat", root.defaultDateFormat)
+                onValueChanged: val => root.setSetting("dateFormat", val)
             }
         }
     }

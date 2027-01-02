@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Effects
 import Quickshell
 import qs.Common
@@ -17,16 +16,16 @@ PluginComponent {
     readonly property bool isLaunching: launchingId !== -1
     property string currentSlug: ""
     property bool _internalUpdate: false
+    property var _gamesGridRef: null
 
     Component.onCompleted: {
-        console.log("Lutris Launcher: Plugin initialized")
         const cached = pluginData.cachedGames
         if (cached && cached.length > 0) {
             gamesModel.clear()
             for (let i = 0; i < cached.length; i++)
                 gamesModel.append(cached[i])
             updateFilteredModel()
-            statusMessage = cached.length + " games (cached)"
+            statusMessage = I18n.trFor("lutrisLauncher", "%1 games (cached)").arg(cached.length)
         }
         fetchGames()
     }
@@ -76,15 +75,14 @@ PluginComponent {
     }
 
     readonly property var sortModes: [
-        { label: "Name", icon: "sort_by_alpha" },
-        { label: "Recently Played", icon: "history" },
-        { label: "Most Played", icon: "trending_up" }
+        { label: I18n.trFor("lutrisLauncher", "Name"), icon: "sort_by_alpha" },
+        { label: I18n.trFor("lutrisLauncher", "Recently Played"), icon: "history" },
+        { label: I18n.trFor("lutrisLauncher", "Most Played"), icon: "trending_up" }
     ]
 
     function fetchGames() {
-        console.log("Lutris Launcher: Fetching games from SQLite DB...")
         isLoading = true
-        statusMessage = "Loading games..."
+        statusMessage = I18n.trFor("lutrisLauncher", "Loading games...")
 
         Proc.runCommand(
             "lutris-launcher-fetch",
@@ -92,13 +90,12 @@ PluginComponent {
             function(output, exitCode) {
                 isLoading = false
                 if (exitCode !== 0 || !output || output.trim() === "") {
-                    statusMessage = "Error reading Lutris database"
+                    statusMessage = I18n.trFor("lutrisLauncher", "Error reading Lutris database")
                     console.warn("Lutris Launcher: DB query failed:", output)
                     return
                 }
                 try {
                     const parsedGames = JSON.parse(output.trim())
-                    console.log("Lutris Launcher: Loaded " + parsedGames.length + " games from DB")
 
                     Logic.sortGames(parsedGames, root.sortMode, root.favorites, root.playCounts)
 
@@ -109,10 +106,10 @@ PluginComponent {
                         pluginService.savePluginData(pluginId, "cachedGames", parsedGames)
 
                     updateFilteredModel()
-                    statusMessage = parsedGames.length + " games found"
+                    statusMessage = I18n.trFor("lutrisLauncher", "%1 games found").arg(parsedGames.length)
                 } catch (e) {
                     console.error("Lutris Launcher: Error parsing DB output:", e)
-                    statusMessage = "Error parsing game list"
+                    statusMessage = I18n.trFor("lutrisLauncher", "Error parsing game list")
                 }
             },
             0,
@@ -125,7 +122,6 @@ PluginComponent {
         if (isLaunching)
             return
 
-        console.log("Lutris Launcher: Launching " + slug)
         launchingId = gameId
 
         const newCounts = Object.assign({}, playCounts)
@@ -182,17 +178,15 @@ PluginComponent {
             }
         }
 
-        console.log("Lutris Launcher: Filtered model updated. Count: " + filteredGamesModel.count)
-
         if (foundIndex === -1 && filteredGamesModel.count > 0)
             foundIndex = 0
 
         if (foundIndex !== -1) {
             Qt.callLater(() => {
-                if (typeof gamesGrid !== "undefined" && gamesGrid) {
-                    gamesGrid.currentIndex = foundIndex
-                    if (gamesGrid.currentIndex >= 0 && gamesGrid.currentIndex < gamesGrid.model.count)
-                        root.currentSlug = gamesGrid.model.get(gamesGrid.currentIndex).slug
+                if (root._gamesGridRef) {
+                    root._gamesGridRef.currentIndex = foundIndex
+                    if (root._gamesGridRef.currentIndex >= 0 && root._gamesGridRef.currentIndex < filteredGamesModel.count)
+                        root.currentSlug = filteredGamesModel.get(root._gamesGridRef.currentIndex).slug
                 }
                 root._internalUpdate = false
             })
@@ -216,7 +210,7 @@ PluginComponent {
                 pluginService.savePluginData(pluginId, "blacklist", blacklist)
             }
         } catch (e) {
-            console.log("Lutris Launcher: Failed to save stats", e)
+            console.warn("Lutris Launcher: Failed to save stats", e)
         }
     }
 
@@ -244,13 +238,16 @@ PluginComponent {
     }
 
     function toggleBlacklist(slug) {
-        const currentBlacklist = (pluginData.blacklist || []).slice()
+        const currentBlacklist = (root.blacklist || []).slice()
         const idx = currentBlacklist.indexOf(slug)
         if (idx >= 0)
             currentBlacklist.splice(idx, 1)
         else
             currentBlacklist.push(slug)
-        pluginService.savePluginData(pluginId, "blacklist", currentBlacklist)
+        root.blacklist = currentBlacklist
+        if (pluginService)
+            pluginService.savePluginData(pluginId, "blacklist", currentBlacklist)
+        updateFilteredModel()
     }
 
     function sortGamesInternal() {
@@ -369,7 +366,7 @@ PluginComponent {
                             id: searchField
                             width: Math.max(120, parent.width - (statusBadge.visible ? statusBadge.width + Theme.spacingS : 0) - actionsRow.width - Theme.spacingS)
                             height: parent.height
-                            placeholderText: "Search your library..."
+                            placeholderText: I18n.trFor("lutrisLauncher", "Search your library...")
                             backgroundColor: Theme.surfaceContainerLow
                             normalBorderColor: "transparent"
                             focusedBorderColor: Theme.primary
@@ -387,7 +384,7 @@ PluginComponent {
                         StyledText {
                             id: statusBadge
                             anchors.verticalCenter: parent.verticalCenter
-                            text: root.isLaunching ? "Launching..." : root.statusMessage
+                            text: root.isLaunching ? I18n.trFor("lutrisLauncher", "Launching...") : root.statusMessage
                             font.pixelSize: Theme.fontSizeSmall
                             color: Theme.surfaceVariantText
                             visible: text.length > 0
@@ -399,9 +396,9 @@ PluginComponent {
                             spacing: Theme.spacingXS
 
                             DIconButton {
-                                width: 36
-                                height: 36
-                                buttonSize: 36
+                                width: Theme.buttonHeightS
+                                height: Theme.buttonHeightS
+                                buttonSize: Theme.buttonHeightS
                                 round: false
                                 variant: "tonal"
                                 iconName: root.sortModes[root.sortMode].icon
@@ -412,14 +409,15 @@ PluginComponent {
                             }
 
                             DIconButton {
-                                width: 36
-                                height: 36
-                                buttonSize: 36
+                                width: Theme.buttonHeightS
+                                height: Theme.buttonHeightS
+                                buttonSize: Theme.buttonHeightS
                                 round: false
                                 variant: "tonal"
                                 iconName: "star"
                                 containerColor: root.favoriteOnly ? Theme.warning : Theme.surfaceContainerHigh
                                 contentColor: root.favoriteOnly ? Theme.onPrimary : Theme.surfaceText
+                                tooltipText: root.favoriteOnly ? I18n.trFor("lutrisLauncher", "Show All Games") : I18n.trFor("lutrisLauncher", "Favorites Only")
                                 onClicked: {
                                     root.favoriteOnly = !root.favoriteOnly
                                     if (root.favoriteOnly)
@@ -429,14 +427,15 @@ PluginComponent {
                             }
 
                             DIconButton {
-                                width: 36
-                                height: 36
-                                buttonSize: 36
+                                width: Theme.buttonHeightS
+                                height: Theme.buttonHeightS
+                                buttonSize: Theme.buttonHeightS
                                 round: false
                                 variant: "tonal"
                                 iconName: "visibility_off"
                                 containerColor: root.blacklistOnly ? Theme.error : Theme.surfaceContainerHigh
                                 contentColor: root.blacklistOnly ? Theme.onPrimary : Theme.surfaceText
+                                tooltipText: root.blacklistOnly ? I18n.trFor("lutrisLauncher", "Show Active Games") : I18n.trFor("lutrisLauncher", "Hidden Games")
                                 onClicked: {
                                     root.blacklistOnly = !root.blacklistOnly
                                     if (root.blacklistOnly)
@@ -446,9 +445,9 @@ PluginComponent {
                             }
 
                             DRefreshButton {
-                                width: 36
-                                height: 36
-                                buttonSize: 36
+                                width: Theme.buttonHeightS
+                                height: Theme.buttonHeightS
+                                buttonSize: Theme.buttonHeightS
                                 circular: false
                                 busy: root.isLoading
                                 backgroundColor: Theme.surfaceContainerHigh
@@ -463,15 +462,20 @@ PluginComponent {
                         height: root.isLoading ? 300 : (filteredGamesModel.count > 0 ? Math.min(500, gamesGrid.contentHeight) : 300)
                         clip: true
 
-                        GridView {
+                        DGridView {
                             id: gamesGrid
                             anchors.fill: parent
                             visible: !root.isLoading && filteredGamesModel.count > 0
                             model: filteredGamesModel
                             cellWidth: Math.floor(parent.width / 4)
                             cellHeight: 220
-                            boundsBehavior: Flickable.StopAtBounds
                             focus: false
+
+                            Component.onCompleted: root._gamesGridRef = gamesGrid
+                            Component.onDestruction: {
+                                if (root._gamesGridRef === gamesGrid)
+                                    root._gamesGridRef = null
+                            }
 
                             highlightFollowsCurrentItem: true
                             highlightMoveDuration: 0
@@ -539,19 +543,12 @@ PluginComponent {
                                         radius: Theme.cornerRadius
                                         clip: true
                                         opacity: (root.isLaunching && model.id !== root.launchingId) ? 0.5 : 1.0
-                                        scale: delegateItem.isCurrent ? 1.03 : 1.0
                                         z: delegateItem.isCurrent ? 5 : 1
-
-                                        Behavior on scale {
-                                            NumberAnimation {
-                                                duration: 150
-                                            }
-                                        }
 
                                         SequentialAnimation {
                                             id: clickAnimation
-                                            NumberAnimation { target: coverContainer; property: "scale"; from: 1.03; to: 0.95; duration: 100; easing.type: Easing.OutQuad }
-                                            NumberAnimation { target: coverContainer; property: "scale"; from: 0.95; to: 1.03; duration: 150; easing.type: Easing.OutBack }
+                                            NumberAnimation { target: coverContainer; property: "scale"; from: 1.0; to: 0.95; duration: 100; easing.type: Easing.OutQuad }
+                                            NumberAnimation { target: coverContainer; property: "scale"; from: 0.95; to: 1.0; duration: 150; easing.type: Easing.OutQuad }
                                         }
 
                                         Rectangle {
@@ -614,7 +611,7 @@ PluginComponent {
                                         DIcon {
                                             anchors.centerIn: parent
                                             name: "image"
-                                            size: 32
+                                            size: Theme.iconSizeLarge
                                             color: Theme.surfaceVariantText
                                             visible: !model.coverPath
                                         }
@@ -692,7 +689,7 @@ PluginComponent {
 
                                                 DButton {
                                                     width: parent.width - Theme.spacingS
-                                                    height: Theme.buttonHeightXS
+                                                    buttonHeight: Theme.buttonHeightXS
                                                     anchors.horizontalCenter: parent.horizontalCenter
                                                     text: model.isBlacklisted ? I18n.trFor("lutrisLauncher", "Unhide") : I18n.trFor("lutrisLauncher", "Hide")
                                                     iconName: model.isBlacklisted ? "visibility" : "block"
@@ -717,7 +714,7 @@ PluginComponent {
 
                                                 DButton {
                                                     width: Theme.buttonHeightS
-                                                    height: Theme.buttonHeightXXS
+                                                    buttonHeight: Theme.buttonHeightXXS
                                                     anchors.horizontalCenter: parent.horizontalCenter
                                                     text: I18n.trFor("lutrisLauncher", "Close")
                                                     backgroundColor: "transparent"
@@ -729,9 +726,9 @@ PluginComponent {
                                         }
 
                                         DIconButton {
-                                            width: 32
-                                            height: 32
-                                            buttonSize: 32
+                                            width: Theme.buttonHeightXS
+                                            height: Theme.buttonHeightXS
+                                            buttonSize: Theme.buttonHeightXS
                                             anchors.left: parent.left
                                             anchors.top: parent.top
                                             anchors.margins: Theme.spacingS
@@ -757,8 +754,6 @@ PluginComponent {
                                     }
                                 }
                             }
-
-                            ScrollIndicator.vertical: ScrollIndicator {}
                         }
 
                         Column {
