@@ -273,8 +273,16 @@ PluginComponent {
         }
     }
 
-    function triggerMouseSound() {
-        root.triggerKeySound("30");
+    readonly property var mouseSoundKeyMap: ({
+        272: "30", // BTN_LEFT   -> A
+        273: "31", // BTN_RIGHT  -> S
+        274: "57", // BTN_MIDDLE -> Space
+        275: "32", // BTN_SIDE   -> D
+        276: "33"  // BTN_EXTRA  -> F
+    })
+
+    function triggerMouseSound(btnCode) {
+        root.triggerKeySound(root.mouseSoundKeyMap[btnCode] || "30");
     }
 
     // Input monitoring listener
@@ -288,7 +296,7 @@ PluginComponent {
             root.triggerKeySound(keyCode);
         }
         onMousePressed: (btnName, btnCode) => {
-            root.triggerMouseSound();
+            root.triggerMouseSound(btnCode);
         }
     }
 

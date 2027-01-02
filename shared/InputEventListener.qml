@@ -17,6 +17,33 @@ Item {
     readonly property bool inputBroken: inputToolMissing || notInInputGroup
     readonly property string requiredTool: selectedDevicePath === "all" ? "libinput" : "evtest"
 
+    function parseMouseButton(data, rawCode) {
+        let code = rawCode;
+        if (!code) {
+            const match = data.match(/\((\d+)\)/);
+            if (match)
+                code = parseInt(match[1]);
+        }
+        let name = "Mouse Click";
+        if (code === 272 || data.includes("BTN_LEFT")) {
+            name = "LMB Click";
+            code = 272;
+        } else if (code === 273 || data.includes("BTN_RIGHT")) {
+            name = "RMB Click";
+            code = 273;
+        } else if (code === 274 || data.includes("BTN_MIDDLE")) {
+            name = "MMB Click";
+            code = 274;
+        } else if (code === 275 || data.includes("BTN_SIDE")) {
+            name = "Side Button";
+            code = 275;
+        } else if (code === 276 || data.includes("BTN_EXTRA")) {
+            name = "Extra Button";
+            code = 276;
+        }
+        return { name: name, code: code || 0 };
+    }
+
     // Unified Signals
     signal keyPressed(string keyName, int keyCode)
     signal keyReleased(string keyName, int keyCode)
@@ -106,11 +133,8 @@ Item {
                     // Mouse click events in evtest (e.g. BTN_LEFT 272)
                     if (keyCode >= 272 && keyCode <= 287) {
                         if (root.monitorMouse && data.includes("value 1")) {
-                            let btnName = "Mouse Click";
-                            if (keyCode === 272 || data.includes("BTN_LEFT")) btnName = "LMB Click";
-                            else if (keyCode === 273 || data.includes("BTN_RIGHT")) btnName = "RMB Click";
-                            else if (keyCode === 274 || data.includes("BTN_MIDDLE")) btnName = "MMB Click";
-                            root.mousePressed(btnName, keyCode);
+                            const btn = root.parseMouseButton(data, keyCode);
+                            root.mousePressed(btn.name, btn.code);
                         }
                         return;
                     }
@@ -137,19 +161,8 @@ Item {
                     }
                 } else if (root.monitorMouse && data.includes("POINTER_BUTTON")) {
                     if (data.includes("pressed")) {
-                        let btnName = "Mouse Click";
-                        let btnCode = 0;
-                        if (data.includes("BTN_LEFT") || data.includes("(272)")) {
-                            btnName = "LMB Click";
-                            btnCode = 272;
-                        } else if (data.includes("BTN_RIGHT") || data.includes("(273)")) {
-                            btnName = "RMB Click";
-                            btnCode = 273;
-                        } else if (data.includes("BTN_MIDDLE") || data.includes("(274)")) {
-                            btnName = "MMB Click";
-                            btnCode = 274;
-                        }
-                        root.mousePressed(btnName, btnCode);
+                        const btn = root.parseMouseButton(data, 0);
+                        root.mousePressed(btn.name, btn.code);
                     }
                 }
             }
@@ -168,19 +181,8 @@ Item {
             splitMarker: "\n"
             onRead: data => {
                 if (data.includes("POINTER_BUTTON") && data.includes("pressed")) {
-                    let btnName = "Mouse Click";
-                    let btnCode = 0;
-                    if (data.includes("BTN_LEFT") || data.includes("(272)")) {
-                        btnName = "LMB Click";
-                        btnCode = 272;
-                    } else if (data.includes("BTN_RIGHT") || data.includes("(273)")) {
-                        btnName = "RMB Click";
-                        btnCode = 273;
-                    } else if (data.includes("BTN_MIDDLE") || data.includes("(274)")) {
-                        btnName = "MMB Click";
-                        btnCode = 274;
-                    }
-                    root.mousePressed(btnName, btnCode);
+                    const btn = root.parseMouseButton(data, 0);
+                    root.mousePressed(btn.name, btn.code);
                 }
             }
         }
