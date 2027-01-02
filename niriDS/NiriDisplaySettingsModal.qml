@@ -33,8 +33,6 @@ DModal {
 
     function openCentered() {
         parentBounds = Qt.rect(0, 0, 0, 0);
-        const bgOpacity = PluginService ? PluginService.loadPluginData("niriDS", "bgOpacity", 50) : 50;
-        backgroundOpacity = bgOpacity / 100.0;
         open();
     }
 

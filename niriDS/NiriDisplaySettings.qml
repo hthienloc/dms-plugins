@@ -11,12 +11,10 @@ PluginSettings {
     readonly property string defaultConnectionAction: "show_menu"
     readonly property bool defaultEnableFallback: true
     readonly property string defaultFallbackDisplay: ""
-    readonly property int defaultBgOpacity: 50
 
     property string connectionAction: defaultConnectionAction
     property bool enableFallback: defaultEnableFallback
     property string fallbackDisplay: defaultFallbackDisplay
-    property int bgOpacity: defaultBgOpacity
 
     function setSetting(key, value) {
         root[key] = value;
@@ -29,7 +27,6 @@ PluginSettings {
         connectionAction = loadValue("connectionAction", defaultConnectionAction);
         enableFallback = loadValue("enableFallback", defaultEnableFallback);
         fallbackDisplay = loadValue("fallbackDisplay", defaultFallbackDisplay);
-        bgOpacity = loadValue("bgOpacity", defaultBgOpacity);
     }
 
     Component.onCompleted: loadSettings()
@@ -88,19 +85,6 @@ PluginSettings {
                     fallbackDisplayField.value = root.defaultFallbackDisplay;
                 }
                 onValueEdited: newValue => root.setSetting("fallbackDisplay", newValue)
-            }
-
-            SettingsSliderRow {
-                text: I18n.trFor("niriDS", "Modal Background Opacity")
-                minimum: 0
-                maximum: 100
-                step: 5
-                unit: "%"
-                value: root.bgOpacity
-                modified: root.bgOpacity !== root.defaultBgOpacity
-                resetByKeys: false
-                onResetRequested: root.setSetting("bgOpacity", root.defaultBgOpacity)
-                onSliderDragFinished: finalValue => root.setSetting("bgOpacity", finalValue)
             }
         }
     }
