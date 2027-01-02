@@ -91,7 +91,7 @@ PluginSettings {
 
     function addGroup() {
         let updated = JSON.parse(JSON.stringify(groups));
-        const newId = "g_" + Date.now() + "_" + Math.random().toString(36).substr(2, 9);
+        const newId = "g_" + Date.now() + "_" + Math.random().toString(36).slice(2, 11);
         updated.push({
             "id": newId,
             "name": "New Group",
@@ -207,7 +207,7 @@ PluginSettings {
 
                     DTabBar {
                         width: parent.width
-                        tabHeight: 40
+                        tabHeight: Theme.buttonHeightS
                         model: root.subTabModel
                         currentIndex: root.selectedGroupSubTabIndex
                         equalWidthTabs: true
@@ -240,7 +240,7 @@ PluginSettings {
 
                                 DTextField {
                                     width: parent.width
-                                    height: 40
+                                    height: Theme.buttonHeightS
                                     text: activeGroupDetails.currentGroup ? (activeGroupDetails.currentGroup.name || "") : ""
                                     placeholderText: I18n.trFor("desktopWidgetToggle", "e.g. Work Widgets")
                                     onEditingFinished: {
@@ -267,8 +267,8 @@ PluginSettings {
                                     spacing: Theme.spacingS
 
                                     DankIconPickerPlus {
-                                        width: 40
-                                        height: 40
+                                        width: Theme.buttonHeightS
+                                        height: Theme.buttonHeightS
                                         showText: false
                                         enabled: activeGroupDetails.currentGroup ? (activeGroupDetails.currentGroup.showIcon !== false) : true
                                         currentIcon: activeGroupDetails.currentGroup ? (activeGroupDetails.currentGroup.icon || "widgets") : "widgets"
@@ -279,12 +279,12 @@ PluginSettings {
                                         }
                                     }
 
-                                    DButton {
-                                        width: 40
-                                        height: 40
+                                    DActionButton {
+                                        buttonSize: Theme.buttonHeightS
+                                        circular: false
                                         iconName: (activeGroupDetails.currentGroup && activeGroupDetails.currentGroup.showIcon !== false) ? "visibility" : "visibility_off"
                                         backgroundColor: (activeGroupDetails.currentGroup && activeGroupDetails.currentGroup.showIcon !== false) ? Theme.primaryContainer : Theme.surfaceContainerHigh
-                                        textColor: (activeGroupDetails.currentGroup && activeGroupDetails.currentGroup.showIcon !== false) ? Theme.primary : Theme.surfaceVariantText
+                                        iconColor: (activeGroupDetails.currentGroup && activeGroupDetails.currentGroup.showIcon !== false) ? Theme.primary : Theme.surfaceVariantText
                                         onClicked: {
                                             if (activeGroupDetails.currentGroup) {
                                                 const show = activeGroupDetails.currentGroup.showIcon !== false;
@@ -301,7 +301,7 @@ PluginSettings {
                                 iconName: "delete"
                                 backgroundColor: Theme.error
                                 textColor: Theme.onError
-                                buttonHeight: 40
+                                buttonHeight: Theme.buttonHeightS
                                 enabled: root.groups.length > 1
                                 anchors.bottom: parent.bottom
                                 onClicked: {
@@ -462,7 +462,7 @@ PluginSettings {
 
                                     DButton {
                                         text: I18n.trFor("desktopWidgetToggle", "Select All")
-                                        buttonHeight: 32
+                                        buttonHeight: Theme.buttonHeightXS
                                         horizontalPadding: Theme.spacingM
                                         backgroundColor: Theme.primaryContainer
                                         textColor: Theme.primary
@@ -471,7 +471,7 @@ PluginSettings {
 
                                     DButton {
                                         text: I18n.trFor("desktopWidgetToggle", "Deselect All")
-                                        buttonHeight: 32
+                                        buttonHeight: Theme.buttonHeightXS
                                         horizontalPadding: Theme.spacingM
                                         backgroundColor: Theme.surfaceContainerHigh
                                         textColor: Theme.surfaceText

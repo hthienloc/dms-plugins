@@ -474,7 +474,7 @@ PluginComponent {
                     spacing: Theme.spacingS
                     visible: root.showTimeoutActions
 
-                    Separator { opacity: 0.1 }
+                    Separator {}
 
                     StyledText {
                         text: I18n.trFor("timer", "When Done")
@@ -559,7 +559,7 @@ PluginComponent {
                     DTextField {
                         id: cmdInput
 
-                        width: parent.width - 24
+                        width: parent.width - Theme.spacingXL
                         anchors.horizontalCenter: parent.horizontalCenter
                         placeholderText: I18n.trFor("timer", "Custom shell command...")
                         showClearButton: true

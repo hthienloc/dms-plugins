@@ -695,7 +695,7 @@ PluginSettings {
                         required property var modelData
                         required property int index
                         width: widgetList.width
-                        height: 40
+                        height: Theme.buttonHeightS
                         firstInGroup: index === 0
                         lastInGroup: index === widgetList.widgetModel.length - 1
 

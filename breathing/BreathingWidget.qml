@@ -26,63 +26,51 @@ PluginComponent {
         {
             id: "deep",
             name: "Deep Breathing",
-            description: "Slow deep breaths for relaxation",
             inhaleDuration: 4,
             holdDuration: 4,
             exhaleDuration: 4,
-            cycles: 4,
             iconName: "air"
         },
         {
             id: "478",
             name: "4-7-8 Breathing",
-            description: "Calming technique for sleep",
             inhaleDuration: 4,
             holdDuration: 7,
             exhaleDuration: 8,
-            cycles: 4,
             iconName: "bedtime"
         },
         {
             id: "box",
             name: "Box Breathing",
-            description: "Navy SEAL technique",
             inhaleDuration: 4,
             holdDuration: 4,
             exhaleDuration: 4,
             holdAfterExhale: 4,
-            cycles: 4,
             iconName: "crop_square"
         },
         {
             id: "equal",
             name: "Equal Breathing",
-            description: "Equal inhale and exhale",
             inhaleDuration: 4,
             holdDuration: 0,
             exhaleDuration: 4,
-            cycles: 6,
             iconName: "sync_alt"
         },
         {
             id: "resonance",
             name: "Resonance",
-            description: "5.5-5.5 breathing rhythm",
             inhaleDuration: 5.5,
             holdDuration: 0,
             exhaleDuration: 5.5,
-            cycles: 6,
             iconName: "waves"
         },
         {
             id: "alternate",
             name: "Alternate Nostril",
-            description: "Balance left and right",
             inhaleDuration: 4,
             holdDuration: 0,
             exhaleDuration: 4,
             holdAfterExhale: 2,
-            cycles: 6,
             iconName: "swap_horiz"
         }
     ]
@@ -543,7 +531,6 @@ PluginComponent {
     }
 
     Component.onCompleted: {
-        console.log("[BreathingWidget] Component completed successfully! enableSound is:", enableSound);
         root.selectedDuration = pluginData.defaultDuration !== undefined ? pluginData.defaultDuration : 5;
         autoStartTimer.start();
     }
@@ -598,7 +585,7 @@ PluginComponent {
             Column {
                 id: mainColumn
                 width: parent.width
-                spacing: 8
+                spacing: Theme.spacingS
 
                 // Active display when running
                 StyledRect {
@@ -625,7 +612,7 @@ PluginComponent {
                             height: width
                             radius: width / 2
                             color: "transparent"
-                            border.color: Qt.rgba(root.phaseColor.r, root.phaseColor.g, root.phaseColor.b, 0.15)
+                            border.color: Theme.withAlpha(root.phaseColor, 0.15)
                             border.width: 1
                         }
 
@@ -636,7 +623,7 @@ PluginComponent {
                             height: width
                             radius: width / 2
                             color: "transparent"
-                            border.color: Qt.rgba(root.phaseColor.r, root.phaseColor.g, root.phaseColor.b, 0.3)
+                            border.color: Theme.withAlpha(root.phaseColor, 0.3)
                             border.width: 1
                         }
 
@@ -647,7 +634,7 @@ PluginComponent {
                             width: 100 + root.breathProgress * 80
                             height: width
                             radius: width / 2
-                            color: Qt.rgba(root.phaseColor.r, root.phaseColor.g, root.phaseColor.b, 0.12)
+                            color: Theme.withAlpha(root.phaseColor, 0.12)
                             border.color: root.phaseColor
                             border.width: 3
 
@@ -656,7 +643,7 @@ PluginComponent {
 
                             Column {
                                 anchors.centerIn: parent
-                                spacing: 4
+                                spacing: Theme.spacingXS
 
                                 StyledText {
                                     text: root.phaseLabel()
@@ -695,9 +682,9 @@ PluginComponent {
                                 var waveHeight = height * 0.35 * root.breathProgress;
 
                                 // Wave 1 (Back wave, lower opacity)
-                                drawWave(ctx, baseHeight + 5, waveHeight, waveOffset, 0.015, Qt.rgba(root.phaseColor.r, root.phaseColor.g, root.phaseColor.b, 0.15));
+                                drawWave(ctx, baseHeight + 5, waveHeight, waveOffset, 0.015, Theme.withAlpha(root.phaseColor, 0.15));
                                 // Wave 2 (Front wave, higher opacity)
-                                drawWave(ctx, baseHeight, waveHeight * 0.8, waveOffset + 2.5, 0.025, Qt.rgba(root.phaseColor.r, root.phaseColor.g, root.phaseColor.b, 0.3));
+                                drawWave(ctx, baseHeight, waveHeight * 0.8, waveOffset + 2.5, 0.025, Theme.withAlpha(root.phaseColor, 0.3));
                             }
 
                             function drawWave(ctx, base, amp, offset, freq, fillColor) {
@@ -727,7 +714,7 @@ PluginComponent {
                         // Info text in center (wave overlay)
                         Column {
                             anchors.centerIn: parent
-                            spacing: 4
+                            spacing: Theme.spacingXS
 
                             StyledText {
                                 text: root.phaseLabel()
@@ -773,13 +760,12 @@ PluginComponent {
                             radius: 70
                             color: root.phaseColor
                             opacity: 0.15 + root.breathProgress * 0.45
-                            scale: 0.95 + Math.sin(Date.now() / 400) * 0.03
 
                             Behavior on color { ColorAnimation { duration: 500 } }
 
                             Column {
                                 anchors.centerIn: parent
-                                spacing: 2
+                                spacing: Theme.spacingXXS
 
                                 DIcon {
                                     name: root.phaseIcon()

@@ -429,7 +429,7 @@ PluginComponent {
                 width: parent.width
                 height: {
                     let baseH = pluginRoot.popoutLayout === "row" ? pluginRoot.barThickness : Math.ceil(hiddenPluginIds.length / 4) * (Theme.iconSizeSmall + Theme.spacingM) + Theme.spacingM * 2;
-                    return Math.max(40, baseH + pluginRoot.popoutHeightAdjustment);
+                    return Math.max(Theme.buttonHeightS, baseH + pluginRoot.popoutHeightAdjustment);
                 }
                 hoverEnabled: true
                 onContainsMouseChanged: pluginRoot._popoutHovered = containsMouse
@@ -437,8 +437,7 @@ PluginComponent {
 
                 Rectangle {
                     anchors.fill: parent
-                    color: Theme.surfaceVariant
-                    opacity: 0.5
+                    color: Theme.withAlpha(Theme.surfaceVariant, 0.5)
                     radius: Theme.cornerRadius
                     z: -1
                 }
@@ -810,7 +809,7 @@ PluginComponent {
             MouseArea {
                 anchors.fill: parent
                 acceptedButtons: Qt.RightButton
-                onClicked: {
+                onClicked: mouse => {
                     if (mouse.button === Qt.RightButton) {
                         if (pluginRoot.isExpanded)
                             pluginRoot.isPinned = !pluginRoot.isPinned;

@@ -133,7 +133,7 @@ PluginSettings {
             {
                 icon: "add_circle",
                 title: I18n.trFor("hydrate", "Right-click"),
-                subtitle: I18n.trFor("hydrate", "Instantly log one cup of water from the pill.")
+                subtitle: I18n.trFor("hydrate", "Instantly log 250ml of water from the pill.")
             },
             {
                 icon: "notifications_active",

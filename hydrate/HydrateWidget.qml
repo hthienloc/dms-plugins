@@ -171,9 +171,9 @@ PluginComponent {
             // Progress Bar (Horizontal)
             M3WaveProgress {
                 visible: root.showProgressBar
-                width: 60
-                height: 6
-                lineWidth: 6
+                width: Theme.navigationIndicatorWidth
+                height: Theme.spacingXS + Theme.spacingXXS
+                lineWidth: Theme.spacingXS + Theme.spacingXXS
                 amp: 0
                 isPlaying: false
                 value: root.progress

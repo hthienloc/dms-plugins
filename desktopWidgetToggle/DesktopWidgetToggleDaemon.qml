@@ -13,7 +13,7 @@ PluginComponent {
 
     // Core properties
     property var groups: pluginData.groups ?? [
-        { "id": "g1", "name": "Group 1", "icon": "widgets", "widgets": [], "autoDismissDuration": 0 }
+        { "id": "g1", "name": "Group 1", "icon": "widgets", "widgets": [] }
     ]
     property string conflictMode: pluginData.conflictMode ?? "single"
     property var activeGroupIds: pluginData.activeGroupIds ?? []
@@ -142,7 +142,6 @@ PluginComponent {
     function toggleGroup(groupId) {
         let currentActive = Array.isArray(activeGroupIds) ? [...activeGroupIds] : [];
         const isCurrentlyActive = currentActive.includes(groupId);
-        const group = groups.find(g => g.id === groupId);
 
         if (conflictMode === "single") {
             // Stop all existing timers when switching in single mode

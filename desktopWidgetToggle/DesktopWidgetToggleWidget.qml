@@ -1,5 +1,4 @@
 import QtQuick
-import Quickshell
 import qs.Common
 import qs.DCommon.Widgets
 import qs.Modules.Plugins
@@ -13,7 +12,7 @@ PluginComponent {
 
     // Local reactive views of the settings
     property var groups: pluginData.groups ?? [
-        { "id": "g1", "name": "Group 1", "icon": "widgets", "widgets": [], "autoDismissDuration": 0 }
+        { "id": "g1", "name": "Group 1", "icon": "widgets", "widgets": [] }
     ]
     property string conflictMode: pluginData.conflictMode ?? "single"
     property var activeGroupIds: pluginData.activeGroupIds ?? []
@@ -73,7 +72,7 @@ PluginComponent {
                         DIcon {
                             id: popoutItemIcon
                             name: modelData.icon || "widgets"
-                            size: 24
+                            size: Theme.iconSize
                             color: popoutItem.isActive ? Theme.primary : Theme.surfaceText
                             anchors.left: parent.left
                             anchors.leftMargin: Theme.spacingM
@@ -288,7 +287,7 @@ PluginComponent {
             Column {
                 id: minimalVerticalPill
                 visible: rootWidget.displayMode === "minimal"
-                spacing: 2
+                spacing: Theme.spacingXXS
                 anchors.horizontalCenter: parent.horizontalCenter
 
                 readonly property bool hasActive: rootWidget.activeGroupIds.length > 0
