@@ -1,6 +1,5 @@
 import QtQuick
 import qs.Common
-import qs.DCommon.Widgets
 import qs.Modules.Plugins
 import qs.Modules.Settings.Widgets
 import "./shared"
@@ -191,7 +190,6 @@ PluginSettings {
             }
 
             ColorSettingPlus {
-                id: catCustomColor
                 visible: root.catSkin !== "pixel" && root.catColorMode === "custom"
                 settingKey: "catCustomColor"
                 label: I18n.trFor("bongoCat", "Custom Color")

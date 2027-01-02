@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Common
+import qs.DCommon.Widgets
 import "./KeyIcons.js" as KeyIcons
 import "./keycapColors.js" as KeycapColors
 
@@ -70,14 +71,14 @@ Item {
     width: isMinimal ? minRow.implicitWidth : capW
     height: isMinimal ? Math.max(fs, minRow.implicitHeight) : bodyH
 
-    Text {
+    StyledText {
         id: measureSmall
         visible: false
         font.pixelSize: fs * 0.5
         text: kd.shortLabel || kd.label
     }
 
-    Text {
+    StyledText {
         id: measurePlain
         visible: false
         font.pixelSize: fs
@@ -86,7 +87,7 @@ Item {
     }
 
     // ── lowprofile base wall ──
-    Rectangle {
+    StyledRect {
         id: lpWall
         visible: keycap.isLowProfile
         anchors.left: parent.left
@@ -169,7 +170,7 @@ Item {
                 anchors.horizontalCenter: parent.horizontalCenter
             }
 
-            Text {
+            StyledText {
                 visible: keycap.iconLayout
                 anchors.bottom: parent.bottom
                 anchors.horizontalCenter: parent.horizontalCenter
@@ -180,7 +181,7 @@ Item {
             }
 
             // Plain text (letters, numbers)
-            Text {
+            StyledText {
                 visible: !keycap.iconOnly && !keycap.iconLayout
                 anchors.centerIn: parent
                 font.pixelSize: keycap.fs
@@ -206,7 +207,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
         }
 
-        Text {
+        StyledText {
             visible: !keycap.iconOnly
             anchors.verticalCenter: parent.verticalCenter
             font.pixelSize: keycap.fs

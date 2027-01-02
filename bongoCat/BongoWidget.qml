@@ -121,10 +121,6 @@ PluginComponent {
     readonly property bool metricsInBar: (pluginData && pluginData.metricsInBar !== undefined ? pluginData.metricsInBar : false)
     readonly property int metricsWindowSec: (pluginData && pluginData.metricsWindowSec !== undefined ? pluginData.metricsWindowSec : 60)
 
-    function resetMetrics() {
-        catCtrl.resetMetrics();
-    }
-
     function saveSetting(key, value) {
         try {
             pluginService.savePluginData(pluginId, key, value);
@@ -342,7 +338,6 @@ PluginComponent {
                 property string iconName: ""
                 property var options: []
                 property string currentValue: ""
-                property Item trailingItem: null
                 signal optionSelected(string value)
 
                 width: parent ? parent.width : 0
@@ -368,7 +363,7 @@ PluginComponent {
                     }
 
                     DDropdown {
-                        width: parent.width - Theme.iconSizeSmall - Theme.spacingS - (cardRoot.trailingItem && cardRoot.trailingItem.visible ? cardRoot.trailingItem.width + Theme.spacingS : 0)
+                        width: parent.width - Theme.iconSizeSmall - Theme.spacingS
                         options: cardRoot.options
                         currentValue: cardRoot.currentValue
                         maxPopupHeight: 200
@@ -425,7 +420,7 @@ PluginComponent {
                 DActionButton {
                     buttonSize: 24
                     iconName: "restore"
-                    iconSize: 16
+                    iconSize: Theme.iconSizeSmall
                     iconColor: Theme.primary
                     enabled: sRow.value !== sRow.defaultValue
                     opacity: enabled ? 0.9 : 0.25
@@ -519,7 +514,7 @@ PluginComponent {
                         anchors.top: parent.top
                         anchors.right: parent.right
                         anchors.margins: Theme.spacingS
-                        buttonHeight: 28
+                        buttonHeight: Theme.buttonHeightXXS
                         iconName: root.forceSleep ? "bedtime" : "wb_sunny"
                         iconSize: 14
                         text: root.forceSleep ? I18n.trFor("bongoCat", "Asleep") : I18n.trFor("bongoCat", "Awake")
@@ -657,8 +652,8 @@ PluginComponent {
                             DColorButton {
                                 id: customSwatch
                                 visible: root.catColorMode === "custom"
-                                width: 32
-                                height: 32
+                                width: Theme.buttonHeightXS
+                                height: Theme.buttonHeightXS
                                 anchors.verticalCenter: parent.verticalCenter
                                 swatchColor: root.catCustomColor === "primary" ? Theme.primary : Qt.color(root.catCustomColor)
                                 tooltipText: I18n.trFor("bongoCat", "Cat Color")

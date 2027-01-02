@@ -471,6 +471,14 @@ PluginComponent {
             property string variantPopupPlacement: "below"
             property real variantArrowOffsetX: 0
 
+            readonly property int variantArrowOffset: 10
+
+            function variantPopupWidth() {
+                return variantPopup.width > 0
+                    ? variantPopup.width
+                    : (variantPopupOptions.length * (Theme.buttonHeightS + Theme.spacingXS) + Theme.spacingS * 2);
+            }
+
             function updateVariantPopupPosition() {
                 if (!variantPopupVisible || !variantAnchorItem)
                     return;
@@ -487,9 +495,9 @@ PluginComponent {
                     return;
                 }
 
-                const popupWidth = variantPopup.width > 0 ? variantPopup.width : (variantPopupOptions.length * (Theme.buttonHeightS + Theme.spacingXS) + Theme.spacingS * 2);
+                const popupWidth = variantPopupWidth();
                 const popupHeight = variantPopup.height > 0 ? variantPopup.height : (Theme.buttonHeightS + Theme.spacingS * 2);
-                const arrowOffset = 10;
+                const arrowOffset = variantArrowOffset;
 
                 let px = mapped.x + (variantAnchorItem.width - popupWidth) / 2;
                 px = Math.max(Theme.spacingM, Math.min(px, pickerView.width - popupWidth - Theme.spacingM));
@@ -1068,7 +1076,7 @@ PluginComponent {
                                         }
                                     }
 
-                                    Rectangle {
+                                    StyledRect {
                                         id: holdProgressFill
                                         anchors.left: parent.left
                                         anchors.top: parent.top

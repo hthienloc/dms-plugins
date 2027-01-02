@@ -24,7 +24,7 @@ Item {
     // Sound
     property bool soundEnabled: false
     property bool soundOnMouse: false
-    property string soundProfile: "click"
+    property string soundProfile: "bongo"
     property real soundVolume: 0.6
 
     // Metrics
@@ -58,7 +58,6 @@ Item {
     readonly property bool inputToolMissing: inputListener.inputToolMissing
     readonly property bool notInInputGroup: inputListener.notInInputGroup
     readonly property bool inputBroken: inputListener.inputBroken
-    readonly property string requiredTool: inputListener.requiredTool
     readonly property bool mouseToolMissing: inputListener.mouseToolMissing
 
     // Visual outputs

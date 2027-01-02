@@ -37,7 +37,7 @@ DesktopPluginComponent {
     readonly property bool soundEnabled: getData("soundEnabled", false)
     readonly property bool soundOnMouse: getData("soundOnMouse", false)
     readonly property int soundVolume: getData("soundVolume", 60)
-    readonly property string soundProfile: getData("soundProfile", "click")
+    readonly property string soundProfile: getData("soundProfile", "bongo")
     readonly property real _soundVol: Math.max(0, Math.min(1, soundVolume / 100))
     readonly property string selectedDevicePath: getData("selectedDevicePath", "all")
     readonly property int waitingTimeout: (getData("waitingTimeout", 5)) * 1000
@@ -74,7 +74,7 @@ DesktopPluginComponent {
     readonly property real catGlyphPixelSize: Math.max(24, Math.min(desktopCatContainer.width * 0.75, desktopCatContainer.height * (root.showMetrics ? 0.7 : 0.85)))
 
     // UI Content
-    Rectangle {
+    StyledRect {
         id: backgroundRect
         anchors.fill: parent
         radius: Theme.cornerRadius

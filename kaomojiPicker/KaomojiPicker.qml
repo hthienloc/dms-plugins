@@ -29,6 +29,7 @@ QtObject {
 
     signal itemsChanged
 
+    readonly property int pasteDelayMs: 150
     readonly property string dbPath: Qt.resolvedUrl("database.json").toString().replace("file://", "")
 
     function updateConfigs() {
@@ -41,7 +42,7 @@ QtObject {
     }
 
     property Timer pasteTimer: Timer {
-        interval: 150
+        interval: root.pasteDelayMs
         repeat: false
         onTriggered: ClipboardService.sendPasteKeystroke()
     }
@@ -49,16 +50,16 @@ QtObject {
     function copyKaomoji(kaomoji, shouldPaste, closeLauncher) {
         if (!kaomoji) return;
         if (typeof DMSService === "undefined" || !DMSService.isConnected) {
-            ToastService?.showError("Failed to copy kaomoji");
+            ToastService?.showError(I18n.trFor("kaomojiPicker", "Failed to copy kaomoji"));
             return;
         }
         DMSService.sendRequest("clipboard.copy", { "text": kaomoji }, response => {
             if (response && response.error) {
-                ToastService?.showError("Failed to copy kaomoji");
+                ToastService?.showError(I18n.trFor("kaomojiPicker", "Failed to copy kaomoji"));
                 return;
             }
             if (!shouldPaste) {
-                ToastService?.showInfo("Copied to clipboard: " + kaomoji);
+                ToastService?.showInfo(I18n.trFor("kaomojiPicker", "Copied to clipboard: %1").arg(kaomoji));
             } else {
                 pasteTimer.restart();
             }
@@ -98,23 +99,16 @@ QtObject {
         blockLoading: true
     }
 
-    Component.onCompleted: {
-        if (pluginService) {
-            updateConfigs();
-            loadHistory();
-            loadPinned();
-            init();
-        }
+    function initPicker() {
+        if (!pluginService) return;
+        updateConfigs();
+        loadHistory();
+        loadPinned();
+        init();
     }
 
-    onPluginServiceChanged: {
-        if (pluginService) {
-            updateConfigs();
-            loadHistory();
-            loadPinned();
-            init();
-        }
-    }
+    Component.onCompleted: initPicker()
+    onPluginServiceChanged: initPicker()
 
     function init() {
         if (dbLoading || dbLoaded) return;
@@ -160,10 +154,10 @@ QtObject {
         let idx = list.indexOf(kaomoji);
         if (idx >= 0) {
             list.splice(idx, 1);
-            ToastService?.showInfo("Unpinned: " + kaomoji);
+            ToastService?.showInfo(I18n.trFor("kaomojiPicker", "Unpinned: %1").arg(kaomoji));
         } else {
             list.push(kaomoji);
-            ToastService?.showInfo("Pinned: " + kaomoji);
+            ToastService?.showInfo(I18n.trFor("kaomojiPicker", "Pinned: %1").arg(kaomoji));
         }
         pinned = list;
         pluginService.savePluginState("kaomojiPicker", "pinned", list);
@@ -179,7 +173,7 @@ QtObject {
             list.splice(idx, 1);
             history = list;
             pluginService.savePluginState("kaomojiPicker", "history", list);
-            ToastService?.showInfo("Removed from history: " + kaomoji);
+            ToastService?.showInfo(I18n.trFor("kaomojiPicker", "Removed from history: %1").arg(kaomoji));
             itemsChanged();
         }
     }
@@ -228,8 +222,8 @@ QtObject {
     function getItems(query) {
         if (dbLoading) {
             return [{
-                name: "Loading database...",
-                comment: "Please wait, parsing ~10MB of kaomoji",
+                name: I18n.trFor("kaomojiPicker", "Loading database..."),
+                comment: I18n.trFor("kaomojiPicker", "Please wait, parsing ~10MB of kaomoji"),
                 icon: "material:sync",
                 executable: false
             }];
@@ -238,8 +232,8 @@ QtObject {
         if (!dbLoaded) {
             if (pluginService) init();
             return [{
-                name: "Initializing...",
-                comment: "Kaomoji database is starting up",
+                name: I18n.trFor("kaomojiPicker", "Initializing..."),
+                comment: I18n.trFor("kaomojiPicker", "Kaomoji database is starting up"),
                 icon: "material:hourglass_empty",
                 executable: false
             }];

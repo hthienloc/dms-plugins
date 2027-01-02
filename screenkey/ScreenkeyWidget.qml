@@ -124,7 +124,7 @@ PluginComponent {
                             enabled: !root.devicesScanning
                             options: root.deviceOptions.map(function(o) { return o.label; })
                             optionValues: root.deviceOptions.map(function(o) { return o.value; })
-                            currentValue: root.daemon?.selectedDevicePath ?? "auto"
+                            currentValue: root.daemon?.selectedDevicePath ?? "all"
                             onValueChanged: val => root.daemon?.saveSetting("selectedDevicePath", val)
                         }
                     }

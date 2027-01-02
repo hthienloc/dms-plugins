@@ -2,7 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import qs.Common
-import qs.Widgets
+import qs.DCommon.Widgets
 import "./shared"
 
 PanelWindow {
@@ -92,7 +92,6 @@ PanelWindow {
         readonly property bool isTop: pos.startsWith("top")
         readonly property bool isLeft: pos.endsWith("left")
         readonly property bool isRight: pos.endsWith("right")
-        readonly property bool isCentered: !isLeft && !isRight
 
         x: {
             if (isLeft) return mSize;
@@ -268,7 +267,6 @@ PanelWindow {
 
                         readonly property bool isLeft: lineText === "LMB Click"
                         readonly property bool isRight: lineText === "RMB Click"
-                        readonly property bool isMiddle: lineText === "MMB Click"
 
                         KeyIcon {
                             anchors.verticalCenter: parent.verticalCenter

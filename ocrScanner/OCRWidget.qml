@@ -12,6 +12,9 @@ PluginComponent {
     popoutWidth: 780
     popoutHeight: 0 // auto from content
 
+    readonly property int scanDebounceMs: 2000
+    readonly property int svgRenderSizePx: 2000
+
     pillRightClickAction: () => {
         const showPopout = pluginData.showPopoutOnRightClick ?? true;
         if (showPopout) pluginRoot.triggerPopout();
@@ -58,7 +61,7 @@ PluginComponent {
         if (isScanning) return;
         
         const now = Date.now();
-        if (now - lastScanTime < 2000) return;
+        if (now - lastScanTime < pluginRoot.scanDebounceMs) return;
         lastScanTime = now;
 
         const tempImage = cacheDir + "/dms_ocr_input.png";
@@ -76,13 +79,13 @@ PluginComponent {
                                 isScanning = true;
                                 runTesseract(tempImage, true);
                             } else {
-                                ToastService.showError("No image found in clipboard!");
+                                ToastService.showError(I18n.trFor("ocrScanner", "No image found in clipboard!"));
                             }
                         },
                         0
                     );
                 } else {
-                    ToastService.showError("No image found in clipboard!");
+                    ToastService.showError(I18n.trFor("ocrScanner", "No image found in clipboard!"));
                 }
             },
             0
@@ -105,7 +108,7 @@ PluginComponent {
                         runTesseract(tempPath);
                     } else {
                         isScanning = false;
-                        ToastService.showError("Failed to take screenshot or selection cancelled.");
+                        ToastService.showError(I18n.trFor("ocrScanner", "Failed to take screenshot or selection cancelled."));
                     }
                     pluginRoot.triggerPopout();
                 },
@@ -127,7 +130,7 @@ PluginComponent {
             const outputPath = cacheDir + "/dms_ocr_svg_" + Date.now() + ".png";
             Proc.runCommand(
                 "svg-convert",
-                ["rsvg-convert", "-w", "2000", "-h", "2000", "-f", "png", "-o", outputPath, inputPath],
+                ["rsvg-convert", "-w", String(pluginRoot.svgRenderSizePx), "-h", String(pluginRoot.svgRenderSizePx), "-f", "png", "-o", outputPath, inputPath],
                 (stdout, exitCode) => {
                     if (exitCode === 0) {
                         callback(outputPath, cleanupInput ? [inputPath, outputPath] : [outputPath]);
@@ -160,7 +163,7 @@ PluginComponent {
                         isScanning = true;
                         runTesseract(convertedPath, false, toClean);
                     } else {
-                        ToastService.showError("Failed to convert SVG to PNG. Install rsvg-convert or imagemagick.");
+                        ToastService.showError(I18n.trFor("ocrScanner", "Failed to convert SVG to PNG. Install rsvg-convert or imagemagick."));
                     }
                 }, isTemp);
             } else {
@@ -179,13 +182,13 @@ PluginComponent {
                 if (exitCode === 0) {
                     processImage(tempFile, true);
                 } else {
-                    ToastService.showError("Failed to download image from URL.");
+                    ToastService.showError(I18n.trFor("ocrScanner", "Failed to download image from URL."));
                 }
             });
         } else if (url.startsWith("/")) {
             processImage(url, false);
         } else {
-            ToastService.showError("Invalid image source.");
+            ToastService.showError(I18n.trFor("ocrScanner", "Invalid image source."));
         }
     }
 
@@ -209,21 +212,21 @@ PluginComponent {
                 if (exitCode === 0) {
                     const result = stdout.trim();
                     if (result === "") {
-                        ToastService.showInfo("No text detected.");
+                        ToastService.showInfo(I18n.trFor("ocrScanner", "No text detected."));
                     } else {
                         resultText = result;
-                        ToastService.showInfo("Scan complete!");
+                        ToastService.showInfo(I18n.trFor("ocrScanner", "Scan complete!"));
                         if (!skipAutoCopy && (pluginData.autoCopy ?? true)) {
                             copyToClipboard(result);
                         }
                     }
                 } else {
                     if (stdout && stdout.includes("Invalid")) {
-                        ToastService.showError("Invalid or unsupported image format.");
+                        ToastService.showError(I18n.trFor("ocrScanner", "Invalid or unsupported image format."));
                     } else if (stdout && stdout.includes("read")) {
-                        ToastService.showError("Could not read the file. Make sure it's a valid image.");
+                        ToastService.showError(I18n.trFor("ocrScanner", "Could not read the file. Make sure it's a valid image."));
                     } else {
-                        ToastService.showError("Tesseract failed. Is it installed?");
+                        ToastService.showError(I18n.trFor("ocrScanner", "Tesseract failed. Is it installed?"));
                     }
                 }
             },
@@ -235,7 +238,7 @@ PluginComponent {
         if (!text) return;
         DMSService.sendRequest("clipboard.copy", { "text": text }, function(response) {
             if (!response.error) {
-                ToastService.showInfo("Copied to clipboard!");
+                ToastService.showInfo(I18n.trFor("ocrScanner", "Copied to clipboard!"));
             }
         });
     }
@@ -267,7 +270,7 @@ PluginComponent {
                 size: parent.effectiveIconSize
                 color: parent.draggingOver || pluginRoot.isScanning ? Theme.primary : Theme.surfaceText
                 scale: parent.draggingOver ? 1.2 : 1.0
-                Behavior on scale { NumberAnimation { duration: 200; easing.type: Easing.OutBack } }
+                Behavior on scale { NumberAnimation { duration: Theme.shortDuration ?? 200; easing.type: Easing.OutBack } }
             }
 
             DropArea {
@@ -344,9 +347,9 @@ PluginComponent {
                 (stdout, exitCode) => {
                     isSaving = false;
                     if (exitCode === 0) {
-                        ToastService.showInfo("Saved successfully!");
+                        ToastService.showInfo(I18n.trFor("ocrScanner", "Saved successfully!"));
                     } else {
-                        ToastService.showError("Failed to save: " + exitCode);
+                        ToastService.showError(I18n.trFor("ocrScanner", "Failed to save: %1").arg(exitCode));
                     }
                 },
                 0
@@ -359,7 +362,7 @@ PluginComponent {
     popoutContent: Component {
         PopoutComponent {
             id: popout
-            width: root.popoutWidth
+            width: pluginRoot.popoutWidth
             headerText: ""
             focus: true
 
@@ -368,8 +371,8 @@ PluginComponent {
 
             Component.onDestruction: {
                 if (!pluginRoot.isSaving && !pluginRoot.isTemporaryAction && pluginRoot.pluginData && !(pluginRoot.pluginData.keepResults ?? true)) {
-                    resultText = "";
-                    sourceImage = "";
+                    pluginRoot.resultText = "";
+                    pluginRoot.sourceImage = "";
                 }
             }
 
@@ -438,7 +441,7 @@ PluginComponent {
                                 anchors.top: parent.top
                                 anchors.right: parent.right
                                 anchors.margins: Theme.spacingS
-                                buttonSize: 32
+                                buttonSize: Theme.buttonHeightXS
                                 circular: true
                                 iconName: "close"
                                 tooltipText: I18n.trFor("ocrScanner", "Clear Image & Text")

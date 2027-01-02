@@ -45,7 +45,7 @@ PluginComponent {
     readonly property string animationType: root.pluginData.animationType ?? "none"
     readonly property string entryAnimation: root.pluginData.entryAnimation ?? root.animationType
     readonly property string exitAnimation: root.pluginData.exitAnimation ?? root.animationType
-    readonly property int exitAnimDuration: exitAnimation === "none" ? 0 : 200
+    readonly property int exitAnimDuration: exitAnimation === "none" ? 0 : M3E.effectsMs
 
     function clearDisplay() {
         root.displayText = "";
