@@ -8,7 +8,6 @@ import qs.Modals.Common
 import qs.Modules.Plugins
 import qs.Services
 import qs.DCommon.Widgets
-import "./shared"
 import "emoji-data.js" as EmojiData
 
 PluginComponent {
@@ -23,6 +22,14 @@ PluginComponent {
     }
     readonly property int pickerWidth: pickerSize
     readonly property int pickerHeight: pickerSize
+    readonly property string emojiFontFamily: "Noto Color Emoji"
+    readonly property int pasteDelayMs: 150
+    readonly property int holdThresholdMs: 220
+    readonly property int holdDurationMs: 300
+    readonly property int focusBorderWidth: 2
+    readonly property int popupBorderWidth: 1
+    readonly property int scrimZ: 99
+    readonly property int popupZ: 100
     readonly property int recentLimit: {
         const configured = Number(root.pluginData?.recentLimit ?? 30);
         return Number.isFinite(configured) ? Math.max(5, Math.min(100, configured)) : 30;
@@ -148,7 +155,7 @@ PluginComponent {
 
     Timer {
         id: pasteTimer
-        interval: 150
+        interval: root.pasteDelayMs
         repeat: false
         onTriggered: ClipboardService.sendPasteKeystroke()
     }
@@ -480,8 +487,8 @@ PluginComponent {
                     return;
                 }
 
-                const popupWidth = variantPopup.width > 0 ? variantPopup.width : (variantPopupOptions.length * 40 + 16);
-                const popupHeight = variantPopup.height > 0 ? variantPopup.height : 44;
+                const popupWidth = variantPopup.width > 0 ? variantPopup.width : (variantPopupOptions.length * (Theme.buttonHeightS + Theme.spacingXS) + Theme.spacingS * 2);
+                const popupHeight = variantPopup.height > 0 ? variantPopup.height : (Theme.buttonHeightS + Theme.spacingS * 2);
                 const arrowOffset = 10;
 
                 let px = mapped.x + (variantAnchorItem.width - popupWidth) / 2;
@@ -565,11 +572,23 @@ PluginComponent {
                     button.forceActiveFocus(Qt.TabFocusReason);
             }
 
+            function focusSelectedCategory() {
+                pickerView.focusCategory(Math.max(0, root.categoryOrder.indexOf(root.selectedCategory)));
+            }
+
+            function setGridIndex(index) {
+                const clamped = root.visibleEntries.length > 0
+                    ? Math.max(0, Math.min(root.visibleEntries.length - 1, index))
+                    : 0;
+                root.selectedIndex = clamped;
+                if (emojiGrid.currentIndex !== clamped)
+                    emojiGrid.currentIndex = clamped;
+            }
+
             function focusFirstEmoji() {
                 if (root.visibleEntries.length === 0)
                     return;
-                root.selectedIndex = 0;
-                emojiGrid.currentIndex = 0;
+                pickerView.setGridIndex(0);
                 emojiGrid.forceActiveFocus();
                 emojiGrid.positionViewAtIndex(0, GridView.Beginning);
             }
@@ -604,7 +623,7 @@ PluginComponent {
                         if (targetIndex >= emojiGrid.columnCount) {
                             targetIndex -= emojiGrid.columnCount;
                         } else {
-                            searchField.forceActiveFocus();
+                            pickerView.focusSelectedCategory();
                             movedToSearch = true;
                         }
                         break;
@@ -618,7 +637,7 @@ PluginComponent {
                     }
 
                     if (!movedToSearch) {
-                        emojiGrid.currentIndex = targetIndex;
+                        pickerView.setGridIndex(targetIndex);
                         emojiGrid.forceActiveFocus();
                     }
                     event.accepted = true;
@@ -648,7 +667,7 @@ PluginComponent {
                 }
 
                 if (searchField.getActiveFocus() && event.key === Qt.Key_J) {
-                    pickerView.focusFirstEmoji();
+                    pickerView.focusSelectedCategory();
                     event.accepted = true;
                     return true;
                 }
@@ -694,7 +713,7 @@ PluginComponent {
                 searchField.text = "";
                 root.selectedIndex = 0;
                 Qt.callLater(() => {
-                    emojiGrid.currentIndex = 0;
+                    pickerView.setGridIndex(0);
                     if (root.visibleEntries.length > 0)
                         emojiGrid.positionViewAtIndex(0, GridView.Beginning);
                     if (restoreGridFocus)
@@ -777,13 +796,12 @@ PluginComponent {
                     event.accepted = true;
                     return;
                 }
-                if (event.key === Qt.Key_Down && searchField.getActiveFocus()) {
-                    pickerView.focusFirstEmoji();
+                if (event.key === Qt.Key_Down && (searchField.getActiveFocus() || skinToneBtn.activeFocus)) {
+                    pickerView.focusSelectedCategory();
                     event.accepted = true;
                     return;
                 }
-                // Down from the header (close button) goes to the search field; the other rows handle their own arrows.
-                if (event.key === Qt.Key_Down && !emojiGrid.activeFocus) {
+                if (event.key === Qt.Key_Down && !emojiGrid.activeFocus && pickerView.focusedCategoryIndex() < 0) {
                     searchField.forceActiveFocus();
                     event.accepted = true;
                     return;
@@ -797,6 +815,14 @@ PluginComponent {
                     return;
                 }
                 root.handleEscape(event);
+            }
+
+            Connections {
+                target: root
+                function onSelectedIndexChanged() {
+                    if (emojiGrid.currentIndex !== root.selectedIndex)
+                        emojiGrid.currentIndex = root.selectedIndex;
+                }
             }
 
             Connections {
@@ -817,7 +843,7 @@ PluginComponent {
                 id: skinToneDropdown
                 showTrigger: false
                 popupAnchorItem: skinToneBtn
-                popupWidth: 68
+                popupWidth: Theme.buttonHeightS + Theme.spacingM * 2
                 alignPopupRight: true
                 options: root.skinToneOptions
                 currentValue: root.skinToneIcon(root.activeSkinTone)
@@ -834,6 +860,8 @@ PluginComponent {
 
                 RowLayout {
                     Layout.fillWidth: true
+                    Layout.leftMargin: Theme.spacingXS
+                    Layout.rightMargin: Theme.spacingXS
                     spacing: Theme.spacingS
 
                     DSearchField {
@@ -846,17 +874,13 @@ PluginComponent {
                         onTextChanged: {
                             pickerView.hideVariantPopup();
                             root.query = text;
-                            root.selectedIndex = 0;
+                            pickerView.setGridIndex(0);
                         }
                         ignoreUpDownKeys: true
                         keyForwardTargets: [pickerView]
                         Keys.onPressed: event => {
-                            if (pickerView.handleCommonShortcuts(event))
-                                return;
-                            if (pickerView.handleVimNavigation(event))
-                                return;
                             if (event.key === Qt.Key_Down) {
-                                pickerView.focusFirstEmoji();
+                                pickerView.focusSelectedCategory();
                                 event.accepted = true;
                                 return;
                             }
@@ -865,55 +889,45 @@ PluginComponent {
                             root.handleQueueBackspace(event, searchField.text.length === 0);
                         }
                         Keys.onTabPressed: {
-                            pickerView.focusFirstEmoji();
+                            pickerView.focusSelectedCategory();
                         }
                     }
 
-                    StyledButton {
+                    DActionButton {
                         id: skinToneBtn
-                        Layout.preferredWidth: Math.max(searchField.implicitHeight, searchField.height)
-                        Layout.preferredHeight: Math.max(searchField.implicitHeight, searchField.height)
-                        radius: height / 2
-                        color: skinToneDropdown.menuVisible
-                            ? (typeof Theme.foregroundColor === "function" ? Theme.foregroundColor(Theme.surfaceContainerHigh) : Theme.surfaceContainerHigh)
-                            : (typeof Theme.foregroundColor === "function" ? Theme.foregroundColor(Theme.chipSurface) : Theme.chipSurface)
-                        border.width: 1
-                        border.color: skinToneDropdown.menuVisible ? Theme.primary : Theme.outlineVariant
-                        Accessible.role: Accessible.Button
+                        readonly property int btnDim: Math.max(searchField.implicitHeight, searchField.height)
+                        Layout.preferredWidth: btnDim
+                        Layout.preferredHeight: btnDim
+                        buttonSize: btnDim
+                        circular: true
+                        iconName: ""
+                        backgroundColor: skinToneDropdown.menuVisible ? Theme.surfaceContainerHighest : Theme.surfaceContainerHigh
+                        tooltipText: I18n.trFor("emojiPicker", "Skin Tone")
                         Accessible.name: I18n.trFor("emojiPicker", "Skin Tone")
                         onClicked: skinToneDropdown.openDropdownMenu()
-
-                        Behavior on color {
-                            ColorAnimation {
-                                duration: Theme.shortDuration ?? 150
-                            }
-                        }
 
                         StyledText {
                             anchors.centerIn: parent
                             text: root.skinToneIcon(root.activeSkinTone)
-                            font.family: "Noto Color Emoji"
-                            font.pixelSize: 20
+                            font.family: root.emojiFontFamily
+                            font.pixelSize: Math.round(skinToneBtn.btnDim * 0.5)
                             color: Theme.surfaceText
                         }
                     }
                 }
 
-                Flickable {
-                    id: categoryScroller
+                Item {
+                    id: categoryStrip
                     Layout.fillWidth: true
-                    readonly property int ringInset: 4
-                    Layout.preferredHeight: 56 + ringInset * 2
-                    contentWidth: categoryRow.width + ringInset * 2
-                    clip: true
-                    boundsBehavior: Flickable.StopAtBounds
+                    Layout.leftMargin: Theme.spacingXS
+                    Layout.rightMargin: Theme.spacingXS
+                    readonly property int count: Math.max(1, root.categoryOrder.length)
+                    readonly property int buttonSize: Math.max(Theme.buttonHeightXXS, Math.floor((width - (count - 1) * Theme.spacingXS) / count))
+                    Layout.preferredHeight: buttonSize
 
-                    Row {
+                    RowLayout {
                         id: categoryRow
-                        x: categoryScroller.ringInset
-                        y: categoryScroller.ringInset
-                        width: categoryScroller.width - categoryScroller.ringInset * 2
-                        height: categoryScroller.height - categoryScroller.ringInset * 2
+                        anchors.fill: parent
                         spacing: Theme.spacingXS
 
                         Repeater {
@@ -923,10 +937,13 @@ PluginComponent {
                             DActionButton {
                                 required property string modelData
                                 required property int index
+                                Layout.fillWidth: true
+                                Layout.fillHeight: true
+                                Layout.alignment: Qt.AlignVCenter
                                 iconName: root.categoryIcons[modelData] || "category"
-                                iconSize: 22
+                                iconSize: Theme.iconSizeMedium
                                 tooltipText: I18n.trFor("emojiPicker", root.categoryNames[modelData] || "")
-                                buttonSize: (categoryRow.width - (root.categoryOrder.length - 1) * categoryRow.spacing) / root.categoryOrder.length
+                                buttonSize: categoryStrip.buttonSize
                                 backgroundColor: root.selectedCategory === modelData ? Theme.primary : Theme.surfaceContainerHigh
                                 iconColor: root.selectedCategory === modelData ? Theme.onPrimary : Theme.surfaceText
                                 onClicked: pickerView.selectCategory(modelData)
@@ -947,11 +964,15 @@ PluginComponent {
 
                 RowLayout {
                     Layout.fillWidth: true
-                    Layout.preferredHeight: 26
+                    Layout.leftMargin: Theme.spacingXS
+                    Layout.rightMargin: Theme.spacingXS
+                    Layout.preferredHeight: Theme.buttonHeightXXS
                     spacing: Theme.spacingS
 
                     StyledText {
-                        text: root.visibleEntries.length > 0 ? (root.query ? I18n.trFor("emojiPicker", "Search results") : (I18n.trFor("emojiPicker", root.categoryNames[root.selectedCategory] || ""))) : I18n.trFor("emojiPicker", "No emoji found")
+                        text: root.query
+                            ? I18n.trFor("emojiPicker", "Search results")
+                            : I18n.trFor("emojiPicker", root.categoryNames[root.selectedCategory] || "")
                         color: Theme.surfaceVariantText
                         font.pixelSize: Theme.fontSizeSmall
                         verticalAlignment: Text.AlignVCenter
@@ -960,7 +981,7 @@ PluginComponent {
                     StyledText {
                         readonly property var highlightedEntry: pickerView.variantPopupVisible ? pickerView.variantEntry : (emojiGrid.hoveredIndex >= 0 ? root.visibleEntries[emojiGrid.hoveredIndex] : (emojiGrid.activeFocus ? root.visibleEntries[root.selectedIndex] : null))
                         Layout.fillWidth: true
-                        text: highlightedEntry ? "·  " + highlightedEntry.name : ""
+                        text: highlightedEntry ? "· " + highlightedEntry.name : ""
                         color: Theme.surfaceText
                         font.pixelSize: Theme.fontSizeSmall
                         font.weight: Font.Medium
@@ -972,7 +993,7 @@ PluginComponent {
                         visible: !root.query && root.selectedCategory === "recent" && root.recentEmojis.length > 0
                         text: I18n.trFor("emojiPicker", "Clear All")
                         iconName: "delete_sweep"
-                        buttonHeight: 26
+                        buttonHeight: Theme.buttonHeightXXS
                         textColor: Theme.error
                         backgroundColor: Theme.withAlpha(Theme.error, 0.12)
                         onClicked: root.clearRecentHistory()
@@ -989,7 +1010,6 @@ PluginComponent {
                     cellHeight: cellSize
                     clip: true
                     model: root.visibleEntries
-                    currentIndex: root.selectedIndex
                     focus: false
                     keyNavigationEnabled: true
                     highlightFollowsCurrentItem: true
@@ -998,7 +1018,12 @@ PluginComponent {
 
                     property int hoveredIndex: -1
 
-                    onCurrentIndexChanged: root.selectedIndex = currentIndex
+                    Component.onCompleted: emojiGrid.currentIndex = root.selectedIndex
+
+                    onCurrentIndexChanged: {
+                        if (currentIndex >= 0)
+                            root.selectedIndex = currentIndex;
+                    }
                     onModelChanged: {
                         hoveredIndex = -1;
                         pickerView.hideVariantPopup();
@@ -1014,81 +1039,97 @@ PluginComponent {
                         width: emojiGrid.cellWidth
                         height: emojiGrid.cellHeight
 
-                        Rectangle {
+                        StyledRect {
                             id: emojiBox
                             anchors.fill: parent
-                            anchors.margins: 4
+                            anchors.margins: Theme.spacingXS
                             radius: Theme.cornerRadius
                             clip: true
                             color: delegateItem.isCurrent && emojiGrid.activeFocus ? Theme.withAlpha(Theme.primary, 0.16) : (emojiMouse.containsMouse ? Theme.surfaceContainerHigh : "transparent")
-                            border.width: delegateItem.isCurrent && emojiGrid.activeFocus ? 2 : 0
+                            border.width: delegateItem.isCurrent && emojiGrid.activeFocus ? root.focusBorderWidth : 0
                             border.color: Theme.primary
 
                             readonly property bool hasVariants: Boolean(delegateItem.modelData?.variants && delegateItem.modelData.variants.length > 0)
 
-                            // Hold threshold: initial delay before progress bar starts, ensuring regular clicks never trigger hold animation
-                            Timer {
-                                id: holdThresholdTimer
-                                interval: 220
-                                repeat: false
-                                onTriggered: {
-                                    if (emojiMouse.pressed && emojiBox.hasVariants) {
-                                        emojiMouse.holdThresholdPassed = true;
-                                        holdProgressFill.startProgress();
-                                        holdTimer.restart();
+                            Loader {
+                                active: emojiBox.hasVariants
+                                anchors.fill: parent
+                                sourceComponent: Item {
+                                    Timer {
+                                        id: holdThresholdTimer
+                                        interval: root.holdThresholdMs
+                                        repeat: false
+                                        onTriggered: {
+                                            if (emojiMouse.pressed) {
+                                                emojiMouse.holdThresholdPassed = true;
+                                                holdProgressFill.startProgress();
+                                                holdTimer.restart();
+                                            }
+                                        }
                                     }
-                                }
-                            }
 
-                            // Visual hold fill animation from left to right
-                            Rectangle {
-                                id: holdProgressFill
-                                anchors.left: parent.left
-                                anchors.top: parent.top
-                                anchors.bottom: parent.bottom
-                                width: 0
-                                radius: parent.radius
-                                color: Theme.withAlpha(Theme.primary, 0.35)
-                                visible: width > 0
+                                    Rectangle {
+                                        id: holdProgressFill
+                                        anchors.left: parent.left
+                                        anchors.top: parent.top
+                                        anchors.bottom: parent.bottom
+                                        width: 0
+                                        radius: emojiBox.radius
+                                        color: Theme.withAlpha(Theme.primary, 0.35)
+                                        visible: width > 0
 
-                                PropertyAnimation {
-                                    id: fillAnim
-                                    target: holdProgressFill
-                                    property: "width"
-                                    from: 0
-                                    to: emojiBox.width
-                                    duration: 300
-                                    easing.type: Easing.Linear
-                                }
+                                        PropertyAnimation {
+                                            id: fillAnim
+                                            target: holdProgressFill
+                                            property: "width"
+                                            from: 0
+                                            to: emojiBox.width
+                                            duration: root.holdDurationMs
+                                            easing.type: Easing.Linear
+                                        }
 
-                                function startProgress() {
-                                    fillAnim.stop();
-                                    holdProgressFill.width = 0;
-                                    fillAnim.start();
-                                }
+                                        function startProgress() {
+                                            fillAnim.stop();
+                                            holdProgressFill.width = 0;
+                                            fillAnim.start();
+                                        }
 
-                                function resetProgress() {
-                                    fillAnim.stop();
-                                    holdProgressFill.width = 0;
-                                }
-                            }
+                                        function resetProgress() {
+                                            fillAnim.stop();
+                                            holdProgressFill.width = 0;
+                                        }
+                                    }
 
-                            Timer {
-                                id: holdTimer
-                                interval: 300
-                                repeat: false
-                                onTriggered: {
-                                    emojiMouse.heldTriggered = true;
-                                    holdProgressFill.resetProgress();
-                                    pickerView.showVariantPopup(delegateItem.modelData, delegateItem);
+                                    Timer {
+                                        id: holdTimer
+                                        interval: root.holdDurationMs
+                                        repeat: false
+                                        onTriggered: {
+                                            emojiMouse.heldTriggered = true;
+                                            holdProgressFill.resetProgress();
+                                            pickerView.showVariantPopup(delegateItem.modelData, delegateItem);
+                                        }
+                                    }
+
+                                    Connections {
+                                        target: emojiMouse
+                                        function onHoldStartRequested() {
+                                            holdThresholdTimer.restart();
+                                        }
+                                        function onHoldCancelRequested() {
+                                            holdThresholdTimer.stop();
+                                            holdTimer.stop();
+                                            holdProgressFill.resetProgress();
+                                        }
+                                    }
                                 }
                             }
 
                             StyledText {
                                 anchors.centerIn: parent
                                 text: root.displayEmoji(root.effectiveEmoji(delegateItem.modelData))
-                                font.family: "Noto Color Emoji"
-                                font.pixelSize: 32
+                                font.family: root.emojiFontFamily
+                                font.pixelSize: Math.max(Theme.fontSizeSmall, Math.min(Theme.iconSizeLarge, Math.round(Math.min(emojiBox.width, emojiBox.height) * 0.6)))
                                 color: Theme.surfaceText
                             }
 
@@ -1101,10 +1142,11 @@ PluginComponent {
                                 property bool heldTriggered: false
                                 property bool holdThresholdPassed: false
 
+                                signal holdStartRequested
+                                signal holdCancelRequested
+
                                 function cancelHold() {
-                                    holdThresholdTimer.stop();
-                                    holdTimer.stop();
-                                    holdProgressFill.resetProgress();
+                                    holdCancelRequested();
                                 }
 
                                 onPressed: mouse => {
@@ -1112,7 +1154,7 @@ PluginComponent {
                                     holdThresholdPassed = false;
                                     const hasModifiers = Boolean(mouse.modifiers & (Qt.ShiftModifier | Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier));
                                     if (mouse.button === Qt.LeftButton && !hasModifiers && emojiBox.hasVariants) {
-                                        holdThresholdTimer.restart();
+                                        holdStartRequested();
                                     }
                                 }
 
@@ -1147,6 +1189,16 @@ PluginComponent {
                                 }
                             }
                         }
+                    }
+
+                    StyledText {
+                        anchors.centerIn: parent
+                        visible: root.visibleEntries.length === 0
+                        text: !root.query && root.selectedCategory === "recent"
+                            ? I18n.trFor("emojiPicker", "No recent emojis yet")
+                            : I18n.trFor("emojiPicker", "No emoji found")
+                        color: Theme.surfaceVariantText
+                        font.pixelSize: Theme.fontSizeMedium
                     }
 
                     Keys.priority: Keys.BeforeItem
@@ -1187,7 +1239,7 @@ PluginComponent {
                             return;
                         if (event.key === Qt.Key_Up) {
                             if (emojiGrid.currentIndex < emojiGrid.columnCount) {
-                                searchField.forceActiveFocus();
+                                pickerView.focusSelectedCategory();
                                 event.accepted = true;
                             }
                         }
@@ -1204,6 +1256,8 @@ PluginComponent {
 
                 EmojiQueuePreview {
                     Layout.fillWidth: true
+                    Layout.leftMargin: Theme.spacingXS
+                    Layout.rightMargin: Theme.spacingXS
                     visible: root.queuedEmojis.length > 0
                     sequence: root.queuedText
                     onCopyRequested: root.commitCurrent(false)
@@ -1215,7 +1269,7 @@ PluginComponent {
             MouseArea {
                 anchors.fill: parent
                 visible: pickerView.variantPopupVisible
-                z: 99
+                z: root.scrimZ
                 hoverEnabled: true
                 acceptedButtons: Qt.LeftButton | Qt.RightButton
                 onClicked: mouse => {
@@ -1225,20 +1279,25 @@ PluginComponent {
             }
 
             // Skin tone variant selector popup
-            Rectangle {
+            StyledRect {
                 id: variantPopup
                 visible: pickerView.variantPopupVisible
                 focus: pickerView.variantPopupVisible
-                z: 100
+                z: root.popupZ
                 x: pickerView.variantPopupX
                 y: pickerView.variantPopupY
                 width: variantRow.width + Theme.spacingS * 2
-                height: 44
+                height: variantRow.height + Theme.spacingS * 2
                 onWidthChanged: pickerView.updateVariantPopupPosition()
                 radius: Theme.cornerRadius
                 color: Theme.surfaceContainerHigh
-                border.width: 1
+                border.width: root.popupBorderWidth
                 border.color: Theme.outlineVariant
+
+                MouseArea {
+                    anchors.fill: parent
+                    acceptedButtons: Qt.LeftButton | Qt.RightButton
+                }
 
                 Keys.onPressed: event => {
                     const count = pickerView.variantPopupOptions.length;
@@ -1257,13 +1316,16 @@ PluginComponent {
                         return;
                     }
 
-                    if (event.key === Qt.Key_Left || event.key === Qt.Key_H) {
+                    const isCtrlOnly = Boolean(event.modifiers & Qt.ControlModifier)
+                        && !(event.modifiers & (Qt.ShiftModifier | Qt.AltModifier | Qt.MetaModifier));
+
+                    if (event.key === Qt.Key_Left || (event.key === Qt.Key_H && isCtrlOnly)) {
                         pickerView.variantSelectedIndex = Math.max(0, pickerView.variantSelectedIndex - 1);
                         event.accepted = true;
                         return;
                     }
 
-                    if (event.key === Qt.Key_Right || event.key === Qt.Key_L) {
+                    if (event.key === Qt.Key_Right || (event.key === Qt.Key_L && isCtrlOnly)) {
                         pickerView.variantSelectedIndex = Math.min(count - 1, pickerView.variantSelectedIndex + 1);
                         event.accepted = true;
                         return;
@@ -1299,8 +1361,8 @@ PluginComponent {
 
                 Canvas {
                     id: variantArrowCanvas
-                    width: 16
-                    height: 8
+                    width: Theme.iconSizeSmall
+                    height: Theme.spacingS
                     x: Math.round(pickerView.variantArrowOffsetX - width / 2)
                     y: pickerView.variantPopupPlacement === "below" ? -height + 1 : parent.height - 1
 
@@ -1347,30 +1409,30 @@ PluginComponent {
                 Row {
                     id: variantRow
                     anchors.centerIn: parent
-                    spacing: 4
+                    spacing: Theme.spacingXS
 
                     Repeater {
                         model: pickerView.variantPopupOptions
 
-                        Rectangle {
+                        StyledRect {
                             id: variantItem
                             required property string modelData
                             required property int index
                             readonly property bool isSelected: variantItem.index === pickerView.variantSelectedIndex
-                            width: 36
-                            height: 36
+                            width: Theme.buttonHeightS
+                            height: Theme.buttonHeightS
                             radius: Theme.cornerRadiusSmall
                             color: variantMouse.containsMouse
                                 ? Theme.surfaceContainerHighest
-                                : (isSelected ? Theme.withAlpha(Theme.primary, 0.16) : (Theme.transparent ?? "transparent"))
-                            border.width: isSelected ? 2 : 0
+                                : (isSelected ? Theme.withAlpha(Theme.primary, 0.16) : "transparent")
+                            border.width: isSelected ? root.focusBorderWidth : 0
                             border.color: Theme.primary
 
                             StyledText {
                                 anchors.centerIn: parent
                                 text: root.displayEmoji(variantItem.modelData)
-                                font.family: "Noto Color Emoji"
-                                font.pixelSize: 22
+                                font.family: root.emojiFontFamily
+                                font.pixelSize: Math.round(variantItem.height * 0.6)
                                 color: Theme.surfaceText
                             }
 

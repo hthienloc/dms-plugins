@@ -26,7 +26,7 @@ StyledRect {
         Flickable {
             id: sequenceFlickable
             Layout.fillWidth: true
-            Layout.preferredHeight: 28
+            Layout.preferredHeight: Math.max(Theme.buttonHeightXXS, sequenceLabel.implicitHeight)
             contentWidth: Math.max(width, sequenceLabel.implicitWidth)
             contentHeight: height
             clip: true
@@ -48,7 +48,7 @@ StyledRect {
 
         DActionButton {
             iconName: "content_copy"
-            iconSize: Theme.iconSize - 6
+            iconSize: Theme.iconSizeSmall
             iconColor: Theme.surfaceText
             tooltipText: I18n.trFor("emojiPicker", "Copy")
             onClicked: root.copyRequested()
@@ -56,7 +56,7 @@ StyledRect {
 
         DActionButton {
             iconName: "content_paste"
-            iconSize: Theme.iconSize - 6
+            iconSize: Theme.iconSizeSmall
             iconColor: Theme.surfaceText
             tooltipText: I18n.trFor("emojiPicker", "Paste")
             onClicked: root.pasteRequested()

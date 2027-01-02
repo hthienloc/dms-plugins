@@ -46,58 +46,6 @@ PluginSettings {
     Component.onCompleted: loadSettings()
     onPluginServiceChanged: loadSettings()
 
-    UsageGuideSection {
-        settingsRoot: root
-        title: I18n.trFor("emojiPicker", "How to Use")
-        items: [
-            {
-                icon: "content_copy",
-                title: I18n.trFor("emojiPicker", "Left-click / Enter"),
-                subtitle: I18n.trFor("emojiPicker", "Copy the selected emoji when the queue is empty.")
-            },
-            {
-                icon: "content_paste",
-                title: I18n.trFor("emojiPicker", "Right-click"),
-                subtitle: I18n.trFor("emojiPicker", "Copy and paste the selected emoji, or press Ctrl+Enter.")
-            },
-            {
-                icon: "playlist_add",
-                title: I18n.trFor("emojiPicker", "Queue Emojis"),
-                subtitle: I18n.trFor("emojiPicker", "Hold Shift while clicking or pressing Enter to add emojis to the queue.")
-            },
-            {
-                icon: "done_all",
-                title: I18n.trFor("emojiPicker", "Confirm Queue"),
-                subtitle: I18n.trFor("emojiPicker", "Press Enter to copy the queued sequence or Ctrl+Enter to paste it.")
-            },
-            {
-                icon: "backspace",
-                title: I18n.trFor("emojiPicker", "Remove Queued"),
-                subtitle: I18n.trFor("emojiPicker", "Press Backspace to remove the last queued emoji.")
-            },
-            {
-                icon: "keyboard_arrow_down",
-                title: I18n.trFor("emojiPicker", "Focus Grid"),
-                subtitle: I18n.trFor("emojiPicker", "Press Down or Tab to move from the search box to the first emoji.")
-            },
-            {
-                icon: "open_with",
-                title: I18n.trFor("emojiPicker", "Grid Navigation"),
-                subtitle: I18n.trFor("emojiPicker", "Use Ctrl+H/J/K/L for Vim-style navigation across the grid.")
-            },
-            {
-                icon: "search_off",
-                title: I18n.trFor("emojiPicker", "Clear Search"),
-                subtitle: I18n.trFor("emojiPicker", "Press Backspace or Delete in the grid with an empty queue to reset search.")
-            },
-            {
-                icon: "close",
-                title: I18n.trFor("emojiPicker", "Escape"),
-                subtitle: I18n.trFor("emojiPicker", "Discard the queue, or close the picker when the queue is empty.")
-            }
-        ]
-    }
-
     Column {
         width: parent ? parent.width : 0
         spacing: 0
@@ -205,7 +153,7 @@ PluginSettings {
 
             Item {
                 width: parent.width
-                height: 36
+                height: Theme.buttonHeightS
 
                 StyledText {
                     text: I18n.trFor("emojiPicker", "Recent History")
@@ -347,6 +295,63 @@ PluginSettings {
             { text: "dms ipc call emojiPicker open", label: I18n.trFor("emojiPicker", "Open Picker") },
             { text: "dms ipc call emojiPicker close", label: I18n.trFor("emojiPicker", "Close Picker") },
             { text: "dms ipc call emojiPicker clearRecent", label: I18n.trFor("emojiPicker", "Clear Recent History") }
+        ]
+    }
+
+    UsageGuideSection {
+        settingsRoot: root
+        title: I18n.trFor("emojiPicker", "How to Use")
+        items: [
+            {
+                icon: "content_copy",
+                title: I18n.trFor("emojiPicker", "Left-click / Enter"),
+                subtitle: I18n.trFor("emojiPicker", "Copy the selected emoji when the queue is empty.")
+            },
+            {
+                icon: "content_paste",
+                title: I18n.trFor("emojiPicker", "Right-click"),
+                subtitle: I18n.trFor("emojiPicker", "Copy and paste the selected emoji, or press Ctrl+Enter.")
+            },
+            {
+                icon: "playlist_add",
+                title: I18n.trFor("emojiPicker", "Queue Emojis"),
+                subtitle: I18n.trFor("emojiPicker", "Hold Shift while clicking or pressing Enter to add emojis to the queue.")
+            },
+            {
+                icon: "done_all",
+                title: I18n.trFor("emojiPicker", "Confirm Queue"),
+                subtitle: I18n.trFor("emojiPicker", "Press Enter to copy the queued sequence or Ctrl+Enter to paste it.")
+            },
+            {
+                icon: "backspace",
+                title: I18n.trFor("emojiPicker", "Remove Queued"),
+                subtitle: I18n.trFor("emojiPicker", "Press Backspace to remove the last queued emoji.")
+            },
+            {
+                icon: "keyboard_arrow_down",
+                title: I18n.trFor("emojiPicker", "Focus Grid"),
+                subtitle: I18n.trFor("emojiPicker", "Press Down or Tab to move from the search box to the first emoji.")
+            },
+            {
+                icon: "open_with",
+                title: I18n.trFor("emojiPicker", "Grid Navigation"),
+                subtitle: I18n.trFor("emojiPicker", "Use Ctrl+H/J/K/L for Vim-style navigation across the grid.")
+            },
+            {
+                icon: "search_off",
+                title: I18n.trFor("emojiPicker", "Clear Search"),
+                subtitle: I18n.trFor("emojiPicker", "Press Backspace or Delete in the grid with an empty queue to reset search.")
+            },
+            {
+                icon: "palette",
+                title: I18n.trFor("emojiPicker", "Skin Tone Variants"),
+                subtitle: I18n.trFor("emojiPicker", "Long-press or press Space on an emoji to pick a variant (use Left/Right, Ctrl+H/L, or 1–6).")
+            },
+            {
+                icon: "close",
+                title: I18n.trFor("emojiPicker", "Escape"),
+                subtitle: I18n.trFor("emojiPicker", "Discard the queue, or close the picker when the queue is empty.")
+            }
         ]
     }
 
