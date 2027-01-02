@@ -14,7 +14,7 @@ PluginSettings {
     readonly property bool defaultSoundEnabled: true
     readonly property int defaultVolume: 100
     readonly property bool defaultMouseEnabled: false
-    readonly property string defaultSelectedPackPath: ""
+    readonly property string defaultSelectedPackPath: root.pluginDir + "/soundpacks/nk-cream"
     readonly property string defaultSelectedDevicePath: "all"
 
     property bool soundEnabled: defaultSoundEnabled
@@ -38,7 +38,8 @@ PluginSettings {
         soundEnabled = loadValue("soundEnabled", defaultSoundEnabled);
         volume = loadValue("volume", defaultVolume);
         mouseEnabled = loadValue("mouseEnabled", defaultMouseEnabled);
-        selectedPackPath = loadValue("selectedPackPath", defaultSelectedPackPath);
+        const savedPack = loadValue("selectedPackPath", "");
+        selectedPackPath = savedPack || defaultSelectedPackPath;
         selectedDevicePath = loadValue("selectedDevicePath", defaultSelectedDevicePath);
     }
 
@@ -48,7 +49,10 @@ PluginSettings {
         scanDevices();
     }
 
-    onPluginServiceChanged: loadSettings()
+    onPluginServiceChanged: {
+        loadSettings();
+        scanSoundpacks();
+    }
 
     function scanSoundpacks() {
         SoundpackUtils.scanSoundpacks(Proc, Paths, root.pluginDir, "typingSounds.scanSoundpacks", (res) => {
