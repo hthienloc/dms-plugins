@@ -14,14 +14,14 @@ Guidelines and structural standards for plugins in `dms-plugins`.
 
 ## 2. Standard Settings Layout (`*Settings.qml`)
 
-To keep settings consistent across all plugins, organize `SettingsCard` sections in this order:
+To keep settings consistent across all plugins, organize settings sections in this order:
 
-1. **Usage Guide (`UsageGuide`):** Must be the **first** card below the title. Shows users key actions, mouse clicks, and shortcuts.
-2. **General Settings:** Core toggles, primary modes, main features.
-3. **Appearance / Display:** Colors, sizing, keycap styles, layouts.
-4. **Behavior / Input:** Key bindings, device selection, thresholds.
-5. **IPC Commands:** `CopyBox` list showing command strings for shell scripts or window manager shortcuts.
-6. **Credits (`CreditsList`):** Optional card at the bottom giving credit to original authors, artwork, and inspirations with clickable chips.
+1. **General Settings:** Core toggles, primary modes, main features.
+2. **Appearance / Display:** Colors, sizing, keycap styles, layouts.
+3. **Behavior / Input:** Key bindings, device selection, thresholds.
+4. **IPC Commands (`IpcCommandsSection`):** Command strings for shell scripts or window manager shortcuts.
+5. **Usage Guide (`UsageGuideSection`):** Placed near the bottom (after settings and IPC commands, before credits). Shows users key actions, mouse clicks, and shortcuts.
+6. **Credits (`CreditsSection`):** Optional section at the bottom giving credit to original authors, artwork, and inspirations with clickable chips.
 
 ### Example Structure:
 ```qml

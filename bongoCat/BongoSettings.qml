@@ -86,24 +86,6 @@ PluginSettings {
     Component.onCompleted: loadSettings()
     onPluginServiceChanged: loadSettings()
 
-    UsageGuideSection {
-        settingsRoot: root
-        title: I18n.trFor("bongoCat", "How to Use")
-        slotColor: root.groupSlotColor
-        items: [
-            {
-                icon: "tune",
-                title: I18n.trFor("bongoCat", "Left-click"),
-                subtitle: I18n.trFor("bongoCat", "Open the settings popout.")
-            },
-            {
-                icon: "bedtime",
-                title: I18n.trFor("bongoCat", "Right-click"),
-                subtitle: I18n.trFor("bongoCat", "Manually toggle Sleep Mode.")
-            }
-        ]
-    }
-
     Column {
         width: parent ? parent.width : 0
         spacing: 0
@@ -555,6 +537,24 @@ PluginSettings {
                 }
             }
         }
+    }
+
+    UsageGuideSection {
+        settingsRoot: root
+        title: I18n.trFor("bongoCat", "How to Use")
+        slotColor: root.groupSlotColor
+        items: [
+            {
+                icon: "tune",
+                title: I18n.trFor("bongoCat", "Left-click"),
+                subtitle: I18n.trFor("bongoCat", "Open the settings popout.")
+            },
+            {
+                icon: "bedtime",
+                title: I18n.trFor("bongoCat", "Right-click"),
+                subtitle: I18n.trFor("bongoCat", "Manually toggle Sleep Mode.")
+            }
+        ]
     }
 
     CreditsSection {

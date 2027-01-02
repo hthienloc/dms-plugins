@@ -84,28 +84,6 @@ PluginSettings {
 
     onPluginServiceChanged: loadSettings()
 
-    UsageGuideSection {
-        settingsRoot: root
-        title: I18n.trFor("ocrScanner", "How to Use")
-        items: [
-            {
-                icon: "crop_free",
-                title: I18n.trFor("ocrScanner", "Left-click"),
-                subtitle: I18n.trFor("ocrScanner", "Start a new screen scan from the pill.")
-            },
-            {
-                icon: "bolt",
-                title: I18n.trFor("ocrScanner", "Right-click"),
-                subtitle: I18n.trFor("ocrScanner", "Perform a quick scan or open recent results.")
-            },
-            {
-                icon: "image",
-                title: I18n.trFor("ocrScanner", "Drop Image"),
-                subtitle: I18n.trFor("ocrScanner", "Drag an image onto the pill to extract its text.")
-            }
-        ]
-    }
-
     Column {
         width: parent ? parent.width : 0
         spacing: 0
@@ -235,5 +213,27 @@ PluginSettings {
                 }
             }
         }
+    }
+
+    UsageGuideSection {
+        settingsRoot: root
+        title: I18n.trFor("ocrScanner", "How to Use")
+        items: [
+            {
+                icon: "crop_free",
+                title: I18n.trFor("ocrScanner", "Left-click"),
+                subtitle: I18n.trFor("ocrScanner", "Start a new screen scan from the pill.")
+            },
+            {
+                icon: "bolt",
+                title: I18n.trFor("ocrScanner", "Right-click"),
+                subtitle: I18n.trFor("ocrScanner", "Perform a quick scan or open recent results.")
+            },
+            {
+                icon: "image",
+                title: I18n.trFor("ocrScanner", "Drop Image"),
+                subtitle: I18n.trFor("ocrScanner", "Drag an image onto the pill to extract its text.")
+            }
+        ]
     }
 }

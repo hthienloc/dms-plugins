@@ -98,18 +98,6 @@ PluginSettings {
     }
     onPluginServiceChanged: loadSettings()
 
-    UsageGuideSection {
-        settingsRoot: root
-        title: I18n.trFor("screenkey", "How to Use")
-        items: [
-            {
-                icon: "admin_panel_settings",
-                title: I18n.trFor("screenkey", "Input Group"),
-                subtitle: I18n.trFor("screenkey", "Ensure your user belongs to the input group to read keyboard events without root.")
-            }
-        ]
-    }
-
     Column {
         width: parent ? parent.width : 0
         spacing: 0
@@ -591,6 +579,18 @@ PluginSettings {
             { text: "dms ipc screenkey toggle", label: I18n.trFor("screenkey", "Toggle visualizer") },
             { text: "dms ipc screenkey enable", label: I18n.trFor("screenkey", "Enable visualizer") },
             { text: "dms ipc screenkey disable", label: I18n.trFor("screenkey", "Disable visualizer") }
+        ]
+    }
+
+    UsageGuideSection {
+        settingsRoot: root
+        title: I18n.trFor("screenkey", "How to Use")
+        items: [
+            {
+                icon: "admin_panel_settings",
+                title: I18n.trFor("screenkey", "Input Group"),
+                subtitle: I18n.trFor("screenkey", "Ensure your user belongs to the input group to read keyboard events without root.")
+            }
         ]
     }
 
