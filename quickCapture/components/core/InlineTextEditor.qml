@@ -1,4 +1,5 @@
 import QtQuick
+import qs.Common
 
 Item {
     id: editor
@@ -101,7 +102,7 @@ Item {
         font.italic: editor.window ? editor.window.textItalic : false
         font.underline: editor.window ? editor.window.textUnderline : false
         color: editor.window ? editor.window.currentColor : "white"
-        selectionColor: editor.window ? editor.window.currentColor : "#448aff"
+        selectionColor: editor.window ? editor.window.currentColor : Theme.primary
         selectedTextColor: editor.window ? editor.window.currentColor : "white"
         inputMethodHints: Qt.ImhNoAutoUppercase
 

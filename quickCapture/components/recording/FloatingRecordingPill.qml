@@ -3,7 +3,7 @@ import Quickshell
 import Quickshell.Wayland
 import qs.Common
 import qs.Services
-import qs.Widgets
+import qs.DCommon.Widgets
 import "../bar"
 import "../core/Defaults.js" as Defaults
 

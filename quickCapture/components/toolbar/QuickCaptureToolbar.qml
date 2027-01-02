@@ -149,7 +149,7 @@ Rectangle {
         }
     }
 
-    Flickable {
+    DFlickable {
         id: toolbarFlickable
         anchors.fill: parent
         anchors.leftMargin: root.isVertical ? 0 : Theme.spacingM
@@ -157,6 +157,9 @@ Rectangle {
         anchors.topMargin: root.isVertical ? Theme.spacingM : 0
         anchors.bottomMargin: root.isVertical ? Theme.spacingM : 0
         clip: true
+        fadeEdges: false
+        showScrollBar: false
+        wheelEnabled: false
         interactive: root.isVertical ? contentHeight > height : contentWidth > width
         boundsBehavior: Flickable.StopAtBounds
         flickableDirection: root.isVertical ? Flickable.VerticalFlick : Flickable.HorizontalFlick

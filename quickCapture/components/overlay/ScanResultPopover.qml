@@ -93,13 +93,17 @@ PopoverSurface {
             border.width: 1
             clip: true
 
-            ScrollView {
+            DFlickable {
                 anchors.fill: parent
                 anchors.margins: 1
                 clip: true
+                contentWidth: width
+                contentHeight: resultPreview.implicitHeight
+                fadeEdges: false
 
                 TextArea {
                     id: resultPreview
+                    width: parent.width
                     text: root.resultText
                     selectByMouse: true
                     wrapMode: TextEdit.Wrap

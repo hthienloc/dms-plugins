@@ -197,7 +197,6 @@ const swatchSizeVert = 18;
 const swatchRadiusVert = 9;
 const presetBtnWidth = 44;
 const presetBtnHeight = 24;
-const presetFontSize = 10;
 const popoverHeight = 72;
 const subToolbarBtnSize = 36;
 const subToolbarIconSize = 20;

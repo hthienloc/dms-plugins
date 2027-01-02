@@ -69,7 +69,7 @@ Popup {
                 width: parent.width
                 text: I18n.trFor("quickCapture", "This palette preset is read-only. Select one of the options below to switch to the Custom Palette and edit colors:")
                 font.pixelSize: Theme.fontSizeSmall
-                color: Theme.surfaceTextMedium
+                color: Theme.surfaceVariantText
                 wrapMode: Text.Wrap
             }
 
@@ -107,7 +107,7 @@ Popup {
                             StyledText {
                                 text: card.modelData.detail
                                 font.pixelSize: Theme.fontSizeSmall
-                                color: Theme.surfaceTextMedium
+                                color: Theme.surfaceVariantText
                                 anchors.horizontalCenter: parent.horizontalCenter
                             }
 
@@ -150,7 +150,7 @@ Popup {
                 DButton {
                     text: I18n.trFor("quickCapture", "Cancel")
                     backgroundColor: "transparent"
-                    textColor: Theme.surfaceTextMedium
+                    textColor: Theme.surfaceVariantText
                     height: 28
                     anchors.right: parent.right
                     onClicked: root.close()

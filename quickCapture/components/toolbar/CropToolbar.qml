@@ -38,8 +38,8 @@ Rectangle {
     implicitHeight: 44
     implicitWidth: mainRow.implicitWidth + 24
     radius: 22
-    color: Qt.rgba(Theme.surfaceContainerHigh.r, Theme.surfaceContainerHigh.g, Theme.surfaceContainerHigh.b, 0.95)
-    border.color: Qt.rgba(Theme.outlineVariant.r, Theme.outlineVariant.g, Theme.outlineVariant.b, 0.35)
+    color: Theme.withAlpha(Theme.surfaceContainerHigh, 0.95)
+    border.color: Theme.withAlpha(Theme.outlineVariant, 0.35)
     border.width: 1
 
     // Prevent clicks from falling through to canvas

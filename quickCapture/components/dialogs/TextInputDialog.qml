@@ -78,7 +78,7 @@ Popup {
                 height: Math.min(Math.max(textInputField.implicitHeight, 72), 240)
                 radius: Theme.cornerRadius / 2
                 color: textInputField.activeFocus ? Theme.surfaceContainerHighest : Theme.surfaceContainerHigh
-                border.color: textInputField.activeFocus ? Theme.primary : Theme.outlineMedium
+                border.color: textInputField.activeFocus ? Theme.primary : Theme.outlineVariant
                 border.width: textInputField.activeFocus ? 2 : 1
                 clip: true
 
@@ -150,37 +150,28 @@ Popup {
                             }
                         ]
 
-                        delegate: Rectangle {
-                            width: 28
-                            height: 28
+                        delegate: DActionButton {
+                            required property var modelData
+                            buttonSize: 28
+                            circular: false
                             radius: Theme.cornerRadius / 2
-                            color: modelData.active ? Theme.withAlpha(Theme.primary, 0.15) : (toggleMouse.containsMouse ? Theme.withAlpha(Theme.surfaceText, 0.08) : "transparent")
+                            iconName: modelData.icon
+                            iconSize: 18
+                            iconColor: modelData.active ? Theme.primary : Theme.surfaceText
+                            stateColor: modelData.active ? Theme.primary : Theme.surfaceText
+                            backgroundColor: modelData.active ? Theme.withAlpha(Theme.primary, 0.15) : "transparent"
                             border.color: modelData.active ? Theme.primary : "transparent"
                             border.width: 1
-
-                            DIcon {
-                                anchors.centerIn: parent
-                                name: modelData.icon
-                                size: 18
-                                color: modelData.active ? Theme.primary : Theme.surfaceText
-                            }
-
-                            MouseArea {
-                                id: toggleMouse
-                                anchors.fill: parent
-                                hoverEnabled: true
-                                cursorShape: Qt.PointingHandCursor
-                                onClicked: {
-                                    if (!window)
-                                        return;
-                                    window.currentTypingText = textInputField.text;
-                                    window.typingCursorIndex = textInputField.cursorPosition;
-                                    if (modelData.key === "") {
-                                        window.toggleTypingSpeechBubble();
-                                        return;
-                                    }
-                                    window[modelData.key] = !window[modelData.key];
+                            onClicked: {
+                                if (!window)
+                                    return;
+                                window.currentTypingText = textInputField.text;
+                                window.typingCursorIndex = textInputField.cursorPosition;
+                                if (modelData.key === "") {
+                                    window.toggleTypingSpeechBubble();
+                                    return;
                                 }
+                                window[modelData.key] = !window[modelData.key];
                             }
                         }
                     }

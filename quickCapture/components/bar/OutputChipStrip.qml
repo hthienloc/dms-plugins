@@ -63,7 +63,7 @@ Rectangle {
         }
     }
 
-    Flickable {
+    DFlickable {
         anchors.left: labelRow.right
         anchors.leftMargin: Theme.spacingS
         anchors.right: parent.right
@@ -72,6 +72,10 @@ Rectangle {
         anchors.bottom: parent.bottom
         contentWidth: chipsRow.implicitWidth
         clip: true
+        fadeEdges: false
+        showScrollBar: false
+        wheelEnabled: false
+        flickableDirection: Flickable.HorizontalFlick
         boundsBehavior: Flickable.StopAtBounds
 
         Row {

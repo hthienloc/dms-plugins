@@ -126,7 +126,7 @@ Item {
         iconSize: 18
         buttonSize: 36
         radius: height / 2
-        backgroundColor: Qt.rgba(0, 0, 0, _ovHovered ? 0.8 : 0.55)
+        backgroundColor: Theme.withAlpha(Qt.color("#000000"), _ovHovered ? 0.8 : 0.55)
         iconColor: Theme.onPrimary
         scale: _ovHovered ? 1.15 : 1.0
         onEntered: _ovHovered = true

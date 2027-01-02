@@ -1,6 +1,6 @@
 import QtQuick
 import qs.Common
-import qs.Widgets
+import qs.DCommon.Widgets
 import "../core/Constants.js" as Constants
 import "../core/Helpers.js" as Helpers
 
@@ -11,7 +11,7 @@ Rectangle {
     radius: width / 2
     border.color: (window.currentTool === "colorpicker" && window.hoveredColor !== Qt.color("transparent")) ? window.hoveredColor : Theme.primary
     border.width: 2
-    color: "black"
+    color: Theme.surface
     visible: (window.enableMagnifier && window.isZoomPressed && drawMouseArea.containsMouse) || (window.currentTool === "colorpicker" && drawMouseArea.containsMouse)
     z: 200
     enabled: false

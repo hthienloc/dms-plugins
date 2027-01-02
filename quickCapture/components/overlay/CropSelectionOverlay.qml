@@ -1,6 +1,6 @@
 import QtQuick
 import qs.Common
-import qs.Widgets
+import qs.DCommon.Widgets
 
 Item {
     id: root
@@ -24,7 +24,7 @@ Item {
     readonly property real cx: rx + rw / 2
     readonly property real cy: ry + rh / 2
 
-    readonly property color overlayColor: isOcrMode ? Qt.rgba(76 / 255, 175 / 255, 80 / 255, 0.15) : Qt.rgba(0, 0, 0, 0.4)
+    readonly property color overlayColor: isOcrMode ? Theme.withAlpha(Theme.success, 0.15) : Theme.withAlpha(Qt.color("#000000"), 0.4)
     readonly property real armLen: Math.max(12, Math.min(20, Math.min(rw, rh) * 0.25))
     readonly property real strokeW: 2.5
 
@@ -113,7 +113,7 @@ Item {
             ctx.clearRect(0, 0, width, height);
             if (width <= 4 || height <= 4)
                 return;
-            ctx.strokeStyle = "#4CAF50";
+            ctx.strokeStyle = Theme.success;
             ctx.lineWidth = 2;
             ctx.setLineDash([6, 4]);
             ctx.strokeRect(2, 2, width - 4, height - 4);
@@ -189,7 +189,7 @@ Item {
             height: modelData.ph
             radius: Math.min(width, height) / 2
             color: "#ffffff"
-            border.color: Qt.rgba(0, 0, 0, 0.45)
+            border.color: Theme.withAlpha(Qt.color("#000000"), 0.45)
             border.width: 1
         }
     }
@@ -201,8 +201,8 @@ Item {
         width: badgeLabel.implicitWidth + 24
         height: 30
         radius: height / 2
-        color: Qt.rgba(0, 0, 0, 0.75)
-        border.color: Qt.rgba(1, 1, 1, 0.25)
+        color: Theme.withAlpha(Qt.color("#000000"), 0.75)
+        border.color: Theme.withAlpha(Qt.color("#ffffff"), 0.25)
         border.width: 1
 
         x: Math.max(8, Math.min(root.width - width - 8, root.cx - width / 2))
